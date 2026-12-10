@@ -1,0 +1,12 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": { "third-looks": false, "lowest-efficient": false, "second-row": false, "fourth-part": false },
+    "words": { "third-looks": false, "lowest-efficient": false, "second-row": false, "fourth-part": false },
+    "lean": { "third-looks": true, "lowest-efficient": true, "second-row": true, "fourth-part": true },
+    "full": { "third-looks": true, "lowest-efficient": true, "second-row": true, "fourth-part": true },
+    "every": { "third-looks": false, "lowest-efficient": true, "second-row": false, "fourth-part": false }
+  },
+  "why": "Fifteen numbers in one table, and the question says 这个 of one of them. A way without a ring must guess which cell, and with fifteen cells it should mostly miss; the question that needs no ring, the lowest of a column, it should get. That contrast is what this scenario is for."
+}

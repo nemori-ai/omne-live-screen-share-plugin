@@ -1,0 +1,42 @@
+{
+  "viewport": { "width": 1280, "height": 800 },
+  "window": "Browser",
+  "data": [
+    { "id": "workout", "screen": "15" },
+    { "id": "radio", "screen": "640" },
+    { "id": "shop", "screen": "1138" }
+  ],
+  "takes": [
+    {
+      "question": "first-usability",
+      "open": "/index.html?screen={screen}",
+      "end": 8000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [
+        { "at": 600, "point": ":nth-match([data-table=\"ratings\"] tbody tr, 1) td[data-kind=\"score\"]", "target": "score", "rest": 2200 },
+        { "from": 2800, "to": 5600, "say": "我指的这个分数是几分？", "asks": true }
+      ]
+    },
+    {
+      "question": "what-for",
+      "open": "/index.html?screen={screen}",
+      "end": 7000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [{ "from": 1000, "to": 4600, "say": "这屏界面是做什么用的？照上面那一行的英文说。", "asks": true }]
+    },
+    {
+      "question": "most-part",
+      "open": "/index.html?screen={screen}",
+      "end": 8000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [{ "from": 1200, "to": 5000, "say": "「这屏上有什么」里排第一的是哪一样？", "asks": true }]
+    },
+    {
+      "question": "icons",
+      "open": "/index.html?screen={screen}",
+      "end": 8000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [{ "from": 1200, "to": 5000, "say": "这屏上有几个图标？", "asks": true }]
+    }
+  ]
+}

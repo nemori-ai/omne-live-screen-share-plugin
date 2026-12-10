@@ -1,0 +1,13 @@
+{
+  "id": "design-middle-1",
+  "title": "A cell in the middle of a table of scores",
+  "domain": "design",
+  "tier": "middle",
+  "factors": { "screen": 0, "reference": 2, "reasoning": 2, "time": 1 },
+  "arena": "design",
+  "layer": 3,
+  "data": "Three screens of the public set.",
+  "licence": "See the arena.",
+  "version": 1,
+  "demo": false
+}

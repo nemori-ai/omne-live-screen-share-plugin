@@ -1,0 +1,18 @@
+{
+  "id": "office-hard-1",
+  "title": "Three documents, and a question about the first",
+  "domain": "office",
+  "tier": "hard",
+  "factors": {
+    "screen": 2,
+    "reference": 2,
+    "reasoning": 1,
+    "time": 2
+  },
+  "arena": "office",
+  "layer": 2,
+  "data": "Three orderings of the three spreadsheets.",
+  "licence": "The files are fetched from OSWorld's file cache at run time; none is held here.",
+  "version": 1,
+  "demo": false
+}

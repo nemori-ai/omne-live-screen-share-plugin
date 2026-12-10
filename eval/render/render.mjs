@@ -88,7 +88,7 @@ async function checked(page, question, data) {
     throw new Error(`${question.id} for ${data.id}: the page shows ${shownAnswer}, the question file states ${stated}`)
 }
 
-async function take({ page, script, data, taken, question, seed, frame }) {
+async function take({ page, script, data, taken, question, seed, frame, given }) {
   const { width, height } = script.viewport
   const title = taken.title ?? (await page.title())
   const lines = [`open 1 ${script.window} · ${title.slice(0, 80)}`]
@@ -102,6 +102,11 @@ async function take({ page, script, data, taken, question, seed, frame }) {
       if (event.at !== at) continue
       if (event.scroll !== undefined) await page.evaluate(top => window.scrollTo(0, top), event.scroll)
       if (event.click !== undefined) await page.locator(event.click).first().click()
+      if (event.open !== undefined)
+        await page.goto(given['base-url'] + filled(event.open, data), {
+          waitUntil: script.settle ?? 'networkidle',
+          timeout: 120_000,
+        })
       if (event.await !== undefined)
         await page.locator(event.await).first().waitFor({ timeout: 120_000 })
       if (event.point !== undefined) {
@@ -196,7 +201,7 @@ async function main() {
         await checked(page, question, data)
         const seed = seedOf(`${about.id}/${data.id}/${question.id}`)
         say('take', data.id, taken.question, 'shown')
-        const made = await take({ page, script, data, taken, question, seed, frame })
+        const made = await take({ page, script, data, taken, question, seed, frame, given })
         say('take', data.id, taken.question, 'recorded')
         const into = join(given.out, 'takes', data.id, question.id)
         mkdirSync(into, { recursive: true })

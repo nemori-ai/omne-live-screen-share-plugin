@@ -42,6 +42,9 @@ pub struct Arena {
     /// Files to fetch before the arena is started, each by URL and digest.
     #[serde(default)]
     pub fetch: Vec<Fetch>,
+    /// A script that builds the arena's pages from what was fetched, if it needs one.
+    #[serde(default)]
+    pub prepare: Option<String>,
     /// What the container is given in its environment.
     #[serde(default)]
     pub env: std::collections::BTreeMap<String, String>,

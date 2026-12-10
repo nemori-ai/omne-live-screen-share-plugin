@@ -1,0 +1,60 @@
+{
+  "questions": [
+    {
+      "id": "earlier-file",
+      "ask": "我刚才开的那个文件叫什么名字？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "sales-income": "SalesRep.xlsx",
+        "income-students": "IncomeStatement2.xlsx",
+        "students-sales": "Student_Level_Fill_Blank.xlsx"
+      }
+    },
+    {
+      "id": "now-head",
+      "ask": "我现在这张表第一列的表头是什么？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "sales-income": "Year",
+        "income-students": "Level",
+        "students-sales": "Sales Rep"
+      }
+    },
+    {
+      "id": "earlier-head",
+      "ask": "刚才那张表第一列的表头是什么？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "sales-income": "Sales Rep",
+        "income-students": "Year",
+        "students-sales": "Level"
+      }
+    },
+    {
+      "id": "both-files",
+      "ask": "我这一通开过的两个文件，分别叫什么？",
+      "judge": {
+        "kind": "set"
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "sales-income": "SalesRep.xlsx, IncomeStatement2.xlsx",
+        "income-students": "IncomeStatement2.xlsx, Student_Level_Fill_Blank.xlsx",
+        "students-sales": "Student_Level_Fill_Blank.xlsx, SalesRep.xlsx"
+      }
+    }
+  ]
+}

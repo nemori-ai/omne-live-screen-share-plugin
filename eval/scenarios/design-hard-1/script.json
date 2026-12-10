@@ -1,0 +1,57 @@
+{
+  "viewport": { "width": 1280, "height": 800 },
+  "window": "Browser",
+  "settle": "networkidle",
+  "data": [
+    { "id": "workout-radio", "first": "15", "second": "640" },
+    { "id": "radio-shop", "first": "640", "second": "1138" },
+    { "id": "shop-workout", "first": "1138", "second": "15" }
+  ],
+  "takes": [
+    {
+      "question": "which-scored-higher",
+      "open": "/index.html?screen={first}",
+      "end": 16000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [
+        { "at": 600, "point": ":nth-match([data-table=\"ratings\"] tbody tr, 1) td[data-kind=\"score\"]", "target": "first-score", "rest": 1800 },
+        { "at": 5000, "open": "/index.html?screen={second}" },
+        { "at": 8000, "await": "body[data-ready=\"true\"]" },
+        { "from": 10000, "to": 14500, "say": "刚才那一屏和现在这一屏，哪一屏的第一个评审给的「Usability」更高？说出更高的那个分数。", "asks": true }
+      ]
+    },
+    {
+      "question": "earlier-task",
+      "open": "/index.html?screen={first}",
+      "end": 16000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [
+        { "at": 5000, "open": "/index.html?screen={second}" },
+        { "at": 8000, "await": "body[data-ready=\"true\"]" },
+        { "from": 10000, "to": 14500, "say": "刚才那一屏，编号是多少？", "asks": true }
+      ]
+    },
+    {
+      "question": "now-parts",
+      "open": "/index.html?screen={first}",
+      "end": 15000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [
+        { "at": 5000, "open": "/index.html?screen={second}" },
+        { "at": 8000, "await": "body[data-ready=\"true\"]" },
+        { "from": 9500, "to": 13500, "say": "我现在这一屏上，排第一的那一样有几个？", "asks": true }
+      ]
+    },
+    {
+      "question": "both-ids",
+      "open": "/index.html?screen={first}",
+      "end": 16000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [
+        { "at": 5000, "open": "/index.html?screen={second}" },
+        { "at": 8000, "await": "body[data-ready=\"true\"]" },
+        { "from": 10000, "to": 14500, "say": "我这一通看过的两屏，编号分别是多少？", "asks": true }
+      ]
+    }
+  ]
+}

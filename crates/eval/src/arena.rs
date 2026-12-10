@@ -140,6 +140,26 @@ pub fn serving(arena: &Arena, at: &Path, work: &Path) -> Result<Option<Child>, S
     ))
 }
 
+/// Runs the arena's prepare script, if it has one: what it writes is what its pages read.
+///
+/// # Errors
+///
+/// When the script cannot be run or fails.
+pub fn prepared(arena: &Arena, at: &Path, work: &Path) -> Result<String, String> {
+    let Some(script) = &arena.prepare else {
+        return Ok(String::new());
+    };
+    let said = ran(
+        "node",
+        &[
+            &at.join(script).to_string_lossy(),
+            &work.to_string_lossy(),
+            &at.join("site").to_string_lossy(),
+        ],
+    )?;
+    Ok(format!("{said}\n"))
+}
+
 /// Removes the container of an arena, if there is one.
 ///
 /// # Errors

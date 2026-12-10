@@ -1,0 +1,12 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": { "first-usability": false, "what-for": false, "most-part": false, "icons": false },
+    "words": { "first-usability": true, "what-for": true, "most-part": true, "icons": true },
+    "lean": { "first-usability": true, "what-for": true, "most-part": true, "icons": true },
+    "full": { "first-usability": true, "what-for": true, "most-part": true, "icons": true },
+    "every": { "first-usability": true, "what-for": true, "most-part": true, "icons": true }
+  },
+  "why": "One screen that does not move. The count of icons is printed in a list, so it is read, not counted off the drawing: a way that tried to count the grey blocks in the picture would get it wrong, and that is the error worth watching for."
+}

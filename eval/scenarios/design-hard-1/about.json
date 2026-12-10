@@ -1,0 +1,13 @@
+{
+  "id": "design-hard-1",
+  "title": "Two screens of the same set, compared",
+  "domain": "design",
+  "tier": "hard",
+  "factors": { "screen": 2, "reference": 2, "reasoning": 2, "time": 2 },
+  "arena": "design",
+  "layer": 3,
+  "data": "Three pairs of screens of the public set.",
+  "licence": "See the arena.",
+  "version": 1,
+  "demo": false
+}

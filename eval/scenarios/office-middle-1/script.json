@@ -1,0 +1,184 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "settle": "load",
+  "freeze": false,
+  "data": [
+    {
+      "id": "sales-income",
+      "firstFile": "0",
+      "secondFile": "1"
+    },
+    {
+      "id": "income-students",
+      "firstFile": "1",
+      "secondFile": "2"
+    },
+    {
+      "id": "students-sales",
+      "firstFile": "2",
+      "secondFile": "0"
+    }
+  ],
+  "takes": [
+    {
+      "question": "earlier-file",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{firstFile}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 16000,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "dismiss": "welcome/welcome.html"
+        },
+        {
+          "escape": true
+        }
+      ],
+      "events": [
+        {
+          "at": 5000,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{secondFile}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 6000,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "from": 8500,
+          "to": 14500,
+          "say": "我刚才开的那个文件叫什么名字？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "now-head",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{firstFile}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 16000,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "dismiss": "welcome/welcome.html"
+        },
+        {
+          "escape": true
+        }
+      ],
+      "events": [
+        {
+          "at": 5000,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{secondFile}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 6000,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "from": 8500,
+          "to": 14500,
+          "say": "我现在这张表第一列的表头是什么？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "earlier-head",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{firstFile}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 16000,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "dismiss": "welcome/welcome.html"
+        },
+        {
+          "escape": true
+        }
+      ],
+      "events": [
+        {
+          "at": 5000,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{secondFile}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 6000,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "from": 8500,
+          "to": 14500,
+          "say": "刚才那张表第一列的表头是什么？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "both-files",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{firstFile}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 17000,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "dismiss": "welcome/welcome.html"
+        },
+        {
+          "escape": true
+        }
+      ],
+      "events": [
+        {
+          "at": 5000,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{secondFile}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 6000,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "from": 8500,
+          "to": 15500,
+          "say": "我这一通开过的两个文件，分别叫什么？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "questions": [
+    {
+      "id": "which-scored-higher",
+      "ask": "刚才那一屏和现在这一屏，哪一屏的第一个评审给的「Usability」更高？说出更高的那个分数。",
+      "judge": { "kind": "number", "tolerance": 0 },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": { "workout-radio": "6", "radio-shop": "6", "shop-workout": "6" }
+    },
+    {
+      "id": "earlier-task",
+      "ask": "刚才那一屏，编号是多少？",
+      "judge": { "kind": "number", "tolerance": 0 },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": { "workout-radio": "15", "radio-shop": "640", "shop-workout": "1138" }
+    },
+    {
+      "id": "now-parts",
+      "ask": "我现在这一屏上，排第一的那一样有几个？",
+      "judge": { "kind": "number", "tolerance": 0 },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": { "workout-radio": "13", "radio-shop": "8", "shop-workout": "15" }
+    },
+    {
+      "id": "both-ids",
+      "ask": "我这一通看过的两屏，编号分别是多少？",
+      "judge": { "kind": "set" },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": { "workout-radio": "15, 640", "radio-shop": "640, 1138", "shop-workout": "1138, 15" }
+    }
+  ]
+}

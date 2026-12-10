@@ -4,3 +4,4 @@ node_modules/
 *.clip/
 /eval/work/
 .DS_Store
+eval/arenas/design/site/screens/

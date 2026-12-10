@@ -1,0 +1,36 @@
+{
+  "name": "design",
+  "what": "A review page of ours over a public set of mobile interfaces: the screens of Rico drawn by what each part is, with the scores people gave them in UICrit.",
+  "layer": 3,
+  "source": "https://github.com/google-research-datasets/uicrit and http://interactionmining.org/rico",
+  "licence": "UICrit is CC BY 4.0; the Rico screens are for research use. Neither is in this repository: both are fetched when the arena is prepared.",
+  "image": "none",
+  "platform": "none",
+  "container": "none",
+  "ports": [],
+  "base_url": "http://localhost:9983",
+  "ready": {
+    "path": "/index.html",
+    "status": 200,
+    "within_seconds": 120
+  },
+  "serve": {
+    "root": "site",
+    "port": 9983
+  },
+  "reset": "Nothing is written: the page only reads what was prepared.",
+  "note": "The interface is layer 3 and ours: no public arena shows a design and what people said of it side by side. The screens and the scores are layer 1. Preparing this arena picks the screens and writes site/screens/ from the two public sets; the picked screens and their digests are in work/design/screens/screens.json.",
+  "fetch": [
+    {
+      "url": "https://raw.githubusercontent.com/google-research-datasets/uicrit/main/uicrit_public.csv",
+      "into": "uicrit_public.csv",
+      "sha256": "148646535e0dc5c89a6bac44e050a60e209a258f638e90f4578724f77882d8ce"
+    },
+    {
+      "url": "https://storage.googleapis.com/crowdstf-rico-uiuc-4540/rico_dataset_v0.1/semantic_annotations.zip",
+      "into": "semantic_annotations.zip",
+      "sha256": "c5c11d750cb9505e45a0ee57f2bb6186d6448f005bd8731615181310aeea0d70"
+    }
+  ],
+  "prepare": "prepare.mjs"
+}

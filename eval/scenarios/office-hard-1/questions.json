@@ -1,0 +1,61 @@
+{
+  "questions": [
+    {
+      "id": "first-file",
+      "ask": "我这一通开的第一个文件叫什么名字？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "sales-income-students": "SalesRep.xlsx",
+        "income-students-sales": "IncomeStatement2.xlsx",
+        "students-sales-income": "Student_Level_Fill_Blank.xlsx"
+      }
+    },
+    {
+      "id": "middle-head",
+      "ask": "中间那个文件，第一列的表头是什么？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "sales-income-students": "Year",
+        "income-students-sales": "Level",
+        "students-sales-income": "Sales Rep"
+      }
+    },
+    {
+      "id": "three-heads",
+      "ask": "我开过的三个文件，第一列的表头分别是什么？",
+      "judge": {
+        "kind": "set"
+      },
+      "needs_picture": true,
+      "screen": 3,
+      "answer": {
+        "sales-income-students": "Sales Rep, Year, Level",
+        "income-students-sales": "Year, Level, Sales Rep",
+        "students-sales-income": "Level, Sales Rep, Year"
+      }
+    },
+    {
+      "id": "first-value",
+      "ask": "第一个文件里，表头下面第一行的第一个数是多少？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "sales-income-students": "696",
+        "income-students-sales": "78000",
+        "students-sales-income": "36"
+      }
+    }
+  ]
+}

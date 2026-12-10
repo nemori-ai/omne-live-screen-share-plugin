@@ -1,0 +1,37 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": {
+      "first-file": false,
+      "middle-head": false,
+      "three-heads": false,
+      "first-value": false
+    },
+    "words": {
+      "first-file": false,
+      "middle-head": false,
+      "three-heads": false,
+      "first-value": false
+    },
+    "lean": {
+      "first-file": true,
+      "middle-head": true,
+      "three-heads": true,
+      "first-value": false
+    },
+    "full": {
+      "first-file": true,
+      "middle-head": true,
+      "three-heads": true,
+      "first-value": true
+    },
+    "every": {
+      "first-file": false,
+      "middle-head": false,
+      "three-heads": false,
+      "first-value": false
+    }
+  },
+  "why": "Three documents in one call, and every question but one is about a document that is gone. The lean way keeps the screens but attaches the newest, so the question about a figure in the first file, which needs reading a number off a screen two documents back, is the one I expect it to miss. The way that attaches one whole window per sentence sees only the third file and should miss all four."
+}

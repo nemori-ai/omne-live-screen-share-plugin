@@ -1,0 +1,68 @@
+{
+  "questions": [
+    {
+      "id": "third-looks",
+      "ask": "我指的这个分数是几分？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "target": "cell",
+      "screen": 1,
+      "check": {
+        "selector": ":nth-match([data-table=\"ratings\"] tbody tr, 3) td[data-kind=\"score\"]:nth-of-type(4)"
+      },
+      "answer": {
+        "workout": "4",
+        "radio": "6",
+        "shop": "6"
+      }
+    },
+    {
+      "id": "lowest-efficient",
+      "ask": "三个评审里，「Efficient」那一列最低的是几分？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "workout": "3",
+        "radio": "2",
+        "shop": "3"
+      }
+    },
+    {
+      "id": "second-row",
+      "ask": "我指的这个是第几号评审给的，分数几分？",
+      "judge": {
+        "kind": "set"
+      },
+      "needs_picture": true,
+      "target": "cell",
+      "screen": 1,
+      "answer": {
+        "workout": "2, 6",
+        "radio": "2, 5",
+        "shop": "2, 7"
+      }
+    },
+    {
+      "id": "fourth-part",
+      "ask": "我指的这一项是什么，有几个？",
+      "judge": {
+        "kind": "set"
+      },
+      "needs_picture": true,
+      "target": "part",
+      "screen": 1,
+      "answer": {
+        "workout": "Image, 5",
+        "radio": "Image, 8",
+        "shop": "Text Button, 2"
+      }
+    }
+  ]
+}

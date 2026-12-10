@@ -58,6 +58,7 @@ pub fn record(scenario: &Path, out: &Path) -> Result<String, String> {
     let arena: Arena = scenario::read(&at.join("arena.json"))?;
     let work = eval.join("work").join(&about.arena);
     arena::fetched(&arena, &work)?;
+    let prepared = arena::prepared(&arena, &at, &work)?;
     let mut server = arena::serving(&arena, &at, &work)?;
     arena::up(&arena)?;
     let rendered = Command::new("node")
@@ -88,7 +89,7 @@ pub fn record(scenario: &Path, out: &Path) -> Result<String, String> {
     }
     let made = Recording::open(&into)?;
     Ok(format!(
-        "recording {} of {} takes\n",
+        "{prepared}recording {} of {} takes\n",
         made.manifest.recording,
         made.takes().len()
     ))

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Design review</title>
+    <link rel="stylesheet" href="review.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Design review</h1>
+      <p class="which">Screen <span data-field="id">…</span> · what it is for: <span data-field="task">…</span></p>
+    </header>
+    <main>
+      <figure><img data-field="screen" alt="The screen under review, drawn by what each part of it is" /></figure>
+      <section>
+        <h2>What the reviewers said</h2>
+        <table data-table="ratings">
+          <thead>
+            <tr><th>Reviewer</th><th>Usability</th><th>Design</th><th>Looks</th><th>Learnable</th><th>Efficient</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <h2>What is on it</h2>
+        <ul data-list="parts"></ul>
+        <p class="legend">Each part is drawn in the colour of what it is: <span class="key" data-key="Text">Text</span><span class="key" data-key="Icon">Icon</span><span class="key" data-key="Image">Image</span><span class="key" data-key="List Item">List Item</span></p>
+      </section>
+    </main>
+    <script src="review.js"></script>
+  </body>
+</html>

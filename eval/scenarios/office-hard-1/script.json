@@ -1,0 +1,219 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "settle": "load",
+  "freeze": false,
+  "data": [
+    {
+      "id": "sales-income-students",
+      "one": "0",
+      "two": "1",
+      "three": "2"
+    },
+    {
+      "id": "income-students-sales",
+      "one": "1",
+      "two": "2",
+      "three": "0"
+    },
+    {
+      "id": "students-sales-income",
+      "one": "2",
+      "two": "0",
+      "three": "1"
+    }
+  ],
+  "takes": [
+    {
+      "question": "first-file",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{one}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 19000,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "dismiss": "welcome/welcome.html"
+        },
+        {
+          "escape": true
+        }
+      ],
+      "events": [
+        {
+          "at": 4000,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{two}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 5000,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "at": 9000,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{three}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 10000,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "from": 12500,
+          "to": 17500,
+          "say": "我这一通开的第一个文件叫什么名字？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "middle-head",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{one}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 19000,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "dismiss": "welcome/welcome.html"
+        },
+        {
+          "escape": true
+        }
+      ],
+      "events": [
+        {
+          "at": 4000,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{two}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 5000,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "at": 9000,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{three}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 10000,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "from": 12500,
+          "to": 17500,
+          "say": "中间那个文件，第一列的表头是什么？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "three-heads",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{one}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 20000,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "dismiss": "welcome/welcome.html"
+        },
+        {
+          "escape": true
+        }
+      ],
+      "events": [
+        {
+          "at": 4000,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{two}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 5000,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "at": 9000,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{three}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 10000,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "from": 12500,
+          "to": 18500,
+          "say": "我开过的三个文件，第一列的表头分别是什么？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "first-value",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{one}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 19000,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "dismiss": "welcome/welcome.html"
+        },
+        {
+          "escape": true
+        }
+      ],
+      "events": [
+        {
+          "at": 4000,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{two}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 5000,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "at": 9000,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{three}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 10000,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "from": 12500,
+          "to": 17500,
+          "say": "第一个文件里，表头下面第一行的第一个数是多少？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

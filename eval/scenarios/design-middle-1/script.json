@@ -1,0 +1,113 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "data": [
+    {
+      "id": "workout",
+      "screen": "15"
+    },
+    {
+      "id": "radio",
+      "screen": "640"
+    },
+    {
+      "id": "shop",
+      "screen": "1138"
+    }
+  ],
+  "takes": [
+    {
+      "question": "third-looks",
+      "open": "/index.html?screen={screen}",
+      "end": 8600,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 3) td[data-kind=\"score\"]:nth-of-type(4)",
+          "target": "cell",
+          "rest": 2400
+        },
+        {
+          "from": 3200,
+          "to": 6600,
+          "say": "我指的这个分数是几分？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "lowest-efficient",
+      "open": "/index.html?screen={screen}",
+      "end": 7200,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 1200,
+          "to": 5200,
+          "say": "三个评审里，「Efficient」那一列最低的是几分？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "second-row",
+      "open": "/index.html?screen={screen}",
+      "end": 8600,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 2) td[data-kind=\"score\"]:nth-of-type(2)",
+          "target": "cell",
+          "rest": 2400
+        },
+        {
+          "from": 3200,
+          "to": 6600,
+          "say": "我指的这个是第几号评审给的，分数几分？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "fourth-part",
+      "open": "/index.html?screen={screen}",
+      "end": 8600,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "point": ":nth-match([data-list=\"parts\"] li, 4)",
+          "target": "part",
+          "rest": 2400
+        },
+        {
+          "from": 3200,
+          "to": 6600,
+          "say": "我指的这一项是什么，有几个？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

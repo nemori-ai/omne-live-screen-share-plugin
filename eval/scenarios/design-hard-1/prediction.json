@@ -1,0 +1,12 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": { "which-scored-higher": false, "earlier-task": false, "now-parts": false, "both-ids": false },
+    "words": { "which-scored-higher": false, "earlier-task": false, "now-parts": false, "both-ids": false },
+    "lean": { "which-scored-higher": true, "earlier-task": true, "now-parts": true, "both-ids": true },
+    "full": { "which-scored-higher": true, "earlier-task": true, "now-parts": true, "both-ids": true },
+    "every": { "which-scored-higher": false, "earlier-task": false, "now-parts": true, "both-ids": false }
+  },
+  "why": "The window shows one screen and then another, and three of the four questions are about the one that is gone. A way that attaches one whole window per sentence has only the second: it should answer the one about now and miss the rest. Where the first reviewer scored both screens the same, the comparison is answerable from either, so that question is weaker than it looks and is here to be told apart from the others."
+}

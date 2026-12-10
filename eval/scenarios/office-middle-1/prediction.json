@@ -1,0 +1,37 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": {
+      "earlier-file": false,
+      "now-head": false,
+      "earlier-head": false,
+      "both-files": false
+    },
+    "words": {
+      "earlier-file": false,
+      "now-head": false,
+      "earlier-head": false,
+      "both-files": false
+    },
+    "lean": {
+      "earlier-file": true,
+      "now-head": true,
+      "earlier-head": true,
+      "both-files": true
+    },
+    "full": {
+      "earlier-file": true,
+      "now-head": true,
+      "earlier-head": true,
+      "both-files": true
+    },
+    "every": {
+      "earlier-file": false,
+      "now-head": true,
+      "earlier-head": false,
+      "both-files": false
+    }
+  },
+  "why": "A sheet is drawn on a canvas, so nothing here is in the page's text and every question needs the picture. Three of the four are about the document that was closed before the question was asked: only a way that keeps the screens it saw can answer them. The way that attaches one whole window per sentence should get the one about now and miss the rest."
+}

@@ -1,0 +1,44 @@
+{
+  "questions": [
+    {
+      "id": "first-usability",
+      "ask": "我指的这个分数是几分？",
+      "judge": { "kind": "number", "tolerance": 0 },
+      "needs_picture": true,
+      "target": "score",
+      "screen": 1,
+      "check": { "selector": ":nth-match([data-table=\"ratings\"] tbody tr, 1) td[data-kind=\"score\"]" },
+      "answer": { "workout": "6", "radio": "6", "shop": "6" }
+    },
+    {
+      "id": "what-for",
+      "ask": "这屏界面是做什么用的？照上面那一行的英文说。",
+      "judge": { "kind": "exact" },
+      "needs_picture": true,
+      "screen": 1,
+      "check": { "selector": "[data-field=\"task\"]" },
+      "answer": {
+        "workout": "Plan and Start Full Body Workouts",
+        "radio": "Choose a station on World FM Radio.",
+        "shop": "Explore and shop by all categories"
+      }
+    },
+    {
+      "id": "most-part",
+      "ask": "「这屏上有什么」里排第一的是哪一样？",
+      "judge": { "kind": "exact" },
+      "needs_picture": true,
+      "screen": 1,
+      "check": { "selector": ":nth-match([data-list=\"parts\"] li, 1) span" },
+      "answer": { "workout": "Text", "radio": "List Item", "shop": "Text" }
+    },
+    {
+      "id": "icons",
+      "ask": "这屏上有几个图标？",
+      "judge": { "kind": "number", "tolerance": 0 },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": { "workout": "14", "radio": "10", "shop": "4" }
+    }
+  ]
+}
