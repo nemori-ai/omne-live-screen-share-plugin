@@ -62,6 +62,32 @@ fn a_pointer_that_stays_near_one_spot_long_enough_rested_there_at_the_mean_of_it
 }
 
 #[test]
+fn the_place_rested_at_is_the_mean_of_the_readings_rounded_to_the_nearest() {
+    // Three readings at 10, 11 and 11: the mean is 10.67, which is 11 rounded to the nearest, not 10.
+    let dwells = fed(&[at(0, 10, 10), at(200, 11, 11), at(400, 11, 11)]);
+    let [only] = all(&dwells)[..] else {
+        panic!("one rest, not {:?}", all(&dwells))
+    };
+    assert_eq!(only.place, Place::new(11, 11), "the mean of 10, 11 and 11");
+    // Two readings at 10 and 11: the mean is 10.5, which rounds up, away from zero.
+    let two = fed(&[at(0, 10, 10), at(400, 11, 11)]);
+    let [half] = all(&two)[..] else {
+        panic!("one rest, not {:?}", all(&two))
+    };
+    assert_eq!(half.place, Place::new(11, 11), "a half rounds up");
+    // One reading alone is its own mean: nothing is added to it.
+    let one = fed(&[at(0, 7, 9), at(400, 7, 9)]);
+    let [alone] = all(&one)[..] else {
+        panic!("one rest, not {:?}", all(&one))
+    };
+    assert_eq!(
+        alone.place,
+        Place::new(7, 9),
+        "two readings of the same place are that place"
+    );
+}
+
+#[test]
 fn a_run_shorter_than_the_least_time_is_no_rest() {
     assert_eq!(
         all(&fed(&[at(0, 5000, 5000), at(399, 5000, 5000), away(500)])),

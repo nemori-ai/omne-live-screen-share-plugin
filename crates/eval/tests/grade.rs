@@ -81,6 +81,67 @@ fn a_number_is_right_within_the_tolerance_whatever_is_written_around_it() {
 }
 
 #[test]
+fn a_number_is_read_whatever_punctuation_ends_the_line() {
+    for reply in [
+        "ANSWER: 59.97.",
+        "ANSWER: 59.97。",
+        "ANSWER: 59.97!",
+        "ANSWER: 59.97 。",
+    ] {
+        assert_eq!(graded(NUMBER, "59.97", reply), Verdict::Right, "{reply}");
+    }
+}
+
+#[test]
+fn a_number_keeps_its_sign() {
+    assert_eq!(
+        graded(NUMBER, "-3", "ANSWER: 3"),
+        Verdict::Wrong,
+        "a loss is not a gain"
+    );
+    assert_eq!(
+        graded(NUMBER, "3", "ANSWER: -3"),
+        Verdict::Wrong,
+        "nor the other way"
+    );
+    assert_eq!(
+        graded(NUMBER, "-3", "ANSWER: -3.01"),
+        Verdict::Wrong,
+        "and the tolerance holds"
+    );
+}
+
+#[test]
+fn the_tolerance_is_how_far_off_a_number_may_be_and_no_further() {
+    let tenth = Judge::Number { tolerance: 0.1 };
+    assert_eq!(
+        graded(tenth, "10", "ANSWER: 10.1"),
+        Verdict::Right,
+        "as far as the tolerance"
+    );
+    assert_eq!(
+        graded(tenth, "10", "ANSWER: 9.9"),
+        Verdict::Right,
+        "either way"
+    );
+    assert_eq!(
+        graded(tenth, "10", "ANSWER: 10.2"),
+        Verdict::Wrong,
+        "further than it"
+    );
+    assert_eq!(
+        graded(NUMBER, "14.47", "ANSWER: 14.475"),
+        Verdict::Right,
+        "the default, as far as it goes"
+    );
+    assert_eq!(
+        graded(NUMBER, "14.47", "ANSWER: 14.476"),
+        Verdict::Wrong,
+        "and beyond"
+    );
+}
+
+#[test]
 fn a_number_is_the_first_one_in_the_answer() {
     assert_eq!(
         graded(NUMBER, "3", "ANSWER: 3 of 12"),

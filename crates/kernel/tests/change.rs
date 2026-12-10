@@ -89,6 +89,24 @@ fn every_pixel_of_a_small_frame_is_seen_when_it_alone_changes() {
 }
 
 #[test]
+fn no_cell_outside_the_grid_differs() {
+    let grid = Grid { cols: 4, rows: 3 };
+    let change = change::diff(
+        &frame(8, 6, grey(8, 6, 10)),
+        &frame(8, 6, grey(8, 6, 200)),
+        grid,
+    );
+    assert_eq!(change.count(), 12, "every cell differs");
+    for (col, row) in [(4, 0), (0, 3), (4, 3), (u16::MAX, u16::MAX), (3, 3), (4, 2)] {
+        assert!(
+            !change.at(col, row),
+            "the cell at {col},{row} is outside the grid of 4 by 3"
+        );
+    }
+    assert!(change.at(3, 2), "the last cell inside it does differ");
+}
+
+#[test]
 fn the_cells_that_differ_are_counted_and_bounded() {
     let base = frame(640, 400, grey(640, 400, 100));
     let mut rgba = grey(640, 400, 100);
