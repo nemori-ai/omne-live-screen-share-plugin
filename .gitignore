@@ -5,3 +5,5 @@ node_modules/
 /eval/work/
 .DS_Store
 eval/arenas/design/site/screens/
+plugin/client/kernel.js
+plugin/client/kernel.wasm

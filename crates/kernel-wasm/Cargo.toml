@@ -12,6 +12,7 @@ publish.workspace = true
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+js-sys.workspace = true
 screen-kernel.workspace = true
 wasm-bindgen.workspace = true
 

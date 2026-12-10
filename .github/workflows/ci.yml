@@ -45,3 +45,9 @@ jobs:
         run: node --test eval/render/pointer.test.mjs
       - name: What a reading of a real call comes to
         run: node --test journeys/lib/
+      - name: The loop that asks for frames
+        run: node --test tests/plugin/
+      - name: The kernel pushed one event at a time answers what the replay answers
+        run: node scripts/device-check.mjs
+      - name: The plugin package puts together
+        run: node scripts/build-plugin.mjs

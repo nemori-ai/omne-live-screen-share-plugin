@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "name": "screen-share",
+  "summary": "Lets the agent see a window of your screen while you are in a call: you pick the window, it keeps what mattered and tells the call what it sees.",
+  "client": {
+    "needs": ["observe", "call", "screen-share/v1"],
+    "members": [
+      {
+        "point": "shell.pages",
+        "key": "",
+        "id": "screen-share",
+        "title": "看屏幕",
+        "rank": 55,
+        "module": "client/page.js",
+        "export": "page"
+      }
+    ]
+  },
+  "server": {
+    "members": [
+      {
+        "point": "access.protocols",
+        "key": "screen-share/v1",
+        "module": "server/protocol.js",
+        "export": "protocol"
+      }
+    ]
+  }
+}

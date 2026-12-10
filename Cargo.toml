@@ -19,6 +19,7 @@ base64 = "0.22"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.10"
+js-sys = "=0.3.107"
 wasm-bindgen = "=0.2.130"
 
 # Lints from BeautifulRust (https://github.com/morganlinton/BeautifulRust, MIT), lints/lints.toml
