@@ -43,3 +43,5 @@ jobs:
         run: node scripts/diff-builds.mjs
       - name: The path of the pointer
         run: node --test eval/render/pointer.test.mjs
+      - name: What a reading of a real call comes to
+        run: node --test journeys/lib/

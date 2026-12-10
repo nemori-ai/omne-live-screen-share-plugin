@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clock window</title>
+    <link rel="stylesheet" href="clock.css" />
+  </head>
+  <body>
+    <main>
+      <p class="since">Seconds since this window opened</p>
+      <p class="count" data-field="seconds">0.0</p>
+      <p class="mark">Mark <span data-field="mark">0</span> · changes every <span data-field="every">30</span> seconds</p>
+      <div class="bar" data-field="bar"></div>
+    </main>
+    <script src="clock.js"></script>
+  </body>
+</html>
