@@ -1,14 +1,18 @@
-// The page of the plugin: it asks the person for a window, feeds what the device sees to the kernel in a
-// worker, and hands what the kernel makes to its own server side. It knows nothing of how the kernel decides.
+// The page of the plugin. While a call is on, it asks the person for a window, feeds what the device sees to
+// the kernel in a worker, puts each picture the kernel keeps into the host's media store, and hands the entries
+// to its own server side. It knows nothing of how the kernel decides.
+import { NOTHING, handedOver } from './handing.js'
+import { uploaded } from './upload.js'
 import { SHUT, saying, stepped } from './watching.js'
 
 const EVERY_MS = 500
+/** What the person reads under an entry the call did not take, or may not have taken. */
+const NOTE = { taken: () => '', refused: why => `（没有交进去：${why}）`, unknown: () => '（不知道有没有交进去）' }
 
-/** Bytes as the text a protocol carries them in. */
-function base64(bytes) {
-  let binary = ''
-  for (const byte of bytes) binary += String.fromCharCode(byte)
-  return btoa(binary)
+/** The number of a call: 128 random bits as thirty-two hex digits. It is made here and goes only into entries. */
+function callNumber() {
+  const bytes = crypto.getRandomValues(new Uint8Array(16))
+  return [...bytes].map(byte => byte.toString(16).padStart(2, '0')).join('')
 }
 
 /** The worker, and one promise for each thing asked of it. */
@@ -33,143 +37,176 @@ function thread() {
   return { ask, stop: () => worker.terminate() }
 }
 
-export function page({ React, ui, ports }) {
+/** What one call holds: its number, its kernel, which lend is which stream, and what was uploaded already. */
+function callOf(session) {
+  const kernel = thread()
+  void kernel.ask('start', [{ preset: 'lean' }])
+  return {
+    number: callNumber(),
+    session,
+    kernel,
+    state: SHUT,
+    streams: new Map(),
+    nextStream: 0,
+    refs: new Map(),
+    speaking: false,
+    handing: NOTHING,
+    work: Promise.resolve(),
+  }
+}
+
+export function page({ React, ui, ports, shell }) {
   const observe = ports.observe
   const call = ports.call
+  const media = ports['media/v1']
   const mine = ports['screen-share/v1']
-  const lacking = ['observe', 'call', 'screen-share/v1'].filter(name => ports[name] === undefined)
 
   function Screen() {
+    const [inCall, setInCall] = React.useState(false)
     const [state, setState] = React.useState(SHUT)
     const [kept, setKept] = React.useState([])
     const [entries, setEntries] = React.useState([])
     const [trouble, setTrouble] = React.useState('')
-    const held = React.useRef({ state: SHUT, kernel: undefined, streams: new Map(), next: 0, spoke: false })
-
-    const carry = React.useCallback(
-      async effects => {
-        const now = held.current
-        for (const effect of effects) {
-          if (effect.kind === 'ask') void start()
-          if (effect.kind === 'settle') void settle(effect.lend)
-          if (effect.kind === 'take') void take(effect.lend)
-          if (effect.kind === 'release') void observe.release(effect.lend)
-          if (effect.kind === 'opened') {
-            now.next += 1
-            now.streams.set(effect.lend, now.next)
-            await told(await now.kernel.ask('opened', [now.next, `${effect.window.app} · ${effect.window.title}`]))
-          }
-          if (effect.kind === 'closed') {
-            const stream = now.streams.get(effect.lend)
-            if (stream !== undefined) await told(await now.kernel.ask('closed', [stream]))
-          }
-          if (effect.kind === 'saw') await saw(effect.lend, effect.frame)
-          if (effect.kind === 'unseen') {
-            const stream = now.streams.get(effect.lend)
-            if (stream !== undefined)
-              await told(await now.kernel.ask('blind', [stream, await observe.now(), effect.why]))
-          }
-        }
-      },
-      [],
-    )
-
-    const step = React.useCallback(
-      async event => {
-        // What goes wrong here is the person's to see: a port that is not there, a worker that did not start.
-        try {
-          const found = stepped(held.current.state, event)
-          held.current.state = found.state
-          setState(found.state)
-          await carry(found.effects)
-        } catch (failure) {
-          setTrouble(String(failure?.stack ?? failure).slice(0, 300))
-        }
-      },
-      [carry],
-    )
-
-    async function told(effects) {
-      const screens = []
-      const made = []
-      for (const effect of effects) {
-        if (effect.kind === 'keep') {
-          screens.push({ screen: effect.screen, line: effect.line })
-          await mine.keep({
-            screen: effect.screen,
-            line: effect.line,
-            mediaType: effect.mediaType,
-            picture: base64(effect.picture),
-          })
-        }
-        if (effect.kind === 'entry') {
-          made.push({ from: effect.from, to: effect.to, text: effect.text })
-          await mine.entry({
-            from: effect.from,
-            to: effect.to,
-            level: effect.level,
-            text: effect.text,
-            pictures: (effect.pictures ?? []).map(one => ({
-              screen: one.screen,
-              shows: one.shows,
-              picture: one.picture === null ? '' : base64(one.picture),
-            })),
-          })
-        }
-      }
-      if (screens.length > 0) setKept(before => [...screens, ...before].slice(0, 12))
-      if (made.length > 0) setEntries(before => [...made, ...before].slice(0, 12))
-    }
-
-    async function start() {
-      const answer = await observe.watch('这份 Plugin 想在通话里看你指的那个窗口。')
-      await step({ kind: 'lent', lend: answer.lend, why: answer.why })
-    }
-
-    async function settle(lend) {
-      await step({ kind: 'settled', answer: await observe.settled(lend) })
-    }
-
-    async function take(lend) {
-      await step({ kind: 'frame', answer: await observe.frame(lend) })
-    }
-
-    async function saw(lend, frame) {
-      const now = held.current
-      const stream = now.streams.get(lend)
-      if (stream === undefined) return
-      const bytes = new Uint8Array(await frame.picture.arrayBuffer())
-      for (const sample of frame.pointer ?? []) {
-        const at = sample.at ?? frame.takenAt
-        const [x, y] = sample.outside === true ? [-1, -1] : [Math.round(sample.x * 10_000), Math.round(sample.y * 10_000)]
-        await told(await now.kernel.ask('pointer', [stream, at, x, y]))
-      }
-      await told(await now.kernel.ask('frame', [stream, frame.takenAt, bytes], [bytes.buffer]))
-    }
+    const held = React.useRef(undefined)
 
     React.useEffect(() => {
-      const kernel = thread()
-      held.current.kernel = kernel
-      void kernel.ask('start', [{ preset: 'lean' }])
-      const beat = setInterval(() => void step({ kind: 'tick' }), EVERY_MS)
-      // The call says when each side speaks; the kernel cuts its entries by the person's sentences.
-      const heard = async () => {
-        const now = held.current
-        if (now.kernel === undefined) return
-        const said = call.read()
-        const speaking =
-          said?.kind === 'in-call' && (said.spans ?? []).some(one => one.side === 'person' && one.to === null)
-        if (speaking === now.spoke) return
-        now.spoke = speaking
-        const at = await observe.now()
-        await told(await now.kernel.ask(speaking ? 'speechStart' : 'speechEnd', [at]))
+      /** Carries out what the kernel answered, one answer after another: a picture is up before an entry names it. */
+      const told = (now, effects) => {
+        now.work = now.work
+          .then(async () => {
+            const tenant = shell.scope.get()
+            for (const effect of effects) {
+              if (effect.kind === 'keep') {
+                const ref = await uploaded(media, tenant, effect.picture, effect.mediaType)
+                now.refs.set(effect.screen, ref)
+                await mine.keep({
+                  call: now.number,
+                  screen: effect.screen,
+                  stream: effect.stream,
+                  since: effect.since,
+                  keptAt: effect.keptAt,
+                  line: effect.line,
+                  ref,
+                })
+                setKept(before => [{ screen: effect.screen, line: effect.line }, ...before].slice(0, 12))
+              }
+              if (effect.kind === 'entry') {
+                const contents = []
+                for (const one of effect.pictures ?? []) {
+                  const ref =
+                    one.picture === null
+                      ? now.refs.get(one.screen)
+                      : await uploaded(media, tenant, one.picture, 'image/jpeg')
+                  if (ref !== undefined) contents.push(ref)
+                }
+                const after = await handedOver(
+                  now.handing,
+                  { request: `${now.number}-${String(effect.to)}`, text: effect.text, contents },
+                  give(now.session),
+                )
+                now.handing = after.state
+                const { fate, why } = after
+                setEntries(before =>
+                  [{ at: effect.to, text: effect.text, pictures: contents.length, fate, why }, ...before].slice(0, 12),
+                )
+              }
+            }
+          })
+          .catch(failure => setTrouble(String(failure?.message ?? failure).slice(0, 300)))
       }
-      const unsubscribe = call.subscribe(() => void heard().catch(failure => setTrouble(String(failure))))
+      /** Hands one entry to this plugin's server side. A request the server did not take as one took nothing. */
+      const give = session => async entry => {
+        const answer = await mine.entry({ session, ...entry })
+        return answer?.outcome === 'succeeded'
+          ? answer.body
+          : { fate: 'refused', why: String(answer?.outcome ?? 'no answer') }
+      }
+      const asked = async (now, what, args, transfer) => told(now, await now.kernel.ask(what, args, transfer))
+
+      const carry = async (now, effects) => {
+        for (const effect of effects) {
+          if (effect.kind === 'ask') {
+            const answer = await observe.watch('通话里让它看你指的这个窗口。')
+            await step({ kind: 'lent', lend: answer.lend, why: answer.why })
+          }
+          if (effect.kind === 'settle') void observe.settled(effect.lend).then(answer => step({ kind: 'settled', answer }))
+          if (effect.kind === 'take') void observe.frame(effect.lend).then(answer => step({ kind: 'frame', answer }))
+          if (effect.kind === 'release') void observe.release(effect.lend)
+          if (effect.kind === 'opened') {
+            now.nextStream += 1
+            now.streams.set(effect.lend, now.nextStream)
+            await asked(now, 'opened', [now.nextStream, `${effect.window.app} · ${effect.window.title}`])
+          }
+          const stream = now.streams.get(effect.lend)
+          if (stream === undefined) continue
+          if (effect.kind === 'closed') await asked(now, 'closed', [stream])
+          if (effect.kind === 'unseen') await asked(now, 'blind', [stream, await observe.now(), effect.why])
+          if (effect.kind === 'saw') {
+            const frame = effect.frame
+            const bytes = new Uint8Array(await frame.picture.arrayBuffer())
+            for (const sample of frame.pointer ?? []) {
+              const [x, y] =
+                sample.outside === true ? [-1, -1] : [Math.round(sample.x * 10_000), Math.round(sample.y * 10_000)]
+              await asked(now, 'pointer', [stream, sample.at ?? frame.takenAt, x, y])
+            }
+            await asked(now, 'frame', [stream, frame.takenAt, bytes], [bytes.buffer])
+          }
+        }
+      }
+
+      const step = async event => {
+        const now = held.current
+        if (now === undefined) return
+        // What goes wrong here is the person's to see: a port that is not there, a worker that did not start.
+        try {
+          const found = stepped(now.state, event)
+          now.state = found.state
+          setState(found.state)
+          await carry(now, found.effects)
+        } catch (failure) {
+          setTrouble(String(failure?.message ?? failure).slice(0, 300))
+        }
+      }
+
+      /** The call says whether one is on and when each side speaks: watching lives and ends with the call. */
+      const heard = async () => {
+        const said = call.read()
+        const on = said?.kind === 'in-call'
+        if (on && held.current === undefined) {
+          held.current = callOf(said.session)
+          setInCall(true)
+          setKept([])
+          setEntries([])
+        }
+        const now = held.current
+        if (now === undefined) return
+        if (!on) {
+          await step({ kind: 'stop' })
+          held.current = undefined
+          now.kernel.stop()
+          setInCall(false)
+          setState(SHUT)
+          return
+        }
+        const speaking = (said.spans ?? []).some(one => one.side === 'person' && one.to === null)
+        if (speaking === now.speaking) return
+        now.speaking = speaking
+        await asked(now, speaking ? 'speechStart' : 'speechEnd', [await observe.now()])
+      }
+      const listen = () => void heard().catch(failure => setTrouble(String(failure?.message ?? failure).slice(0, 300)))
+
+      const start = () => void step({ kind: 'start' })
+      held.start = start
+      const beat = setInterval(() => void step({ kind: 'tick' }), EVERY_MS)
+      const unsubscribe = call.subscribe(listen)
+      listen()
       return () => {
         clearInterval(beat)
         unsubscribe()
-        void step({ kind: 'stop' })
-        kernel.stop()
+        const now = held.current
+        if (now === undefined) return
+        void step({ kind: 'stop' }).then(() => now.kernel.stop())
+        held.current = undefined
       }
     }, [])
 
@@ -178,13 +215,15 @@ export function page({ React, ui, ports }) {
       ui.PageColumn,
       null,
       React.createElement(ui.PageHeader, { title: '看屏幕' }),
-      lacking.length === 0
-        ? null
-        : React.createElement('p', { 'data-screen': 'lacking' }, `这些没借到：${lacking.join('、')}`),
       React.createElement(
         'div',
-        { 'data-screen': 'state', 'data-kind': state.kind },
-        React.createElement('button', { onClick: () => void step({ kind: 'start' }) }, '让它看一个窗口'),
+        { 'data-screen': 'state', 'data-kind': state.kind, 'data-in-call': String(inCall) },
+        React.createElement(
+          'button',
+          { disabled: !inCall, onClick: () => held.start?.() },
+          '让它看一个窗口',
+        ),
+        inCall ? null : React.createElement('p', { 'data-screen': 'idle' }, '通话接通后，可以让它看你指的一个窗口。'),
         words === '' ? null : React.createElement('p', { 'data-screen': 'said' }, words),
         trouble === '' ? null : React.createElement('p', { 'data-screen': 'trouble' }, trouble),
       ),
@@ -192,7 +231,11 @@ export function page({ React, ui, ports }) {
         'ol',
         { 'data-screen': 'entries' },
         entries.map(one =>
-          React.createElement('li', { key: `${one.from}-${one.to}` }, one.text),
+          React.createElement(
+            'li',
+            { key: one.at, 'data-pictures': String(one.pictures), 'data-fate': one.fate, 'data-why': one.why },
+            `${one.text}${NOTE[one.fate](one.why)}`,
+          ),
         ),
       ),
       React.createElement(

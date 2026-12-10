@@ -3,7 +3,12 @@
   "name": "screen-share",
   "summary": "Lets the agent see a window of your screen while you are in a call: you pick the window, it keeps what mattered and tells the call what it sees.",
   "client": {
-    "needs": ["observe", "call", "screen-share/v1"],
+    "needs": [
+      "observe",
+      "call",
+      "media/v1",
+      "screen-share/v1"
+    ],
     "members": [
       {
         "point": "shell.pages",
@@ -17,12 +22,22 @@
     ]
   },
   "server": {
+    "needs": [
+      "storage",
+      "intake"
+    ],
     "members": [
       {
         "point": "access.protocols",
         "key": "screen-share/v1",
         "module": "server/protocol.js",
         "export": "protocol"
+      },
+      {
+        "point": "live.intake-sources",
+        "key": "screen-share.screen",
+        "module": "server/source.js",
+        "export": "source"
       }
     ]
   }

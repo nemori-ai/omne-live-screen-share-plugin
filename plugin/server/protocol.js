@@ -1,16 +1,41 @@
-// The server side of the plugin, as much of it as the client needs to be seen working: it takes the screens
-// the device kept and the entries it made, and holds them for this tenant. The timeline that outlives a page,
-// the call's own source and the two reading tools are the next slice; this is the shape they are built on.
-const MOST = 400
+// The server side of the plugin: it keeps the screens of a call on a timeline and hands each sentence's entry
+// into the call. The pictures are not here: they are in the host's media store, and this holds references.
+import { SOURCE } from './source.js'
+import { flipped, kept, looked } from './timeline.js'
 
 const text = { kind: 'text' }
+// A text that may be empty: `text` is refused when empty, and a result the host refuses is answered as unknown.
+const words = { kind: 'string' }
 const count = { kind: 'count' }
+const object = fields => ({ kind: 'object', fields })
+const list = item => ({ kind: 'array', item })
+const rule = of => ({ rule: of })
+
+const reference = object({
+  storage: rule(text),
+  key: rule(text),
+  mediaType: rule(text),
+  bytes: rule(text),
+  digest: rule(text),
+})
+const screen = object({
+  screen: rule(count),
+  stream: rule(count),
+  since: rule(count),
+  keptAt: rule(count),
+  line: rule(text),
+  ref: rule(reference),
+})
+
+/** What the port said of one entry. Refused and unavailable both took nothing; anything else is not known. */
+export function fateOf(answer) {
+  if (answer?.outcome === 'done') return { fate: 'taken', why: '' }
+  if (answer?.outcome === 'refused' || answer?.outcome === 'unavailable')
+    return { fate: 'refused', why: String(answer.reason ?? answer.outcome) }
+  return { fate: 'unknown', why: '' }
+}
 
 export function protocol() {
-  // A protocol belongs to the tenant whose plugin gave it, and only callers acting for that tenant reach it,
-  // so what it holds is already theirs alone.
-  const mine = { screens: new Map(), entries: [] }
-
   return {
     contract: {
       name: 'screen-share',
@@ -19,100 +44,58 @@ export function protocol() {
         keep: {
           effect: 'commit',
           limit: 'small',
-          body: {
-            kind: 'object',
-            fields: {
-              screen: { rule: count },
-              line: { rule: text },
-              mediaType: { rule: text },
-              picture: { rule: text },
-            },
-          },
-          result: { kind: 'object', fields: { screens: { rule: count } } },
+          body: object({ call: rule(text), ...screen.fields }),
+          result: object({ kept: rule({ kind: 'boolean' }) }),
         },
         entry: {
           effect: 'commit',
           limit: 'small',
-          body: {
-            kind: 'object',
-            fields: {
-              from: { rule: count },
-              to: { rule: count },
-              level: { rule: text },
-              text: { rule: text },
-              pictures: {
-                rule: {
-                  kind: 'array',
-                  item: {
-                    kind: 'object',
-                    fields: { screen: { rule: count }, shows: { rule: text }, picture: { rule: text } },
-                  },
-                },
-              },
-            },
-          },
-          result: { kind: 'object', fields: { entries: { rule: count } } },
+          body: object({
+            session: rule(text),
+            request: rule(text),
+            text: rule(text),
+            contents: rule(list(reference)),
+          }),
+          // fate is taken, refused (nothing was taken, why says the reason) or unknown.
+          result: object({ fate: rule(text), why: rule(words) }),
         },
-        read: {
+        flip: {
           effect: 'read',
           limit: 'small',
-          body: { kind: 'object', fields: {} },
-          result: {
-            kind: 'object',
-            fields: {
-              screens: {
-                rule: {
-                  kind: 'array',
-                  item: {
-                    kind: 'object',
-                    fields: { screen: { rule: count }, line: { rule: text }, bytes: { rule: count } },
-                  },
-                },
-              },
-              entries: {
-                rule: {
-                  kind: 'array',
-                  item: {
-                    kind: 'object',
-                    fields: {
-                      from: { rule: count },
-                      to: { rule: count },
-                      level: { rule: text },
-                      text: { rule: text },
-                      pictures: { rule: count },
-                    },
-                  },
-                },
-              },
-            },
-          },
+          body: object({ call: rule(text), from: rule(count), to: rule(count) }),
+          result: object({ screens: rule(list(screen)) }),
+        },
+        look: {
+          effect: 'read',
+          limit: 'small',
+          body: object({ call: rule(text), screen: rule(count) }),
+          result: object({ found: rule({ kind: 'boolean' }), screens: rule(list(screen)) }),
         },
       },
     },
     handlers: {
-      async keep(body) {
-        mine.screens.set(body.screen, {
-          screen: body.screen,
-          line: body.line,
-          bytes: Math.ceil((body.picture.length * 3) / 4),
-        })
-        return { outcome: 'succeeded', body: { screens: mine.screens.size } }
+      async keep(body, { ports }) {
+        return { outcome: 'succeeded', body: await kept(ports.storage, body) }
       },
-      async entry(body) {
-        mine.entries.push({
-          from: body.from,
-          to: body.to,
-          level: body.level,
-          text: body.text,
-          pictures: (body.pictures ?? []).length,
+      // An entry the call did not take is said so with the reason, and one whose answer is not known is said
+      // so: neither is handed again here. Whoever made it knows what to do with its words.
+      async entry(body, { ports }) {
+        const answer = await ports.intake.give({
+          source: SOURCE,
+          session: body.session,
+          entry: { text: body.text, contents: body.contents },
+          request: body.request,
         })
-        if (mine.entries.length > MOST) mine.entries.splice(0, mine.entries.length - MOST)
-        return { outcome: 'succeeded', body: { entries: mine.entries.length } }
+        return { outcome: 'succeeded', body: fateOf(answer) }
       },
-      async read() {
+      async flip(body, { ports }) {
+        return { outcome: 'succeeded', body: await flipped(ports.storage, body) }
+      },
+      async look(body, { ports }) {
+        const found = await looked(ports.storage, body)
         return {
           outcome: 'succeeded',
-          body: { screens: [...mine.screens.values()], entries: mine.entries.slice(-20) },
+          body: { found: found.found, screens: found.found ? [found.screen] : [] },
         }
       },
     },
