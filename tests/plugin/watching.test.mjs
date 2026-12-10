@@ -43,7 +43,7 @@ test('a person who does not pick ends it, and says why', () => {
   const waiting = after(SHUT, { kind: 'start' }, { kind: 'lent', lend: 'lend-1' })
   const over = after(waiting, { kind: 'settled', answer: { kind: 'ended', why: 'person-did-not-pick' } })
   assert.deepEqual(over, { kind: 'over', why: 'person-did-not-pick' })
-  assert.equal(saying(over), '不看了：person-did-not-pick')
+  assert.equal(saying(over), '不看了：你没有点窗口')
 })
 
 test('a lend refused outright ends it before anything is watched', () => {

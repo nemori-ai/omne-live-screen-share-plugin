@@ -1,5 +1,9 @@
 // What this plugin is doing in each session, for the two members of its own that draw it: the tab watches and
-// writes here, the line above the composer reads. Both are modules of one package, so both hold this one map.
+// writes here, the line above the composer reads.
+//
+// Both members are loaded from files of one package, so both hold this one module and this one map. A host that
+// loaded each member in a realm of its own would give them a map each: then the line says nothing, which is what
+// it says before the tab is opened anyway.
 
 /** What a state of the watching means for the one line above the composer. */
 const MEANS = {

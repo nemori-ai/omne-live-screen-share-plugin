@@ -2,6 +2,8 @@
 // Nothing here fetches, waits or draws. The page carries the effects out and feeds back what came of them.
 
 /** What the loop is doing. */
+import { whyWatching } from './words.js'
+
 export const SHUT = { kind: 'shut' }
 
 /**
@@ -104,7 +106,7 @@ export function saying(state) {
     case 'paused':
       return '暂停了。只有你能让它接着看。'
     case 'over':
-      return `不看了：${state.why}`
+      return `不看了：${whyWatching(state.why)}`
     default:
       return ''
   }

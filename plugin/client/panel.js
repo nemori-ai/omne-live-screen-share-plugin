@@ -6,6 +6,7 @@
 import { NOTHING, handedOver } from './handing.js'
 import { uploaded } from './upload.js'
 import { meaning, watching as watchingIs } from './watched.js'
+import { whyNotHanded } from './words.js'
 import { SHUT, saying, stepped } from './watching.js'
 
 const EVERY_MS = 500
@@ -22,7 +23,7 @@ const said = ({ at, pictures, fate, why }) =>
   [
     clock(at),
     pictures === 0 ? '只有一行字' : '带上了画面',
-    fate === 'taken' ? '' : why === '' ? '' : `（${why}）`,
+    fate === 'taken' ? '' : `（${whyNotHanded(why)}）`,
   ]
     .filter(Boolean)
     .join(' ')
@@ -132,7 +133,7 @@ export function panel({ React, ui, ports, shell }) {
                 // A screen the timeline did not take is not shown as kept; its picture still goes with entries.
                 if (answer?.outcome === 'succeeded' && answer.body.kept === true)
                   setKept(before => [{ screen: effect.screen, since: effect.since }, ...before].slice(0, 12))
-                else failed(`第 ${effect.screen} 屏没记进时间线：${answer?.outcome ?? '没有答复'}`)
+                else failed(`第 ${effect.screen} 屏没能记下来，等下再试试`)
               }
               if (effect.kind === 'entry') {
                 const contents = []
@@ -147,7 +148,7 @@ export function panel({ React, ui, ports, shell }) {
                   if (one.picture !== null) {
                     const answer = await reached('show', { call: now.number, screen: one.screen, shows: one.shows, ref })
                     if (answer?.outcome !== 'succeeded' || answer.body.kept !== true)
-                      failed(`第 ${one.screen} 屏的${one.shows === 'close-up' ? '近看' : '带圈的图'}没记进时间线`)
+                      failed(`第 ${one.screen} 屏的${one.shows === 'close-up' ? '近看' : '带圈的图'}没能记下来`)
                   }
                 }
                 const missing = (effect.pictures ?? []).length - contents.length
@@ -263,6 +264,8 @@ export function panel({ React, ui, ports, shell }) {
       return () => {
         clearInterval(beat)
         unsubscribe()
+        // What this session is doing is not let go here: the line above the composer shows it whether or not
+        // this tab is the one open, and a session is one of the few the person opened in this run.
         const now = held.current
         if (now === undefined) return
         void step({ kind: 'stop' }).finally(() => now.kernel.stop())

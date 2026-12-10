@@ -44,14 +44,18 @@ export function dock({ React, ports }) {
           setSaid('')
           return
         }
+        // The protocol can reach the application a moment after this line; until it does there is nothing to say.
+        if (typeof mine.watching !== 'function') return
         const answer = await mine.watching({ call: now.call })
         if (!live || answer?.outcome !== 'succeeded') return
         const { preset, ...tally } = answer.body
         setSaid(lineOf({ state: now.state, tally, preset }))
       }
-      void read()
-      const beat = setInterval(() => void read(), EVERY_MS)
-      const unsubscribe = whenWatchedChanges(() => void read())
+      // What this line cannot read, it does not say; it never shows the person a failure of its own reading.
+      const ask = () => void read().catch(() => undefined)
+      ask()
+      const beat = setInterval(ask, EVERY_MS)
+      const unsubscribe = whenWatchedChanges(ask)
       return () => {
         live = false
         clearInterval(beat)
