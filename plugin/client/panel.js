@@ -240,7 +240,7 @@ export function panel({ React, ui, ports, shell }) {
         unsubscribe()
         const now = held.current
         if (now === undefined) return
-        void step({ kind: 'stop' }).then(() => now.kernel.stop())
+        void step({ kind: 'stop' }).finally(() => now.kernel.stop())
         held.current = undefined
       }
     }, [])

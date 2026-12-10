@@ -9,6 +9,7 @@ export const NO_TIMELINE = 'no timeline of that number. The number is in the [sc
 const NO_RING = 'no ring was drawn on this screen: the pointer did not rest on it while the person spoke.'
 const NO_NEAR = 'no close-up was made of this screen: the pointer did not rest on it while the person spoke.'
 const NUMBERS = 'screen and to_screen are whole numbers from 1, and to_screen is not before screen.'
+const SECONDS = 'from_seconds and to_seconds are times on the call clock, in seconds.'
 
 const words = text => ({ content: [{ kind: 'text', text }] })
 const whole = value => Number.isSafeInteger(value) && value >= 1
@@ -29,9 +30,11 @@ const also = views =>
 async function history(input, { ports }) {
   const { timeline, from_seconds: from, to_seconds: to } = input
   if (!(await known(ports.storage, timeline))) return words(NO_TIMELINE)
+  const seconds = value => value === undefined || (typeof value === 'number' && Number.isFinite(value))
+  if (!seconds(from) || !seconds(to)) return words(SECONDS)
   const stretch = {
-    ...(typeof from === 'number' && { from: Math.round(from * 1000) }),
-    ...(typeof to === 'number' && { to: Math.round(to * 1000) }),
+    ...(from === undefined ? {} : { from: Math.round(from * 1000) }),
+    ...(to === undefined ? {} : { to: Math.round(to * 1000) }),
   }
   const { screens } = await flipped(ports.storage, { call: timeline, ...stretch })
   if (screens.length === 0) return words('no screen in that stretch.')

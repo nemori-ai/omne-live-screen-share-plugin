@@ -65,16 +65,24 @@ test('picture gives the line of the screen and a reference to its picture, never
 })
 
 test('picture of several screens gives them in order, each line before its picture', async () => {
-  const answer = await picture.run({ timeline: CALL, screen: 2, to_screen: 3 }, await filled())
-  assert.deepEqual(answer.content.map(block => block.kind), ['text', 'image', 'text', 'image'])
-  assert.deepEqual(answer.content[1].ref, ref(2))
-  assert.deepEqual(answer.content[3].ref, ref(3))
+  assert.deepEqual(await picture.run({ timeline: CALL, screen: 2, to_screen: 3 }, await filled()), {
+    content: [
+      { kind: 'text', text: '21.5s window "Editor" screen #2: changed' },
+      { kind: 'image', ref: ref(2) },
+      { kind: 'text', text: '40.0s window "Editor" screen #3: changed' },
+      { kind: 'image', ref: ref(3) },
+    ],
+  })
 })
 
 test('picture of a screen that was not kept says so and still gives the ones that were', async () => {
-  const answer = await picture.run({ timeline: CALL, screen: 3, to_screen: 4 }, await filled())
-  assert.deepEqual(answer.content.at(-1), { kind: 'text', text: 'screen #4 is not on this timeline.' })
-  assert.deepEqual(answer.content[1].ref, ref(3))
+  assert.deepEqual(await picture.run({ timeline: CALL, screen: 3, to_screen: 4 }, await filled()), {
+    content: [
+      { kind: 'text', text: '40.0s window "Editor" screen #3: changed' },
+      { kind: 'image', ref: ref(3) },
+      { kind: 'text', text: 'screen #4 is not on this timeline.' },
+    ],
+  })
 })
 
 test('picture takes at most eight screens at once and gives none past that', async () => {
@@ -99,14 +107,25 @@ const NEAR = ref('n')
 const NO_RING = 'no ring was drawn on this screen: the pointer did not rest on it while the person spoke.'
 const NO_NEAR = 'no close-up was made of this screen: the pointer did not rest on it while the person spoke.'
 for (const [asked, has, gives, says] of [
+  // Nothing asked: the whole window as it was kept, whatever else the screen has.
+  [{}, {}, WHOLE, ''],
   [{}, { marked: MARKED, closeUp: NEAR }, WHOLE, ''],
   [{ view: 'whole' }, {}, WHOLE, ''],
+  [{ view: 'whole' }, { marked: MARKED, closeUp: NEAR }, WHOLE, ''],
+  // The rings were asked for.
   [{ pointer: true }, { marked: MARKED }, MARKED, ''],
+  [{ pointer: true }, { marked: MARKED, closeUp: NEAR }, MARKED, ''],
+  [{ pointer: true }, { closeUp: NEAR }, WHOLE, NO_RING],
   [{ pointer: true }, {}, WHOLE, NO_RING],
+  [{ view: 'whole', pointer: true }, { marked: MARKED }, MARKED, ''],
+  // The close-up was asked for; with no close-up the rings are the nearest there is, and it says so.
   [{ view: 'close-up' }, { closeUp: NEAR }, NEAR, ''],
+  [{ view: 'close-up' }, { marked: MARKED, closeUp: NEAR }, NEAR, ''],
   [{ view: 'close-up' }, { marked: MARKED }, MARKED, NO_NEAR],
   [{ view: 'close-up' }, {}, WHOLE, NO_NEAR],
   [{ view: 'close-up', pointer: true }, { marked: MARKED, closeUp: NEAR }, NEAR, ''],
+  [{ view: 'close-up', pointer: true }, { marked: MARKED }, MARKED, NO_NEAR],
+  [{ view: 'close-up', pointer: true }, {}, WHOLE, NO_NEAR],
 ])
   test(`asked ${JSON.stringify(asked)} of a screen with ${Object.keys(has).join(' and ') || 'nothing more'}`, () => {
     assert.deepEqual(chosen({ ref: WHOLE }, has, asked), { ref: gives, says })
@@ -121,11 +140,22 @@ test('a view that is neither whole nor close-up is said so', async () => {
 
 test('picture asked for the close-up gives it, and says when a screen has none', async () => {
   const given = await filled()
-  const near = await picture.run({ timeline: CALL, screen: 2, view: 'close-up' }, given)
-  assert.deepEqual(near.content[1], { kind: 'image', ref: ref('2c') })
+  assert.deepEqual(await picture.run({ timeline: CALL, screen: 2, view: 'close-up' }, given), {
+    content: [
+      { kind: 'text', text: '21.5s window "Editor" screen #2: changed' },
+      { kind: 'image', ref: ref('2c') },
+    ],
+  })
   const none = await picture.run({ timeline: CALL, screen: 1, view: 'close-up' }, given)
   assert.deepEqual(none.content, [
     { kind: 'text', text: `1.0s window "Editor" screen #1: changed\n${NO_NEAR}` },
     { kind: 'image', ref: ref(1) },
   ])
+})
+
+test('a time on the call clock that is no number is said, not ignored', async () => {
+  const given = await filled()
+  const said = text('from_seconds and to_seconds are times on the call clock, in seconds.')
+  assert.deepEqual(await history.run({ timeline: CALL, from_seconds: 'soon' }, given), said)
+  assert.deepEqual(await history.run({ timeline: CALL, to_seconds: null }, given), said)
 })
