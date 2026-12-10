@@ -70,6 +70,9 @@ export function page({ React, ui, ports, shell }) {
     const held = React.useRef(undefined)
 
     React.useEffect(() => {
+      /** What went wrong is the person's to see: nothing here fails in silence. */
+      const failed = failure => setTrouble(String(failure?.message ?? failure).slice(0, 300))
+
       /** Carries out what the kernel answered, one answer after another: a picture is up before an entry names it. */
       const told = (now, effects) => {
         now.work = now.work
@@ -79,7 +82,7 @@ export function page({ React, ui, ports, shell }) {
               if (effect.kind === 'keep') {
                 const ref = await uploaded(media, tenant, effect.picture, effect.mediaType)
                 now.refs.set(effect.screen, ref)
-                await mine.keep({
+                const answer = await mine.keep({
                   call: now.number,
                   screen: effect.screen,
                   stream: effect.stream,
@@ -88,7 +91,10 @@ export function page({ React, ui, ports, shell }) {
                   line: effect.line,
                   ref,
                 })
-                setKept(before => [{ screen: effect.screen, line: effect.line }, ...before].slice(0, 12))
+                // A screen the timeline did not take is not shown as kept; its picture still goes with entries.
+                if (answer?.outcome === 'succeeded' && answer.body.kept === true)
+                  setKept(before => [{ screen: effect.screen, line: effect.line }, ...before].slice(0, 12))
+                else failed(`第 ${effect.screen} 屏没记进时间线：${answer?.outcome ?? '没有答复'}`)
               }
               if (effect.kind === 'entry') {
                 const contents = []
@@ -99,12 +105,15 @@ export function page({ React, ui, ports, shell }) {
                       : await uploaded(media, tenant, one.picture, 'image/jpeg')
                   if (ref !== undefined) contents.push(ref)
                 }
+                const missing = (effect.pictures ?? []).length - contents.length
+                if (missing > 0) failed(`这一句有 ${missing} 张图没带上：没传成`)
                 const after = await handedOver(
                   now.handing,
                   { request: `${now.number}-${String(effect.to)}`, text: effect.text, contents },
                   give(now.session),
                 )
                 now.handing = after.state
+                if (after.lost !== undefined) failed('更早的一条不知道有没有交进去，已经放掉')
                 const { fate, why } = after
                 setEntries(before =>
                   [{ at: effect.to, text: effect.text, pictures: contents.length, fate, why }, ...before].slice(0, 12),
@@ -112,7 +121,7 @@ export function page({ React, ui, ports, shell }) {
               }
             }
           })
-          .catch(failure => setTrouble(String(failure?.message ?? failure).slice(0, 300)))
+          .catch(failed)
       }
       /** Hands one entry to this plugin's server side. A request the server did not take as one took nothing. */
       const give = session => async entry => {
@@ -129,9 +138,11 @@ export function page({ React, ui, ports, shell }) {
             const answer = await observe.watch('通话里让它看你指的这个窗口。')
             await step({ kind: 'lent', lend: answer.lend, why: answer.why })
           }
-          if (effect.kind === 'settle') void observe.settled(effect.lend).then(answer => step({ kind: 'settled', answer }))
-          if (effect.kind === 'take') void observe.frame(effect.lend).then(answer => step({ kind: 'frame', answer }))
-          if (effect.kind === 'release') void observe.release(effect.lend)
+          if (effect.kind === 'settle')
+            void observe.settled(effect.lend).then(answer => step({ kind: 'settled', answer }), failed)
+          if (effect.kind === 'take')
+            void observe.frame(effect.lend).then(answer => step({ kind: 'frame', answer }), failed)
+          if (effect.kind === 'release') void Promise.resolve(observe.release(effect.lend)).catch(failed)
           if (effect.kind === 'opened') {
             now.nextStream += 1
             now.streams.set(effect.lend, now.nextStream)
@@ -164,7 +175,7 @@ export function page({ React, ui, ports, shell }) {
           setState(found.state)
           await carry(now, found.effects)
         } catch (failure) {
-          setTrouble(String(failure?.message ?? failure).slice(0, 300))
+          failed(failure)
         }
       }
 
@@ -193,7 +204,7 @@ export function page({ React, ui, ports, shell }) {
         now.speaking = speaking
         await asked(now, speaking ? 'speechStart' : 'speechEnd', [await observe.now()])
       }
-      const listen = () => void heard().catch(failure => setTrouble(String(failure?.message ?? failure).slice(0, 300)))
+      const listen = () => void heard().catch(failed)
 
       const start = () => void step({ kind: 'start' })
       held.start = start
