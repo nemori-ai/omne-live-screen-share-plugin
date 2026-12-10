@@ -23,3 +23,6 @@ pub mod scale;
 pub mod selftest;
 pub mod units;
 mod words;
+
+/// The version of this kernel: every reading of the benchmark carries it.
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");

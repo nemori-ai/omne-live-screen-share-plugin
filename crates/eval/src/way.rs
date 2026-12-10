@@ -1,0 +1,175 @@
+//! The five ways of working a question is answered under, and what each shows whoever answers.
+
+use screen_kernel::{
+    compose,
+    image::Image,
+    kernel::Effect,
+    ladder::Ladder,
+    params::Params,
+    replay,
+    units::{Ms, Span},
+};
+
+/// A way of working.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[non_exhaustive]
+pub enum Way {
+    /// Only what the person said.
+    Blind,
+    /// A line of words for each sentence; whoever answers asks for a picture when it wants one.
+    Words,
+    /// The lean column of the table.
+    Lean,
+    /// The full column of the table.
+    Full,
+    /// The whole window with every sentence, nothing picked.
+    Every,
+}
+
+impl Way {
+    /// All five, in the order a report lists them.
+    pub const ALL: [Self; 5] = [
+        Self::Blind,
+        Self::Words,
+        Self::Lean,
+        Self::Full,
+        Self::Every,
+    ];
+
+    /// Its name in files and predictions.
+    #[must_use]
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Blind => "blind",
+            Self::Words => "words",
+            Self::Lean => "lean",
+            Self::Full => "full",
+            Self::Every => "every",
+        }
+    }
+
+    fn params(self) -> Option<Params> {
+        match self {
+            Self::Words => Some(Params {
+                ladder: Ladder::WORDS_ONLY,
+                ..Params::LEAN
+            }),
+            Self::Lean => Some(Params::LEAN),
+            Self::Full => Some(Params::FULL),
+            Self::Blind | Self::Every => None,
+        }
+    }
+}
+
+/// A screen on the timeline of the call.
+#[derive(Clone, PartialEq, Eq)]
+pub struct Screen {
+    /// Its number, as entries and the timeline name it.
+    pub number: u32,
+    /// The line the timeline holds for it.
+    pub line: String,
+    /// Its picture.
+    pub picture: Vec<u8>,
+}
+
+impl std::fmt::Debug for Screen {
+    /// Without the bytes of the picture: only how many there are.
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Screen")
+            .field("number", &self.number)
+            .field("line", &self.line)
+            .field("picture", &self.picture.len())
+            .finish()
+    }
+}
+
+/// What one way shows whoever answers the question.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Shown {
+    /// The words of the entry that goes with the question; empty when there is none.
+    pub text: String,
+    /// Its pictures, in the order the words number them.
+    pub pictures: Vec<Vec<u8>>,
+    /// The screens it may ask for; empty when this way has no timeline.
+    pub timeline: Vec<Screen>,
+}
+
+const EVERY_TEXT: &str = "[screen] The watched window as it was when this was said.";
+
+/// The frame a clip shows at a time: the newest one named at or before it.
+fn frame_at(clip: &str, at: u64) -> Option<&str> {
+    clip.lines()
+        .filter_map(|line| {
+            let mut words = line.strip_prefix("frame ")?.split(' ');
+            let (_stream, taken, name) = (words.next()?, words.next()?, words.next()?);
+            (taken.parse::<u64>().ok()? <= at).then_some(name)
+        })
+        .next_back()
+}
+
+/// What a way shows for the sentence that asks, given the clip of its take.
+///
+/// # Errors
+///
+/// When the clip cannot be replayed, or a frame it names is not held or is no PNG.
+pub fn shown(
+    way: Way,
+    clip: &str,
+    frame: &dyn Fn(&str) -> Option<Vec<u8>>,
+    asked: Span,
+) -> Result<Shown, String> {
+    let Some(params) = way.params() else {
+        return match way {
+            Way::Every => {
+                let name = frame_at(clip, asked.to.0).ok_or("no frame before the question")?;
+                let png = frame(name).ok_or_else(|| format!("the frame {name} is not held"))?;
+                let image = Image::from_png(&png).map_err(|error| error.to_string())?;
+                let lean = Params::LEAN;
+                let picture = compose::whole(&image, lean.long_edge, lean.encoding)
+                    .map_err(|error| error.to_string())?;
+                Ok(Shown {
+                    text: EVERY_TEXT.to_owned(),
+                    pictures: vec![picture],
+                    timeline: Vec::new(),
+                })
+            }
+            _ => Ok(Shown::default()),
+        };
+    };
+    let effects = replay::run(clip, params, frame).map_err(|error| error.to_string())?;
+    let mut out = Shown::default();
+    let mut entry = None;
+    for effect in effects {
+        match effect {
+            Effect::Keep(kept) if kept.shot.kept_at <= asked.to => out.timeline.push(Screen {
+                number: kept.shot.id.0,
+                line: kept.line,
+                picture: kept.picture,
+            }),
+            Effect::Entry(made) if made.sentence.to == asked.to => entry = Some(made),
+            _ => {}
+        }
+    }
+    if let Some(entry) = entry {
+        out.text = entry.text;
+        for picture in entry.pictures {
+            let bytes = match picture.bytes {
+                Some(bytes) => bytes,
+                None => out
+                    .timeline
+                    .iter()
+                    .find(|screen| screen.number == picture.shot.0)
+                    .map(|screen| screen.picture.clone())
+                    .ok_or_else(|| format!("screen #{} was never kept", picture.shot.0))?,
+            };
+            out.pictures.push(bytes);
+        }
+    }
+    Ok(out)
+}
+
+/// The stretch of a sentence, as the kernel names it.
+#[must_use]
+pub fn span(from: u64, to: u64) -> Span {
+    Span::new(Ms(from), Ms(to))
+}

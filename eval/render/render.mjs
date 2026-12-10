@@ -1,0 +1,190 @@
+// Renders a scenario into a recording: for each piece of data and each take, the frames of the page twice a
+// second, the pointer twenty times a second and the sentences, on one clock that starts when the page is shown.
+// The clock is the script's, not the wall's: nothing here waits for time to pass, so two runs give the same bytes.
+// usage: node render.mjs --scenario <dir> --base-url <url> --image <digest> --out <dir>
+import { createHash } from 'node:crypto'
+import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
+import { join, relative } from 'node:path'
+import { chromium } from 'playwright'
+import { STEP_MS, numbers, path } from './pointer.mjs'
+
+const FRAME_MS = 500
+const STILL = `*, *::before, *::after {
+  animation: none !important; transition: none !important; caret-color: transparent !important;
+  scroll-behavior: auto !important;
+}`
+
+function argumentsOf(argv) {
+  const given = {}
+  for (let index = 0; index < argv.length; index += 2) given[argv[index].replace(/^--/, '')] = argv[index + 1]
+  for (const name of ['scenario', 'base-url', 'image', 'out'])
+    if (given[name] === undefined) throw new Error(`--${name} is missing`)
+  return given
+}
+
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex')
+const read = (directory, name) => JSON.parse(readFileSync(join(directory, name), 'utf8'))
+const filled = (text, data) => text.replace(/\{(\w+)\}/g, (_, name) => String(data[name]))
+/** A seed from a name, the same wherever it is computed. */
+const seedOf = name => Number.parseInt(sha256(name).slice(0, 8), 16)
+
+async function shown(page, url) {
+  await page.goto(url, { waitUntil: 'networkidle' })
+  await page.addStyleTag({ content: STILL })
+  await page.evaluate(async () => {
+    await document.fonts.ready
+    const pending = [...document.images].filter(image => !image.complete)
+    await Promise.all(pending.map(image => new Promise(done => (image.onload = image.onerror = done))))
+  })
+}
+
+const settled = page =>
+  page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))))
+
+async function rectOf(page, selector) {
+  const box = await page.locator(selector).first().boundingBox()
+  if (box === null) throw new Error(`nothing on the page matches ${selector}`)
+  return { x: Math.round(box.x), y: Math.round(box.y), width: Math.round(box.width), height: Math.round(box.height) }
+}
+
+/** The answer the page itself shows, to hold against the one the question file states. */
+async function checked(page, question, data) {
+  if (question.check === undefined) return
+  const text = ((await page.locator(question.check.selector).first().textContent()) ?? '').trim()
+  const shownAnswer = question.check.strip === undefined ? text : text.replace(question.check.strip, '')
+  const stated = question.answer[data.id]
+  if (shownAnswer !== stated)
+    throw new Error(`${question.id} for ${data.id}: the page shows ${shownAnswer}, the question file states ${stated}`)
+}
+
+async function take({ page, script, data, taken, question, seed, frame }) {
+  const { width, height } = script.viewport
+  const lines = [`open 1 ${script.window} · ${(await page.title()).slice(0, 80)}`]
+  const next = numbers(seed)
+  const moves = new Map()
+  const targets = {}
+  const sentences = []
+  let pointer = null
+  for (let at = 0; at <= taken.end; at += STEP_MS) {
+    for (const event of taken.events) {
+      if (event.at !== at) continue
+      if (event.scroll !== undefined) await page.evaluate(top => window.scrollTo(0, top), event.scroll)
+      if (event.click !== undefined) await page.locator(event.click).first().click()
+      if (event.point !== undefined) {
+        const rect = await rectOf(page, event.point)
+        const to = {
+          x: rect.x + Math.round((rect.width * (30 + (next() % 41))) / 100),
+          y: rect.y + Math.round((rect.height * (30 + (next() % 41))) / 100),
+        }
+        const from = pointer ?? { x: next() % width, y: height - 1 }
+        const points = path({ from, to, seed: next(), rest: event.rest })
+        points.forEach((point, index) => moves.set(at + (index + 1) * STEP_MS, point))
+      }
+    }
+    if (moves.has(at)) {
+      pointer = moves.get(at)
+      await page.mouse.move(pointer.x, pointer.y)
+    }
+    const inside = pointer !== null && pointer.x >= 0 && pointer.x < width && pointer.y >= 0 && pointer.y < height
+    lines.push(
+      inside
+        ? `pointer 1 ${at} ${Math.round((pointer.x * 10000) / width)} ${Math.round((pointer.y * 10000) / height)}`
+        : `pointer 1 ${at} -`,
+    )
+    if (at % FRAME_MS === 0) {
+      await settled(page)
+      lines.push(`frame 1 ${at} ${frame(await page.screenshot({ type: 'png' }))}`)
+      for (const event of taken.events) {
+        if (event.target === undefined) continue
+        targets[event.target] ??= []
+        targets[event.target].push({ at, ...(await rectOf(page, event.point)) })
+      }
+    }
+    for (const event of taken.events) {
+      if (event.say === undefined) continue
+      if (event.from === at) lines.push(`speech-start ${at}`)
+      if (event.to === at) {
+        lines.push(`speech-end ${at}`)
+        sentences.push({ from: event.from, to: event.to, text: filled(event.say, data), asks: event.asks === true })
+      }
+    }
+  }
+  return {
+    clip: `${lines.join('\n')}\n`,
+    take: { data: data.id, question: question.id, viewport: script.viewport, sentences, targets },
+  }
+}
+
+function filesUnder(directory) {
+  return readdirSync(directory).flatMap(name => {
+    const at = join(directory, name)
+    return statSync(at).isDirectory() ? filesUnder(at) : [at]
+  })
+}
+
+async function main() {
+  const given = argumentsOf(process.argv.slice(2))
+  const about = read(given.scenario, 'about.json')
+  const script = read(given.scenario, 'script.json')
+  const { questions } = read(given.scenario, 'questions.json')
+  for (const taken of script.takes)
+    for (const event of taken.events)
+      for (const time of [event.at, event.from, event.to])
+        if (time !== undefined && time % STEP_MS !== 0) throw new Error(`a time of ${time} ms is off the grid of ${STEP_MS}`)
+  mkdirSync(join(given.out, 'frames'), { recursive: true })
+  const frame = bytes => {
+    const name = sha256(bytes).slice(0, 16)
+    writeFileSync(join(given.out, 'frames', `${name}.png`), bytes)
+    return name
+  }
+  const browser = await chromium.launch()
+  try {
+    for (const data of script.data) {
+      for (const taken of script.takes) {
+        const question = questions.find(each => each.id === taken.question)
+        if (question === undefined) throw new Error(`the take names a question that is not there: ${taken.question}`)
+        const context = await browser.newContext({
+          viewport: script.viewport,
+          deviceScaleFactor: 1,
+          reducedMotion: 'reduce',
+          locale: 'en-US',
+          timezoneId: 'UTC',
+          colorScheme: 'light',
+        })
+        const page = await context.newPage()
+        await shown(page, given['base-url'] + filled(taken.open, data))
+        await checked(page, question, data)
+        const seed = seedOf(`${about.id}/${data.id}/${question.id}`)
+        const made = await take({ page, script, data, taken, question, seed, frame })
+        const into = join(given.out, 'takes', data.id, question.id)
+        mkdirSync(into, { recursive: true })
+        writeFileSync(join(into, 'clip.txt'), made.clip)
+        writeFileSync(join(into, 'take.json'), `${JSON.stringify(made.take, null, 2)}\n`)
+        await context.close()
+      }
+    }
+  } finally {
+    await browser.close()
+  }
+  const files = Object.fromEntries(
+    filesUnder(given.out)
+      .map(at => relative(given.out, at))
+      .filter(name => name !== 'manifest.json')
+      .sort()
+      .map(name => [name, sha256(readFileSync(join(given.out, name)))]),
+  )
+  const recording = sha256(Object.entries(files).map(([name, hash]) => `${hash}  ${name}\n`).join(''))
+  const manifest = {
+    scenario: about.id,
+    version: about.version,
+    image: given.image,
+    script: sha256(readFileSync(join(given.scenario, 'script.json'))),
+    questions: sha256(readFileSync(join(given.scenario, 'questions.json'))),
+    recording,
+    files,
+  }
+  writeFileSync(join(given.out, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`)
+  console.log(`recording ${recording} takes ${script.data.length * script.takes.length} files ${Object.keys(files).length}`)
+}
+
+await main()

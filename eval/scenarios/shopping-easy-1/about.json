@@ -1,0 +1,13 @@
+{
+  "id": "shopping-easy-1",
+  "title": "Facts on one product page",
+  "domain": "shopping",
+  "tier": "easy",
+  "factors": { "screen": 0, "reference": 1, "reasoning": 0, "time": 0 },
+  "arena": "shopping",
+  "layer": 1,
+  "data": "Three product pages of the shop, as the image holds them.",
+  "licence": "See the arena. No page, picture or text of the shop is in this repository.",
+  "version": 1,
+  "demo": false
+}

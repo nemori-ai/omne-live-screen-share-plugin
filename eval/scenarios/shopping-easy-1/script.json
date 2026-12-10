@@ -1,0 +1,52 @@
+{
+  "viewport": { "width": 1280, "height": 800 },
+  "window": "Browser",
+  "data": [
+    {
+      "id": "gingerbread",
+      "path": "/pre-baked-gingerbread-house-kit-value-pack-17-oz-pack-of-2-total-34-oz.html",
+      "price": "19.99"
+    },
+    {
+      "id": "v8",
+      "path": "/v8-energy-healthy-energy-drink-steady-energy-from-black-and-green-tea-pomegranate-blueberry-8-ounce-can-pack-of-24.html",
+      "price": "14.47"
+    },
+    {
+      "id": "tea",
+      "path": "/elmwood-inn-fine-teas-orange-vanilla-caffeine-free-fruit-infusion-16-ounce-pouch.html",
+      "price": "19.36"
+    }
+  ],
+  "takes": [
+    {
+      "question": "price",
+      "open": "{path}",
+      "end": 4000,
+      "events": [
+        { "at": 600, "point": ".product-info-price .price", "target": "price", "rest": 2000 },
+        { "from": 1500, "to": 2900, "say": "这个多少钱？", "asks": true }
+      ]
+    },
+    {
+      "question": "reviews",
+      "open": "{path}",
+      "end": 4000,
+      "events": [{ "from": 800, "to": 2800, "say": "这个商品现在有多少条评价？", "asks": true }]
+    },
+    {
+      "question": "sku",
+      "open": "{path}",
+      "end": 4000,
+      "events": [{ "from": 800, "to": 2600, "say": "这个商品的 SKU 是什么？", "asks": true }]
+    },
+    {
+      "question": "three",
+      "open": "{path}",
+      "end": 6000,
+      "events": [
+        { "from": 800, "to": 4600, "say": "这个标价 {price} 美元，我要买三件，一共多少美元？", "asks": true }
+      ]
+    }
+  ]
+}

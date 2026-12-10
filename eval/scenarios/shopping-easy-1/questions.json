@@ -1,0 +1,40 @@
+{
+  "questions": [
+    {
+      "id": "price",
+      "ask": "这个多少钱？",
+      "judge": { "kind": "number", "tolerance": 0.005 },
+      "needs_picture": true,
+      "target": "price",
+      "screen": 1,
+      "check": { "selector": ".product-info-price .price", "strip": "$" },
+      "answer": { "gingerbread": "19.99", "v8": "14.47", "tea": "19.36" }
+    },
+    {
+      "id": "reviews",
+      "ask": "这个商品现在有多少条评价？",
+      "judge": { "kind": "number", "tolerance": 0 },
+      "needs_picture": true,
+      "screen": 1,
+      "check": { "selector": "[itemprop=reviewCount]" },
+      "answer": { "gingerbread": "1", "v8": "12", "tea": "4" }
+    },
+    {
+      "id": "sku",
+      "ask": "这个商品的 SKU 是什么？",
+      "judge": { "kind": "exact" },
+      "needs_picture": true,
+      "screen": 1,
+      "check": { "selector": "[itemprop=sku]" },
+      "answer": { "gingerbread": "B08PCSHBXY", "v8": "B00CPTR7WS", "tea": "B0040WHKIY" }
+    },
+    {
+      "id": "three",
+      "ask": "这个标价 {price} 美元，我要买三件，一共多少美元？",
+      "judge": { "kind": "number", "tolerance": 0.005 },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": { "gingerbread": "59.97", "v8": "43.41", "tea": "58.08" }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "screen-eval-render",
+  "private": true,
+  "type": "module",
+  "description": "Renders a scenario of the benchmark into a recording: frames, the pointer and the sentences.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "playwright": "1.64.1"
+  }
+}

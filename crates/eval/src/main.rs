@@ -1,7 +1,10 @@
 //! The command line of the benchmark.
 
+use std::fmt::Write as _;
+
 use std::{env, fs, path::Path, process::ExitCode};
 
+use screen_eval::{report, run, same};
 use screen_kernel::{
     kernel::Effect,
     params::Params,
@@ -9,7 +12,50 @@ use screen_kernel::{
     selftest,
 };
 
-const USAGE: &str = "usage: screen-eval picture-digests <frame.png>...\n       screen-eval replay-digests <clip dir>\n       screen-eval replay-pictures <clip dir> <out dir>";
+const USAGE: &str = "usage: screen-eval run <scenario dir> <run dir> [model] [runs]\n       screen-eval record <scenario dir> <run dir>\n       screen-eval replay <run dir> [model]\n       screen-eval ask <run dir> [model] [runs]\n       screen-eval report <scenario dir> <run dir> [model] [runs]\n       screen-eval same <run dir> <run dir>\n       screen-eval picture-digests <frame.png>...\n       screen-eval replay-digests <clip dir>\n       screen-eval replay-pictures <clip dir> <out dir>\nThe model is asked with the key in OPENROUTER_API_KEY.";
+const MODEL: &str = "anthropic/claude-haiku-5.5";
+const RUNS: u64 = 3;
+
+fn model_of(given: Option<&String>) -> &str {
+    given.map_or(MODEL, String::as_str)
+}
+
+fn runs_of(given: Option<&String>) -> Result<u64, String> {
+    given.map_or(Ok(RUNS), |text| {
+        text.parse()
+            .map_err(|_| format!("the number of runs is no number: {text}"))
+    })
+}
+
+fn key() -> Result<String, String> {
+    env::var("OPENROUTER_API_KEY").map_err(|_| "OPENROUTER_API_KEY is not set".to_owned())
+}
+
+/// The whole of a run: record, replay, ask, report. Each step keeps what is already on disk.
+fn run_all(scenario: &Path, out: &Path, model: &str, runs: u64) -> Result<String, String> {
+    let mut said = run::record(scenario, out)?;
+    said.push_str(&run::replay(out, model)?);
+    said.push_str(&run::ask(out, model, runs, &key()?)?);
+    said.push_str(&report::report(scenario, out, model, runs)?);
+    Ok(said)
+}
+
+fn same(one: &Path, other: &Path) -> Result<String, String> {
+    let found = same::compared(one, other)?;
+    let mut said = format!(
+        "files {}, differing {}\n",
+        found.files,
+        found.differing.len()
+    );
+    for name in &found.differing {
+        let _ = writeln!(said, "differs: {}", name.display());
+    }
+    if found.differing.is_empty() {
+        Ok(said)
+    } else {
+        Err(said)
+    }
+}
 
 /// What the kernel answers for a clip: its `trace.txt` run over the frames in its `frames` directory.
 fn replay_digests(clip: &Path) -> Result<String, String> {
@@ -77,6 +123,31 @@ fn picture_digests(frames: &[String]) -> Result<String, String> {
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().skip(1).collect();
     let answer = match args.split_first().map(|(name, rest)| (name.as_str(), rest)) {
+        Some(("run", [scenario, out, rest @ ..])) if rest.len() <= 2 => runs_of(rest.get(1))
+            .and_then(|runs| {
+                run_all(
+                    Path::new(scenario),
+                    Path::new(out),
+                    model_of(rest.first()),
+                    runs,
+                )
+            }),
+        Some(("record", [scenario, out])) => run::record(Path::new(scenario), Path::new(out)),
+        Some(("replay", [out, rest @ ..])) if rest.len() <= 1 => {
+            run::replay(Path::new(out), model_of(rest.first()))
+        }
+        Some(("ask", [out, rest @ ..])) if rest.len() <= 2 => runs_of(rest.get(1))
+            .and_then(|runs| run::ask(Path::new(out), model_of(rest.first()), runs, &key()?)),
+        Some(("report", [scenario, out, rest @ ..])) if rest.len() <= 2 => runs_of(rest.get(1))
+            .and_then(|runs| {
+                report::report(
+                    Path::new(scenario),
+                    Path::new(out),
+                    model_of(rest.first()),
+                    runs,
+                )
+            }),
+        Some(("same", [one, other])) => same(Path::new(one), Path::new(other)),
         Some(("picture-digests", frames)) => picture_digests(frames),
         Some(("replay-digests", [clip])) => replay_digests(Path::new(clip)),
         Some(("replay-pictures", [clip, out])) => replay_pictures(Path::new(clip), Path::new(out)),

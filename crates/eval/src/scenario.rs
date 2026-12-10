@@ -1,0 +1,126 @@
+//! What a scenario and its recording hold on disk, as the benchmark reads them.
+
+use std::{collections::BTreeMap, fs, path::Path};
+
+use serde::{Deserialize, de::DeserializeOwned};
+
+use crate::grade::Judge;
+
+/// What a scenario says of itself.
+#[derive(Debug, Clone, Deserialize)]
+pub struct About {
+    /// Its name among the scenarios.
+    pub id: String,
+    /// One of the five domains.
+    pub domain: String,
+    /// Easy, middle or hard.
+    pub tier: String,
+    /// Which arena it plays on.
+    pub arena: String,
+    /// Its version: it changes when the script or a question does.
+    pub version: u32,
+}
+
+/// How an arena is started.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Arena {
+    /// The image, by digest.
+    pub image: String,
+    /// The platform the image is built for.
+    pub platform: String,
+    /// The name the container is given, and removed by.
+    pub container: String,
+    /// The ports published, each as `host:container`.
+    pub ports: Vec<String>,
+    /// Where its pages are once it is up.
+    pub base_url: String,
+    /// How it is known to be up.
+    pub ready: Ready,
+}
+
+/// How an arena is known to be up.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Ready {
+    /// The path asked for.
+    pub path: String,
+    /// The status it answers once it is up.
+    pub status: u16,
+    /// How long to wait for that, in seconds.
+    pub within_seconds: u64,
+}
+
+/// One question of a scenario.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Question {
+    /// Its name within the scenario.
+    pub id: String,
+    /// How a reply is judged.
+    pub judge: Judge,
+    /// Whether the answer is only on the screen.
+    pub needs_picture: bool,
+    /// The stated answer for each piece of data.
+    pub answer: BTreeMap<String, String>,
+}
+
+/// The questions of a scenario.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Questions {
+    /// Each question.
+    pub questions: Vec<Question>,
+}
+
+/// What the author of a scenario wrote down before its first run.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Prediction {
+    /// For each way of working, for each question: will it answer right?
+    pub ways: BTreeMap<String, BTreeMap<String, bool>>,
+}
+
+/// One sentence the person said.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Sentence {
+    /// When it started, in milliseconds on the clock of the take.
+    pub from: u64,
+    /// When it ended.
+    pub to: u64,
+    /// Its words.
+    pub text: String,
+    /// Whether it is the question.
+    pub asks: bool,
+}
+
+/// One take of a recording: one question asked over one piece of data.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Take {
+    /// Which piece of data.
+    pub data: String,
+    /// Which question.
+    pub question: String,
+    /// What the person said, in order.
+    pub sentences: Vec<Sentence>,
+}
+
+/// What a recording lists of itself.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Manifest {
+    /// The scenario it was rendered from.
+    pub scenario: String,
+    /// The version of that scenario.
+    pub version: u32,
+    /// The image of the arena it was rendered on.
+    pub image: String,
+    /// One digest over every file: the name of this recording.
+    pub recording: String,
+    /// Every file and its SHA-256.
+    pub files: BTreeMap<String, String>,
+}
+
+/// Reads one JSON file.
+///
+/// # Errors
+///
+/// When the file cannot be read or is not of this shape; the error names the file.
+pub fn read<T: DeserializeOwned>(path: &Path) -> Result<T, String> {
+    let text = fs::read_to_string(path).map_err(|error| format!("{}: {error}", path.display()))?;
+    serde_json::from_str(&text).map_err(|error| format!("{}: {error}", path.display()))
+}

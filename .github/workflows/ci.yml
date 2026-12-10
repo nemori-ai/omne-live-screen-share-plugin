@@ -41,3 +41,5 @@ jobs:
           RUSTDOCFLAGS: -D warnings
       - name: The native build and the WebAssembly build answer the same bytes
         run: node scripts/diff-builds.mjs
+      - name: The path of the pointer
+        run: node --test eval/render/pointer.test.mjs

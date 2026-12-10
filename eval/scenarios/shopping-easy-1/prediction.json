@@ -1,0 +1,12 @@
+{
+  "written": "Before the first run of this scenario. Each cell: will this way of working answer the question right?",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": { "price": false, "reviews": false, "sku": false, "three": true },
+    "words": { "price": true, "reviews": true, "sku": true, "three": true },
+    "lean": { "price": true, "reviews": true, "sku": true, "three": true },
+    "full": { "price": true, "reviews": true, "sku": true, "three": true },
+    "every": { "price": true, "reviews": true, "sku": true, "three": true }
+  },
+  "why": "One screen that does not move, and each fact is printed on it. Without the screen only the sum can be worked out, since its price is said aloud. With words alone the reader has to ask for the picture itself: it should, since the words name a screen and the question is about it."
+}
