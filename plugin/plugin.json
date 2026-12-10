@@ -11,13 +11,13 @@
     ],
     "members": [
       {
-        "point": "shell.pages",
+        "point": "session.side",
         "key": "",
         "id": "screen-share",
-        "title": "看屏幕",
         "rank": 55,
-        "module": "client/page.js",
-        "export": "page"
+        "title": "看屏幕",
+        "module": "client/panel.js",
+        "export": "panel"
       }
     ]
   },
@@ -38,6 +38,19 @@
         "key": "screen-share.screen",
         "module": "server/source.js",
         "export": "source"
+      },
+      {
+        "point": "tool.entry-sources",
+        "key": "sharedwindow__",
+        "title": "翻看通话里看过的屏",
+        "module": "server/tools.js",
+        "export": "tools"
+      },
+      {
+        "point": "skill.skills",
+        "key": "shared-window",
+        "title": "怎样用通话里的屏幕",
+        "directory": "skills/shared-window"
       }
     ]
   }

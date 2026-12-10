@@ -1,30 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { flipped, kept, looked, validCall } from '../../plugin/server/timeline.js'
-
-/** A storage port as the host lends it: every answer is `{ outcome: 'done', value }`, and it keeps what it is given. */
-function storage() {
-  const held = new Map()
-  const done = value => ({ outcome: 'done', value })
-  return {
-    held,
-    async get({ key }) {
-      return done(held.has(key) ? { found: true, value: held.get(key) } : { found: false })
-    },
-    async put({ key, value }) {
-      held.set(key, value)
-      return done({})
-    },
-    async list({ prefix = '', after = '', limit = 100 }) {
-      const keys = [...held.keys()].filter(key => key.startsWith(prefix) && key > after).sort()
-      const page = keys.slice(0, limit)
-      return done({
-        entries: page.map(key => ({ key, kind: 'data', bytes: 0, updated: 0 })),
-        next: keys.length > limit ? page.at(-1) : null,
-      })
-    },
-  }
-}
+import { storage } from './store.mjs'
 
 const CALL = '0123456789abcdef0123456789abcdef'
 const OTHER = 'fedcba9876543210fedcba9876543210'

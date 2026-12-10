@@ -17,7 +17,7 @@ const keyOf = (call, screen) => `${prefixOf(call)}${String(screen).padStart(DIGI
 const validScreen = screen => Number.isSafeInteger(screen) && screen >= 1 && String(screen).length <= DIGITS
 
 /** What a port answered, or a failure that says why it did not: a store that cannot answer is not an empty call. */
-function done(answer, what) {
+export function done(answer, what) {
   if (answer?.outcome === 'done') return answer.value
   throw new Error(`the store could not ${what}: ${answer?.reason ?? answer?.outcome ?? 'no answer'}`)
 }
@@ -60,4 +60,33 @@ export async function flipped(storage, { call, from, to }) {
     return one.since <= high && until > low
   })
   return { screens }
+}
+
+// The other pictures of a kept screen, by what they show: the newest of a kind is the one kept.
+const VIEWS = { marked: 'marked', 'close-up': 'closeUp' }
+const viewKey = (call, screen, shows) => `calls/${call}/views/${String(screen).padStart(DIGITS, '0')}/${shows}`
+
+/** Keeps a picture of a screen that shows more than the screen as it was kept: rings, or a close-up. */
+export async function shown(storage, { call, screen, shows, ref }) {
+  if (!validCall(call) || !validScreen(screen) || !Object.hasOwn(VIEWS, shows)) return { kept: false }
+  done(await storage.put({ key: viewKey(call, screen, shows), value: ref }), 'keep a picture of a screen')
+  return { kept: true }
+}
+
+/** The other pictures a screen has: `{ marked?, closeUp? }`, each a reference. */
+export async function viewsOf(storage, call, screen) {
+  const views = {}
+  if (!validCall(call) || !validScreen(screen)) return views
+  for (const [shows, name] of Object.entries(VIEWS)) {
+    const answer = done(await storage.get({ key: viewKey(call, screen, shows) }), 'read a picture of a screen')
+    if (answer.found === true) views[name] = answer.value
+  }
+  return views
+}
+
+/** Whether the timeline of this number has a screen. */
+export async function known(storage, call) {
+  if (!validCall(call)) return false
+  const page = done(await storage.list({ prefix: prefixOf(call), after: '', limit: 1 }), 'list the screens')
+  return (page.entries ?? []).length > 0
 }

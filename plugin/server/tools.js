@@ -1,0 +1,111 @@
+// The two tools the agent behind the call reads the timeline with. Both only read. They give words and
+// references to pictures the host's media store keeps, never bytes.
+import { flipped, known, looked, validCall, viewsOf } from './timeline.js'
+
+const MOST = 8
+
+/** What both tools answer to a number that is no number and to a number of no call: the same, so a number cannot be found by trying. */
+export const NO_TIMELINE = 'no timeline of that number. The number is in the [screen] line of the notes of this call.'
+const NO_RING = 'no ring was drawn on this screen: the pointer did not rest on it while the person spoke.'
+const NO_NEAR = 'no close-up was made of this screen: the pointer did not rest on it while the person spoke.'
+const NUMBERS = 'screen and to_screen are whole numbers from 1, and to_screen is not before screen.'
+
+const words = text => ({ content: [{ kind: 'text', text }] })
+const whole = value => Number.isSafeInteger(value) && value >= 1
+
+/** Which picture of a screen goes back for what was asked, and what to say when it is not the one asked for. */
+export function chosen(record, views, { view, pointer }) {
+  if (view === 'close-up')
+    return views.closeUp === undefined
+      ? { ref: views.marked ?? record.ref, says: NO_NEAR }
+      : { ref: views.closeUp, says: '' }
+  if (pointer !== true) return { ref: record.ref, says: '' }
+  return views.marked === undefined ? { ref: record.ref, says: NO_RING } : { ref: views.marked, says: '' }
+}
+
+const also = views =>
+  [views.marked === undefined ? '' : 'ring', views.closeUp === undefined ? '' : 'close-up'].filter(Boolean).join(', ')
+
+async function history(input, { ports }) {
+  const { timeline, from_seconds: from, to_seconds: to } = input
+  if (!(await known(ports.storage, timeline))) return words(NO_TIMELINE)
+  const stretch = {
+    ...(typeof from === 'number' && { from: Math.round(from * 1000) }),
+    ...(typeof to === 'number' && { to: Math.round(to * 1000) }),
+  }
+  const { screens } = await flipped(ports.storage, { call: timeline, ...stretch })
+  if (screens.length === 0) return words('no screen in that stretch.')
+  const lines = []
+  for (const one of screens) {
+    const more = also(await viewsOf(ports.storage, timeline, one.screen))
+    lines.push(more === '' ? one.line : `${one.line} (also kept: ${more})`)
+  }
+  return words([`${screens.length} ${screens.length === 1 ? 'screen' : 'screens'}, oldest first:`, ...lines].join('\n'))
+}
+
+async function picture(input, { ports }) {
+  const { timeline, screen, to_screen: last = screen, view, pointer } = input
+  if (!validCall(timeline) || !(await known(ports.storage, timeline))) return words(NO_TIMELINE)
+  if (!whole(screen) || !whole(last) || last < screen) return words(NUMBERS)
+  if (view !== undefined && view !== 'whole' && view !== 'close-up') return words('view is whole or close-up.')
+  const many = last - screen + 1
+  if (many > MOST) return words(`screens ${screen} to ${last} are ${many} screens: ask for at most ${MOST} at once.`)
+  const content = []
+  for (let number = screen; number <= last; number += 1) {
+    const found = await looked(ports.storage, { call: timeline, screen: number })
+    if (found.found !== true) {
+      content.push({ kind: 'text', text: `screen #${number} is not on this timeline.` })
+      continue
+    }
+    const { ref, says } = chosen(found.screen, await viewsOf(ports.storage, timeline, number), { view, pointer })
+    content.push({ kind: 'text', text: says === '' ? found.screen.line : `${found.screen.line}\n${says}` })
+    content.push({ kind: 'image', ref })
+  }
+  return { content }
+}
+
+const timeline = { type: 'string', description: 'The timeline number from the [screen] line of a note of this call.' }
+
+export function tools() {
+  return {
+    tools: {
+      history: {
+        summary:
+          'Lists, as text, the screens the window the person shared in this call showed: when, which window, one line each.',
+        params: {
+          type: 'object',
+          properties: {
+            timeline,
+            from_seconds: { type: 'number', description: 'Only screens shown from this time on the call clock. Omit for all.' },
+            to_seconds: { type: 'number', description: 'Only screens shown up to this time on the call clock.' },
+          },
+          required: ['timeline'],
+        },
+        effect: 'read',
+        run: history,
+      },
+      picture: {
+        summary:
+          'Gives the picture of a screen the window the person shared showed in this call, by its screen number; up to 8 screens at once.',
+        params: {
+          type: 'object',
+          properties: {
+            timeline,
+            screen: { type: 'number', description: 'The screen number, as a note or the history gives it: #3 is 3.' },
+            to_screen: { type: 'number', description: 'The last screen number, for several in a row. Omit for one.' },
+            view: {
+              type: 'string',
+              enum: ['whole', 'close-up'],
+              description: 'whole (default) is the window; close-up is the part around where the pointer last rested, at full size.',
+            },
+            pointer: { type: 'boolean', description: 'true for the whole window with a ring where the pointer rested.' },
+          },
+          required: ['timeline', 'screen'],
+        },
+        effect: 'read',
+        modalities: ['image'],
+        run: picture,
+      },
+    },
+  }
+}

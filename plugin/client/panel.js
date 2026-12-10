@@ -1,11 +1,15 @@
-// The page of the plugin. While a call is on, it asks the person for a window, feeds what the device sees to
-// the kernel in a worker, puts each picture the kernel keeps into the host's media store, and hands the entries
-// to its own server side. It knows nothing of how the kernel decides.
+// The tab of the plugin in the side area of a session. While a call is on in that session, it asks the person
+// for a window, feeds what the device sees to the kernel in a worker, puts each picture the kernel keeps into
+// the host's media store, and hands the entries to its own server side.
+// It knows nothing of how the kernel decides. It is in the session it watches: a call in another session is
+// another session's tab.
 import { NOTHING, handedOver } from './handing.js'
 import { uploaded } from './upload.js'
 import { SHUT, saying, stepped } from './watching.js'
 
 const EVERY_MS = 500
+// How many times a call to the plugin's own server side is asked again while its protocol is not there.
+const WAITS = 20
 /** What the person reads under an entry the call did not take, or may not have taken. */
 const NOTE = { taken: () => '', refused: why => `（没有交进去：${why}）`, unknown: () => '（不知道有没有交进去）' }
 
@@ -55,13 +59,13 @@ function callOf(session) {
   }
 }
 
-export function page({ React, ui, ports, shell }) {
+export function panel({ React, ui, ports, shell }) {
   const observe = ports.observe
   const call = ports.call
   const media = ports['media/v1']
   const mine = ports['screen-share/v1']
 
-  function Screen() {
+  function Watching({ session: ours }) {
     const [inCall, setInCall] = React.useState(false)
     const [state, setState] = React.useState(SHUT)
     const [kept, setKept] = React.useState([])
@@ -73,6 +77,19 @@ export function page({ React, ui, ports, shell }) {
       /** What went wrong is the person's to see: nothing here fails in silence. */
       const failed = failure => setTrouble(String(failure?.message ?? failure).slice(0, 300))
 
+      /**
+       * One operation of this plugin's own server side. A protocol can reach the application a moment after the
+       * page: until it does the client has no such method at all, so a name that is not a function yet is the
+       * same as an answer of unavailable. Each operation here is safe to ask twice.
+       */
+      const reached = async (name, body) => {
+        for (let tries = 0; ; tries += 1) {
+          const answer = typeof mine[name] === 'function' ? await mine[name](body) : undefined
+          if ((answer !== undefined && answer.outcome !== 'unavailable') || tries === WAITS) return answer
+          await new Promise(done => setTimeout(done, EVERY_MS))
+        }
+      }
+
       /** Carries out what the kernel answered, one answer after another: a picture is up before an entry names it. */
       const told = (now, effects) => {
         now.work = now.work
@@ -82,7 +99,7 @@ export function page({ React, ui, ports, shell }) {
               if (effect.kind === 'keep') {
                 const ref = await uploaded(media, tenant, effect.picture, effect.mediaType)
                 now.refs.set(effect.screen, ref)
-                const answer = await mine.keep({
+                const answer = await reached('keep', {
                   call: now.number,
                   screen: effect.screen,
                   stream: effect.stream,
@@ -103,14 +120,21 @@ export function page({ React, ui, ports, shell }) {
                     one.picture === null
                       ? now.refs.get(one.screen)
                       : await uploaded(media, tenant, one.picture, 'image/jpeg')
-                  if (ref !== undefined) contents.push(ref)
+                  if (ref === undefined) continue
+                  contents.push(ref)
+                  // A picture made for this sentence (rings, a close-up) is kept by its screen, to be asked for later.
+                  if (one.picture !== null) {
+                    const answer = await reached('show', { call: now.number, screen: one.screen, shows: one.shows, ref })
+                    if (answer?.outcome !== 'succeeded' || answer.body.kept !== true)
+                      failed(`第 ${one.screen} 屏的${one.shows === 'close-up' ? '近看' : '带圈的图'}没记进时间线`)
+                  }
                 }
                 const missing = (effect.pictures ?? []).length - contents.length
                 if (missing > 0) failed(`这一句有 ${missing} 张图没带上：没传成`)
                 const after = await handedOver(
                   now.handing,
                   { request: `${now.number}-${String(effect.to)}`, text: effect.text, contents },
-                  give(now.session),
+                  give(now),
                 )
                 now.handing = after.state
                 if (after.lost !== undefined) failed('更早的一条不知道有没有交进去，已经放掉')
@@ -124,8 +148,8 @@ export function page({ React, ui, ports, shell }) {
           .catch(failed)
       }
       /** Hands one entry to this plugin's server side. A request the server did not take as one took nothing. */
-      const give = session => async entry => {
-        const answer = await mine.entry({ session, ...entry })
+      const give = now => async entry => {
+        const answer = await reached('entry', { call: now.number, session: now.session, ...entry })
         return answer?.outcome === 'succeeded'
           ? answer.body
           : { fate: 'refused', why: String(answer?.outcome ?? 'no answer') }
@@ -182,7 +206,7 @@ export function page({ React, ui, ports, shell }) {
       /** The call says whether one is on and when each side speaks: watching lives and ends with the call. */
       const heard = async () => {
         const said = call.read()
-        const on = said?.kind === 'in-call'
+        const on = said?.kind === 'in-call' && said.session === ours
         if (on && held.current === undefined) {
           held.current = callOf(said.session)
           setInCall(true)
@@ -223,21 +247,16 @@ export function page({ React, ui, ports, shell }) {
 
     const words = saying(state)
     return React.createElement(
-      ui.PageColumn,
-      null,
-      React.createElement(ui.PageHeader, { title: '看屏幕' }),
+      'div',
+      { 'data-screen': 'state', 'data-kind': state.kind, 'data-in-call': String(inCall) },
       React.createElement(
-        'div',
-        { 'data-screen': 'state', 'data-kind': state.kind, 'data-in-call': String(inCall) },
-        React.createElement(
-          'button',
-          { disabled: !inCall, onClick: () => held.start?.() },
-          '让它看一个窗口',
-        ),
-        inCall ? null : React.createElement('p', { 'data-screen': 'idle' }, '通话接通后，可以让它看你指的一个窗口。'),
-        words === '' ? null : React.createElement('p', { 'data-screen': 'said' }, words),
-        trouble === '' ? null : React.createElement('p', { 'data-screen': 'trouble' }, trouble),
+        ui.Button,
+        { disabled: !inCall, onClick: () => held.start?.() },
+        '让它看一个窗口',
       ),
+      inCall ? null : React.createElement('p', { 'data-screen': 'idle' }, '通话接通后，可以让它看你指的一个窗口。'),
+      words === '' ? null : React.createElement('p', { 'data-screen': 'said' }, words),
+      trouble === '' ? null : React.createElement('p', { 'data-screen': 'trouble' }, trouble),
       React.createElement(
         'ol',
         { 'data-screen': 'entries' },
@@ -257,5 +276,12 @@ export function page({ React, ui, ports, shell }) {
     )
   }
 
-  return { title: '看屏幕', order: 55, icon: 'eye', render: () => React.createElement(Screen) }
+  return {
+    id: 'screen-share',
+    order: 55,
+    anchor: 'session.side',
+    label: '看屏幕',
+    // The subject of a point is the text the host encoded it to; for the side of a session that is its id.
+    render: ({ subject }) => React.createElement(Watching, { session: subject }),
+  }
 }

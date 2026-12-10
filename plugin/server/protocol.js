@@ -1,7 +1,8 @@
 // The server side of the plugin: it keeps the screens of a call on a timeline and hands each sentence's entry
 // into the call. The pictures are not here: they are in the host's media store, and this holds references.
+import { reminded } from './reminder.js'
 import { SOURCE } from './source.js'
-import { flipped, kept, looked } from './timeline.js'
+import { flipped, kept, looked, shown, validCall } from './timeline.js'
 
 const text = { kind: 'text' }
 // A text that may be empty: `text` is refused when empty, and a result the host refuses is answered as unknown.
@@ -51,6 +52,7 @@ export function protocol() {
           effect: 'commit',
           limit: 'small',
           body: object({
+            call: rule(text),
             session: rule(text),
             request: rule(text),
             text: rule(text),
@@ -58,6 +60,13 @@ export function protocol() {
           }),
           // fate is taken, refused (nothing was taken, why says the reason) or unknown.
           result: object({ fate: rule(text), why: rule(words) }),
+        },
+        // A picture of a kept screen that shows more than the screen as kept: marked (rings) or close-up.
+        show: {
+          effect: 'commit',
+          limit: 'small',
+          body: object({ call: rule(text), screen: rule(count), shows: rule(text), ref: rule(reference) }),
+          result: object({ kept: rule({ kind: 'boolean' }) }),
         },
         flip: {
           effect: 'read',
@@ -80,13 +89,18 @@ export function protocol() {
       // An entry the call did not take is said so with the reason, and one whose answer is not known is said
       // so: neither is handed again here. Whoever made it knows what to do with its words.
       async entry(body, { ports }) {
+        if (!validCall(body.call)) return { outcome: 'succeeded', body: { fate: 'refused', why: 'invalid: call is the number of this call' } }
+        // The line that tells the agent behind the call where the screens it was not shown are goes with the entry.
         const answer = await ports.intake.give({
           source: SOURCE,
           session: body.session,
-          entry: { text: body.text, contents: body.contents },
+          entry: { text: reminded({ text: body.text, call: body.call }), contents: body.contents },
           request: body.request,
         })
         return { outcome: 'succeeded', body: fateOf(answer) }
+      },
+      async show(body, { ports }) {
+        return { outcome: 'succeeded', body: await shown(ports.storage, body) }
       },
       async flip(body, { ports }) {
         return { outcome: 'succeeded', body: await flipped(ports.storage, body) }

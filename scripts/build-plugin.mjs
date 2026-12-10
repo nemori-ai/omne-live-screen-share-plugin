@@ -2,7 +2,7 @@
 // Everything the package needs is inside plugin/ when this is done; nothing outside it is published.
 // usage: node scripts/build-plugin.mjs [--out <dir>]
 import { execFileSync } from 'node:child_process'
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -34,6 +34,7 @@ if (out !== join(root, 'plugin')) {
     for (const name of readdirSync(join(root, 'plugin', part)))
       if (!name.endsWith('.test.mjs')) copyFileSync(join(root, 'plugin', part, name), join(out, part, name))
   }
+  cpSync(join(root, 'plugin', 'skills'), join(out, 'skills'), { recursive: true })
 }
 for (const name of ['kernel.js', 'kernel_bg.wasm'])
   copyFileSync(join(wasm, name), join(out, 'client', name === 'kernel_bg.wasm' ? 'kernel.wasm' : name))
