@@ -1,0 +1,208 @@
+//! Sweeping one parameter on the cheapest step of the ladder: the kernel is replayed, no model is asked.
+
+use std::{fmt::Write as _, fs, path::Path};
+
+use screen_kernel::{kernel::Effect, params::Params};
+use serde::Serialize;
+
+use crate::{
+    recording::Recording,
+    run::recording_of,
+    scenario::{self, About},
+};
+
+/// A parameter a sweep can turn.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
+pub enum Knob {
+    /// From how many thousandths of the cells a change counts as a change of the screen.
+    SmallPerMille,
+    /// From how many thousandths it counts as another screen.
+    BigPerMille,
+    /// How long a screen that moved shows the same frame before it is kept.
+    SettleMs,
+    /// The longer side of a picture, in pixels.
+    LongEdge,
+    /// How many pictures one entry carries at most.
+    MaxPictures,
+}
+
+impl Knob {
+    /// The knob of that name.
+    #[must_use]
+    pub fn named(name: &str) -> Option<Self> {
+        match name {
+            "small-per-mille" => Some(Self::SmallPerMille),
+            "big-per-mille" => Some(Self::BigPerMille),
+            "settle-ms" => Some(Self::SettleMs),
+            "long-edge" => Some(Self::LongEdge),
+            "max-pictures" => Some(Self::MaxPictures),
+            _ => None,
+        }
+    }
+
+    /// The names a sweep takes.
+    pub const NAMES: [&'static str; 5] = [
+        "small-per-mille",
+        "big-per-mille",
+        "settle-ms",
+        "long-edge",
+        "max-pictures",
+    ];
+
+    fn turned(self, params: Params, to: u64) -> Params {
+        let small = u32::try_from(to).unwrap_or(u32::MAX);
+        match self {
+            Self::SmallPerMille => Params {
+                small_per_mille: small,
+                ..params
+            },
+            Self::BigPerMille => Params {
+                big_per_mille: small,
+                ..params
+            },
+            Self::SettleMs => Params {
+                settle_ms: to,
+                ..params
+            },
+            Self::LongEdge => Params {
+                long_edge: small,
+                ..params
+            },
+            Self::MaxPictures => Params {
+                max_pictures: usize::try_from(to).unwrap_or(1).max(1),
+                ..params
+            },
+        }
+    }
+}
+
+/// What one setting of a knob came to, over every question of every scenario.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize)]
+pub struct Point {
+    /// What the knob was set to.
+    pub at: u64,
+    /// How many questions were replayed.
+    pub questions: usize,
+    /// Pictures an entry carried, per question.
+    pub pictures: f64,
+    /// Bytes those pictures were, per question.
+    pub bytes: f64,
+    /// Screens kept on the timeline, per question.
+    pub kept: f64,
+    /// Questions whose entry carried no picture at all.
+    pub without: usize,
+}
+
+fn mean(sum: usize, many: usize) -> f64 {
+    if many == 0 {
+        return 0.0;
+    }
+    #[expect(
+        clippy::cast_precision_loss,
+        clippy::as_conversions,
+        reason = "counts far below 2^52"
+    )]
+    let (sum, many) = (sum as f64, many as f64);
+    sum / many
+}
+
+/// Replays every recorded question at one setting of one knob.
+///
+/// # Errors
+///
+/// When a recording cannot be read or replayed.
+pub fn at(scenarios: &Path, bench: &Path, knob: Knob, to: u64) -> Result<Point, String> {
+    let params = knob.turned(Params::LEAN, to);
+    let mut point = Point {
+        at: to,
+        questions: 0,
+        pictures: 0.0,
+        bytes: 0.0,
+        kept: 0.0,
+        without: 0,
+    };
+    let (mut pictures, mut bytes, mut kept) = (0, 0, 0);
+    let mut names: Vec<String> = fs::read_dir(scenarios)
+        .map_err(|error| format!("{}: {error}", scenarios.display()))?
+        .filter_map(|entry| Some(entry.ok()?.file_name().to_string_lossy().into_owned()))
+        .collect();
+    names.sort();
+    for name in names {
+        if !scenarios.join(&name).join("about.json").exists() {
+            continue;
+        }
+        let out = bench.join(&name);
+        if !out.join("recording").exists() {
+            continue;
+        }
+        let _about: About = scenario::read(&scenarios.join(&name).join("about.json"))?;
+        let recording = Recording::open(&recording_of(&out))?;
+        for (data, question) in recording.takes() {
+            let (take, clip) = recording.take(&data, &question)?;
+            let Some(asks) = take.sentences.iter().find(|sentence| sentence.asks) else {
+                continue;
+            };
+            let effects = screen_kernel::replay::run(&clip, params, &|name| recording.frame(name))
+                .map_err(|error| error.to_string())?;
+            point.questions += 1;
+            let mut here = 0;
+            for effect in &effects {
+                match effect {
+                    Effect::Keep(_) => kept += 1,
+                    Effect::Entry(entry) if entry.sentence.to.0 == asks.to => {
+                        here = entry.pictures.len();
+                        pictures += here;
+                        bytes += entry
+                            .pictures
+                            .iter()
+                            .map(|one| one.bytes.as_ref().map_or(0, Vec::len))
+                            .sum::<usize>();
+                    }
+                    _ => {}
+                }
+            }
+            if here == 0 {
+                point.without += 1;
+            }
+        }
+    }
+    point.pictures = mean(pictures, point.questions);
+    point.bytes = mean(bytes, point.questions);
+    point.kept = mean(kept, point.questions);
+    Ok(point)
+}
+
+/// Sweeps one knob over several settings and writes the curve.
+///
+/// # Errors
+///
+/// When a recording cannot be read, or the curve cannot be written.
+pub fn sweep(
+    scenarios: &Path,
+    bench: &Path,
+    knob: Knob,
+    values: &[u64],
+    into: &Path,
+) -> Result<String, String> {
+    let mut points = Vec::new();
+    for value in values {
+        points.push(at(scenarios, bench, knob, *value)?);
+    }
+    let mut page = format!(
+        "# 扫一个参数：{}\n\n第 0 阶，只回放内核，不问模型。每一行是一个取值。\n\n| 取值 | 每题图数 | 每题图的字节 | 每题留屏 | 一张图都没有的题 |\n| --- | --- | --- | --- | --- |\n",
+        values.len(),
+    );
+    for point in &points {
+        let _ = writeln!(
+            page,
+            "| {} | {:.2} | {:.0} | {:.2} | {} |",
+            point.at, point.pictures, point.bytes, point.kept, point.without
+        );
+    }
+    fs::create_dir_all(into).map_err(|error| format!("{}: {error}", into.display()))?;
+    fs::write(into.join("sweep.md"), &page).map_err(|error| error.to_string())?;
+    let json = serde_json::to_string_pretty(&points).map_err(|error| error.to_string())?;
+    fs::write(into.join("sweep.json"), json).map_err(|error| error.to_string())?;
+    Ok(page)
+}

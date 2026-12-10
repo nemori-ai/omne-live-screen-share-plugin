@@ -4,7 +4,7 @@ use std::fmt::Write as _;
 
 use std::{env, fs, path::Path, process::ExitCode};
 
-use screen_eval::{report, run, same};
+use screen_eval::{bench, report, run, same, sweep};
 use screen_kernel::{
     kernel::Effect,
     params::Params,
@@ -12,7 +12,7 @@ use screen_kernel::{
     selftest,
 };
 
-const USAGE: &str = "usage: screen-eval run <scenario dir> <run dir> [model] [runs]\n       screen-eval record <scenario dir> <run dir>\n       screen-eval replay <run dir> [model]\n       screen-eval ask <run dir> [model] [runs]\n       screen-eval report <scenario dir> <run dir> [model] [runs]\n       screen-eval same <run dir> <run dir>\n       screen-eval picture-digests <frame.png>...\n       screen-eval replay-digests <clip dir>\n       screen-eval replay-pictures <clip dir> <out dir>\nThe model is asked with the key in OPENROUTER_API_KEY.";
+const USAGE: &str = "usage: screen-eval run <scenario dir> <run dir> [model] [runs]\n       screen-eval record <scenario dir> <run dir>\n       screen-eval replay <run dir> [model]\n       screen-eval ask <run dir> [model] [runs]\n       screen-eval report <scenario dir> <run dir> [model] [runs]\n       screen-eval report-all <scenarios dir> <bench dir> [model] [runs]\n       screen-eval sweep <scenarios dir> <bench dir> <knob> <value>...\n       screen-eval same <run dir> <run dir>\n       screen-eval picture-digests <frame.png>...\n       screen-eval replay-digests <clip dir>\n       screen-eval replay-pictures <clip dir> <out dir>\nThe model is asked with the key in OPENROUTER_API_KEY.";
 const MODEL: &str = "anthropic/claude-haiku-5.5";
 const RUNS: u64 = 3;
 
@@ -147,6 +147,40 @@ fn main() -> ExitCode {
                     runs,
                 )
             }),
+        Some(("report-all", [scenarios, at, rest @ ..])) if rest.len() <= 2 => runs_of(rest.get(1))
+            .and_then(|runs| {
+                let at = Path::new(at);
+                bench::report_all(
+                    Path::new(scenarios),
+                    at,
+                    model_of(rest.first()),
+                    runs,
+                    &bench::report_into(at),
+                )
+            }),
+        Some(("sweep", [scenarios, at, knob, values @ ..])) if !values.is_empty() => {
+            sweep::Knob::named(knob)
+                .ok_or_else(|| {
+                    format!(
+                        "no such knob: {knob}; try {}",
+                        sweep::Knob::NAMES.join(", ")
+                    )
+                })
+                .and_then(|knob| {
+                    let numbers: Result<Vec<u64>, String> = values
+                        .iter()
+                        .map(|text| text.parse().map_err(|_| format!("not a number: {text}")))
+                        .collect();
+                    let at = Path::new(at);
+                    sweep::sweep(
+                        Path::new(scenarios),
+                        at,
+                        knob,
+                        &numbers?,
+                        &bench::report_into(at),
+                    )
+                })
+        }
         Some(("same", [one, other])) => same(Path::new(one), Path::new(other)),
         Some(("picture-digests", frames)) => picture_digests(frames),
         Some(("replay-digests", [clip])) => replay_digests(Path::new(clip)),

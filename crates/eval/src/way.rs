@@ -24,16 +24,29 @@ pub enum Way {
     Full,
     /// The whole window with every sentence, nothing picked.
     Every,
+    /// The lean way with its pictures taken away: not a way anyone would work, but the control for what a picture
+    /// was worth. A question the lean way got right and this one gets right too was carried by the words alone.
+    LeanText,
 }
 
 impl Way {
-    /// All five, in the order a report lists them.
+    /// The five ways anyone would work, in the order a report lists them.
     pub const ALL: [Self; 5] = [
         Self::Blind,
         Self::Words,
         Self::Lean,
         Self::Full,
         Self::Every,
+    ];
+
+    /// Those five and the control that holds the lean way's words without its pictures.
+    pub const WITH_CONTROL: [Self; 6] = [
+        Self::Blind,
+        Self::Words,
+        Self::Lean,
+        Self::Full,
+        Self::Every,
+        Self::LeanText,
     ];
 
     /// Its name in files and predictions.
@@ -45,6 +58,7 @@ impl Way {
             Self::Lean => "lean",
             Self::Full => "full",
             Self::Every => "every",
+            Self::LeanText => "lean-text",
         }
     }
 
@@ -54,7 +68,7 @@ impl Way {
                 ladder: Ladder::WORDS_ONLY,
                 ..Params::LEAN
             }),
-            Self::Lean => Some(Params::LEAN),
+            Self::Lean | Self::LeanText => Some(Params::LEAN),
             Self::Full => Some(Params::FULL),
             Self::Blind | Self::Every => None,
         }
@@ -95,6 +109,7 @@ pub struct Shown {
 }
 
 const EVERY_TEXT: &str = "[screen] The watched window as it was when this was said.";
+const BLIND_TEXT: &str = "[screen] The watched window could not be seen while this was said. Do not answer from what it showed before.";
 
 /// The frame a clip shows at a time: the newest one named at or before it.
 fn frame_at(clip: &str, at: u64) -> Option<&str> {
@@ -121,7 +136,13 @@ pub fn shown(
     let Some(params) = way.params() else {
         return match way {
             Way::Every => {
-                let name = frame_at(clip, asked.to.0).ok_or("no frame before the question")?;
+                // Nothing was seen during this sentence: this way has no screen to attach, and says so.
+                let Some(name) = frame_at(clip, asked.to.0) else {
+                    return Ok(Shown {
+                        text: BLIND_TEXT.to_owned(),
+                        ..Shown::default()
+                    });
+                };
                 let png = frame(name).ok_or_else(|| format!("the frame {name} is not held"))?;
                 let image = Image::from_png(&png).map_err(|error| error.to_string())?;
                 let lean = Params::LEAN;
@@ -137,6 +158,7 @@ pub fn shown(
         };
     };
     let effects = replay::run(clip, params, frame).map_err(|error| error.to_string())?;
+    let keep_pictures = way != Way::LeanText;
     let mut out = Shown::default();
     let mut entry = None;
     for effect in effects {
@@ -152,6 +174,10 @@ pub fn shown(
     }
     if let Some(entry) = entry {
         out.text = entry.text;
+        if !keep_pictures {
+            out.timeline.clear();
+            return Ok(out);
+        }
         for picture in entry.pictures {
             let bytes = match picture.bytes {
                 Some(bytes) => bytes,

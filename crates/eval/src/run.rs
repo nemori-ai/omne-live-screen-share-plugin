@@ -149,7 +149,7 @@ pub fn replay(out: &Path, model: &str) -> Result<String, String> {
     let takes = recording.takes();
     for (data, question) in &takes {
         let (take, clip) = recording.take(data, question)?;
-        for way in Way::ALL {
+        for way in Way::WITH_CONTROL {
             let (shown, request) = prepared(&recording, &take, &clip, way, model)?;
             let into = replay_of(out, data, question, way);
             let pretty = |value: &Value| format!("{value:#}\n");
@@ -163,7 +163,7 @@ pub fn replay(out: &Path, model: &str) -> Result<String, String> {
     Ok(format!(
         "replayed {} takes under {} ways\n",
         takes.len(),
-        Way::ALL.len()
+        Way::WITH_CONTROL.len()
     ))
 }
 
@@ -191,7 +191,7 @@ pub fn ask(out: &Path, model: &str, runs: u64, key: &str) -> Result<String, Stri
     let recording = Recording::open(&recording_of(out))?;
     let mut jobs = VecDeque::new();
     for (data, question) in recording.takes() {
-        for way in Way::ALL {
+        for way in Way::WITH_CONTROL {
             for run in 1..=runs {
                 if !answer_of(out, &data, &question, way, run)
                     .join("answer.json")
