@@ -1,0 +1,10 @@
+omne-live-screen-share-plugin
+Copyright 2026 nemori-ai
+
+This product includes lint configuration taken from BeautifulRust
+(https://github.com/morganlinton/BeautifulRust), Copyright (c) 2026 Morgan Linton,
+licensed under the MIT License: the [workspace.lints] tables in Cargo.toml and clippy.toml.
+
+The benchmark starts community environments and reads public datasets. None of their images,
+task files or data are in this repository: it holds only the scripts that fetch them and the
+digests they are pinned to. Each scene names its sources and their licences.

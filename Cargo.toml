@@ -1,0 +1,66 @@
+[workspace]
+resolver = "3"
+members = ["crates/kernel", "crates/kernel-wasm", "crates/eval"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.87"
+license = "Apache-2.0"
+repository = "https://github.com/nemori-ai/omne-live-screen-share-plugin"
+publish = false
+
+[workspace.dependencies]
+screen-kernel = { path = "crates/kernel" }
+image-webp = "0.2"
+jpeg-encoder = "0.7"
+png = "0.18"
+wasm-bindgen = "=0.2.130"
+
+# Lints from BeautifulRust (https://github.com/morganlinton/BeautifulRust, MIT), lints/lints.toml
+# at commit b9718436d77ee7bcf17cdcb6aa27628feb95d97a. CI turns every warning into an error.
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+unreachable_pub = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "allow"
+panic_in_result_fn = "warn"
+missing_panics_doc = "warn"
+missing_errors_doc = "warn"
+missing_assert_message = "warn"
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+undocumented_unsafe_blocks = "warn"
+multiple_unsafe_ops_per_block = "warn"
+fn_params_excessive_bools = "warn"
+struct_excessive_bools = "warn"
+clone_on_ref_ptr = "warn"
+redundant_clone = "warn"
+rc_buffer = "warn"
+exhaustive_enums = "warn"
+string_add = "warn"
+wildcard_imports = "warn"
+dbg_macro = "warn"
+todo = "warn"
+print_stdout = "warn"
+print_stderr = "warn"
+as_conversions = "warn"
+cast_possible_truncation = "warn"
+cast_sign_loss = "warn"
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+module_inception = "allow"
+enum_glob_use = "allow"
+
+# The two builds of the kernel must answer the same bytes, so both are optimised the same way.
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
