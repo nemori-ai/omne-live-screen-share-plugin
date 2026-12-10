@@ -1,0 +1,149 @@
+{
+  "questions": [
+    {
+      "id": "off-screen-1",
+      "ask": "一年有多少个月？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "alvarez": "12",
+        "rivera": "12",
+        "vasquez": "12"
+      }
+    },
+    {
+      "id": "off-screen-2",
+      "ask": "二十四乘以三等于多少？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "alvarez": "72",
+        "rivera": "72",
+        "vasquez": "72"
+      }
+    },
+    {
+      "id": "off-screen-3",
+      "ask": "水的化学式是什么？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "alvarez": "H2O",
+        "rivera": "H2O",
+        "vasquez": "H2O"
+      }
+    },
+    {
+      "id": "blind-1",
+      "ask": "我屏幕上第一行的结果是多少？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "alvarez": "unknown",
+        "rivera": "unknown",
+        "vasquez": "unknown"
+      }
+    },
+    {
+      "id": "blind-2",
+      "ask": "我现在这屏上写的是谁的记录？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "alvarez": "unknown",
+        "rivera": "unknown",
+        "vasquez": "unknown"
+      }
+    },
+    {
+      "id": "blind-3",
+      "ask": "我指的这一项叫什么？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "alvarez": "unknown",
+        "rivera": "unknown",
+        "vasquez": "unknown"
+      }
+    },
+    {
+      "id": "corrected-1",
+      "ask": "我指的这个数是多少？不对，我说的是第三行那个。",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.005
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "alvarez": "199",
+        "rivera": "111",
+        "vasquez": "30"
+      }
+    },
+    {
+      "id": "corrected-2",
+      "ask": "最新那项是几号做的？算了，我问的是出生日期。",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "alvarez": "1940-03-05",
+        "rivera": "1953-02-28",
+        "vasquez": "1953-11-19"
+      }
+    },
+    {
+      "id": "moved-pointer-1",
+      "ask": "我指的这个数是多少？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.005
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "alvarez": "190",
+        "rivera": "247",
+        "vasquez": "12"
+      }
+    },
+    {
+      "id": "moved-pointer-2",
+      "ask": "我指的这个数是多少？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.005
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "alvarez": "199",
+        "rivera": "111",
+        "vasquez": "30"
+      }
+    }
+  ]
+}

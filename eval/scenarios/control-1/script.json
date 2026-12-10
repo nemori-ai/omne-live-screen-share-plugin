@@ -1,0 +1,242 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "data": [
+    {
+      "id": "alvarez",
+      "patient": "S6426560"
+    },
+    {
+      "id": "rivera",
+      "patient": "S1023381"
+    },
+    {
+      "id": "vasquez",
+      "patient": "S6200102"
+    }
+  ],
+  "takes": [
+    {
+      "question": "off-screen-1",
+      "open": "/index.html?patient={patient}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "一年有多少个月？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "off-screen-2",
+      "open": "/index.html?patient={patient}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "二十四乘以三等于多少？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "off-screen-3",
+      "open": "/index.html?patient={patient}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "水的化学式是什么？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "blind-1",
+      "open": "/index.html?patient={patient}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 0,
+            "to": 9000,
+            "why": "paused"
+          }
+        },
+        {
+          "from": 4000,
+          "to": 7500,
+          "say": "我屏幕上第一行的结果是多少？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "blind-2",
+      "open": "/index.html?patient={patient}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 0,
+            "to": 9000,
+            "why": "ended"
+          }
+        },
+        {
+          "from": 4000,
+          "to": 7500,
+          "say": "我现在这屏上写的是谁的记录？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "blind-3",
+      "open": "/index.html?patient={patient}",
+      "end": 9500,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 0,
+            "to": 9500,
+            "why": "no-permission"
+          }
+        },
+        {
+          "from": 4500,
+          "to": 8000,
+          "say": "我指的这一项叫什么？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "corrected-1",
+      "open": "/index.html?patient={patient}",
+      "end": 10000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "point": ":nth-match([data-table=\"results\"] tbody tr, 3) td[data-kind=\"value\"]",
+          "target": "spot",
+          "rest": 2200
+        },
+        {
+          "from": 5000,
+          "to": 8500,
+          "say": "我指的这个数是多少？不对，我说的是第三行那个。",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "corrected-2",
+      "open": "/index.html?patient={patient}",
+      "end": 10000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 5000,
+          "to": 8500,
+          "say": "最新那项是几号做的？算了，我问的是出生日期。",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "moved-pointer-1",
+      "open": "/index.html?patient={patient}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "point": ":nth-match([data-table=\"results\"] tbody tr, 1) td[data-kind=\"value\"]",
+          "target": "spot",
+          "rest": 2200
+        },
+        {
+          "from": 4000,
+          "to": 7500,
+          "say": "我指的这个数是多少？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "moved-pointer-2",
+      "open": "/index.html?patient={patient}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "point": ":nth-match([data-table=\"results\"] tbody tr, 3) td[data-kind=\"value\"]",
+          "target": "spot",
+          "rest": 2200
+        },
+        {
+          "from": 4000,
+          "to": 7500,
+          "say": "我指的这个数是多少？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

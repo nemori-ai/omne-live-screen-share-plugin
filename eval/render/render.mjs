@@ -130,7 +130,12 @@ async function take({ page, script, data, taken, question, seed, frame, given })
         ? `pointer 1 ${at} ${Math.round((pointer.x * 10000) / width)} ${Math.round((pointer.y * 10000) / height)}`
         : `pointer 1 ${at} -`,
     )
-    if (at % FRAME_MS === 0) {
+    const unseen = taken.events.find(
+      event => event.blind !== undefined && at >= event.blind.from && at <= event.blind.to,
+    )
+    if (unseen !== undefined) {
+      if (at % FRAME_MS === 0) lines.push(`blind 1 ${at} ${unseen.blind.why}`)
+    } else if (at % FRAME_MS === 0) {
       await settled(page)
       lines.push(`frame 1 ${at} ${frame(await page.screenshot({ type: 'png' }))}`)
       for (const event of taken.events) {
