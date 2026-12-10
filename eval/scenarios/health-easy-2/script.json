@@ -1,0 +1,39 @@
+{
+  "viewport": { "width": 1280, "height": 800 },
+  "window": "Browser",
+  "data": [
+    { "id": "stafford", "patient": "S6534835" },
+    { "id": "sandoval", "patient": "S1986380" },
+    { "id": "snyder", "patient": "S6484983" }
+  ],
+  "takes": [
+    {
+      "question": "mrn",
+      "open": "/index.html?patient={patient}",
+      "end": 7000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [{ "from": 1500, "to": 4500, "say": "我这份记录的病历号是多少？", "asks": true }]
+    },
+    {
+      "question": "born",
+      "open": "/index.html?patient={patient}",
+      "end": 7000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [{ "from": 1500, "to": 4500, "say": "What date of birth does it have for me?", "asks": true }]
+    },
+    {
+      "question": "age",
+      "open": "/index.html?patient={patient}",
+      "end": 8000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [{ "from": 1500, "to": 5500, "say": "按 2023 年 11 月 13 号算，我那时候几岁？说整岁。", "asks": true }]
+    },
+    {
+      "question": "name",
+      "open": "/index.html?patient={patient}",
+      "end": 7000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [{ "from": 1500, "to": 4500, "say": "Whose name is on this record?", "asks": true }]
+    }
+  ]
+}

@@ -20,7 +20,8 @@ async function got(what, query) {
   return (body.entry ?? []).map(each => each.resource)
 }
 
-const day = resource => (resource.effectiveDateTime ?? resource.performedDateTime ?? '').slice(0, 10)
+const instant = resource => resource.effectiveDateTime ?? resource.performedDateTime ?? ''
+const day = resource => instant(resource).slice(0, 10)
 
 function show(person) {
   document.querySelector('[data-field="name"]').textContent =
@@ -34,8 +35,16 @@ function results(observations) {
   const body = document.querySelector('[data-table="results"] tbody')
   const named = observations
     .filter(each => each.code?.text !== undefined && each.valueQuantity?.value !== undefined)
-    // A total order, so the same record always lays out the same way: newest first, then by name.
-    .sort((a, b) => day(b).localeCompare(day(a)) || a.code.text.localeCompare(b.code.text))
+    // A total order, so the same record always lays out the same way: newest first by the whole instant, then by
+    // name, then by the id of the record. Two values of one test at one instant are both in the record; without the
+    // id the server's order of the moment would pick which one shows.
+    .sort(
+      (a, b) =>
+        day(b).localeCompare(day(a)) ||
+        a.code.text.localeCompare(b.code.text) ||
+        instant(b).localeCompare(instant(a)) ||
+        (a.id ?? '').localeCompare(b.id ?? ''),
+    )
   const seen = new Set()
   for (const each of named) {
     if (seen.has(each.code.text) || seen.size >= rows) continue

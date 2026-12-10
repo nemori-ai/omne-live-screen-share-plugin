@@ -1,0 +1,67 @@
+{
+  "questions": [
+    {
+      "id": "profit",
+      "ask": "What's the profit for {who}, sales minus COGS, to the nearest whole number?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 1
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "week-2": "70773",
+        "week-5": "50481",
+        "week-9": "97995"
+      }
+    },
+    {
+      "id": "sales",
+      "ask": "{who} 的销售额是多少？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "week-2": "103740",
+        "week-5": "83685",
+        "week-9": "101728"
+      }
+    },
+    {
+      "id": "change",
+      "ask": "{who} 到下一周，销售额差了多少？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "week-2": "10912",
+        "week-5": "5586",
+        "week-9": "22369"
+      }
+    },
+    {
+      "id": "lowest-cogs",
+      "ask": "Which week had the lowest COGS?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "week-2": "Week 9",
+        "week-5": "Week 9",
+        "week-9": "Week 9"
+      }
+    }
+  ]
+}

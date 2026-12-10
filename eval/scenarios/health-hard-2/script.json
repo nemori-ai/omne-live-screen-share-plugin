@@ -1,0 +1,184 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "data": [
+    {
+      "id": "greer-powell",
+      "first": "S3032536",
+      "second": "S6227720"
+    },
+    {
+      "id": "meyers-greer",
+      "first": "S0636132",
+      "second": "S3032536"
+    },
+    {
+      "id": "powell-hicks",
+      "first": "S6227720",
+      "second": "S2154941"
+    }
+  ],
+  "takes": [
+    {
+      "question": "higher",
+      "open": "/index.html?patient={first}&rows=40",
+      "end": 17000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 1000,
+          "scroll": 700
+        },
+        {
+          "at": 2000,
+          "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"MG\")) td[data-kind=\"value\"]",
+          "target": "first",
+          "rest": 1800
+        },
+        {
+          "at": 5000,
+          "open": "/index.html?patient={second}&rows=40"
+        },
+        {
+          "at": 5500,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "at": 6500,
+          "scroll": 700
+        },
+        {
+          "at": 7500,
+          "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"MG\")) td[data-kind=\"value\"]",
+          "target": "second",
+          "rest": 1800
+        },
+        {
+          "from": 11000,
+          "to": 15500,
+          "say": "刚才那份和现在这份，哪份的镁高一些？说高的那个数。",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "earlier-mg",
+      "open": "/index.html?patient={first}&rows=40",
+      "end": 14000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 1000,
+          "scroll": 700
+        },
+        {
+          "at": 2000,
+          "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"MG\")) td[data-kind=\"value\"]",
+          "target": "first",
+          "rest": 1800
+        },
+        {
+          "at": 5000,
+          "open": "/index.html?patient={second}&rows=40"
+        },
+        {
+          "at": 5500,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "from": 8000,
+          "to": 12000,
+          "say": "What was the magnesium on the record I had open before this one?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "earlier-mrn",
+      "open": "/index.html?patient={first}&rows=40",
+      "end": 13000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 4000,
+          "open": "/index.html?patient={second}&rows=40"
+        },
+        {
+          "at": 4500,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "at": 5500,
+          "scroll": 700
+        },
+        {
+          "from": 7500,
+          "to": 11000,
+          "say": "刚才那份记录的病历号是多少？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "both",
+      "open": "/index.html?patient={first}&rows=40",
+      "end": 17000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 1000,
+          "scroll": 700
+        },
+        {
+          "at": 2000,
+          "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"MG\")) td[data-kind=\"value\"]",
+          "target": "first",
+          "rest": 1800
+        },
+        {
+          "at": 5000,
+          "open": "/index.html?patient={second}&rows=40"
+        },
+        {
+          "at": 5500,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "at": 6500,
+          "scroll": 700
+        },
+        {
+          "at": 7500,
+          "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"MG\")) td[data-kind=\"value\"]",
+          "target": "second",
+          "rest": 1800
+        },
+        {
+          "from": 11000,
+          "to": 15500,
+          "say": "What are the two magnesium numbers I pointed at, the earlier one and this one?",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

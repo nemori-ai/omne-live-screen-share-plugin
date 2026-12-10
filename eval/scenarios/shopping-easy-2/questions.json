@@ -1,0 +1,78 @@
+{
+  "questions": [
+    {
+      "id": "pointed-title",
+      "ask": "我指的这条评价，标题是什么？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "target": "review",
+      "screen": 1,
+      "check": {
+        "selector": ".review-item:has(.rating-result[title=\"20%\"]) .review-title"
+      },
+      "answer": {
+        "ostent": "Memory Card Came Defective",
+        "lipgloss": "Meh",
+        "photosmart": "Waste of big money"
+      }
+    },
+    {
+      "id": "pointed-author",
+      "ask": "Who wrote this review?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "target": "review",
+      "screen": 1,
+      "check": {
+        "selector": ".review-item:has(.rating-result[title=\"20%\"]) .review-author .review-details-value"
+      },
+      "answer": {
+        "ostent": "Ernesto",
+        "lipgloss": "catherine brown",
+        "photosmart": "sceneit"
+      }
+    },
+    {
+      "id": "review-count",
+      "ask": "How many reviews does this product have?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "check": {
+        "selector": "#tab-label-reviews-title .counter"
+      },
+      "answer": {
+        "ostent": "12",
+        "lipgloss": "3",
+        "photosmart": "2"
+      }
+    },
+    {
+      "id": "first-stars",
+      "ask": "我指的这条打了几颗星？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "target": "stars",
+      "screen": 1,
+      "answer": {
+        "ostent": "5",
+        "lipgloss": "5",
+        "photosmart": "1"
+      }
+    }
+  ]
+}

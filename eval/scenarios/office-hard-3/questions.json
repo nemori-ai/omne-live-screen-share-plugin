@@ -1,0 +1,65 @@
+{
+  "questions": [
+    {
+      "id": "earlier-rank",
+      "ask": "In the sheet before this one, what was {who}'s rank?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "benedict": "Manager",
+        "clint": "Chairman",
+        "elijah": "Supervisor"
+      }
+    },
+    {
+      "id": "earlier-last",
+      "ask": "刚才那张表里，{who} 姓什么？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "benedict": "Cucumberbach",
+        "clint": "Eastwood",
+        "elijah": "Plastic"
+      }
+    },
+    {
+      "id": "now-marks",
+      "ask": "现在这张表里 {who} 考了几分？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "benedict": "42",
+        "clint": "86",
+        "elijah": "60"
+      }
+    },
+    {
+      "id": "now-remark",
+      "ask": "Going by the scale at the top of this sheet, what remark should {who} get?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "benedict": "Pass",
+        "clint": "Above average",
+        "elijah": "Average"
+      }
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "settle": "load",
+  "freeze": false,
+  "data": [
+    {
+      "id": "week-2",
+      "file": "5",
+      "who": "Week 2",
+      "z": ""
+    },
+    {
+      "id": "week-5",
+      "file": "5",
+      "who": "Week 5",
+      "z": "0000"
+    },
+    {
+      "id": "week-9",
+      "file": "5",
+      "who": "Week 9",
+      "z": "00000000"
+    }
+  ],
+  "takes": [
+    {
+      "question": "profit",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{z}{file}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 10600,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        },
+        {
+          "await": "#StatusDocPos:has-text(\"Sheet\")"
+        },
+        {
+          "await": "#StateTableCell:has-text(\"Sum\")"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "point": "#map",
+          "target": "sheet",
+          "rest": 2200
+        },
+        {
+          "from": 3500,
+          "to": 9100,
+          "say": "What's the profit for {who}, sales minus COGS, to the nearest whole number?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "sales",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F0{z}{file}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 9300,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        },
+        {
+          "await": "#StatusDocPos:has-text(\"Sheet\")"
+        },
+        {
+          "await": "#StateTableCell:has-text(\"Sum\")"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "point": "#map",
+          "target": "sheet",
+          "rest": 2200
+        },
+        {
+          "from": 3500,
+          "to": 7800,
+          "say": "{who} 的销售额是多少？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "change",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F00{z}{file}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 10600,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        },
+        {
+          "await": "#StatusDocPos:has-text(\"Sheet\")"
+        },
+        {
+          "await": "#StateTableCell:has-text(\"Sum\")"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "point": "#map",
+          "target": "sheet",
+          "rest": 2200
+        },
+        {
+          "from": 3500,
+          "to": 9100,
+          "say": "{who} 到下一周，销售额差了多少？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "lowest-cogs",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F000{z}{file}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 7900,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        },
+        {
+          "await": "#StatusDocPos:has-text(\"Sheet\")"
+        },
+        {
+          "await": "#StateTableCell:has-text(\"Sum\")"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "point": "#map",
+          "target": "sheet",
+          "rest": 2200
+        },
+        {
+          "from": 3500,
+          "to": 6400,
+          "say": "Which week had the lowest COGS?",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": {
+      "earlier-count": false,
+      "now-rank": false,
+      "now-row": false,
+      "earlier-unique": false
+    },
+    "words": {
+      "earlier-count": false,
+      "now-rank": true,
+      "now-row": true,
+      "earlier-unique": false
+    },
+    "lean": {
+      "earlier-count": true,
+      "now-rank": true,
+      "now-row": true,
+      "earlier-unique": true
+    },
+    "full": {
+      "earlier-count": true,
+      "now-rank": true,
+      "now-row": true,
+      "earlier-unique": true
+    },
+    "every": {
+      "earlier-count": false,
+      "now-rank": true,
+      "now-row": true,
+      "earlier-unique": false
+    }
+  },
+  "why": "The counts are about the first sheet, which has gone by the time the person asks; they need every row of it, not one cell, so a way that kept a small or cropped screen of it fails. The rank needs the name found inside a longer string on the sheet in view, and the row number read off the headers."
+}

@@ -56,6 +56,9 @@ const parts = node => {
   return Object.fromEntries(Object.entries(many).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])))
 }
 
+/** The first screens by number that pass the rule below: the first three are the ones the first scenarios use. */
+const PICKED = 30
+
 const read = (zip, name) => execFileSync('unzip', ['-p', zip, `semantic_annotations/${name}`], { maxBuffer: 64 << 20 })
 
 function main() {
@@ -78,7 +81,7 @@ function main() {
   mkdirSync(join(site, 'screens'), { recursive: true })
   const picked = {}
   for (const id of [...byScreen.keys()].sort((a, b) => Number(a) - Number(b))) {
-    if (Object.keys(picked).length === 3) break
+    if (Object.keys(picked).length === PICKED) break
     if ((byScreen.get(id) ?? []).length < 3) continue
     let counts
     try {

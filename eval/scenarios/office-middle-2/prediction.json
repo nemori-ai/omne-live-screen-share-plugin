@@ -1,0 +1,37 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": {
+      "profit": false,
+      "sales": false,
+      "change": false,
+      "lowest-cogs": false
+    },
+    "words": {
+      "profit": true,
+      "sales": true,
+      "change": true,
+      "lowest-cogs": true
+    },
+    "lean": {
+      "profit": true,
+      "sales": true,
+      "change": true,
+      "lowest-cogs": true
+    },
+    "full": {
+      "profit": true,
+      "sales": true,
+      "change": true,
+      "lowest-cogs": true
+    },
+    "every": {
+      "profit": true,
+      "sales": true,
+      "change": true,
+      "lowest-cogs": true
+    }
+  },
+  "why": "One screen of ten weeks. Profit is the OSWorld task done in the head; the screen shows COGS to two places, so the nearest whole number is reachable from what is shown. The change needs two rows read right and a subtraction; the lowest COGS needs all ten compared, and Week 9 shows 3733.346, shorter than its neighbours, which is easy to misread as larger."
+}

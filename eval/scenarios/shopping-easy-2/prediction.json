@@ -1,0 +1,37 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": {
+      "pointed-title": false,
+      "pointed-author": false,
+      "review-count": false,
+      "first-stars": false
+    },
+    "words": {
+      "pointed-title": false,
+      "pointed-author": false,
+      "review-count": true,
+      "first-stars": false
+    },
+    "lean": {
+      "pointed-title": true,
+      "pointed-author": true,
+      "review-count": true,
+      "first-stars": true
+    },
+    "full": {
+      "pointed-title": true,
+      "pointed-author": true,
+      "review-count": true,
+      "first-stars": true
+    },
+    "every": {
+      "pointed-title": false,
+      "pointed-author": false,
+      "review-count": true,
+      "first-stars": false
+    }
+  },
+  "why": "The pointer rests on the one review rated a single star; its title is the answer WebArena-Verified states for the task. A way that attaches the whole window and no ring sees several reviews and must guess which is meant: on the lip gloss and the printer the low one is easy to pick by its stars, on the memory card two reviews share the screen, so the every-sentence way is predicted wrong where it has to know which one is pointed at. The count is printed on the Reviews tab and the words way may fetch a screen for it."
+}

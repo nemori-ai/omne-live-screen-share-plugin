@@ -1,0 +1,42 @@
+{
+  "viewport": { "width": 1280, "height": 800 },
+  "window": "Browser",
+  "data": [
+    { "id": "johnson", "patient": "S6307599" },
+    { "id": "miller", "patient": "S1353305" },
+    { "id": "bishop", "patient": "S2874099" }
+  ],
+  "takes": [
+    {
+      "question": "latest-cbg",
+      "open": "/index.html?patient={patient}",
+      "end": 7000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [{ "from": 1500, "to": 4500, "say": "我最近一次血糖是多少？", "asks": true }]
+    },
+    {
+      "question": "cbg-date",
+      "open": "/index.html?patient={patient}",
+      "end": 7000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [{ "from": 1500, "to": 4800, "say": "What day is my latest blood sugar from?", "asks": true }]
+    },
+    {
+      "question": "pointed-name",
+      "open": "/index.html?patient={patient}",
+      "end": 8000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [
+        { "at": 500, "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"GLU\")) td[data-kind=\"value\"]", "target": "row", "rest": 2200 },
+        { "from": 3000, "to": 5600, "say": "这一项左边写的代号是什么？", "asks": true }
+      ]
+    },
+    {
+      "question": "age",
+      "open": "/index.html?patient={patient}",
+      "end": 8000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [{ "from": 1500, "to": 5500, "say": "How old was I on November 13, 2023, in whole years?", "asks": true }]
+    }
+  ]
+}

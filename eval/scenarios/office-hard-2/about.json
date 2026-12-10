@@ -1,0 +1,40 @@
+{
+  "id": "office-hard-2",
+  "title": "A lookup across two tables, asked after the sheet is gone",
+  "domain": "office",
+  "tier": "hard",
+  "factors": {
+    "screen": 2,
+    "reference": 1,
+    "reasoning": 2,
+    "time": 2
+  },
+  "data": "Two spreadsheets of OSWorld: the branch lookup sheet, then the customer list; three areas named by the person.",
+  "source": {
+    "tasks": [
+      {
+        "benchmark": "OSWorld",
+        "task": "7e429b8d-a3f0-4ed0-9b58-08957d00b127",
+        "url": "https://github.com/xlang-ai/OSWorld/blob/main/evaluation_examples/examples/libreoffice_calc/7e429b8d-a3f0-4ed0-9b58-08957d00b127.json",
+        "instruction": "I have a lookup table for the officers of each branch."
+      },
+      {
+        "benchmark": "OSWorld",
+        "task": "0bf05a7d-b28b-44d2-955a-50b41e24012a",
+        "url": "https://github.com/xlang-ai/OSWorld/blob/main/evaluation_examples/examples/libreoffice_calc/0bf05a7d-b28b-44d2-955a-50b41e24012a.json",
+        "instruction": "I would like to copy all the numbers in the 'Old ID' column to the 'New 7 Digit Id' column, and pad them with zeros in front, to fill them up to seven digits."
+      }
+    ],
+    "files": "xlangai/ubuntu_osworld_file_cache on Hugging Face, by URL and sha256 in the arena",
+    "retrieved": "2026-12-10",
+    "licence": "OSWorld is Apache-2.0",
+    "how": "The task asks to change the file; the questions here ask for what the file shows, or what the change would give, read off the screen. Answers were computed from the file and checked against the task gold file where the task has one."
+  },
+  "family": "osworld-calc-7e429b8d-officer-lookup",
+  "language": "mixed",
+  "arena": "office",
+  "layer": 2,
+  "licence": "The file is fetched from OSWorld's file cache at run time (Apache-2.0); none is held here.",
+  "version": 1,
+  "demo": false
+}

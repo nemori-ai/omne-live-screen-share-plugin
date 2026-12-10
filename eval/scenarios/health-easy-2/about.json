@@ -1,0 +1,22 @@
+{
+  "id": "health-easy-2",
+  "title": "Who the record says I am, read off the header",
+  "domain": "health",
+  "tier": "easy",
+  "factors": { "screen": 0, "reference": 0, "reasoning": 1, "time": 0 },
+  "arena": "health",
+  "layer": 3,
+  "data": "Three patients named in MedAgentBench's task 1 (find a patient's MRN from name and date of birth), opened on the patient page.",
+  "licence": "MedAgentBench is MIT. Only task ids and restated questions are here; no record is in this repository.",
+  "version": 1,
+  "demo": false,
+  "source": {
+    "benchmark": "MedAgentBench",
+    "url": "https://github.com/stanfordmlgroup/MedAgentBench/blob/main/data/medagentbench/test_data_v2.json",
+    "tasks": ["task1_1", "task1_3", "task1_4", "task2"],
+    "how": "The patients are those of task1_1, task1_3 and task1_4; the MRN, name and date of birth are what task 1 asks and gives. The age question restates the template of task 2 (\"What's the age of the patient with MRN of …?\", anchored at 2023-11-13T10:15:00+00:00, rounded down) on the same patients.",
+    "retrieved": "2026-12-10"
+  },
+  "family": "medagentbench-task1-patient-lookup",
+  "language": "mixed"
+}

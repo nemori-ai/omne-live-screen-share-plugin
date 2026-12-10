@@ -1,0 +1,69 @@
+{
+  "questions": [
+    {
+      "id": "earlier-part",
+      "ask": "On the earlier screen, how many were there of the thing I pointed at?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "target": "part",
+      "screen": 1,
+      "answer": {
+        "recording-hotspot": "6",
+        "hotspot-sidebar": "4",
+        "sidebar-recording": "6"
+      }
+    },
+    {
+      "id": "higher-sum",
+      "ask": "刚才那屏和现在这屏，三个评审的「Usability」加起来哪屏高？说高的那个总分。",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "recording-hotspot": "20",
+        "hotspot-sidebar": "21",
+        "sidebar-recording": "21"
+      }
+    },
+    {
+      "id": "now-id",
+      "ask": "我现在看的这屏编号是多少？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "recording-hotspot": "6079",
+        "hotspot-sidebar": "8923",
+        "sidebar-recording": "4486"
+      }
+    },
+    {
+      "id": "earlier-third",
+      "ask": "On the screen before this one, what did the third reviewer give for Usability?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "recording-hotspot": "5",
+        "hotspot-sidebar": "8",
+        "sidebar-recording": "7"
+      }
+    }
+  ]
+}

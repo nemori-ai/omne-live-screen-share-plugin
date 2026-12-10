@@ -1,0 +1,131 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "settle": "networkidle",
+  "data": [
+    {
+      "id": "design-administrate",
+      "first": "/primer/design/-/graphs/main",
+      "second": "/thoughtbot/administrate/-/graphs/main"
+    },
+    {
+      "id": "panel-ncov",
+      "first": "/umano/AndroidSlidingUpPanel/-/graphs/master",
+      "second": "/yjlou/2019-nCov/-/graphs/master"
+    },
+    {
+      "id": "react-gan",
+      "first": "/facebook/create-react-app/-/graphs/main",
+      "second": "/eriklindernoren/PyTorch-GAN/-/graphs/master"
+    }
+  ],
+  "takes": [
+    {
+      "question": "first-top",
+      "open": "{first}",
+      "end": 11000,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "at": 4000,
+          "open": "{second}"
+        },
+        {
+          "at": 4000,
+          "await": "div.col-lg-6.gl-my-5 h4"
+        },
+        {
+          "from": 6000,
+          "to": 9400,
+          "say": "Who had the most commits in the first repository I showed you?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "now-count",
+      "open": "{first}",
+      "end": 10500,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "at": 4000,
+          "open": "{second}"
+        },
+        {
+          "at": 4000,
+          "await": "div.col-lg-6.gl-my-5 h4"
+        },
+        {
+          "from": 6000,
+          "to": 9000,
+          "say": "现在这个仓库里排第一的人提交了多少次？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "more",
+      "open": "{first}",
+      "end": 12000,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "at": 4000,
+          "open": "{second}"
+        },
+        {
+          "at": 4000,
+          "await": "div.col-lg-6.gl-my-5 h4"
+        },
+        {
+          "from": 6000,
+          "to": 10400,
+          "say": "Of the two top contributors, the earlier one and this one, how many commits does the one with more have?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "both-names",
+      "open": "{first}",
+      "end": 11000,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "at": 4000,
+          "open": "{second}"
+        },
+        {
+          "at": 4000,
+          "await": "div.col-lg-6.gl-my-5 h4"
+        },
+        {
+          "from": 6000,
+          "to": 9400,
+          "say": "这两个仓库各自排第一的人分别是谁？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

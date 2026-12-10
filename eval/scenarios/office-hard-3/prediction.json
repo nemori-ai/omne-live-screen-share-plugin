@@ -1,0 +1,37 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": {
+      "earlier-rank": false,
+      "earlier-last": false,
+      "now-marks": false,
+      "now-remark": false
+    },
+    "words": {
+      "earlier-rank": false,
+      "earlier-last": false,
+      "now-marks": true,
+      "now-remark": true
+    },
+    "lean": {
+      "earlier-rank": true,
+      "earlier-last": true,
+      "now-marks": true,
+      "now-remark": true
+    },
+    "full": {
+      "earlier-rank": true,
+      "earlier-last": true,
+      "now-marks": true,
+      "now-remark": true
+    },
+    "every": {
+      "earlier-rank": false,
+      "earlier-last": false,
+      "now-marks": true,
+      "now-remark": true
+    }
+  },
+  "why": "Both files use the same first names, so the person moves from one to the other and asks about both. The rank and the last name are the OSWorld split task done in the head, on a sheet no longer shown; the remark is the grading task on the sheet in view. Elijah sits on a band boundary, as in office-easy-4."
+}

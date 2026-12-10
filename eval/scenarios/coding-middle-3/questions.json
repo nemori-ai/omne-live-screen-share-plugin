@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "by-person",
+      "ask": "{who} 这一天提交了几次？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "target": "day",
+      "screen": 2,
+      "answer": {
+        "kilian": "1",
+        "eric": "2",
+        "woodson": "5"
+      },
+      "needs_picture": true
+    },
+    {
+      "id": "day-total",
+      "ask": "How many commits were made that day in all?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "target": "day",
+      "screen": 1,
+      "answer": {
+        "kilian": "1",
+        "eric": "3",
+        "woodson": "13"
+      },
+      "needs_picture": true
+    },
+    {
+      "id": "pointed-author",
+      "ask": "Who's the author of the commit I'm pointing at?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "target": "author",
+      "screen": 1,
+      "check": {
+        "selector": ":nth-match(li.commit .commit-author-link, 1)"
+      },
+      "answer": {
+        "kilian": "Kilian Valkhof",
+        "eric": "Eric Bailey",
+        "woodson": "Eric Bailey"
+      },
+      "needs_picture": true
+    },
+    {
+      "id": "pointed-sha",
+      "ask": "我指的这个提交号是多少？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "target": "sha",
+      "screen": 1,
+      "check": {
+        "selector": ":nth-match(li.commit .commit-sha-group .label-monospace, 1)"
+      },
+      "answer": {
+        "kilian": "081f0af1",
+        "eric": "a323cbb6",
+        "woodson": "83b787cf"
+      },
+      "needs_picture": true
+    }
+  ]
+}

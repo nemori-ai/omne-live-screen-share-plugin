@@ -1,0 +1,37 @@
+{
+  "id": "coding-hard-3",
+  "title": "Two repositories' contributors one after the other",
+  "domain": "coding",
+  "tier": "hard",
+  "factors": {
+    "screen": 2,
+    "reference": 1,
+    "reasoning": 2,
+    "time": 2
+  },
+  "arena": "coding",
+  "layer": 1,
+  "data": "Three pairs of Contributors pages, of the six repositories coding-middle-2 and coding-middle-4 open one at a time.",
+  "licence": "See the arena. No page or file of the arena is in this repository; the task ids are cited, not copied.",
+  "version": 1,
+  "demo": false,
+  "source": {
+    "benchmark": "WebArena-Verified (ServiceNow), the audited version of WebArena's GitLab tasks",
+    "url": "https://github.com/ServiceNow/webarena-verified/blob/main/assets/dataset/webarena-verified.json",
+    "original": "https://github.com/web-arena-x/webarena/blob/main/config_files/test.raw.json",
+    "tasks": [
+      308,
+      309,
+      310,
+      311,
+      314,
+      316,
+      318
+    ],
+    "retrieved": "2026-12-10",
+    "licence": "Apache-2.0",
+    "how": "Templates 323 and 324 again (e.g. task 309: \"Get the username(s) of the user(s) with the most commits to the thoughtbot/administrate project\"), asked of two repositories in one call: the person opens one Contributors page, then another, and asks about both. Putting two tasks' repositories side by side and comparing their top counts is ours. Nothing is pointed at, for the reason given in coding-middle-2."
+  },
+  "family": "webarena-gitlab-top-contributors",
+  "language": "mixed"
+}

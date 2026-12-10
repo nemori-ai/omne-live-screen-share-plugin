@@ -1,0 +1,299 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "settle": "networkidle",
+  "data": [
+    {
+      "id": "ostent-lipgloss",
+      "one": "/ostent-16gb-memory-card-stick-storage-for-sony-ps-vita-psv1000-2000-pch-z081-z161-z321-z641.html",
+      "two": "/mineralogie-all-natural-lip-gloss-ruby-rose.html"
+    },
+    {
+      "id": "lipgloss-photosmart",
+      "one": "/mineralogie-all-natural-lip-gloss-ruby-rose.html",
+      "two": "/photosmart-plus-b209-clr-inkjetfb-p-s-c-usb-wrls-1.html"
+    },
+    {
+      "id": "photosmart-ostent",
+      "one": "/photosmart-plus-b209-clr-inkjetfb-p-s-c-usb-wrls-1.html",
+      "two": "/ostent-16gb-memory-card-stick-storage-for-sony-ps-vita-psv1000-2000-pch-z081-z161-z321-z641.html"
+    }
+  ],
+  "takes": [
+    {
+      "question": "earlier-bad-title",
+      "open": "{one}",
+      "end": 14000,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        },
+        {
+          "await": "#tab-label-reviews[role=\"tab\"]"
+        },
+        {
+          "click": "#tab-label-reviews-title"
+        },
+        {
+          "await": ".review-item"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "click": ".review-item:has(.rating-result[title=\"20%\"]) .review-content"
+        },
+        {
+          "at": 1200,
+          "point": ".review-item:has(.rating-result[title=\"20%\"]) .review-title",
+          "target": "first-bad",
+          "rest": 1800
+        },
+        {
+          "at": 5000,
+          "open": "{two}"
+        },
+        {
+          "at": 5500,
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "at": 5500,
+          "await": ".greet.welcome .not-logged-in"
+        },
+        {
+          "at": 5500,
+          "await": "#tab-label-reviews[role=\"tab\"]"
+        },
+        {
+          "at": 6000,
+          "click": "#tab-label-reviews-title"
+        },
+        {
+          "at": 6500,
+          "await": ".review-item"
+        },
+        {
+          "at": 7000,
+          "click": ".review-item:has(.rating-result[title=\"20%\"]) .review-content"
+        },
+        {
+          "from": 9000,
+          "to": 12400,
+          "say": "刚才那个商品的差评，标题是什么？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "now-bad-title",
+      "open": "{one}",
+      "end": 14000,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        },
+        {
+          "await": "#tab-label-reviews[role=\"tab\"]"
+        },
+        {
+          "click": "#tab-label-reviews-title"
+        },
+        {
+          "await": ".review-item"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "click": ".review-item:has(.rating-result[title=\"20%\"]) .review-content"
+        },
+        {
+          "at": 1200,
+          "point": ".review-item:has(.rating-result[title=\"20%\"]) .review-title",
+          "target": "first-bad",
+          "rest": 1800
+        },
+        {
+          "at": 5000,
+          "open": "{two}"
+        },
+        {
+          "at": 5500,
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "at": 5500,
+          "await": ".greet.welcome .not-logged-in"
+        },
+        {
+          "at": 5500,
+          "await": "#tab-label-reviews[role=\"tab\"]"
+        },
+        {
+          "at": 6000,
+          "click": "#tab-label-reviews-title"
+        },
+        {
+          "at": 6500,
+          "await": ".review-item"
+        },
+        {
+          "at": 7000,
+          "click": ".review-item:has(.rating-result[title=\"20%\"]) .review-content"
+        },
+        {
+          "from": 9000,
+          "to": 12600,
+          "say": "And on this one, which review is two stars or lower? Title only.",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "more-reviews",
+      "open": "{one}",
+      "end": 14000,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        },
+        {
+          "await": "#tab-label-reviews[role=\"tab\"]"
+        },
+        {
+          "click": "#tab-label-reviews-title"
+        },
+        {
+          "await": ".review-item"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "click": ".review-item:has(.rating-result[title=\"20%\"]) .review-content"
+        },
+        {
+          "at": 1200,
+          "point": ".review-item:has(.rating-result[title=\"20%\"]) .review-title",
+          "target": "first-bad",
+          "rest": 1800
+        },
+        {
+          "at": 5000,
+          "open": "{two}"
+        },
+        {
+          "at": 5500,
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "at": 5500,
+          "await": ".greet.welcome .not-logged-in"
+        },
+        {
+          "at": 5500,
+          "await": "#tab-label-reviews[role=\"tab\"]"
+        },
+        {
+          "at": 6000,
+          "click": "#tab-label-reviews-title"
+        },
+        {
+          "at": 6500,
+          "await": ".review-item"
+        },
+        {
+          "at": 7000,
+          "click": ".review-item:has(.rating-result[title=\"20%\"]) .review-content"
+        },
+        {
+          "from": 9000,
+          "to": 12800,
+          "say": "Of the two products I looked at, how many reviews does the one with more reviews have?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "earlier-author",
+      "open": "{one}",
+      "end": 14000,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        },
+        {
+          "await": "#tab-label-reviews[role=\"tab\"]"
+        },
+        {
+          "click": "#tab-label-reviews-title"
+        },
+        {
+          "await": ".review-item"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "click": ".review-item:has(.rating-result[title=\"20%\"]) .review-content"
+        },
+        {
+          "at": 1200,
+          "point": ".review-item:has(.rating-result[title=\"20%\"]) .review-title",
+          "target": "first-bad",
+          "rest": 1800
+        },
+        {
+          "at": 5000,
+          "open": "{two}"
+        },
+        {
+          "at": 5500,
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "at": 5500,
+          "await": ".greet.welcome .not-logged-in"
+        },
+        {
+          "at": 5500,
+          "await": "#tab-label-reviews[role=\"tab\"]"
+        },
+        {
+          "at": 6000,
+          "click": "#tab-label-reviews-title"
+        },
+        {
+          "at": 6500,
+          "await": ".review-item"
+        },
+        {
+          "at": 7000,
+          "click": ".review-item:has(.rating-result[title=\"20%\"]) .review-content"
+        },
+        {
+          "from": 9000,
+          "to": 12400,
+          "say": "我在第一个商品那儿指的那条，是谁写的？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

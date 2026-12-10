@@ -1,0 +1,37 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": {
+      "earlier-bad-title": false,
+      "now-bad-title": false,
+      "more-reviews": false,
+      "earlier-author": false
+    },
+    "words": {
+      "earlier-bad-title": false,
+      "now-bad-title": false,
+      "more-reviews": false,
+      "earlier-author": false
+    },
+    "lean": {
+      "earlier-bad-title": true,
+      "now-bad-title": true,
+      "more-reviews": false,
+      "earlier-author": true
+    },
+    "full": {
+      "earlier-bad-title": true,
+      "now-bad-title": true,
+      "more-reviews": true,
+      "earlier-author": true
+    },
+    "every": {
+      "earlier-bad-title": false,
+      "now-bad-title": true,
+      "more-reviews": false,
+      "earlier-author": false
+    }
+  },
+  "why": "Two runs of WebArena task 136 in one call. The first product's review was pointed at and is gone from the screen when the question comes; only a way that keeps that screen, with its ring, can name it and its author. The second product's low review is on the last screen, so the every-sentence way gets that one. The count needs the first product's Reviews tab, which was on the first screens only; the lean way is predicted to keep the pointed screen but not to read the count from it."
+}

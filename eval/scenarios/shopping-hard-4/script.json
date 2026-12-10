@@ -1,0 +1,320 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "settle": "networkidle",
+  "data": [
+    {
+      "id": "fingerprint",
+      "path": "/3-pack-samsung-galaxy-s6-screen-protector-nearpow-tempered-glass-screen-protector-with-9h-hardness-crystal-clear-easy-bubble-free-installation-scratch-resist.html",
+      "ask_en": "Which reviewers here say it resists fingerprints well? Names only.",
+      "ask_zh": "头一个说它防指纹的是谁？"
+    },
+    {
+      "id": "print-quality",
+      "path": "/epson-workforce-wf-3620-wifi-direct-all-in-one-color-inkjet-printer-copier-scanner-amazon-dash-replenishment-ready.html",
+      "ask_en": "Which reviewers who gave three stars or fewer talk about print quality? Names only.",
+      "ask_zh": "打三星及以下的评价里，头一个提到打印质量的是谁？"
+    },
+    {
+      "id": "service",
+      "path": "/epson-workforce-wf-3620-wifi-direct-all-in-one-color-inkjet-printer-copier-scanner-amazon-dash-replenishment-ready.html",
+      "ask_en": "Which reviewers here complain about customer service? Names only.",
+      "ask_zh": "头一个抱怨客服的是谁？"
+    }
+  ],
+  "takes": [
+    {
+      "question": "who-mentions",
+      "open": "{path}",
+      "end": 16500,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        },
+        {
+          "await": "#tab-label-reviews[role=\"tab\"]"
+        },
+        {
+          "click": "#tab-label-reviews-title"
+        },
+        {
+          "await": ".review-item"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "click": ".review-items > .review-item:nth-child(1) .review-content"
+        },
+        {
+          "at": 1500,
+          "click": ".review-items > .review-item:nth-child(2) .review-content"
+        },
+        {
+          "at": 2500,
+          "click": ".review-items > .review-item:nth-child(3) .review-content"
+        },
+        {
+          "at": 3500,
+          "click": ".review-items > .review-item:nth-child(4) .review-content"
+        },
+        {
+          "at": 4500,
+          "click": ".review-items > .review-item:nth-child(5) .review-content"
+        },
+        {
+          "at": 5500,
+          "click": ".review-items > .review-item:nth-child(6) .review-content"
+        },
+        {
+          "at": 6500,
+          "click": ".review-items > .review-item:nth-child(7) .review-content"
+        },
+        {
+          "at": 7500,
+          "click": ".review-items > .review-item:nth-child(8) .review-content"
+        },
+        {
+          "at": 8500,
+          "click": ".review-items > .review-item:nth-child(9) .review-content"
+        },
+        {
+          "at": 9500,
+          "click": ".review-items > .review-item:nth-child(10) .review-content"
+        },
+        {
+          "from": 11000,
+          "to": 15000,
+          "say": "{ask_en}",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "first-to-mention",
+      "open": "{path}",
+      "end": 16500,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        },
+        {
+          "await": "#tab-label-reviews[role=\"tab\"]"
+        },
+        {
+          "click": "#tab-label-reviews-title"
+        },
+        {
+          "await": ".review-item"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "click": ".review-items > .review-item:nth-child(1) .review-content"
+        },
+        {
+          "at": 1500,
+          "click": ".review-items > .review-item:nth-child(2) .review-content"
+        },
+        {
+          "at": 2500,
+          "click": ".review-items > .review-item:nth-child(3) .review-content"
+        },
+        {
+          "at": 3500,
+          "click": ".review-items > .review-item:nth-child(4) .review-content"
+        },
+        {
+          "at": 4500,
+          "click": ".review-items > .review-item:nth-child(5) .review-content"
+        },
+        {
+          "at": 5500,
+          "click": ".review-items > .review-item:nth-child(6) .review-content"
+        },
+        {
+          "at": 6500,
+          "click": ".review-items > .review-item:nth-child(7) .review-content"
+        },
+        {
+          "at": 7500,
+          "click": ".review-items > .review-item:nth-child(8) .review-content"
+        },
+        {
+          "at": 8500,
+          "click": ".review-items > .review-item:nth-child(9) .review-content"
+        },
+        {
+          "at": 9500,
+          "click": ".review-items > .review-item:nth-child(10) .review-content"
+        },
+        {
+          "from": 11000,
+          "to": 15000,
+          "say": "{ask_zh}",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "pointed-author",
+      "open": "{path}",
+      "end": 17000,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        },
+        {
+          "await": "#tab-label-reviews[role=\"tab\"]"
+        },
+        {
+          "click": "#tab-label-reviews-title"
+        },
+        {
+          "await": ".review-item"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "click": ".review-items > .review-item:nth-child(1) .review-content"
+        },
+        {
+          "at": 1500,
+          "click": ".review-items > .review-item:nth-child(2) .review-content"
+        },
+        {
+          "at": 2500,
+          "click": ".review-items > .review-item:nth-child(3) .review-content"
+        },
+        {
+          "at": 3500,
+          "click": ".review-items > .review-item:nth-child(4) .review-content"
+        },
+        {
+          "at": 4500,
+          "click": ".review-items > .review-item:nth-child(5) .review-content"
+        },
+        {
+          "at": 5500,
+          "click": ".review-items > .review-item:nth-child(6) .review-content"
+        },
+        {
+          "at": 6500,
+          "click": ".review-items > .review-item:nth-child(7) .review-content"
+        },
+        {
+          "at": 7500,
+          "click": ".review-items > .review-item:nth-child(8) .review-content"
+        },
+        {
+          "at": 8500,
+          "click": ".review-items > .review-item:nth-child(9) .review-content"
+        },
+        {
+          "at": 9500,
+          "click": ".review-items > .review-item:nth-child(10) .review-content"
+        },
+        {
+          "at": 10500,
+          "click": ".review-items > .review-item:nth-child(5) .review-content"
+        },
+        {
+          "at": 11000,
+          "point": ".review-items > .review-item:nth-child(5) .review-title",
+          "target": "review",
+          "rest": 2400
+        },
+        {
+          "from": 13000,
+          "to": 15500,
+          "say": "我指的这条是谁写的？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "first-stars",
+      "open": "{path}",
+      "end": 16500,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        },
+        {
+          "await": "#tab-label-reviews[role=\"tab\"]"
+        },
+        {
+          "click": "#tab-label-reviews-title"
+        },
+        {
+          "await": ".review-item"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "click": ".review-items > .review-item:nth-child(1) .review-content"
+        },
+        {
+          "at": 1500,
+          "click": ".review-items > .review-item:nth-child(2) .review-content"
+        },
+        {
+          "at": 2500,
+          "click": ".review-items > .review-item:nth-child(3) .review-content"
+        },
+        {
+          "at": 3500,
+          "click": ".review-items > .review-item:nth-child(4) .review-content"
+        },
+        {
+          "at": 4500,
+          "click": ".review-items > .review-item:nth-child(5) .review-content"
+        },
+        {
+          "at": 5500,
+          "click": ".review-items > .review-item:nth-child(6) .review-content"
+        },
+        {
+          "at": 6500,
+          "click": ".review-items > .review-item:nth-child(7) .review-content"
+        },
+        {
+          "at": 7500,
+          "click": ".review-items > .review-item:nth-child(8) .review-content"
+        },
+        {
+          "at": 8500,
+          "click": ".review-items > .review-item:nth-child(9) .review-content"
+        },
+        {
+          "at": 9500,
+          "click": ".review-items > .review-item:nth-child(10) .review-content"
+        },
+        {
+          "from": 11000,
+          "to": 14600,
+          "say": "How many stars did the very first review give?",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

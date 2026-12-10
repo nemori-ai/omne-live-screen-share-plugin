@@ -1,0 +1,34 @@
+{
+  "id": "coding-easy-3",
+  "title": "A personal project's stars and id, on its front page",
+  "domain": "coding",
+  "tier": "easy",
+  "factors": {
+    "screen": 0,
+    "reference": 1,
+    "reasoning": 1,
+    "time": 0
+  },
+  "arena": "coding",
+  "layer": 1,
+  "data": "Three personal projects of the account WebArena's GitLab tasks call 'my': the most starred, one with a few, one with none.",
+  "licence": "See the arena. No page or file of the arena is in this repository; the task ids are cited, not copied.",
+  "version": 1,
+  "demo": false,
+  "source": {
+    "benchmark": "WebArena-Verified (ServiceNow), the audited version of WebArena's GitLab tasks",
+    "url": "https://github.com/ServiceNow/webarena-verified/blob/main/assets/dataset/webarena-verified.json",
+    "original": "https://github.com/web-arena-x/webarena/blob/main/config_files/test.raw.json",
+    "tasks": [
+      169,
+      170,
+      171,
+      172
+    ],
+    "retrieved": "2026-12-10",
+    "licence": "Apache-2.0",
+    "how": "Template 289 asks for the project ids of 'my personal projects' that received some number of stars (e.g. task 171: \"Get the project ID(s) of my personal project(s) that received less than 5 stars\"). Turned round: the person looks at one project and asks its id and whether it has fewer than five stars. The commit count and pointing at the id are ours; the star count is not pointed at because it raises a tooltip, which follows the wall clock."
+  },
+  "family": "webarena-gitlab-project-stars",
+  "language": "mixed"
+}

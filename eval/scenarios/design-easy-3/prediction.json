@@ -1,0 +1,37 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": {
+      "task-line": false,
+      "third-looks": false,
+      "pointed-efficient": false,
+      "second-part": false
+    },
+    "words": {
+      "task-line": true,
+      "third-looks": true,
+      "pointed-efficient": false,
+      "second-part": true
+    },
+    "lean": {
+      "task-line": true,
+      "third-looks": true,
+      "pointed-efficient": true,
+      "second-part": true
+    },
+    "full": {
+      "task-line": true,
+      "third-looks": true,
+      "pointed-efficient": true,
+      "second-part": true
+    },
+    "every": {
+      "task-line": true,
+      "third-looks": true,
+      "pointed-efficient": false,
+      "second-part": true
+    }
+  },
+  "why": "One screen that does not move. Every answer is printed on the page, so any way that sees the page once reads it; the way that gives only words has to fetch a picture and should, since nothing is ambiguous. Where the pointer picks one cell of fifteen scores, the ways without a ring on the picture have to guess the cell and should mostly miss."
+}

@@ -1,0 +1,37 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": {
+      "head-office": false,
+      "officer": false,
+      "areas": false,
+      "now-file": false
+    },
+    "words": {
+      "head-office": false,
+      "officer": false,
+      "areas": false,
+      "now-file": true
+    },
+    "lean": {
+      "head-office": true,
+      "officer": true,
+      "areas": true,
+      "now-file": true
+    },
+    "full": {
+      "head-office": true,
+      "officer": true,
+      "areas": true,
+      "now-file": true
+    },
+    "every": {
+      "head-office": false,
+      "officer": false,
+      "areas": false,
+      "now-file": true
+    }
+  },
+  "why": "The lookup sheet is open for five seconds and replaced by another file before the person asks; three of the four questions are about the sheet that is gone. The officer is the OSWorld task (a VLOOKUP) done in the head: area to head office in one table, head office to officer in the other; the gold file of the task gives the same officers. A way that only attaches the window as it is when the question is asked sees the customer list and cannot answer them."
+}

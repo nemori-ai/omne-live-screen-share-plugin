@@ -1,0 +1,21 @@
+{
+  "id": "design-middle-2",
+  "title": "A pointed score, a lowest reviewer, a sum and a pointed part",
+  "domain": "design",
+  "tier": "middle",
+  "factors": {
+    "screen": 0,
+    "reference": 2,
+    "reasoning": 2,
+    "time": 1
+  },
+  "arena": "design",
+  "layer": 3,
+  "data": "Three screens of the public set.",
+  "licence": "See the arena. UICrit is CC BY 4.0; the Rico screens are for research use; neither is held here.",
+  "version": 1,
+  "demo": false,
+  "source": "UICrit (https://github.com/google-research-datasets/uicrit, uicrit_public.csv, CC BY 4.0) for the task text and the five scores of the first three reviewers, and Rico (http://interactionmining.org/rico, semantic annotations) for the screen and its parts: rico_id 6899 (UICrit data rows 2687, 2688, 2689); rico_id 7911 (UICrit data rows 2890, 2891, 2892); rico_id 8588 (UICrit data rows 2929, 2930, 2931). Data rows are counted from 1 after the header. Retrieved 2026-12-10. UICrit has no question set: the question wording is ours, every answer is a value people gave or a count Rico labels.",
+  "family": "uicrit-compare-in-table-a",
+  "language": "mixed"
+}

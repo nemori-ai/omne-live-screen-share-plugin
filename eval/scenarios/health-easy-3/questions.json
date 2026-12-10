@@ -1,0 +1,73 @@
+{
+  "questions": [
+    {
+      "id": "age",
+      "ask": "How old was I on November 13, 2023? Just whole years.",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "meyers": "44",
+        "williams": "55",
+        "young": "89"
+      }
+    },
+    {
+      "id": "pointed-date",
+      "ask": "我指的这个日期是哪天？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "target": "born",
+      "screen": 1,
+      "check": {
+        "selector": "[data-field=\"born\"]"
+      },
+      "answer": {
+        "meyers": "1979-08-12",
+        "williams": "1968-05-19",
+        "young": "1934-11-12"
+      }
+    },
+    {
+      "id": "mrn",
+      "ask": "What's the record number up at the top?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "check": {
+        "selector": "[data-field=\"id\"]"
+      },
+      "answer": {
+        "meyers": "S0636132",
+        "williams": "S6549951",
+        "young": "S2111822"
+      }
+    },
+    {
+      "id": "birth-year",
+      "ask": "我是哪一年出生的？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "meyers": "1979",
+        "williams": "1968",
+        "young": "1934"
+      }
+    }
+  ]
+}

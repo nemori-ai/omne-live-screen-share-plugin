@@ -1,0 +1,67 @@
+{
+  "questions": [
+    {
+      "id": "count",
+      "ask": "{who} 这个名字在左边那列里出现了几次？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "jonah": "4",
+        "keira": "2",
+        "jeff": "5"
+      }
+    },
+    {
+      "id": "unique",
+      "ask": "How many different names are there in the left-hand column?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "jonah": "6",
+        "keira": "6",
+        "jeff": "6"
+      }
+    },
+    {
+      "id": "first-row",
+      "ask": "{who} 第一次出现是在第几行？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "jonah": "5",
+        "keira": "2",
+        "jeff": "7"
+      }
+    },
+    {
+      "id": "below-first",
+      "ask": "Whose name is right below the first {who}?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "jonah": "Keira Daily",
+        "keira": "50 Dollar Dollar",
+        "jeff": "Jonah Mountain"
+      }
+    }
+  ]
+}

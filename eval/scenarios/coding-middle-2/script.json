@@ -1,0 +1,104 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "settle": "networkidle",
+  "data": [
+    {
+      "id": "design",
+      "path": "/primer/design/-/graphs/main"
+    },
+    {
+      "id": "ncov",
+      "path": "/yjlou/2019-nCov/-/graphs/master"
+    },
+    {
+      "id": "react-app",
+      "path": "/facebook/create-react-app/-/graphs/main"
+    }
+  ],
+  "takes": [
+    {
+      "question": "top-name",
+      "open": "{path}",
+      "end": 6500,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "from": 1000,
+          "to": 3800,
+          "say": "Who has the most commits here? Just the name.",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "second-count",
+      "open": "{path}",
+      "end": 7000,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "from": 1000,
+          "to": 3800,
+          "say": "排第二的那个人提交了多少次？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "top-three",
+      "open": "{path}",
+      "end": 11000,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "at": 1500,
+          "scroll": 450
+        },
+        {
+          "at": 3500,
+          "scroll": 850
+        },
+        {
+          "from": 5000,
+          "to": 8400,
+          "say": "Who are the top three contributors by commit count?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "gap",
+      "open": "{path}",
+      "end": 7500,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "from": 1000,
+          "to": 4200,
+          "say": "第一名比第二名多提交了多少次？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "questions": [
+    {
+      "id": "latest-cbg",
+      "ask": "What's my most recent blood sugar?",
+      "language": "en",
+      "judge": { "kind": "number", "tolerance": 0.005 },
+      "needs_picture": true,
+      "screen": 2,
+      "check": { "selector": "[data-table=\"results\"] tbody tr:has(td:text-is(\"GLU\")) td[data-kind=\"value\"]" },
+      "answer": { "merritt": "87", "contreras": "73", "klein": "110" }
+    },
+    {
+      "id": "pointed-value",
+      "ask": "我指的这个数是多少？",
+      "language": "zh",
+      "judge": { "kind": "number", "tolerance": 0.005 },
+      "needs_picture": true,
+      "target": "row",
+      "screen": 2,
+      "check": { "selector": "[data-table=\"results\"] tbody tr:has(td:text-is(\"GLU\")) td[data-kind=\"value\"]" },
+      "answer": { "merritt": "87", "contreras": "73", "klein": "110" }
+    },
+    {
+      "id": "pointed-date",
+      "ask": "When was this one taken?",
+      "language": "en",
+      "judge": { "kind": "exact" },
+      "needs_picture": true,
+      "target": "row",
+      "screen": 2,
+      "check": { "selector": "[data-table=\"results\"] tbody tr:has(td:text-is(\"GLU\")) td:last-child" },
+      "answer": { "merritt": "2023-11-13", "contreras": "2023-11-12", "klein": "2023-11-13" }
+    },
+    {
+      "id": "earlier-value",
+      "ask": "刚才我指的那个血糖是多少来着？",
+      "language": "zh",
+      "judge": { "kind": "number", "tolerance": 0.005 },
+      "needs_picture": true,
+      "target": "row",
+      "screen": 2,
+      "check": { "selector": "[data-table=\"results\"] tbody tr:has(td:text-is(\"GLU\")) td[data-kind=\"value\"]" },
+      "answer": { "merritt": "87", "contreras": "73", "klein": "110" }
+    }
+  ]
+}

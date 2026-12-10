@@ -1,0 +1,68 @@
+{
+  "questions": [
+    {
+      "id": "earlier-pointed",
+      "ask": "我刚才在前一屏指的那个分数是几分？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "target": "cell",
+      "screen": 1,
+      "answer": {
+        "music-directory": "5",
+        "directory-downloads": "6",
+        "downloads-music": "6"
+      }
+    },
+    {
+      "id": "more-images",
+      "ask": "Of the two screens I looked at, which one lists more images? Give its screen number.",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "music-directory": "5206",
+        "directory-downloads": "6944",
+        "downloads-music": "5206"
+      }
+    },
+    {
+      "id": "usability-gap",
+      "ask": "两屏的第一个评审给的「Usability」差几分？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "music-directory": "2",
+        "directory-downloads": "2",
+        "downloads-music": "0"
+      }
+    },
+    {
+      "id": "first-task",
+      "ask": "What was the first screen for? Read me its task line.",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "music-directory": "Search and play music.",
+        "directory-downloads": "Explore the Directory and check History.",
+        "downloads-music": "View the download history"
+      }
+    }
+  ]
+}

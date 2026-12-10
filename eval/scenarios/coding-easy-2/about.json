@@ -1,0 +1,34 @@
+{
+  "id": "coding-easy-2",
+  "title": "Whether an issue is closed, read off its page",
+  "domain": "coding",
+  "tier": "easy",
+  "factors": {
+    "screen": 0,
+    "reference": 1,
+    "reasoning": 0,
+    "time": 0
+  },
+  "arena": "coding",
+  "layer": 1,
+  "data": "Three issues of the GitLab the image holds, the ones WebArena-Verified names as the answer to three tasks.",
+  "licence": "See the arena. No page or file of the arena is in this repository; the task ids are cited, not copied.",
+  "version": 1,
+  "demo": false,
+  "source": {
+    "benchmark": "WebArena-Verified (ServiceNow), the audited version of WebArena's GitLab tasks",
+    "url": "https://github.com/ServiceNow/webarena-verified/blob/main/assets/dataset/webarena-verified.json",
+    "original": "https://github.com/web-arena-x/webarena/blob/main/config_files/test.raw.json",
+    "tasks": [
+      173,
+      177,
+      182,
+      179
+    ],
+    "retrieved": "2026-12-10",
+    "licence": "Apache-2.0",
+    "how": "Each task asks whether a given issue of 'mine' is closed (template 310 or 500, e.g. task 173: \"Get whether my latest updated issue with \\\"better\\\" in its title is closed.\"). The search is skipped: the issue the reference names is opened directly and the person asks while looking at it. Questions status is the task; title, number and author are read off the same page and are ours."
+  },
+  "family": "webarena-gitlab-issue-closed",
+  "language": "mixed"
+}

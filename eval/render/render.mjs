@@ -35,11 +35,6 @@ async function prepared(page, steps) {
     if (step.click !== undefined)
       await page.locator(step.click).first().click({ timeout: step.timeout ?? 30_000 })
     if (step.press !== undefined) await page.keyboard.press(step.press)
-    if (step.escape === true) await page.keyboard.press('Escape')
-    if (step.dismiss !== undefined) {
-      const frame = page.frames().find(each => each.url().includes(step.dismiss))
-      if (frame !== undefined) await frame.locator('#closebutton, .closebutton, [id*=close]').first().click({ timeout: 15_000 }).catch(() => undefined)
-    }
     if (step.await !== undefined) await page.locator(step.await).first().waitFor({ timeout: 120_000 })
     if (step.gone !== undefined)
       await page.locator(step.gone).first().waitFor({ state: 'detached', timeout: 120_000 })

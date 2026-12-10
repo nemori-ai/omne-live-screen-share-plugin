@@ -1,0 +1,32 @@
+{
+  "id": "health-easy-3",
+  "title": "How old the record makes me, and a date I point at",
+  "domain": "health",
+  "tier": "easy",
+  "factors": {
+    "screen": 0,
+    "reference": 1,
+    "reasoning": 1,
+    "time": 0
+  },
+  "arena": "health",
+  "layer": 3,
+  "data": "Three patients named in MedAgentBench's task 2 (the age of a patient by MRN), opened on the patient page.",
+  "licence": "MedAgentBench is MIT. Only task ids and restated questions are here; no record is in this repository.",
+  "version": 1,
+  "demo": false,
+  "source": {
+    "benchmark": "MedAgentBench",
+    "url": "https://github.com/stanfordmlgroup/MedAgentBench/blob/main/data/medagentbench/test_data_v2.json",
+    "tasks": [
+      "task2_4",
+      "task2_8",
+      "task2_11",
+      "task1"
+    ],
+    "how": "The patients are those of task2_4, task2_8 and task2_11. The age question is task 2's own (anchored at 2023-11-13T10:15:00+00:00, rounded down to whole years); the date of birth and MRN are the inputs and answer of task 1's template on the same patients.",
+    "retrieved": "2026-12-10"
+  },
+  "family": "medagentbench-task2-age",
+  "language": "mixed"
+}

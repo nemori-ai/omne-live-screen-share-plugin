@@ -1,0 +1,79 @@
+{
+  "questions": [
+    {
+      "id": "status",
+      "ask": "Is this issue open or closed?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "screen": 1,
+      "check": {
+        "selector": ".issuable-status-badge:visible"
+      },
+      "answer": {
+        "better-initial": "Open",
+        "homepage": "Closed",
+        "discussions": "Closed"
+      },
+      "needs_picture": true
+    },
+    {
+      "id": "title",
+      "ask": "我指的这个标题写的是什么？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "target": "title",
+      "screen": 1,
+      "check": {
+        "selector": "h1.title"
+      },
+      "answer": {
+        "better-initial": "Better initial load experience",
+        "homepage": "Rethink the homepage's content",
+        "discussions": "Deprecate GitHub Discussions"
+      },
+      "needs_picture": true
+    },
+    {
+      "id": "number",
+      "ask": "这是几号 issue？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "screen": 1,
+      "check": {
+        "selector": ".breadcrumbs-list li:last-child",
+        "strip": "#"
+      },
+      "answer": {
+        "better-initial": "8",
+        "homepage": "719",
+        "discussions": "1517"
+      },
+      "needs_picture": true
+    },
+    {
+      "id": "author",
+      "ask": "Who opened this issue?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "screen": 1,
+      "check": {
+        "selector": ".detail-page-header-body .author-link:visible"
+      },
+      "answer": {
+        "better-initial": "Byte Blaze",
+        "homepage": "Byte Blaze",
+        "discussions": "Byte Blaze"
+      },
+      "needs_picture": true
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "settle": "networkidle",
+  "data": [
+    {
+      "id": "snake",
+      "path": "/byteblaze/millennials-to-snake-people"
+    },
+    {
+      "id": "website",
+      "path": "/byteblaze/ericwbailey.website"
+    },
+    {
+      "id": "timeit",
+      "path": "/byteblaze/timeit"
+    }
+  ],
+  "takes": [
+    {
+      "question": "project-id",
+      "open": "{path}",
+      "end": 7000,
+      "enter": [
+        {
+          "await": ".project-stat-value"
+        }
+      ],
+      "events": [
+        {
+          "at": 0,
+          "click": ".toggle-sidebar-button"
+        },
+        {
+          "at": 0,
+          "await": ".nav-sidebar.sidebar-collapsed-desktop"
+        },
+        {
+          "at": 0,
+          "click": ".toggle-sidebar-button"
+        },
+        {
+          "at": 0,
+          "await": ".nav-sidebar:not(.sidebar-collapsed-desktop)"
+        },
+        {
+          "at": 0,
+          "click": ".home-panel-title"
+        },
+        {
+          "at": 0,
+          "await": "body:not(:has(.tooltip))"
+        },
+        {
+          "at": 600,
+          "point": ".home-panel-metadata .gl-vertical-align-middle",
+          "target": "id",
+          "rest": 2200
+        },
+        {
+          "from": 2800,
+          "to": 4800,
+          "say": "我指的这个编号是多少？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "stars",
+      "open": "{path}",
+      "end": 6000,
+      "enter": [
+        {
+          "await": ".project-stat-value"
+        }
+      ],
+      "events": [
+        {
+          "at": 0,
+          "click": ".toggle-sidebar-button"
+        },
+        {
+          "at": 0,
+          "await": ".nav-sidebar.sidebar-collapsed-desktop"
+        },
+        {
+          "at": 0,
+          "click": ".toggle-sidebar-button"
+        },
+        {
+          "at": 0,
+          "await": ".nav-sidebar:not(.sidebar-collapsed-desktop)"
+        },
+        {
+          "at": 0,
+          "click": ".home-panel-title"
+        },
+        {
+          "at": 0,
+          "await": "body:not(:has(.tooltip))"
+        },
+        {
+          "from": 1000,
+          "to": 3200,
+          "say": "How many stars has this project got?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "under-five",
+      "open": "{path}",
+      "end": 7000,
+      "enter": [
+        {
+          "await": ".project-stat-value"
+        }
+      ],
+      "events": [
+        {
+          "at": 0,
+          "click": ".toggle-sidebar-button"
+        },
+        {
+          "at": 0,
+          "await": ".nav-sidebar.sidebar-collapsed-desktop"
+        },
+        {
+          "at": 0,
+          "click": ".toggle-sidebar-button"
+        },
+        {
+          "at": 0,
+          "await": ".nav-sidebar:not(.sidebar-collapsed-desktop)"
+        },
+        {
+          "at": 0,
+          "click": ".home-panel-title"
+        },
+        {
+          "at": 0,
+          "await": "body:not(:has(.tooltip))"
+        },
+        {
+          "from": 1000,
+          "to": 4400,
+          "say": "Has this project got fewer than five stars? Just yes or no.",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "commits",
+      "open": "{path}",
+      "end": 6000,
+      "enter": [
+        {
+          "await": ".project-stat-value"
+        }
+      ],
+      "events": [
+        {
+          "at": 0,
+          "click": ".toggle-sidebar-button"
+        },
+        {
+          "at": 0,
+          "await": ".nav-sidebar.sidebar-collapsed-desktop"
+        },
+        {
+          "at": 0,
+          "click": ".toggle-sidebar-button"
+        },
+        {
+          "at": 0,
+          "await": ".nav-sidebar:not(.sidebar-collapsed-desktop)"
+        },
+        {
+          "at": 0,
+          "click": ".home-panel-title"
+        },
+        {
+          "at": 0,
+          "await": "body:not(:has(.tooltip))"
+        },
+        {
+          "from": 1000,
+          "to": 3400,
+          "say": "这个仓库一共有多少次提交？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

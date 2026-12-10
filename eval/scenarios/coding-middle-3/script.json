@@ -1,0 +1,235 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "settle": "networkidle",
+  "data": [
+    {
+      "id": "kilian",
+      "path": "/a11yproject/a11yproject.com/-/commits/main?offset=5",
+      "who": "Kilian"
+    },
+    {
+      "id": "eric",
+      "path": "/a11yproject/a11yproject.com/-/commits/main?offset=6",
+      "who": "Eric"
+    },
+    {
+      "id": "woodson",
+      "path": "/byteblaze/a11y-webring.club/-/commits/main?offset=26",
+      "who": "Steven Woodson"
+    }
+  ],
+  "takes": [
+    {
+      "question": "by-person",
+      "open": "{path}",
+      "end": 10000,
+      "enter": [
+        {
+          "await": "li.commit"
+        },
+        {
+          "click": ".gl-alert .gl-dismiss-btn, li.commit-header"
+        }
+      ],
+      "events": [
+        {
+          "at": 0,
+          "click": ".toggle-sidebar-button"
+        },
+        {
+          "at": 0,
+          "await": ".nav-sidebar.sidebar-collapsed-desktop"
+        },
+        {
+          "at": 0,
+          "click": ".toggle-sidebar-button"
+        },
+        {
+          "at": 0,
+          "await": ".nav-sidebar:not(.sidebar-collapsed-desktop)"
+        },
+        {
+          "at": 0,
+          "click": "li.commit-header"
+        },
+        {
+          "at": 0,
+          "await": "body:not(:has(.tooltip))"
+        },
+        {
+          "at": 600,
+          "point": ":nth-match(li.commit-header, 1)",
+          "target": "day",
+          "rest": 1600
+        },
+        {
+          "at": 3500,
+          "scroll": 300
+        },
+        {
+          "from": 5000,
+          "to": 7600,
+          "say": "{who} 这一天提交了几次？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "day-total",
+      "open": "{path}",
+      "end": 7500,
+      "enter": [
+        {
+          "await": "li.commit"
+        },
+        {
+          "click": ".gl-alert .gl-dismiss-btn, li.commit-header"
+        }
+      ],
+      "events": [
+        {
+          "at": 0,
+          "click": ".toggle-sidebar-button"
+        },
+        {
+          "at": 0,
+          "await": ".nav-sidebar.sidebar-collapsed-desktop"
+        },
+        {
+          "at": 0,
+          "click": ".toggle-sidebar-button"
+        },
+        {
+          "at": 0,
+          "await": ".nav-sidebar:not(.sidebar-collapsed-desktop)"
+        },
+        {
+          "at": 0,
+          "click": "li.commit-header"
+        },
+        {
+          "at": 0,
+          "await": "body:not(:has(.tooltip))"
+        },
+        {
+          "at": 600,
+          "point": ":nth-match(li.commit-header, 1)",
+          "target": "day",
+          "rest": 2200
+        },
+        {
+          "from": 3000,
+          "to": 5400,
+          "say": "How many commits were made that day in all?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "pointed-author",
+      "open": "{path}",
+      "end": 7500,
+      "enter": [
+        {
+          "await": "li.commit"
+        },
+        {
+          "click": ".gl-alert .gl-dismiss-btn, li.commit-header"
+        }
+      ],
+      "events": [
+        {
+          "at": 0,
+          "click": ".toggle-sidebar-button"
+        },
+        {
+          "at": 0,
+          "await": ".nav-sidebar.sidebar-collapsed-desktop"
+        },
+        {
+          "at": 0,
+          "click": ".toggle-sidebar-button"
+        },
+        {
+          "at": 0,
+          "await": ".nav-sidebar:not(.sidebar-collapsed-desktop)"
+        },
+        {
+          "at": 0,
+          "click": "li.commit-header"
+        },
+        {
+          "at": 0,
+          "await": "body:not(:has(.tooltip))"
+        },
+        {
+          "at": 600,
+          "point": ":nth-match(li.commit .commit-author-link, 1)",
+          "target": "author",
+          "rest": 2200
+        },
+        {
+          "from": 3000,
+          "to": 5400,
+          "say": "Who's the author of the commit I'm pointing at?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "pointed-sha",
+      "open": "{path}",
+      "end": 7500,
+      "enter": [
+        {
+          "await": "li.commit"
+        },
+        {
+          "click": ".gl-alert .gl-dismiss-btn, li.commit-header"
+        }
+      ],
+      "events": [
+        {
+          "at": 0,
+          "click": ".toggle-sidebar-button"
+        },
+        {
+          "at": 0,
+          "await": ".nav-sidebar.sidebar-collapsed-desktop"
+        },
+        {
+          "at": 0,
+          "click": ".toggle-sidebar-button"
+        },
+        {
+          "at": 0,
+          "await": ".nav-sidebar:not(.sidebar-collapsed-desktop)"
+        },
+        {
+          "at": 0,
+          "click": "li.commit-header"
+        },
+        {
+          "at": 0,
+          "await": "body:not(:has(.tooltip))"
+        },
+        {
+          "at": 600,
+          "point": ":nth-match(li.commit .commit-sha-group .label-monospace, 1)",
+          "target": "sha",
+          "rest": 2200
+        },
+        {
+          "from": 3000,
+          "to": 5200,
+          "say": "我指的这个提交号是多少？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

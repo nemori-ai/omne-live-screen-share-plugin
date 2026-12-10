@@ -1,0 +1,33 @@
+{
+  "id": "coding-hard-2",
+  "title": "The top contributor of a branch, then that person's profile",
+  "domain": "coding",
+  "tier": "hard",
+  "factors": {
+    "screen": 2,
+    "reference": 1,
+    "reasoning": 1,
+    "time": 2
+  },
+  "arena": "coding",
+  "layer": 1,
+  "data": "Three repositories and branches WebArena-Verified's tasks name, and the profile of each one's top contributor.",
+  "licence": "See the arena. No page or file of the arena is in this repository; the task ids are cited, not copied.",
+  "version": 1,
+  "demo": false,
+  "source": {
+    "benchmark": "WebArena-Verified (ServiceNow), the audited version of WebArena's GitLab tasks",
+    "url": "https://github.com/ServiceNow/webarena-verified/blob/main/assets/dataset/webarena-verified.json",
+    "original": "https://github.com/web-arena-x/webarena/blob/main/config_files/test.raw.json",
+    "tasks": [
+      786,
+      787,
+      788
+    ],
+    "retrieved": "2026-12-10",
+    "licence": "Apache-2.0",
+    "how": "Template 316 asks for an attribute of the contributor with the most commits to a branch (task 786: \"Get the number of commits of the contributor who has the most commits to branch master in the current repository\"; 787 asks the followers, 788 the full name, username and location). The person looks at the branch's chart, then opens the top contributor's profile and asks; the commit count, location and username are the tasks' attributes, the branch is ours. Nothing is pointed at, for the reason given in coding-middle-2."
+  },
+  "family": "webarena-gitlab-branch-top-contributor",
+  "language": "mixed"
+}

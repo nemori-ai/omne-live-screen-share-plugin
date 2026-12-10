@@ -1,0 +1,68 @@
+{
+  "questions": [
+    {
+      "id": "budget",
+      "ask": "{who} 那一行的预算是多少？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "jan-10-2022": "4448",
+        "dec-19-2021": "3865",
+        "feb-15-2022": "3633"
+      }
+    },
+    {
+      "id": "difference",
+      "ask": "For {who}, what is actual minus budget?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "jan-10-2022": "-3723",
+        "dec-19-2021": "-1654",
+        "feb-15-2022": "-3352"
+      }
+    },
+    {
+      "id": "share",
+      "ask": "{who} 实际花的占预算的百分之几？取整数。",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.5
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "jan-10-2022": "16",
+        "dec-19-2021": "57",
+        "feb-15-2022": "8"
+      }
+    },
+    {
+      "id": "missing",
+      "ask": "From row 2 to row 10, how many rows show #N/A under Actual?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "jan-10-2022": "4",
+        "dec-19-2021": "4",
+        "feb-15-2022": "4"
+      }
+    }
+  ]
+}

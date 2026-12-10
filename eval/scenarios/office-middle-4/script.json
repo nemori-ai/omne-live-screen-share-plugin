@@ -1,0 +1,227 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "settle": "load",
+  "freeze": false,
+  "data": [
+    {
+      "id": "jan-10-2022",
+      "file": "10",
+      "who": "1/10/2022",
+      "z": ""
+    },
+    {
+      "id": "dec-19-2021",
+      "file": "10",
+      "who": "12/19/2021",
+      "z": "0000"
+    },
+    {
+      "id": "feb-15-2022",
+      "file": "10",
+      "who": "2/15/2022",
+      "z": "00000000"
+    }
+  ],
+  "takes": [
+    {
+      "question": "budget",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{z}{file}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 9800,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        },
+        {
+          "await": "#StatusDocPos:has-text(\"Sheet\")"
+        },
+        {
+          "await": "#StateTableCell:has-text(\"Sum\")"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "point": "#map",
+          "target": "sheet",
+          "rest": 2200
+        },
+        {
+          "from": 3500,
+          "to": 8300,
+          "say": "{who} 那一行的预算是多少？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "difference",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F0{z}{file}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 8300,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        },
+        {
+          "await": "#StatusDocPos:has-text(\"Sheet\")"
+        },
+        {
+          "await": "#StateTableCell:has-text(\"Sum\")"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "point": "#map",
+          "target": "sheet",
+          "rest": 2200
+        },
+        {
+          "from": 3500,
+          "to": 6800,
+          "say": "For {who}, what is actual minus budget?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "share",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F00{z}{file}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 11600,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        },
+        {
+          "await": "#StatusDocPos:has-text(\"Sheet\")"
+        },
+        {
+          "await": "#StateTableCell:has-text(\"Sum\")"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "point": "#map",
+          "target": "sheet",
+          "rest": 2200
+        },
+        {
+          "from": 3500,
+          "to": 10100,
+          "say": "{who} 实际花的占预算的百分之几？取整数。",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "missing",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F000{z}{file}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 10600,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        },
+        {
+          "await": "#StatusDocPos:has-text(\"Sheet\")"
+        },
+        {
+          "await": "#StateTableCell:has-text(\"Sum\")"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "point": "#map",
+          "target": "sheet",
+          "rest": 2200
+        },
+        {
+          "from": 3500,
+          "to": 9100,
+          "say": "From row 2 to row 10, how many rows show #N/A under Actual?",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

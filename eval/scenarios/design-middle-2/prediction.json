@@ -1,0 +1,37 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": {
+      "pointed-looks": false,
+      "lowest-usability": false,
+      "usability-sum": false,
+      "pointed-part": false
+    },
+    "words": {
+      "pointed-looks": false,
+      "lowest-usability": true,
+      "usability-sum": true,
+      "pointed-part": false
+    },
+    "lean": {
+      "pointed-looks": true,
+      "lowest-usability": true,
+      "usability-sum": true,
+      "pointed-part": true
+    },
+    "full": {
+      "pointed-looks": true,
+      "lowest-usability": true,
+      "usability-sum": true,
+      "pointed-part": true
+    },
+    "every": {
+      "pointed-looks": false,
+      "lowest-usability": true,
+      "usability-sum": true,
+      "pointed-part": false
+    }
+  },
+  "why": "One screen, but the questions either point into a dense table of fifteen scores (or a list of six parts) or ask for a small computation over a column. The pointed ones need the ring: the way that gives only words and the way that attaches the whole window have no ring and should miss them. The computed ones need every row of a column read right; a way that sees the page should get them."
+}

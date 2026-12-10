@@ -1,0 +1,12 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": { "difference": false, "now-cbg": false, "earlier-name": false, "earlier-date": false },
+    "words": { "difference": false, "now-cbg": true, "earlier-name": false, "earlier-date": false },
+    "lean": { "difference": true, "now-cbg": true, "earlier-name": true, "earlier-date": true },
+    "full": { "difference": true, "now-cbg": true, "earlier-name": true, "earlier-date": true },
+    "every": { "difference": false, "now-cbg": true, "earlier-name": false, "earlier-date": false }
+  },
+  "why": "The current record's blood sugar is on the screen of the moment, found by its code; every other question needs the record that was on screen before, which no longer is. The difference needs both numbers and a subtraction in the right direction (the first is always the higher here). The name of the earlier record is at the top of a screen that was scrolled before the switch, so a way that kept only the pointed screen may have the row but not the header: the lean way may miss it, and I still predict it right because the first screen at load is the one with the name."
+}

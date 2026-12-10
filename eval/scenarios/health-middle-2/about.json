@@ -1,0 +1,22 @@
+{
+  "id": "health-middle-2",
+  "title": "My latest blood sugar, further down the list",
+  "domain": "health",
+  "tier": "middle",
+  "factors": { "screen": 1, "reference": 2, "reasoning": 0, "time": 1 },
+  "arena": "health",
+  "layer": 3,
+  "data": "Three patients named in MedAgentBench's task 7 (the most recent CBG of a patient), opened on the patient page with forty results listed.",
+  "licence": "MedAgentBench is MIT. Only task ids and restated questions are here; no record is in this repository.",
+  "version": 1,
+  "demo": false,
+  "source": {
+    "benchmark": "MedAgentBench",
+    "url": "https://github.com/stanfordmlgroup/MedAgentBench/blob/main/data/medagentbench/test_data_v2.json",
+    "tasks": ["task7_2", "task7_6", "task7_7"],
+    "how": "Task 7 asks \"What is the most recent CBG of the patient …?\" with the code GLU. The page lists the newest value of each test, so the most recent GLU is a row on it; these three patients are the ones of task 7 whose GLU row is below the first screen, so the person scrolls to it. The other three questions ask the date of that row, the same value after scrolling away, and the value at the person's pointer.",
+    "retrieved": "2026-12-10"
+  },
+  "family": "medagentbench-task7-cbg",
+  "language": "mixed"
+}

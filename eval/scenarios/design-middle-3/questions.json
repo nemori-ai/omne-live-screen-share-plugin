@@ -1,0 +1,72 @@
+{
+  "questions": [
+    {
+      "id": "mean-usability",
+      "ask": "What's the average Usability across the three reviewers? One decimal place.",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.05
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "plans": "5.7",
+        "timeframe": "6.3",
+        "movies": "6.0"
+      }
+    },
+    {
+      "id": "pointed-learnable",
+      "ask": "我指的这一格是几分？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "target": "cell",
+      "screen": 1,
+      "check": {
+        "selector": ":nth-match([data-table=\"ratings\"] tbody tr, 3) td[data-kind=\"score\"]:nth-of-type(5)"
+      },
+      "answer": {
+        "plans": "3",
+        "timeframe": "3",
+        "movies": "4"
+      }
+    },
+    {
+      "id": "highest-design",
+      "ask": "Which reviewer gave the highest Design score? Just the number.",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "plans": "3",
+        "timeframe": "1",
+        "movies": "3"
+      }
+    },
+    {
+      "id": "text-and-icons",
+      "ask": "这屏上 Text 和 Icon 一共有几个？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "plans": "15",
+        "timeframe": "26",
+        "movies": "16"
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "questions": [
+    {
+      "id": "screen-id",
+      "ask": "这屏的编号是多少？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "check": {
+        "selector": "[data-field=\"id\"]"
+      },
+      "answer": {
+        "flights": "1369",
+        "songs": "2113",
+        "prayers": "4376"
+      }
+    },
+    {
+      "id": "third-usability",
+      "ask": "What did the third reviewer give for Usability?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "check": {
+        "selector": ":nth-match([data-table=\"ratings\"] tbody tr, 3) td[data-kind=\"score\"]:nth-of-type(2)"
+      },
+      "answer": {
+        "flights": "8",
+        "songs": "4",
+        "prayers": "7"
+      }
+    },
+    {
+      "id": "text-count",
+      "ask": "「这屏上有什么」里，Text 有几个？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "check": {
+        "selector": ":nth-match([data-list=\"parts\"] li, 1) b"
+      },
+      "answer": {
+        "flights": "16",
+        "songs": "35",
+        "prayers": "10"
+      }
+    },
+    {
+      "id": "image-count",
+      "ask": "How many images does it say are on this screen?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "check": {
+        "selector": ":nth-match([data-list=\"parts\"] li, 2) b"
+      },
+      "answer": {
+        "flights": "5",
+        "songs": "19",
+        "prayers": "5"
+      }
+    }
+  ]
+}

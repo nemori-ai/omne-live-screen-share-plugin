@@ -1,0 +1,66 @@
+{
+  "questions": [
+    {
+      "id": "year",
+      "ask": "{who} 四个季度加起来一共卖了多少？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.005
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "khewra-salt": "14451",
+        "biryani": "9960",
+        "gajrela": "15261"
+      }
+    },
+    {
+      "id": "zone-q3",
+      "ask": "What's the Q3 total for {zone}, all three products together?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.005
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "khewra-salt": "10265",
+        "biryani": "7087",
+        "gajrela": "12509"
+      }
+    },
+    {
+      "id": "best-quarter",
+      "ask": "{who} 哪个季度卖得最多？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "khewra-salt": "Q2",
+        "biryani": "Q2",
+        "gajrela": "Q3"
+      }
+    },
+    {
+      "id": "q1-top",
+      "ask": "Which product in {zone} sold the most in Q1?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "khewra-salt": "Khewra Salt",
+        "biryani": "Sajji",
+        "gajrela": "Nan Khatai"
+      }
+    }
+  ]
+}

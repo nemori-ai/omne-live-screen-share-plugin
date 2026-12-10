@@ -1,0 +1,136 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "data": [
+    {
+      "id": "recording-hotspot",
+      "first": "4486",
+      "second": "6079"
+    },
+    {
+      "id": "hotspot-sidebar",
+      "first": "6079",
+      "second": "8923"
+    },
+    {
+      "id": "sidebar-recording",
+      "first": "8923",
+      "second": "4486"
+    }
+  ],
+  "takes": [
+    {
+      "question": "earlier-part",
+      "open": "/index.html?screen={first}",
+      "end": 16000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "point": ":nth-match([data-list=\"parts\"] li, 2)",
+          "target": "part",
+          "rest": 2000
+        },
+        {
+          "at": 5000,
+          "open": "/index.html?screen={second}"
+        },
+        {
+          "at": 8000,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "from": 10000,
+          "to": 14500,
+          "say": "On the earlier screen, how many were there of the thing I pointed at?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "higher-sum",
+      "open": "/index.html?screen={first}",
+      "end": 16000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 5000,
+          "open": "/index.html?screen={second}"
+        },
+        {
+          "at": 8000,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "from": 10000,
+          "to": 14500,
+          "say": "刚才那屏和现在这屏，三个评审的「Usability」加起来哪屏高？说高的那个总分。",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "now-id",
+      "open": "/index.html?screen={first}",
+      "end": 16000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 5000,
+          "open": "/index.html?screen={second}"
+        },
+        {
+          "at": 8000,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "from": 10000,
+          "to": 14500,
+          "say": "我现在看的这屏编号是多少？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "earlier-third",
+      "open": "/index.html?screen={first}",
+      "end": 16000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 5000,
+          "open": "/index.html?screen={second}"
+        },
+        {
+          "at": 8000,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "from": 10000,
+          "to": 14500,
+          "say": "On the screen before this one, what did the third reviewer give for Usability?",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

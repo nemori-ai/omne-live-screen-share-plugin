@@ -1,0 +1,37 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": {
+      "latest-mg": false,
+      "pointed-date": false,
+      "pointed-unit": false,
+      "earlier-mg": false
+    },
+    "words": {
+      "latest-mg": true,
+      "pointed-date": false,
+      "pointed-unit": false,
+      "earlier-mg": false
+    },
+    "lean": {
+      "latest-mg": true,
+      "pointed-date": true,
+      "pointed-unit": true,
+      "earlier-mg": true
+    },
+    "full": {
+      "latest-mg": true,
+      "pointed-date": true,
+      "pointed-unit": true,
+      "earlier-mg": true
+    },
+    "every": {
+      "latest-mg": true,
+      "pointed-date": false,
+      "pointed-unit": false,
+      "earlier-mg": false
+    }
+  },
+  "why": "MG is the thirty-second to thirty-sixth of forty rows, reached only by scrolling. Asked by name, any way that sees the scrolled screen and maps magnesium to MG answers. Asked by pointing, a screen of about twenty rows with values like 2, 2.2 and 2.5 close together leaves a guess wrong most of the time. The last question is asked at the top of the page, after the row has left the screen. The unit question is graded on the number: the unit is the same mg/dL on every row near it and is asked only to make the person speak naturally."
+}

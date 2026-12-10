@@ -1,0 +1,246 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "settle": "networkidle",
+  "data": [
+    {
+      "id": "ugreen",
+      "asc": "/catalogsearch/result/index/?q=ugreen&product_list_order=price&product_list_dir=asc",
+      "desc": "/catalogsearch/result/index/?q=ugreen&product_list_order=price&product_list_dir=desc",
+      "term": "ugreen"
+    },
+    {
+      "id": "sephora",
+      "asc": "/catalogsearch/result/index/?q=sephora&product_list_order=price&product_list_dir=asc",
+      "desc": "/catalogsearch/result/index/?q=sephora&product_list_order=price&product_list_dir=desc",
+      "term": "sephora"
+    },
+    {
+      "id": "perricone",
+      "asc": "/catalogsearch/result/index/?q=Perricone&product_list_order=price&product_list_dir=asc",
+      "desc": "/catalogsearch/result/index/?q=Perricone&product_list_order=price&product_list_dir=desc",
+      "term": "Perricone"
+    }
+  ],
+  "takes": [
+    {
+      "question": "max-now",
+      "open": "{asc}",
+      "end": 13000,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        },
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "scroll": 600
+        },
+        {
+          "at": 1200,
+          "point": ":nth-match(.product-item .price, 1)",
+          "target": "first",
+          "rest": 1800
+        },
+        {
+          "at": 5000,
+          "open": "{desc}"
+        },
+        {
+          "at": 5500,
+          "await": ".product-item-link"
+        },
+        {
+          "at": 5500,
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "at": 5500,
+          "await": ".greet.welcome .not-logged-in"
+        },
+        {
+          "at": 6000,
+          "scroll": 600
+        },
+        {
+          "from": 8000,
+          "to": 11000,
+          "say": "What's the priciest thing from this brand?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "min-earlier",
+      "open": "{asc}",
+      "end": 14000,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        },
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "scroll": 600
+        },
+        {
+          "at": 1200,
+          "point": ":nth-match(.product-item .price, 1)",
+          "target": "first",
+          "rest": 1800
+        },
+        {
+          "at": 5000,
+          "open": "{desc}"
+        },
+        {
+          "at": 5500,
+          "await": ".product-item-link"
+        },
+        {
+          "at": 5500,
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "at": 5500,
+          "await": ".greet.welcome .not-logged-in"
+        },
+        {
+          "at": 6000,
+          "scroll": 600
+        },
+        {
+          "from": 8000,
+          "to": 12000,
+          "say": "刚才从低到高排的时候，这个牌子最便宜的是多少钱？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "spread",
+      "open": "{asc}",
+      "end": 14000,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        },
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "scroll": 600
+        },
+        {
+          "at": 1200,
+          "point": ":nth-match(.product-item .price, 1)",
+          "target": "first",
+          "rest": 1800
+        },
+        {
+          "at": 5000,
+          "open": "{desc}"
+        },
+        {
+          "at": 5500,
+          "await": ".product-item-link"
+        },
+        {
+          "at": 5500,
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "at": 5500,
+          "await": ".greet.welcome .not-logged-in"
+        },
+        {
+          "at": 6000,
+          "scroll": 600
+        },
+        {
+          "from": 8000,
+          "to": 12400,
+          "say": "So between the cheapest and the priciest from this brand, what's the gap?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "earlier-pointed",
+      "open": "{asc}",
+      "end": 13000,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        },
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "scroll": 600
+        },
+        {
+          "at": 1200,
+          "point": ":nth-match(.product-item .price, 1)",
+          "target": "first",
+          "rest": 1800
+        },
+        {
+          "at": 5000,
+          "open": "{desc}"
+        },
+        {
+          "at": 5500,
+          "await": ".product-item-link"
+        },
+        {
+          "at": 5500,
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "at": 5500,
+          "await": ".greet.welcome .not-logged-in"
+        },
+        {
+          "at": 6000,
+          "scroll": 600
+        },
+        {
+          "from": 8000,
+          "to": 11000,
+          "say": "我刚才指的那个多少钱？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

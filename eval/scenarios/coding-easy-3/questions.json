@@ -1,0 +1,78 @@
+{
+  "questions": [
+    {
+      "id": "project-id",
+      "ask": "我指的这个编号是多少？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "target": "id",
+      "screen": 1,
+      "check": {
+        "selector": ".home-panel-metadata",
+        "strip": "Project ID: "
+      },
+      "answer": {
+        "snake": "187",
+        "website": "182",
+        "timeit": "190"
+      },
+      "needs_picture": true
+    },
+    {
+      "id": "stars",
+      "ask": "How many stars has this project got?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "screen": 1,
+      "check": {
+        "selector": ".star-count"
+      },
+      "answer": {
+        "snake": "6",
+        "website": "2",
+        "timeit": "0"
+      },
+      "needs_picture": true
+    },
+    {
+      "id": "under-five",
+      "ask": "Has this project got fewer than five stars? Just yes or no.",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "screen": 1,
+      "answer": {
+        "snake": "no",
+        "website": "yes",
+        "timeit": "yes"
+      },
+      "needs_picture": true
+    },
+    {
+      "id": "commits",
+      "ask": "这个仓库一共有多少次提交？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "screen": 1,
+      "check": {
+        "selector": ":nth-match(.project-stat-value, 1)"
+      },
+      "answer": {
+        "snake": "137",
+        "website": "1,646",
+        "timeit": "22"
+      },
+      "needs_picture": true
+    }
+  ]
+}

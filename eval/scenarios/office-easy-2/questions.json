@@ -1,0 +1,67 @@
+{
+  "questions": [
+    {
+      "id": "old-id",
+      "ask": "{who} 的 Old ID 是多少？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "thai-tanic": "51",
+        "pho-shizzle": "6540",
+        "fishstecque": "21540"
+      }
+    },
+    {
+      "id": "padded",
+      "ask": "If you pad {who}'s old ID with zeros up to seven digits, what do you get?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "thai-tanic": "0000051",
+        "pho-shizzle": "0006540",
+        "fishstecque": "0021540"
+      }
+    },
+    {
+      "id": "next-id",
+      "ask": "{who} 下面那一行的 Old ID 是多少？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "thai-tanic": "912",
+        "pho-shizzle": "36",
+        "fishstecque": "2"
+      }
+    },
+    {
+      "id": "above-id",
+      "ask": "What's the old ID in the row right above {who}?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "thai-tanic": "6",
+        "pho-shizzle": "912",
+        "fishstecque": "54"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "design-hard-3",
+  "title": "A part pointed at earlier, two sums compared, and an earlier reviewer",
+  "domain": "design",
+  "tier": "hard",
+  "factors": {
+    "screen": 2,
+    "reference": 2,
+    "reasoning": 2,
+    "time": 2
+  },
+  "arena": "design",
+  "layer": 3,
+  "data": "Three pairs of screens of the public set, each shown after the other.",
+  "licence": "See the arena. UICrit is CC BY 4.0; the Rico screens are for research use; neither is held here.",
+  "version": 1,
+  "demo": false,
+  "source": "UICrit (https://github.com/google-research-datasets/uicrit, uicrit_public.csv, CC BY 4.0) for the task text and the five scores of the first three reviewers, and Rico (http://interactionmining.org/rico, semantic annotations) for the screen and its parts: rico_id 4486 (UICrit data rows 1605, 1606, 1607); rico_id 6079 (UICrit data rows 2317, 2318, 2319); rico_id 8923 (UICrit data rows 2940, 2941, 2942). Data rows are counted from 1 after the header. Retrieved 2026-12-10. UICrit has no question set: the question wording is ours, every answer is a value people gave or a count Rico labels.",
+  "family": "uicrit-two-screens-b",
+  "language": "mixed"
+}

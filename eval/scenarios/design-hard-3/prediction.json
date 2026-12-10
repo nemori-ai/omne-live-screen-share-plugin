@@ -1,0 +1,37 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": {
+      "earlier-part": false,
+      "higher-sum": false,
+      "now-id": false,
+      "earlier-third": false
+    },
+    "words": {
+      "earlier-part": false,
+      "higher-sum": false,
+      "now-id": true,
+      "earlier-third": false
+    },
+    "lean": {
+      "earlier-part": true,
+      "higher-sum": true,
+      "now-id": true,
+      "earlier-third": true
+    },
+    "full": {
+      "earlier-part": true,
+      "higher-sum": true,
+      "now-id": true,
+      "earlier-third": true
+    },
+    "every": {
+      "earlier-part": false,
+      "higher-sum": false,
+      "now-id": true,
+      "earlier-third": false
+    }
+  },
+  "why": "The page changes during the call: the first screen is replaced by a second before the question. Questions about the first screen, or comparing both, need the screen that was kept from before; the way that attaches one window per sentence sees only the second and should fail all but the question about the screen now shown. The way that gives only words can fetch the current screen but not an earlier one it never saw."
+}

@@ -1,0 +1,67 @@
+{
+  "questions": [
+    {
+      "id": "earlier-count",
+      "ask": "刚才那张表里，{who} 出现了几次？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "jonah": "4",
+        "keira": "2",
+        "jeff": "5"
+      }
+    },
+    {
+      "id": "now-rank",
+      "ask": "What's {who}'s rank in this sheet?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "jonah": "Founder",
+        "keira": "Legal",
+        "jeff": "Promoter"
+      }
+    },
+    {
+      "id": "now-row",
+      "ask": "{who} 在现在这张表的第几行？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "jonah": "15",
+        "keira": "17",
+        "jeff": "16"
+      }
+    },
+    {
+      "id": "earlier-unique",
+      "ask": "How many different names were there in the sheet before this one?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "jonah": "6",
+        "keira": "6",
+        "jeff": "6"
+      }
+    }
+  ]
+}

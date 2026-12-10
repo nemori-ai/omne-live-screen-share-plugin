@@ -1,0 +1,37 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": {
+      "by-person": false,
+      "day-total": false,
+      "pointed-author": false,
+      "pointed-sha": false
+    },
+    "words": {
+      "by-person": false,
+      "day-total": false,
+      "pointed-author": false,
+      "pointed-sha": false
+    },
+    "lean": {
+      "by-person": true,
+      "day-total": true,
+      "pointed-author": true,
+      "pointed-sha": true
+    },
+    "full": {
+      "by-person": true,
+      "day-total": true,
+      "pointed-author": true,
+      "pointed-sha": true
+    },
+    "every": {
+      "by-person": false,
+      "day-total": true,
+      "pointed-author": true,
+      "pointed-sha": false
+    }
+  },
+  "why": "The count by person is the task and the hard one: for Steven Woodson the five commits are spread over thirteen rows, under two spellings of his name (Steve and Steven), and the bottom of the day is only on the screen after the scroll while the day's header is only on the one before it. Expect even the ways that keep both screens to miss it now and then; the way that attaches the window of the moment loses the header and should count from the wrong rows. The short hash is small monospace text: a whole-window picture without a ring is likely to misread or pick the wrong row."
+}

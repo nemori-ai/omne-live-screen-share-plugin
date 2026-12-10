@@ -24,3 +24,8 @@
 | A02 | WebArena-Verified | [仓库](https://github.com/ServiceNow/webarena-verified) | 2026-12-09 | 带版本号的镜像；题面核过一遍 | 购物与编程两个台的镜像 |
 | A03 | OSWorld | [仓库](https://github.com/xlang-ai/OSWorld) | 2026-12-10 | 每题带初始状态的真实文件，文件按内容寻址放在公开的缓存里 | 办公台的三份表格 |
 | A04 | 别人维护基准踩过的坑 | 同 A01 与 A03 的议题 | 2026-12-09 | 不依赖外面的真实网站；初始状态自己托管；修题优先只改判法 | 长期维护 |
+| A05 | UICrit | [仓库](https://github.com/google-research-datasets/uicrit)（CC BY 4.0） | 2026-12-10 | 每屏三位评审写的任务描述与五项评分 | 设计台的屏与评分表 |
+| A06 | Rico 语义标注 | [interactionmining.org/rico](http://interactionmining.org/rico)（研究用途） | 2026-12-10 | 屏的语义图与各类部件的个数 | 设计台的屏 |
+| A07 | MedAgentBench | [仓库](https://github.com/stanfordmlgroup/MedAgentBench)（MIT） | 2026-12-10 | 一百位病人的 FHIR 记录与十类任务 | 健康台的数据与题 |
+
+每个场景的 `about.json` 里写明它的题是取自那里的任务原句（`source`），还是我们按那里的数据自己出的（`family` 加 `source`）。这些数据集都没有「看着屏幕回答」的问答集，所以题面多半是我们写的，答案都是数据里人给的值或由它算出、再在台上实测对账。

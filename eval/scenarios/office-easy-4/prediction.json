@@ -1,0 +1,37 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": {
+      "marks": false,
+      "remark": false,
+      "next-student": false,
+      "next-marks": false
+    },
+    "words": {
+      "marks": true,
+      "remark": true,
+      "next-student": true,
+      "next-marks": true
+    },
+    "lean": {
+      "marks": true,
+      "remark": true,
+      "next-student": true,
+      "next-marks": true
+    },
+    "full": {
+      "marks": true,
+      "remark": true,
+      "next-student": true,
+      "next-marks": true
+    },
+    "every": {
+      "marks": true,
+      "remark": true,
+      "next-student": true,
+      "next-marks": true
+    }
+  },
+  "why": "Everything is on one screen. The remark is the OSWorld task done in the head: the scale gives the lower bound of each band, and Elijah sits exactly on 60, so a reader who takes the bands as upper bounds says Pass and is wrong; the task gold file agrees with Average."
+}

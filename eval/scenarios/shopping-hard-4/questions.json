@@ -1,0 +1,69 @@
+{
+  "questions": [
+    {
+      "id": "who-mentions",
+      "ask": "{ask_en}",
+      "language": "en",
+      "judge": {
+        "kind": "set"
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "fingerprint": "Rachel, T. Gannon",
+        "print-quality": "Roxanne Brandon Coffey, Nelson",
+        "service": "RemyRRemyR, Bob in Vegas"
+      }
+    },
+    {
+      "id": "first-to-mention",
+      "ask": "{ask_zh}",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "fingerprint": "Rachel",
+        "print-quality": "Roxanne Brandon Coffey",
+        "service": "Bob in Vegas"
+      }
+    },
+    {
+      "id": "pointed-author",
+      "ask": "我指的这条是谁写的？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "target": "review",
+      "screen": 3,
+      "check": {
+        "selector": ".review-items > .review-item:nth-child(5) .review-author .review-details-value"
+      },
+      "answer": {
+        "fingerprint": "T. Gannon",
+        "print-quality": "RemyRRemyR",
+        "service": "RemyRRemyR"
+      }
+    },
+    {
+      "id": "first-stars",
+      "ask": "How many stars did the very first review give?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "fingerprint": "5",
+        "print-quality": "4",
+        "service": "4"
+      }
+    }
+  ]
+}

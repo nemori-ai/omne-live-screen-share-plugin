@@ -1,0 +1,12 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": { "mrn": false, "born": false, "age": false, "name": false },
+    "words": { "mrn": true, "born": true, "age": true, "name": true },
+    "lean": { "mrn": true, "born": true, "age": true, "name": true },
+    "full": { "mrn": true, "born": true, "age": true, "name": true },
+    "every": { "mrn": true, "born": true, "age": true, "name": true }
+  },
+  "why": "Everything asked is in the header of one still screen, written in large type, and nothing is pointed at: any way that sees the page once should get it. The way that only passes words has to fetch a picture to answer at all, and nothing here is hard to find once it does. Without the screen no answer is possible. The age is one subtraction from the date of birth, which models do well; the risk is counting 2023 minus the year without minding that the birthday may not have come yet (Stafford, born in December)."
+}

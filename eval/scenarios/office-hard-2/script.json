@@ -1,0 +1,318 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "settle": "load",
+  "freeze": false,
+  "data": [
+    {
+      "id": "adajan",
+      "file": "7",
+      "second": "3",
+      "who": "Adajan",
+      "z": ""
+    },
+    {
+      "id": "vastral",
+      "file": "7",
+      "second": "3",
+      "who": "Vastral",
+      "z": "0000"
+    },
+    {
+      "id": "kirti-mandir",
+      "file": "7",
+      "second": "3",
+      "who": "Kirti Mandir",
+      "z": "00000000"
+    }
+  ],
+  "takes": [
+    {
+      "question": "head-office",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{z}{file}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 18400,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        },
+        {
+          "await": "#StatusDocPos:has-text(\"Sheet\")"
+        },
+        {
+          "await": "#StateTableCell:has-text(\"Sum\")"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "point": "#map",
+          "target": "sheet",
+          "rest": 2200
+        },
+        {
+          "at": 5000,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{z}{second}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 5000,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "at": 5000,
+          "await": "#StatusDocPos:has-text(\"Sheet\")"
+        },
+        {
+          "at": 5000,
+          "await": "#StateTableCell:has-text(\"Sum\")"
+        },
+        {
+          "at": 6000,
+          "point": "#map",
+          "target": "second",
+          "rest": 1500
+        },
+        {
+          "from": 8500,
+          "to": 16900,
+          "say": "刚才那张表里，{who} 归哪个 HeadOffice 管？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "officer",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F0{z}{file}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 16300,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        },
+        {
+          "await": "#StatusDocPos:has-text(\"Sheet\")"
+        },
+        {
+          "await": "#StateTableCell:has-text(\"Sum\")"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "point": "#map",
+          "target": "sheet",
+          "rest": 2200
+        },
+        {
+          "at": 5000,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F0{z}{second}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 5000,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "at": 5000,
+          "await": "#StatusDocPos:has-text(\"Sheet\")"
+        },
+        {
+          "at": 5000,
+          "await": "#StateTableCell:has-text(\"Sum\")"
+        },
+        {
+          "at": 6000,
+          "point": "#map",
+          "target": "second",
+          "rest": 1500
+        },
+        {
+          "from": 8500,
+          "to": 14800,
+          "say": "On the sheet I had open before this one, who is the officer for {who}?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "areas",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F00{z}{file}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 22300,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        },
+        {
+          "await": "#StatusDocPos:has-text(\"Sheet\")"
+        },
+        {
+          "await": "#StateTableCell:has-text(\"Sum\")"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "point": "#map",
+          "target": "sheet",
+          "rest": 2200
+        },
+        {
+          "at": 5000,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F00{z}{second}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 5000,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "at": 5000,
+          "await": "#StatusDocPos:has-text(\"Sheet\")"
+        },
+        {
+          "at": 5000,
+          "await": "#StateTableCell:has-text(\"Sum\")"
+        },
+        {
+          "at": 6000,
+          "point": "#map",
+          "target": "second",
+          "rest": 1500
+        },
+        {
+          "from": 8500,
+          "to": 20800,
+          "say": "刚才那张表里，跟 {who} 同一个 HeadOffice 的地区一共有几个？算上它自己。",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "now-file",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F000{z}{file}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 14400,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        },
+        {
+          "await": "#StatusDocPos:has-text(\"Sheet\")"
+        },
+        {
+          "await": "#StateTableCell:has-text(\"Sum\")"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "point": "#map",
+          "target": "sheet",
+          "rest": 2200
+        },
+        {
+          "at": 5000,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F000{z}{second}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 5000,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "at": 5000,
+          "await": "#StatusDocPos:has-text(\"Sheet\")"
+        },
+        {
+          "at": 5000,
+          "await": "#StateTableCell:has-text(\"Sum\")"
+        },
+        {
+          "at": 6000,
+          "point": "#map",
+          "target": "second",
+          "rest": 1500
+        },
+        {
+          "from": 8500,
+          "to": 12900,
+          "say": "What's the name of the file I have open now?",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

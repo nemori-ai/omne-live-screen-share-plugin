@@ -1,0 +1,21 @@
+{
+  "id": "design-easy-3",
+  "title": "The task line, a pointed score and the second part",
+  "domain": "design",
+  "tier": "easy",
+  "factors": {
+    "screen": 0,
+    "reference": 1,
+    "reasoning": 1,
+    "time": 0
+  },
+  "arena": "design",
+  "layer": 3,
+  "data": "Three screens of the public set.",
+  "licence": "See the arena. UICrit is CC BY 4.0; the Rico screens are for research use; neither is held here.",
+  "version": 1,
+  "demo": false,
+  "source": "UICrit (https://github.com/google-research-datasets/uicrit, uicrit_public.csv, CC BY 4.0) for the task text and the five scores of the first three reviewers, and Rico (http://interactionmining.org/rico, semantic annotations) for the screen and its parts: rico_id 2445 (UICrit data rows 629, 630, 631); rico_id 5447 (UICrit data rows 2065, 2066, 2067); rico_id 7388 (UICrit data rows 2866, 2867, 2868). Data rows are counted from 1 after the header. Retrieved 2026-12-10. UICrit has no question set: the question wording is ours, every answer is a value people gave or a count Rico labels.",
+  "family": "uicrit-read-one-screen-b",
+  "language": "mixed"
+}

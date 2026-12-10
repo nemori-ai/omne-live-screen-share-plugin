@@ -1,0 +1,73 @@
+{
+  "questions": [
+    {
+      "id": "earlier-bad-title",
+      "ask": "刚才那个商品的差评，标题是什么？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "target": "first-bad",
+      "screen": 1,
+      "check": {
+        "selector": ".review-item:has(.rating-result[title=\"20%\"]) .review-title"
+      },
+      "answer": {
+        "ostent-lipgloss": "Memory Card Came Defective",
+        "lipgloss-photosmart": "Meh",
+        "photosmart-ostent": "Waste of big money"
+      }
+    },
+    {
+      "id": "now-bad-title",
+      "ask": "And on this one, which review is two stars or lower? Title only.",
+      "language": "en",
+      "judge": {
+        "kind": "set"
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "ostent-lipgloss": "Meh",
+        "lipgloss-photosmart": "Waste of big money",
+        "photosmart-ostent": "Memory Card Came Defective"
+      }
+    },
+    {
+      "id": "more-reviews",
+      "ask": "Of the two products I looked at, how many reviews does the one with more reviews have?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "ostent-lipgloss": "12",
+        "lipgloss-photosmart": "3",
+        "photosmart-ostent": "12"
+      }
+    },
+    {
+      "id": "earlier-author",
+      "ask": "我在第一个商品那儿指的那条，是谁写的？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "target": "first-bad",
+      "screen": 1,
+      "check": {
+        "selector": ".review-item:has(.rating-result[title=\"20%\"]) .review-author .review-details-value"
+      },
+      "answer": {
+        "ostent-lipgloss": "Ernesto",
+        "lipgloss-photosmart": "catherine brown",
+        "photosmart-ostent": "sceneit"
+      }
+    }
+  ]
+}

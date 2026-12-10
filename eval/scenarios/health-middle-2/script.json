@@ -1,0 +1,55 @@
+{
+  "viewport": { "width": 1280, "height": 800 },
+  "window": "Browser",
+  "data": [
+    { "id": "merritt", "patient": "S2197736" },
+    { "id": "contreras", "patient": "S0611496" },
+    { "id": "klein", "patient": "S3084624" }
+  ],
+  "takes": [
+    {
+      "question": "latest-cbg",
+      "open": "/index.html?patient={patient}&rows=40",
+      "end": 9000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [
+        { "at": 1500, "scroll": 500 },
+        { "from": 3500, "to": 6500, "say": "What's my most recent blood sugar?", "asks": true }
+      ]
+    },
+    {
+      "question": "pointed-value",
+      "open": "/index.html?patient={patient}&rows=40",
+      "end": 9500,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [
+        { "at": 1000, "scroll": 500 },
+        { "at": 2000, "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"GLU\")) td[data-kind=\"value\"]", "target": "row", "rest": 2400 },
+        { "from": 4500, "to": 7000, "say": "我指的这个数是多少？", "asks": true }
+      ]
+    },
+    {
+      "question": "pointed-date",
+      "open": "/index.html?patient={patient}&rows=40",
+      "end": 9500,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [
+        { "at": 1000, "scroll": 500 },
+        { "at": 2000, "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"GLU\")) td[data-kind=\"value\"]", "target": "row", "rest": 2400 },
+        { "from": 4500, "to": 7000, "say": "When was this one taken?", "asks": true }
+      ]
+    },
+    {
+      "question": "earlier-value",
+      "open": "/index.html?patient={patient}&rows=40",
+      "end": 11000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [
+        { "at": 1000, "scroll": 500 },
+        { "at": 2000, "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"GLU\")) td[data-kind=\"value\"]", "target": "row", "rest": 2000 },
+        { "at": 5000, "scroll": 0 },
+        { "from": 6500, "to": 9000, "say": "刚才我指的那个血糖是多少来着？", "asks": true }
+      ]
+    }
+  ]
+}

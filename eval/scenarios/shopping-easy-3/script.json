@@ -1,0 +1,146 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "settle": "networkidle",
+  "data": [
+    {
+      "id": "ugreen",
+      "asc": "/catalogsearch/result/index/?q=ugreen&product_list_order=price&product_list_dir=asc",
+      "desc": "/catalogsearch/result/index/?q=ugreen&product_list_order=price&product_list_dir=desc",
+      "term": "ugreen"
+    },
+    {
+      "id": "sephora",
+      "asc": "/catalogsearch/result/index/?q=sephora&product_list_order=price&product_list_dir=asc",
+      "desc": "/catalogsearch/result/index/?q=sephora&product_list_order=price&product_list_dir=desc",
+      "term": "sephora"
+    },
+    {
+      "id": "perricone",
+      "asc": "/catalogsearch/result/index/?q=Perricone&product_list_order=price&product_list_dir=asc",
+      "desc": "/catalogsearch/result/index/?q=Perricone&product_list_order=price&product_list_dir=desc",
+      "term": "Perricone"
+    }
+  ],
+  "takes": [
+    {
+      "question": "pointed-price",
+      "open": "{desc}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        },
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "scroll": 600
+        },
+        {
+          "at": 1200,
+          "point": ":nth-match(.product-item .price, 1)",
+          "target": "item",
+          "rest": 2200
+        },
+        {
+          "from": 3600,
+          "to": 5600,
+          "say": "这个多少钱？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "second-price",
+      "open": "{desc}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        },
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "scroll": 600
+        },
+        {
+          "at": 1200,
+          "point": ":nth-match(.product-item .price, 2)",
+          "target": "item",
+          "rest": 2200
+        },
+        {
+          "from": 3600,
+          "to": 6000,
+          "say": "那我指的这个呢，多少钱？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "searched",
+      "open": "{desc}",
+      "end": 7000,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        },
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        }
+      ],
+      "events": [
+        {
+          "from": 1000,
+          "to": 3600,
+          "say": "What did I search for?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "result-count",
+      "open": "{desc}",
+      "end": 7000,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        },
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        }
+      ],
+      "events": [
+        {
+          "from": 1000,
+          "to": 4000,
+          "say": "How many results did this search find?",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

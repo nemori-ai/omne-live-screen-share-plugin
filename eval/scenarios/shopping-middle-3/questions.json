@@ -1,0 +1,73 @@
+{
+  "questions": [
+    {
+      "id": "brand-min",
+      "ask": "这个牌子的东西，最便宜的一件多少钱？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.005
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "ugreen": "6.99",
+        "sephora": "18.18",
+        "perricone": "35.00"
+      }
+    },
+    {
+      "id": "pointed-first",
+      "ask": "Is this one from the brand I searched for? Answer yes or no.",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "target": "item",
+      "screen": 1,
+      "answer": {
+        "ugreen": "yes",
+        "sephora": "no",
+        "perricone": "yes"
+      }
+    },
+    {
+      "id": "page-max",
+      "ask": "What is the highest price on this page?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.005
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "ugreen": "14.59",
+        "sephora": "94.99",
+        "perricone": "149.00"
+      }
+    },
+    {
+      "id": "pointed-price",
+      "ask": "我指的这个多少钱？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.005
+      },
+      "needs_picture": true,
+      "target": "item",
+      "screen": 1,
+      "check": {
+        "selector": ":nth-match(.product-item .price, 1)",
+        "strip": "$"
+      },
+      "answer": {
+        "ugreen": "6.99",
+        "sephora": "10.99",
+        "perricone": "35.00"
+      }
+    }
+  ]
+}

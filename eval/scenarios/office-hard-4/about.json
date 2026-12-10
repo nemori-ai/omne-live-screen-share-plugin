@@ -1,0 +1,40 @@
+{
+  "id": "office-hard-4",
+  "title": "A name counted in one file and found in another",
+  "domain": "office",
+  "tier": "hard",
+  "factors": {
+    "screen": 2,
+    "reference": 1,
+    "reasoning": 2,
+    "time": 2
+  },
+  "data": "Two spreadsheets of OSWorld that share full names: the column of names with duplicates, then the employee list; three names said by the person.",
+  "source": {
+    "tasks": [
+      {
+        "benchmark": "OSWorld",
+        "task": "abed40dc-063f-4598-8ba5-9fe749c0615d",
+        "url": "https://github.com/xlang-ai/OSWorld/blob/main/evaluation_examples/examples/libreoffice_calc/abed40dc-063f-4598-8ba5-9fe749c0615d.json",
+        "instruction": "Check the names in column \"Names with duplicates\" and put the unique ones in column \"Unique Names\"."
+      },
+      {
+        "benchmark": "OSWorld",
+        "task": "37608790-6147-45d0-9f20-1137bb35703d",
+        "url": "https://github.com/xlang-ai/OSWorld/blob/main/evaluation_examples/examples/libreoffice_calc/37608790-6147-45d0-9f20-1137bb35703d.json",
+        "instruction": "The information are mixed in one field. Help me split them and fill in the columns of First Name, Last Name and Rank."
+      }
+    ],
+    "files": "xlangai/ubuntu_osworld_file_cache on Hugging Face, by URL and sha256 in the arena",
+    "retrieved": "2026-12-10",
+    "licence": "OSWorld is Apache-2.0",
+    "how": "The task asks to change the file; the questions here ask for what the file shows, or what the change would give, read off the screen. Answers were computed from the file and checked against the task gold file where the task has one."
+  },
+  "family": "osworld-calc-abed40dc-37608790-two-files",
+  "language": "mixed",
+  "arena": "office",
+  "layer": 2,
+  "licence": "The file is fetched from OSWorld's file cache at run time (Apache-2.0); none is held here.",
+  "version": 1,
+  "demo": false
+}

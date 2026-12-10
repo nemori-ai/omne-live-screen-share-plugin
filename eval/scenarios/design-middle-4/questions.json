@@ -1,0 +1,69 @@
+{
+  "questions": [
+    {
+      "id": "highest-learnable",
+      "ask": "三个评审里，「Learnable」最高给了几分？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "tracks": "4",
+        "catalogue": "3",
+        "diabetes": "3"
+      }
+    },
+    {
+      "id": "pointed-part",
+      "ask": "What's the thing I'm pointing at, and how many are there?",
+      "language": "en",
+      "judge": {
+        "kind": "set"
+      },
+      "needs_picture": true,
+      "target": "part",
+      "screen": 1,
+      "answer": {
+        "tracks": "Icon, 3",
+        "catalogue": "List Item, 4",
+        "diabetes": "Text Button, 4"
+      }
+    },
+    {
+      "id": "two-cells",
+      "ask": "我指的这格，加上它左边那格，一共几分？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "target": "cell",
+      "screen": 1,
+      "answer": {
+        "tracks": "8",
+        "catalogue": "12",
+        "diabetes": "13"
+      }
+    },
+    {
+      "id": "first-total",
+      "ask": "Add up all five scores the first reviewer gave. What do you get?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "tracks": "20",
+        "catalogue": "24",
+        "diabetes": "24"
+      }
+    }
+  ]
+}

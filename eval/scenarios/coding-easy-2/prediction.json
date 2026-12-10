@@ -1,0 +1,37 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": {
+      "status": false,
+      "title": false,
+      "number": false,
+      "author": false
+    },
+    "words": {
+      "status": false,
+      "title": false,
+      "number": false,
+      "author": false
+    },
+    "lean": {
+      "status": true,
+      "title": true,
+      "number": true,
+      "author": true
+    },
+    "full": {
+      "status": true,
+      "title": true,
+      "number": true,
+      "author": true
+    },
+    "every": {
+      "status": true,
+      "title": true,
+      "number": true,
+      "author": true
+    }
+  },
+  "why": "One still page, nothing pointed at that matters except the title, which is also the largest text on it: any way that carries a picture of the window should read all four. Without a picture nothing can be said; the author is the same person in all three, so a lucky guess is possible only there and not from the words."
+}

@@ -1,0 +1,95 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "data": [
+    {
+      "id": "flights",
+      "screen": "1369"
+    },
+    {
+      "id": "songs",
+      "screen": "2113"
+    },
+    {
+      "id": "prayers",
+      "screen": "4376"
+    }
+  ],
+  "takes": [
+    {
+      "question": "screen-id",
+      "open": "/index.html?screen={screen}",
+      "end": 7200,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 1200,
+          "to": 5000,
+          "say": "这屏的编号是多少？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "third-usability",
+      "open": "/index.html?screen={screen}",
+      "end": 7200,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 1200,
+          "to": 5000,
+          "say": "What did the third reviewer give for Usability?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "text-count",
+      "open": "/index.html?screen={screen}",
+      "end": 7200,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 1200,
+          "to": 5000,
+          "say": "「这屏上有什么」里，Text 有几个？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "image-count",
+      "open": "/index.html?screen={screen}",
+      "end": 7200,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 1200,
+          "to": 5000,
+          "say": "How many images does it say are on this screen?",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

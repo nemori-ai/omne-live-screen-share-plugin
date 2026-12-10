@@ -1,0 +1,131 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "settle": "networkidle",
+  "data": [
+    {
+      "id": "awesome-python",
+      "graphs": "/vinta/awesome-python/-/graphs/master",
+      "profile": "/vinta"
+    },
+    {
+      "id": "visibility",
+      "graphs": "/dehenne/awesome-visibility/-/graphs/master",
+      "profile": "/dehenne"
+    },
+    {
+      "id": "tweets",
+      "graphs": "/amwhalen/archive-my-tweets/-/graphs/php52",
+      "profile": "/amwhalen"
+    }
+  ],
+  "takes": [
+    {
+      "question": "earlier-count",
+      "open": "{graphs}",
+      "end": 12000,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "at": 4500,
+          "open": "{profile}"
+        },
+        {
+          "at": 4500,
+          "await": ".user-info h1"
+        },
+        {
+          "from": 6500,
+          "to": 10000,
+          "say": "How many commits did the top contributor have on the chart I showed you a moment ago?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "location",
+      "open": "{graphs}",
+      "end": 10000,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "at": 4500,
+          "open": "{profile}"
+        },
+        {
+          "at": 4500,
+          "await": ".user-info h1"
+        },
+        {
+          "from": 6500,
+          "to": 8400,
+          "say": "这个人资料上写的所在地是哪里？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "username",
+      "open": "{graphs}",
+      "end": 10500,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "at": 4500,
+          "open": "{profile}"
+        },
+        {
+          "at": 4500,
+          "await": ".user-info h1"
+        },
+        {
+          "from": 6500,
+          "to": 8800,
+          "say": "What's this person's username on here, without the @?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "branch",
+      "open": "{graphs}",
+      "end": 10000,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "at": 4500,
+          "open": "{profile}"
+        },
+        {
+          "at": 4500,
+          "await": ".user-info h1"
+        },
+        {
+          "from": 6500,
+          "to": 8400,
+          "say": "刚才那张图统计的是哪个分支？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

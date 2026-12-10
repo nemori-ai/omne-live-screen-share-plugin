@@ -1,0 +1,82 @@
+{
+  "questions": [
+    {
+      "id": "latest-mg",
+      "ask": "What's my most recent magnesium?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.005
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "check": {
+        "selector": "[data-table=\"results\"] tbody tr:has(td:text-is(\"MG\")) td[data-kind=\"value\"]"
+      },
+      "answer": {
+        "gould": "2",
+        "rodriguez": "2.2",
+        "hernandez": "2.5"
+      }
+    },
+    {
+      "id": "pointed-date",
+      "ask": "这个是哪天测的？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "target": "row",
+      "screen": 1,
+      "check": {
+        "selector": "[data-table=\"results\"] tbody tr:has(td:text-is(\"MG\")) td:last-child"
+      },
+      "answer": {
+        "gould": "2023-11-12",
+        "rodriguez": "2023-11-12",
+        "hernandez": "2023-11-12"
+      }
+    },
+    {
+      "id": "pointed-unit",
+      "ask": "What's the number I'm on, with its unit?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.005
+      },
+      "needs_picture": true,
+      "target": "row",
+      "screen": 1,
+      "check": {
+        "selector": "[data-table=\"results\"] tbody tr:has(td:text-is(\"MG\")) td[data-kind=\"value\"]"
+      },
+      "answer": {
+        "gould": "2",
+        "rodriguez": "2.2",
+        "hernandez": "2.5"
+      }
+    },
+    {
+      "id": "earlier-mg",
+      "ask": "刚才指的那个镁，是多少来着？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.005
+      },
+      "needs_picture": true,
+      "target": "row",
+      "screen": 1,
+      "check": {
+        "selector": "[data-table=\"results\"] tbody tr:has(td:text-is(\"MG\")) td[data-kind=\"value\"]"
+      },
+      "answer": {
+        "gould": "2",
+        "rodriguez": "2.2",
+        "hernandez": "2.5"
+      }
+    }
+  ]
+}

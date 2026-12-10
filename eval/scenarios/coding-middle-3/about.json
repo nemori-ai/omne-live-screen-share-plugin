@@ -1,0 +1,35 @@
+{
+  "id": "coding-middle-3",
+  "title": "Counting one person's commits on one day of the history",
+  "domain": "coding",
+  "tier": "middle",
+  "factors": {
+    "screen": 1,
+    "reference": 1,
+    "reasoning": 2,
+    "time": 0
+  },
+  "arena": "coding",
+  "layer": 1,
+  "data": "The commit history of two repositories, each opened at the day a task asks about, so that day is the first on the page.",
+  "licence": "See the arena. No page or file of the arena is in this repository; the task ids are cited, not copied.",
+  "version": 1,
+  "demo": false,
+  "source": {
+    "benchmark": "WebArena-Verified (ServiceNow), the audited version of WebArena's GitLab tasks",
+    "url": "https://github.com/ServiceNow/webarena-verified/blob/main/assets/dataset/webarena-verified.json",
+    "original": "https://github.com/web-arena-x/webarena/blob/main/config_files/test.raw.json",
+    "tasks": [
+      132,
+      133,
+      136,
+      205,
+      206
+    ],
+    "retrieved": "2026-12-10",
+    "licence": "Apache-2.0",
+    "how": "Templates 320 and 322 ask how many commits a person made to a repository on a day (e.g. task 136: \"How many commits did Steven Woodson make to a11y-webring.club on February 6, 2023?\"). The history is opened with an offset so that the day is at the top; the person asks about the person and the day on the screen. The day's total, the pointed author and the pointed short hash are ours."
+  },
+  "family": "webarena-gitlab-commits-on-day",
+  "language": "mixed"
+}

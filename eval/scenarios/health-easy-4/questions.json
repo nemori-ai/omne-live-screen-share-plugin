@@ -1,0 +1,44 @@
+{
+  "questions": [
+    {
+      "id": "latest-cbg",
+      "ask": "我最近一次血糖是多少？",
+      "language": "zh",
+      "judge": { "kind": "number", "tolerance": 0.005 },
+      "needs_picture": true,
+      "screen": 1,
+      "check": { "selector": "[data-table=\"results\"] tbody tr:has(td:text-is(\"GLU\")) td[data-kind=\"value\"]" },
+      "answer": { "johnson": "97", "miller": "107", "bishop": "108" }
+    },
+    {
+      "id": "cbg-date",
+      "ask": "What day is my latest blood sugar from?",
+      "language": "en",
+      "judge": { "kind": "exact" },
+      "needs_picture": true,
+      "screen": 1,
+      "check": { "selector": "[data-table=\"results\"] tbody tr:has(td:text-is(\"GLU\")) td:last-child" },
+      "answer": { "johnson": "2023-11-12", "miller": "2023-11-12", "bishop": "2023-11-12" }
+    },
+    {
+      "id": "pointed-name",
+      "ask": "这一项左边写的代号是什么？",
+      "language": "zh",
+      "judge": { "kind": "exact" },
+      "needs_picture": true,
+      "target": "row",
+      "screen": 1,
+      "check": { "selector": "[data-table=\"results\"] tbody tr:has(td:text-is(\"GLU\")) td:first-child" },
+      "answer": { "johnson": "GLU", "miller": "GLU", "bishop": "GLU" }
+    },
+    {
+      "id": "age",
+      "ask": "How old was I on November 13, 2023, in whole years?",
+      "language": "en",
+      "judge": { "kind": "number", "tolerance": 0 },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": { "johnson": "72", "miller": "70", "bishop": "60" }
+    }
+  ]
+}

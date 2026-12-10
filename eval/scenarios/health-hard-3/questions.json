@@ -1,0 +1,47 @@
+{
+  "questions": [
+    {
+      "id": "two-pointed",
+      "ask": "The first one I pointed at and this one, what are the two numbers?",
+      "language": "en",
+      "judge": { "kind": "set" },
+      "needs_picture": true,
+      "target": "second",
+      "screen": 1,
+      "answer": { "doyle": "126, 3.9", "castro": "102, 3.1", "carroll": "110, 4.2" }
+    },
+    {
+      "id": "earlier-name",
+      "ask": "我先指的那一项是什么检查？只说代号。",
+      "language": "zh",
+      "judge": { "kind": "exact" },
+      "needs_picture": true,
+      "target": "first",
+      "screen": 1,
+      "check": { "selector": "[data-table=\"results\"] tbody tr:has(td:text-is(\"GLU\")) td:first-child" },
+      "answer": { "doyle": "GLU", "castro": "GLU", "carroll": "GLU" }
+    },
+    {
+      "id": "earlier-potassium",
+      "ask": "What was the potassium I pointed at a moment ago?",
+      "language": "en",
+      "judge": { "kind": "number", "tolerance": 0.005 },
+      "needs_picture": true,
+      "target": "second",
+      "screen": 1,
+      "check": { "selector": "[data-table=\"results\"] tbody tr:has(td:text-is(\"K\")) td[data-kind=\"value\"]" },
+      "answer": { "doyle": "3.9", "castro": "3.1", "carroll": "4.2" }
+    },
+    {
+      "id": "potassium-date",
+      "ask": "后指的那个钾，是哪天测的？",
+      "language": "zh",
+      "judge": { "kind": "exact" },
+      "needs_picture": true,
+      "target": "second",
+      "screen": 1,
+      "check": { "selector": "[data-table=\"results\"] tbody tr:has(td:text-is(\"K\")) td:last-child" },
+      "answer": { "doyle": "2023-11-12", "castro": "2023-11-12", "carroll": "2023-11-12" }
+    }
+  ]
+}

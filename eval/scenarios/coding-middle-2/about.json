@@ -1,0 +1,34 @@
+{
+  "id": "coding-middle-2",
+  "title": "The top contributors of a repository, on its chart page",
+  "domain": "coding",
+  "tier": "middle",
+  "factors": {
+    "screen": 1,
+    "reference": 0,
+    "reasoning": 2,
+    "time": 1
+  },
+  "arena": "coding",
+  "layer": 1,
+  "data": "The Contributors page of three repositories the tasks name: primer/design, 2019-nCov and create-react-app.",
+  "licence": "See the arena. No page or file of the arena is in this repository; the task ids are cited, not copied.",
+  "version": 1,
+  "demo": false,
+  "source": {
+    "benchmark": "WebArena-Verified (ServiceNow), the audited version of WebArena's GitLab tasks",
+    "url": "https://github.com/ServiceNow/webarena-verified/blob/main/assets/dataset/webarena-verified.json",
+    "original": "https://github.com/web-arena-x/webarena/blob/main/config_files/test.raw.json",
+    "tasks": [
+      308,
+      314,
+      316,
+      318
+    ],
+    "retrieved": "2026-12-10",
+    "licence": "Apache-2.0",
+    "how": "Templates 323 and 324 ask for the user with the most commits to a repository and for the top three contributors by commit count (e.g. task 314: \"Get the full names of the top 3 contributors (by commit count) to primer/design repo\"). Asked while the person has the repository's Contributors page open; names stand in for the e-mail addresses some tasks ask for, which this repository does not hold. The second contributor's count and the gap between first and second are ours. Nothing is pointed at: a pointer crossing one of the page's charts raises the chart's own tooltip, which follows the wall clock and so cannot be recorded the same way twice."
+  },
+  "family": "webarena-gitlab-top-contributors",
+  "language": "mixed"
+}

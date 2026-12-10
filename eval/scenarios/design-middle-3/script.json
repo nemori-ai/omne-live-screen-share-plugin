@@ -1,0 +1,101 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "data": [
+    {
+      "id": "plans",
+      "screen": "2168"
+    },
+    {
+      "id": "timeframe",
+      "screen": "3113"
+    },
+    {
+      "id": "movies",
+      "screen": "8430"
+    }
+  ],
+  "takes": [
+    {
+      "question": "mean-usability",
+      "open": "/index.html?screen={screen}",
+      "end": 7200,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 1200,
+          "to": 5000,
+          "say": "What's the average Usability across the three reviewers? One decimal place.",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "pointed-learnable",
+      "open": "/index.html?screen={screen}",
+      "end": 8600,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 3) td[data-kind=\"score\"]:nth-of-type(5)",
+          "target": "cell",
+          "rest": 2200
+        },
+        {
+          "from": 3200,
+          "to": 6600,
+          "say": "我指的这一格是几分？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "highest-design",
+      "open": "/index.html?screen={screen}",
+      "end": 7200,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 1200,
+          "to": 5000,
+          "say": "Which reviewer gave the highest Design score? Just the number.",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "text-and-icons",
+      "open": "/index.html?screen={screen}",
+      "end": 7200,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 1200,
+          "to": 5000,
+          "say": "这屏上 Text 和 Icon 一共有几个？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

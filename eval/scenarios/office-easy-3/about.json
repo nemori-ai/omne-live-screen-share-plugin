@@ -1,0 +1,34 @@
+{
+  "id": "office-easy-3",
+  "title": "Names that repeat in one column",
+  "domain": "office",
+  "tier": "easy",
+  "factors": {
+    "screen": 0,
+    "reference": 1,
+    "reasoning": 1,
+    "time": 0
+  },
+  "data": "One spreadsheet of OSWorld (a column of names with duplicates), three names said by the person.",
+  "source": {
+    "tasks": [
+      {
+        "benchmark": "OSWorld",
+        "task": "abed40dc-063f-4598-8ba5-9fe749c0615d",
+        "url": "https://github.com/xlang-ai/OSWorld/blob/main/evaluation_examples/examples/libreoffice_calc/abed40dc-063f-4598-8ba5-9fe749c0615d.json",
+        "instruction": "Check the names in column \"Names with duplicates\" and put the unique ones in column \"Unique Names\"."
+      }
+    ],
+    "files": "xlangai/ubuntu_osworld_file_cache on Hugging Face, by URL and sha256 in the arena",
+    "retrieved": "2026-12-10",
+    "licence": "OSWorld is Apache-2.0",
+    "how": "The task asks to change the file; the questions here ask for what the file shows, or what the change would give, read off the screen. Answers were computed from the file and checked against the task gold file where the task has one."
+  },
+  "family": "osworld-calc-abed40dc-unique-names",
+  "language": "mixed",
+  "arena": "office",
+  "layer": 2,
+  "licence": "The file is fetched from OSWorld's file cache at run time (Apache-2.0); none is held here.",
+  "version": 1,
+  "demo": false
+}

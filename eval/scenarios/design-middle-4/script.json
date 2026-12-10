@@ -1,0 +1,107 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "data": [
+    {
+      "id": "tracks",
+      "screen": "4971"
+    },
+    {
+      "id": "catalogue",
+      "screen": "7591"
+    },
+    {
+      "id": "diabetes",
+      "screen": "8511"
+    }
+  ],
+  "takes": [
+    {
+      "question": "highest-learnable",
+      "open": "/index.html?screen={screen}",
+      "end": 7200,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 1200,
+          "to": 5000,
+          "say": "三个评审里，「Learnable」最高给了几分？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "pointed-part",
+      "open": "/index.html?screen={screen}",
+      "end": 8600,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "point": ":nth-match([data-list=\"parts\"] li, 4)",
+          "target": "part",
+          "rest": 2200
+        },
+        {
+          "from": 3200,
+          "to": 6600,
+          "say": "What's the thing I'm pointing at, and how many are there?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "two-cells",
+      "open": "/index.html?screen={screen}",
+      "end": 8600,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 3) td[data-kind=\"score\"]:nth-of-type(3)",
+          "target": "cell",
+          "rest": 2200
+        },
+        {
+          "from": 3200,
+          "to": 6600,
+          "say": "我指的这格，加上它左边那格，一共几分？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "first-total",
+      "open": "/index.html?screen={screen}",
+      "end": 7200,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 1200,
+          "to": 5000,
+          "say": "Add up all five scores the first reviewer gave. What do you get?",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

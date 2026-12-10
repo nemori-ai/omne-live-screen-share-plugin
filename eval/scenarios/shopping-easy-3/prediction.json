@@ -1,0 +1,37 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": {
+      "pointed-price": false,
+      "second-price": false,
+      "searched": false,
+      "result-count": false
+    },
+    "words": {
+      "pointed-price": false,
+      "second-price": false,
+      "searched": true,
+      "result-count": true
+    },
+    "lean": {
+      "pointed-price": true,
+      "second-price": true,
+      "searched": true,
+      "result-count": true
+    },
+    "full": {
+      "pointed-price": true,
+      "second-price": true,
+      "searched": true,
+      "result-count": true
+    },
+    "every": {
+      "pointed-price": true,
+      "second-price": false,
+      "searched": true,
+      "result-count": true
+    }
+  },
+  "why": "The first item of the page sorted from the dearest is the brand's highest price, the max that WebArena-Verified states for the task. Everything is on one screen; the only trap is which of four prices in a row is pointed at, which the every-sentence way, without a ring, gets right for the first by habit and wrong for the second. The search term and the count are in the page's words and a words-only way that fetches one screen can answer them."
+}

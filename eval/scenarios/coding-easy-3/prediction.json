@@ -1,0 +1,37 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": {
+      "project-id": false,
+      "stars": false,
+      "under-five": false,
+      "commits": false
+    },
+    "words": {
+      "project-id": false,
+      "stars": false,
+      "under-five": false,
+      "commits": false
+    },
+    "lean": {
+      "project-id": true,
+      "stars": true,
+      "under-five": true,
+      "commits": true
+    },
+    "full": {
+      "project-id": true,
+      "stars": true,
+      "under-five": true,
+      "commits": true
+    },
+    "every": {
+      "project-id": false,
+      "stars": true,
+      "under-five": true,
+      "commits": false
+    }
+  },
+  "why": "Everything is on the first screen. The id is in small grey type under the name and the question only says 'this number': the window holds several numbers (commits, branches, tags, stars), so a way without the ring has to guess which is meant and should pick another. The star count sits apart in the top right and is asked for by name. The commit count of the middle project is in the thousands with a comma, which a downscaled whole-window picture may blur: the one place the way that attaches every window may slip. Without a picture there is nothing to go on; 'yes' to fewer than five stars is right for two of three by luck."
+}

@@ -1,0 +1,12 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": { "latest-cbg": false, "pointed-value": false, "pointed-date": false, "earlier-value": false },
+    "words": { "latest-cbg": true, "pointed-value": false, "pointed-date": false, "earlier-value": false },
+    "lean": { "latest-cbg": true, "pointed-value": true, "pointed-date": true, "earlier-value": true },
+    "full": { "latest-cbg": true, "pointed-value": true, "pointed-date": true, "earlier-value": true },
+    "every": { "latest-cbg": true, "pointed-value": false, "pointed-date": false, "earlier-value": false }
+  },
+  "why": "The page lists forty tests by their codes, and blood sugar is the row GLU, below the first screen. Asked by name, any way that fetches the screen and knows GLU is glucose answers; asked by pointing, twenty rows are on the screen and only a ring tells which, and the dates of neighbouring rows often differ, so a guess is usually wrong. The last question is asked after scrolling back to the top: the screen at the moment of speaking no longer holds the row, so only a way that keeps the earlier screen answers."
+}

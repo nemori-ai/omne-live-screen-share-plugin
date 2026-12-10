@@ -1,0 +1,12 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": { "latest-k": false, "pointed-k": false, "pointed-unit": false, "earlier-date": false },
+    "words": { "latest-k": true, "pointed-k": false, "pointed-unit": false, "earlier-date": false },
+    "lean": { "latest-k": true, "pointed-k": true, "pointed-unit": true, "earlier-date": true },
+    "full": { "latest-k": true, "pointed-k": true, "pointed-unit": true, "earlier-date": true },
+    "every": { "latest-k": true, "pointed-k": false, "pointed-unit": false, "earlier-date": false }
+  },
+  "why": "K is a one-letter code among forty, below the first screen. By name (血钾) any way that sees the scrolled screen finds it. By pointing, the rows around K carry different units (%, pg, K/uL, none for INR), so the unit is a real test of which row is meant, and a guess from the whole window is usually wrong. The date is asked after scrolling back to the top, and one patient's newest potassium is from the 13th while its neighbours are from the 12th."
+}

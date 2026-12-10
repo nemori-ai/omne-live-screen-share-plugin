@@ -1,0 +1,80 @@
+{
+  "questions": [
+    {
+      "id": "text-count",
+      "ask": "How many Text parts are on this screen?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "check": {
+        "selector": ":nth-match([data-list=\"parts\"] li, 1) b"
+      },
+      "answer": {
+        "coffee": "10",
+        "sticks": "12",
+        "options": "19"
+      }
+    },
+    {
+      "id": "task-line",
+      "ask": "这屏是干嘛用的？照最上面那行念一下。",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "check": {
+        "selector": "[data-field=\"task\"]"
+      },
+      "answer": {
+        "coffee": "View Starbucks business details",
+        "sticks": "Add to bag a product for Freedom Pro Contour Shaped Sticks",
+        "options": "Select an option to explore"
+      }
+    },
+    {
+      "id": "pointed-usability",
+      "ask": "What score is this one I'm pointing at?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "target": "cell",
+      "screen": 1,
+      "check": {
+        "selector": ":nth-match([data-table=\"ratings\"] tbody tr, 3) td[data-kind=\"score\"]:nth-of-type(2)"
+      },
+      "answer": {
+        "coffee": "5",
+        "sticks": "8",
+        "options": "5"
+      }
+    },
+    {
+      "id": "second-design",
+      "ask": "第二个评审给的「Design」是几分？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "check": {
+        "selector": ":nth-match([data-table=\"ratings\"] tbody tr, 2) td[data-kind=\"score\"]:nth-of-type(3)"
+      },
+      "answer": {
+        "coffee": "6",
+        "sticks": "6",
+        "options": "7"
+      }
+    }
+  ]
+}

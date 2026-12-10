@@ -1,0 +1,37 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": {
+      "first-top": false,
+      "now-count": false,
+      "more": false,
+      "both-names": false
+    },
+    "words": {
+      "first-top": false,
+      "now-count": false,
+      "more": false,
+      "both-names": false
+    },
+    "lean": {
+      "first-top": true,
+      "now-count": true,
+      "more": true,
+      "both-names": true
+    },
+    "full": {
+      "first-top": true,
+      "now-count": true,
+      "more": true,
+      "both-names": true
+    },
+    "every": {
+      "first-top": false,
+      "now-count": true,
+      "more": false,
+      "both-names": false
+    }
+  },
+  "why": "Two pages in turn, and only the second is on the screen when the questions come. The way that attaches the window of the moment can read the second repository's top count and nothing of the first: it fails the name from the first page and the pair of names; the larger of the two counts it gets right only where the second repository's is the larger (two pairs of three), which the score will show as luck, so it is predicted wrong. The ways that keep the earlier screen should answer all four."
+}

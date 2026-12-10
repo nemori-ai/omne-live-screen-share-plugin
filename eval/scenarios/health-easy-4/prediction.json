@@ -1,0 +1,12 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": { "latest-cbg": false, "cbg-date": false, "pointed-name": false, "age": false },
+    "words": { "latest-cbg": true, "cbg-date": true, "pointed-name": false, "age": true },
+    "lean": { "latest-cbg": true, "cbg-date": true, "pointed-name": true, "age": true },
+    "full": { "latest-cbg": true, "cbg-date": true, "pointed-name": true, "age": true },
+    "every": { "latest-cbg": true, "cbg-date": true, "pointed-name": false, "age": true }
+  },
+  "why": "The GLU row is the eighth of twelve on a still first screen, so asked by name it is found by anything that sees the page and knows blood sugar is GLU. The pointed question names nothing: without a ring the twelve codes are equally likely. Miller's birthday (25 November) is after the day asked about, which catches a reply that subtracts years only. All three blood sugars here are from 12 November, a day before the task's \"now\", so the date question also separates reading from assuming \"today\"."
+}

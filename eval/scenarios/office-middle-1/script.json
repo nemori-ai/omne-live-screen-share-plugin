@@ -40,10 +40,16 @@
           "await": "#StatusDocPos"
         },
         {
-          "dismiss": "welcome/welcome.html"
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
         },
         {
-          "escape": true
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
         }
       ],
       "events": [
@@ -79,10 +85,16 @@
           "await": "#StatusDocPos"
         },
         {
-          "dismiss": "welcome/welcome.html"
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
         },
         {
-          "escape": true
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
         }
       ],
       "events": [
@@ -118,10 +130,16 @@
           "await": "#StatusDocPos"
         },
         {
-          "dismiss": "welcome/welcome.html"
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
         },
         {
-          "escape": true
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
         }
       ],
       "events": [
@@ -157,10 +175,16 @@
           "await": "#StatusDocPos"
         },
         {
-          "dismiss": "welcome/welcome.html"
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
         },
         {
-          "escape": true
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
         }
       ],
       "events": [

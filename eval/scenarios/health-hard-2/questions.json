@@ -1,0 +1,75 @@
+{
+  "questions": [
+    {
+      "id": "higher",
+      "ask": "刚才那份和现在这份，哪份的镁高一些？说高的那个数。",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.005
+      },
+      "needs_picture": true,
+      "target": "first",
+      "screen": 2,
+      "answer": {
+        "greer-powell": "2.3",
+        "meyers-greer": "2.3",
+        "powell-hicks": "2.1"
+      }
+    },
+    {
+      "id": "earlier-mg",
+      "ask": "What was the magnesium on the record I had open before this one?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.005
+      },
+      "needs_picture": true,
+      "target": "first",
+      "screen": 1,
+      "check": {
+        "selector": "[data-table=\"results\"] tbody tr:has(td:text-is(\"MG\")) td[data-kind=\"value\"]"
+      },
+      "answer": {
+        "greer-powell": "2.3",
+        "meyers-greer": "2",
+        "powell-hicks": "1.8"
+      }
+    },
+    {
+      "id": "earlier-mrn",
+      "ask": "刚才那份记录的病历号是多少？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "check": {
+        "selector": "[data-field=\"id\"]"
+      },
+      "answer": {
+        "greer-powell": "S3032536",
+        "meyers-greer": "S0636132",
+        "powell-hicks": "S6227720"
+      }
+    },
+    {
+      "id": "both",
+      "ask": "What are the two magnesium numbers I pointed at, the earlier one and this one?",
+      "language": "en",
+      "judge": {
+        "kind": "set"
+      },
+      "needs_picture": true,
+      "target": "second",
+      "screen": 2,
+      "answer": {
+        "greer-powell": "2.3, 1.8",
+        "meyers-greer": "2, 2.3",
+        "powell-hicks": "1.8, 2.1"
+      }
+    }
+  ]
+}

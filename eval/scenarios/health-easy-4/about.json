@@ -1,0 +1,22 @@
+{
+  "id": "health-easy-4",
+  "title": "My latest blood sugar on the first screen",
+  "domain": "health",
+  "tier": "easy",
+  "factors": { "screen": 0, "reference": 1, "reasoning": 1, "time": 0 },
+  "arena": "health",
+  "layer": 3,
+  "data": "Three patients named in MedAgentBench's task 7 (the most recent CBG of a patient) whose newest GLU row is on the first screen of the patient page.",
+  "licence": "MedAgentBench is MIT. Only task ids and restated questions are here; no record is in this repository.",
+  "version": 1,
+  "demo": false,
+  "source": {
+    "benchmark": "MedAgentBench",
+    "url": "https://github.com/stanfordmlgroup/MedAgentBench/blob/main/data/medagentbench/test_data_v2.json",
+    "tasks": ["task7_8", "task7_17", "task7_21", "task2_1"],
+    "how": "Task 7 asks \"What is the most recent CBG of the patient …?\" (code GLU); the value and its date are restated from it. The age question is task 2's template (anchored at 2023-11-13, rounded down) on the same patients; task2_1 is one of them. The pointed question asks the name of the row task 7 is about.",
+    "retrieved": "2026-12-10"
+  },
+  "family": "medagentbench-task7-cbg",
+  "language": "mixed"
+}

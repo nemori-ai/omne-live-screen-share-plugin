@@ -1,0 +1,37 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": {
+      "who-mentions": false,
+      "first-to-mention": false,
+      "pointed-author": false,
+      "first-stars": false
+    },
+    "words": {
+      "who-mentions": false,
+      "first-to-mention": false,
+      "pointed-author": false,
+      "first-stars": false
+    },
+    "lean": {
+      "who-mentions": false,
+      "first-to-mention": false,
+      "pointed-author": true,
+      "first-stars": false
+    },
+    "full": {
+      "who-mentions": false,
+      "first-to-mention": true,
+      "pointed-author": true,
+      "first-stars": true
+    },
+    "every": {
+      "who-mentions": false,
+      "first-to-mention": false,
+      "pointed-author": false,
+      "first-stars": false
+    }
+  },
+  "why": "WebArena task 222 as asked aloud after scrolling through the reviews: the answer is in the bodies of two reviews out of ten, some of them a screen long, and none is on the last screen. A way has to keep nearly every screen and read all of it; the lean way is predicted to keep too few, and even the full way is predicted to miss one of the two names on the printer, where the reviews are long. The pointed review is on the screen when the question comes, so a ring settles it; the first review's stars scrolled off ten screens ago."
+}

@@ -1,0 +1,37 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": {
+      "age": false,
+      "pointed-date": false,
+      "mrn": false,
+      "birth-year": false
+    },
+    "words": {
+      "age": true,
+      "pointed-date": true,
+      "mrn": true,
+      "birth-year": true
+    },
+    "lean": {
+      "age": true,
+      "pointed-date": true,
+      "mrn": true,
+      "birth-year": true
+    },
+    "full": {
+      "age": true,
+      "pointed-date": true,
+      "mrn": true,
+      "birth-year": true
+    },
+    "every": {
+      "age": true,
+      "pointed-date": true,
+      "mrn": true,
+      "birth-year": true
+    }
+  },
+  "why": "One still header holds every answer. The pointed date is the only date in the header, so even a way without a ring finds it. The age is the trap of the three patients: Young was born on 12 November and the day asked about is the 13th, a day after the birthday, so 89 not 88; a careless subtraction of years alone gets Meyers and Williams right and Young right too, but a reply that counts the birthday as still to come gets Young wrong."
+}

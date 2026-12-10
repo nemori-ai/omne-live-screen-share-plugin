@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "task-line",
+      "ask": "What's this screen for? Read me the line at the top.",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "check": {
+        "selector": "[data-field=\"task\"]"
+      },
+      "answer": {
+        "restaurant": "View the restaurant's hours and booking availability",
+        "wildlife": "Explore a wildlife Prepare menu",
+        "vehicle": "Manage your vehicle expenses"
+      }
+    },
+    {
+      "id": "third-looks",
+      "ask": "第三个评审给的「Looks」是几分？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "check": {
+        "selector": ":nth-match([data-table=\"ratings\"] tbody tr, 3) td[data-kind=\"score\"]:nth-of-type(4)"
+      },
+      "answer": {
+        "restaurant": "6",
+        "wildlife": "7",
+        "vehicle": "6"
+      }
+    },
+    {
+      "id": "pointed-efficient",
+      "ask": "我指的这个分数是几分？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "target": "cell",
+      "screen": 1,
+      "check": {
+        "selector": ":nth-match([data-table=\"ratings\"] tbody tr, 2) td[data-kind=\"score\"]:nth-of-type(6)"
+      },
+      "answer": {
+        "restaurant": "3",
+        "wildlife": "3",
+        "vehicle": "4"
+      }
+    },
+    {
+      "id": "second-part",
+      "ask": "In the list of what is on it, what comes second, and how many are there?",
+      "language": "en",
+      "judge": {
+        "kind": "set"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "restaurant": "Image, 7",
+        "wildlife": "Image, 11",
+        "vehicle": "List Item, 11"
+      }
+    }
+  ]
+}

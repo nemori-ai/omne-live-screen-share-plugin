@@ -1,0 +1,73 @@
+{
+  "questions": [
+    {
+      "id": "max-now",
+      "ask": "What's the priciest thing from this brand?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.005
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "ugreen": "38.99",
+        "sephora": "94.99",
+        "perricone": "149.00"
+      }
+    },
+    {
+      "id": "min-earlier",
+      "ask": "刚才从低到高排的时候，这个牌子最便宜的是多少钱？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.005
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "ugreen": "6.99",
+        "sephora": "18.18",
+        "perricone": "35.00"
+      }
+    },
+    {
+      "id": "spread",
+      "ask": "So between the cheapest and the priciest from this brand, what's the gap?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.005
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "ugreen": "32.00",
+        "sephora": "76.81",
+        "perricone": "114.00"
+      }
+    },
+    {
+      "id": "earlier-pointed",
+      "ask": "我刚才指的那个多少钱？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.005
+      },
+      "needs_picture": true,
+      "target": "first",
+      "screen": 1,
+      "check": {
+        "selector": ":nth-match(.product-item .price, 1)",
+        "strip": "$"
+      },
+      "answer": {
+        "ugreen": "6.99",
+        "sephora": "10.99",
+        "perricone": "35.00"
+      }
+    }
+  ]
+}

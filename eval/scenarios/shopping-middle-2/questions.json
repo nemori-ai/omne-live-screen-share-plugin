@@ -1,0 +1,66 @@
+{
+  "questions": [
+    {
+      "id": "low-star-titles",
+      "ask": "Which reviews here gave two stars or less? Just the titles.",
+      "language": "en",
+      "judge": {
+        "kind": "set"
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "ostent": "Memory Card Came Defective",
+        "lipgloss": "Meh",
+        "photosmart": "Waste of big money"
+      }
+    },
+    {
+      "id": "five-star-count",
+      "ask": "这些评价里，打满五星的有几条？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "ostent": "5",
+        "lipgloss": "2",
+        "photosmart": "1"
+      }
+    },
+    {
+      "id": "low-star-author",
+      "ask": "那条打一星的差评是谁写的？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "ostent": "Ernesto",
+        "lipgloss": "catherine brown",
+        "photosmart": "sceneit"
+      }
+    },
+    {
+      "id": "low-star-says",
+      "ask": "How many stars did the worst review here give?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "ostent": "1",
+        "lipgloss": "1",
+        "photosmart": "1"
+      }
+    }
+  ]
+}

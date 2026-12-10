@@ -1,0 +1,101 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "data": [
+    {
+      "id": "meyers",
+      "patient": "S0636132"
+    },
+    {
+      "id": "williams",
+      "patient": "S6549951"
+    },
+    {
+      "id": "young",
+      "patient": "S2111822"
+    }
+  ],
+  "takes": [
+    {
+      "question": "age",
+      "open": "/index.html?patient={patient}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 1500,
+          "to": 5500,
+          "say": "How old was I on November 13, 2023? Just whole years.",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "pointed-date",
+      "open": "/index.html?patient={patient}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "point": "[data-field=\"born\"]",
+          "target": "born",
+          "rest": 2200
+        },
+        {
+          "from": 2800,
+          "to": 5400,
+          "say": "我指的这个日期是哪天？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "mrn",
+      "open": "/index.html?patient={patient}",
+      "end": 7000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 1500,
+          "to": 4500,
+          "say": "What's the record number up at the top?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "birth-year",
+      "open": "/index.html?patient={patient}",
+      "end": 7000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 1500,
+          "to": 4500,
+          "say": "我是哪一年出生的？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

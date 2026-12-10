@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "pointed-looks",
+      "ask": "我指的这一格是几分？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "target": "cell",
+      "screen": 1,
+      "check": {
+        "selector": ":nth-match([data-table=\"ratings\"] tbody tr, 1) td[data-kind=\"score\"]:nth-of-type(4)"
+      },
+      "answer": {
+        "theme": "3",
+        "tennis": "6",
+        "discount": "3"
+      }
+    },
+    {
+      "id": "lowest-usability",
+      "ask": "Which reviewer gave the lowest Usability? Just the reviewer number.",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "theme": "1",
+        "tennis": "2",
+        "discount": "1"
+      }
+    },
+    {
+      "id": "usability-sum",
+      "ask": "三个评审给的「Usability」加起来是多少？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "theme": "14",
+        "tennis": "15",
+        "discount": "16"
+      }
+    },
+    {
+      "id": "pointed-part",
+      "ask": "How many of the thing I'm pointing at are on the screen?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "target": "part",
+      "screen": 1,
+      "check": {
+        "selector": ":nth-match([data-list=\"parts\"] li, 3) b"
+      },
+      "answer": {
+        "theme": "3",
+        "tennis": "5",
+        "discount": "6"
+      }
+    }
+  ]
+}

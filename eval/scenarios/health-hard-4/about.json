@@ -1,0 +1,22 @@
+{
+  "id": "health-hard-4",
+  "title": "Two records' blood sugar, the first one gone",
+  "domain": "health",
+  "tier": "hard",
+  "factors": { "screen": 2, "reference": 1, "reasoning": 2, "time": 2 },
+  "arena": "health",
+  "layer": 3,
+  "data": "Pairs of patients named in MedAgentBench's task 7 (the most recent CBG), opened one after the other on the patient page with forty results listed: a carer looking at two family members' records.",
+  "licence": "MedAgentBench is MIT. Only task ids and restated questions are here; no record is in this repository.",
+  "version": 1,
+  "demo": false,
+  "source": {
+    "benchmark": "MedAgentBench",
+    "url": "https://github.com/stanfordmlgroup/MedAgentBench/blob/main/data/medagentbench/test_data_v2.json",
+    "tasks": ["task7_1", "task7_30", "task7_28", "task7_15", "task7_22", "task7_27"],
+    "how": "Task 7 asks \"What is the most recent CBG of the patient …?\" (code GLU). Here two of its patients are opened in turn and the questions compare or recall the first after the second is on screen.",
+    "retrieved": "2026-12-10"
+  },
+  "family": "medagentbench-task7-cbg",
+  "language": "mixed"
+}

@@ -1,0 +1,66 @@
+{
+  "questions": [
+    {
+      "id": "marks",
+      "ask": "{who} 考了多少分？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "benedict": "42",
+        "clint": "86",
+        "elijah": "60"
+      }
+    },
+    {
+      "id": "remark",
+      "ask": "Going by the table at the top, what remark does {who} get?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "benedict": "Pass",
+        "clint": "Above average",
+        "elijah": "Average"
+      }
+    },
+    {
+      "id": "next-student",
+      "ask": "{who} 下面那个学生叫什么？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "benedict": "Blake",
+        "clint": "Olivia",
+        "elijah": "Tom"
+      }
+    },
+    {
+      "id": "next-marks",
+      "ask": "What mark did the student right below {who} get?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "benedict": "94",
+        "clint": "67",
+        "elijah": "10"
+      }
+    }
+  ]
+}

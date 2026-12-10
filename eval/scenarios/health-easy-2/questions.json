@@ -1,0 +1,43 @@
+{
+  "questions": [
+    {
+      "id": "mrn",
+      "ask": "我这份记录的病历号是多少？",
+      "language": "zh",
+      "judge": { "kind": "exact" },
+      "needs_picture": true,
+      "screen": 1,
+      "check": { "selector": "[data-field=\"id\"]" },
+      "answer": { "stafford": "S6534835", "sandoval": "S1986380", "snyder": "S6484983" }
+    },
+    {
+      "id": "born",
+      "ask": "What date of birth does it have for me?",
+      "language": "en",
+      "judge": { "kind": "exact" },
+      "needs_picture": true,
+      "screen": 1,
+      "check": { "selector": "[data-field=\"born\"]" },
+      "answer": { "stafford": "1932-12-29", "sandoval": "1989-04-19", "snyder": "1953-08-03" }
+    },
+    {
+      "id": "age",
+      "ask": "按 2023 年 11 月 13 号算，我那时候几岁？说整岁。",
+      "language": "zh",
+      "judge": { "kind": "number", "tolerance": 0 },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": { "stafford": "90", "sandoval": "34", "snyder": "70" }
+    },
+    {
+      "id": "name",
+      "ask": "Whose name is on this record?",
+      "language": "en",
+      "judge": { "kind": "exact" },
+      "needs_picture": true,
+      "screen": 1,
+      "check": { "selector": "[data-field=\"name\"]" },
+      "answer": { "stafford": "Peter Stafford", "sandoval": "Dana Sandoval", "snyder": "James Snyder" }
+    }
+  ]
+}

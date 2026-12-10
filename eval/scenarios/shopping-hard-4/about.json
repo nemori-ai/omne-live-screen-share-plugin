@@ -1,0 +1,21 @@
+{
+  "id": "shopping-hard-4",
+  "title": "Who said what, over ten reviews scrolled past",
+  "domain": "shopping",
+  "tier": "hard",
+  "factors": {
+    "screen": 2,
+    "reference": 1,
+    "reasoning": 2,
+    "time": 1
+  },
+  "arena": "shopping",
+  "layer": 1,
+  "data": "The first ten reviews of the two product pages that WebArena tasks 23, 25 and 26 start on (25 and 26 share a page and differ in what is asked).",
+  "licence": "See the arena. No page, picture or text of the shop is in this repository. Task ids and one-sentence paraphrases are from WebArena and WebArena-Verified (Apache-2.0).",
+  "version": 1,
+  "demo": false,
+  "source": "WebArena-Verified (https://github.com/ServiceNow/webarena-verified, assets/dataset/webarena-verified.json, revision 2 of each task; the same task ids as WebArena config_files/test.raw.json, https://github.com/web-arena-x/webarena): tasks 23, 25, 26, intent_template_id 222, \"Get name(s) of reviewer(s) who mention {{description}} for the product on the current page\". Retrieved 2026-12-10.",
+  "family": "webarena-t222-reviewers-who-mention",
+  "language": "mixed"
+}

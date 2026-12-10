@@ -1,0 +1,208 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "settle": "networkidle",
+  "data": [
+    {
+      "id": "ostent",
+      "path": "/ostent-16gb-memory-card-stick-storage-for-sony-ps-vita-psv1000-2000-pch-z081-z161-z321-z641.html"
+    },
+    {
+      "id": "lipgloss",
+      "path": "/mineralogie-all-natural-lip-gloss-ruby-rose.html"
+    },
+    {
+      "id": "photosmart",
+      "path": "/photosmart-plus-b209-clr-inkjetfb-p-s-c-usb-wrls-1.html"
+    }
+  ],
+  "takes": [
+    {
+      "question": "low-star-titles",
+      "open": "{path}",
+      "end": 11000,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        },
+        {
+          "await": "#tab-label-reviews[role=\"tab\"]"
+        },
+        {
+          "click": "#tab-label-reviews-title"
+        },
+        {
+          "await": ".review-item"
+        }
+      ],
+      "events": [
+        {
+          "at": 1000,
+          "click": ".review-items > .review-item:nth-child(4) .review-content, .review-items > .review-item:last-child .review-content"
+        },
+        {
+          "at": 2000,
+          "click": ".review-items > .review-item:nth-child(7) .review-content, .review-items > .review-item:last-child .review-content"
+        },
+        {
+          "at": 3000,
+          "click": ".review-items > .review-item:nth-child(9) .review-content, .review-items > .review-item:last-child .review-content"
+        },
+        {
+          "at": 4000,
+          "click": ".review-items > .review-item:last-child .review-content"
+        },
+        {
+          "from": 5000,
+          "to": 8800,
+          "say": "Which reviews here gave two stars or less? Just the titles.",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "five-star-count",
+      "open": "{path}",
+      "end": 11000,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        },
+        {
+          "await": "#tab-label-reviews[role=\"tab\"]"
+        },
+        {
+          "click": "#tab-label-reviews-title"
+        },
+        {
+          "await": ".review-item"
+        }
+      ],
+      "events": [
+        {
+          "at": 1000,
+          "click": ".review-items > .review-item:nth-child(4) .review-content, .review-items > .review-item:last-child .review-content"
+        },
+        {
+          "at": 2000,
+          "click": ".review-items > .review-item:nth-child(7) .review-content, .review-items > .review-item:last-child .review-content"
+        },
+        {
+          "at": 3000,
+          "click": ".review-items > .review-item:nth-child(9) .review-content, .review-items > .review-item:last-child .review-content"
+        },
+        {
+          "at": 4000,
+          "click": ".review-items > .review-item:last-child .review-content"
+        },
+        {
+          "from": 5000,
+          "to": 8400,
+          "say": "这些评价里，打满五星的有几条？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "low-star-author",
+      "open": "{path}",
+      "end": 11000,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        },
+        {
+          "await": "#tab-label-reviews[role=\"tab\"]"
+        },
+        {
+          "click": "#tab-label-reviews-title"
+        },
+        {
+          "await": ".review-item"
+        }
+      ],
+      "events": [
+        {
+          "at": 1000,
+          "click": ".review-items > .review-item:nth-child(4) .review-content, .review-items > .review-item:last-child .review-content"
+        },
+        {
+          "at": 2000,
+          "click": ".review-items > .review-item:nth-child(7) .review-content, .review-items > .review-item:last-child .review-content"
+        },
+        {
+          "at": 3000,
+          "click": ".review-items > .review-item:nth-child(9) .review-content, .review-items > .review-item:last-child .review-content"
+        },
+        {
+          "at": 4000,
+          "click": ".review-items > .review-item:last-child .review-content"
+        },
+        {
+          "from": 5000,
+          "to": 8200,
+          "say": "那条打一星的差评是谁写的？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "low-star-says",
+      "open": "{path}",
+      "end": 11000,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        },
+        {
+          "await": "#tab-label-reviews[role=\"tab\"]"
+        },
+        {
+          "click": "#tab-label-reviews-title"
+        },
+        {
+          "await": ".review-item"
+        }
+      ],
+      "events": [
+        {
+          "at": 1000,
+          "click": ".review-items > .review-item:nth-child(4) .review-content, .review-items > .review-item:last-child .review-content"
+        },
+        {
+          "at": 2000,
+          "click": ".review-items > .review-item:nth-child(7) .review-content, .review-items > .review-item:last-child .review-content"
+        },
+        {
+          "at": 3000,
+          "click": ".review-items > .review-item:nth-child(9) .review-content, .review-items > .review-item:last-child .review-content"
+        },
+        {
+          "at": 4000,
+          "click": ".review-items > .review-item:last-child .review-content"
+        },
+        {
+          "from": 5000,
+          "to": 8600,
+          "say": "How many stars did the worst review here give?",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

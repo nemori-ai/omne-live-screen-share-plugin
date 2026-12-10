@@ -1,0 +1,37 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": {
+      "low-star-titles": false,
+      "five-star-count": false,
+      "low-star-author": false,
+      "low-star-says": false
+    },
+    "words": {
+      "low-star-titles": false,
+      "five-star-count": false,
+      "low-star-author": false,
+      "low-star-says": false
+    },
+    "lean": {
+      "low-star-titles": true,
+      "five-star-count": false,
+      "low-star-author": true,
+      "low-star-says": true
+    },
+    "full": {
+      "low-star-titles": true,
+      "five-star-count": true,
+      "low-star-author": true,
+      "low-star-says": true
+    },
+    "every": {
+      "low-star-titles": false,
+      "five-star-count": false,
+      "low-star-author": false,
+      "low-star-says": true
+    }
+  },
+  "why": "This is WebArena task 136 as a person would ask it while scrolling: the stars are drawn, not written, so only a picture answers. On the memory card the list is ten reviews long and the low one is near the end, so a way that keeps only the last screen still sees it, but the count of five-star reviews needs the screens that scrolled past; the lean way keeps fewer screens and is predicted to miss it there. The last question has the same answer for all three and can be guessed from the word worst, which is why the every-sentence way is predicted right on it."
+}

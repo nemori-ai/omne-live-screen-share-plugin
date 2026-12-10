@@ -1,0 +1,101 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "data": [
+    {
+      "id": "restaurant",
+      "screen": "2445"
+    },
+    {
+      "id": "wildlife",
+      "screen": "5447"
+    },
+    {
+      "id": "vehicle",
+      "screen": "7388"
+    }
+  ],
+  "takes": [
+    {
+      "question": "task-line",
+      "open": "/index.html?screen={screen}",
+      "end": 7200,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 1200,
+          "to": 5000,
+          "say": "What's this screen for? Read me the line at the top.",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "third-looks",
+      "open": "/index.html?screen={screen}",
+      "end": 7200,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 1200,
+          "to": 5000,
+          "say": "第三个评审给的「Looks」是几分？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "pointed-efficient",
+      "open": "/index.html?screen={screen}",
+      "end": 8600,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 2) td[data-kind=\"score\"]:nth-of-type(6)",
+          "target": "cell",
+          "rest": 2200
+        },
+        {
+          "from": 3200,
+          "to": 6600,
+          "say": "我指的这个分数是几分？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "second-part",
+      "open": "/index.html?screen={screen}",
+      "end": 7200,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 1200,
+          "to": 5000,
+          "say": "In the list of what is on it, what comes second, and how many are there?",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

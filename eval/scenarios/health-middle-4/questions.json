@@ -1,0 +1,47 @@
+{
+  "questions": [
+    {
+      "id": "latest-k",
+      "ask": "我最近一次的血钾是多少？",
+      "language": "zh",
+      "judge": { "kind": "number", "tolerance": 0.005 },
+      "needs_picture": true,
+      "screen": 2,
+      "check": { "selector": "[data-table=\"results\"] tbody tr:has(td:text-is(\"K\")) td[data-kind=\"value\"]" },
+      "answer": { "jackson": "5.4", "orozco": "3.8", "kim": "4" }
+    },
+    {
+      "id": "pointed-k",
+      "ask": "What's this number here?",
+      "language": "en",
+      "judge": { "kind": "number", "tolerance": 0.005 },
+      "needs_picture": true,
+      "target": "row",
+      "screen": 2,
+      "check": { "selector": "[data-table=\"results\"] tbody tr:has(td:text-is(\"K\")) td[data-kind=\"value\"]" },
+      "answer": { "jackson": "5.4", "orozco": "3.8", "kim": "4" }
+    },
+    {
+      "id": "pointed-unit",
+      "ask": "这个数的单位是什么？",
+      "language": "zh",
+      "judge": { "kind": "exact" },
+      "needs_picture": true,
+      "target": "row",
+      "screen": 2,
+      "check": { "selector": "[data-table=\"results\"] tbody tr:has(td:text-is(\"K\")) td:nth-child(3)" },
+      "answer": { "jackson": "mmol/L", "orozco": "mmol/L", "kim": "mmol/L" }
+    },
+    {
+      "id": "earlier-date",
+      "ask": "What day was the one I just pointed at taken?",
+      "language": "en",
+      "judge": { "kind": "exact" },
+      "needs_picture": true,
+      "target": "row",
+      "screen": 2,
+      "check": { "selector": "[data-table=\"results\"] tbody tr:has(td:text-is(\"K\")) td:last-child" },
+      "answer": { "jackson": "2023-11-12", "orozco": "2023-11-12", "kim": "2023-11-13" }
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "data": [
+    {
+      "id": "coffee",
+      "screen": "2706"
+    },
+    {
+      "id": "sticks",
+      "screen": "7014"
+    },
+    {
+      "id": "options",
+      "screen": "7836"
+    }
+  ],
+  "takes": [
+    {
+      "question": "text-count",
+      "open": "/index.html?screen={screen}",
+      "end": 7200,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 1200,
+          "to": 5000,
+          "say": "How many Text parts are on this screen?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "task-line",
+      "open": "/index.html?screen={screen}",
+      "end": 7200,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 1200,
+          "to": 5000,
+          "say": "这屏是干嘛用的？照最上面那行念一下。",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "pointed-usability",
+      "open": "/index.html?screen={screen}",
+      "end": 8600,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 3) td[data-kind=\"score\"]:nth-of-type(2)",
+          "target": "cell",
+          "rest": 2200
+        },
+        {
+          "from": 3200,
+          "to": 6600,
+          "say": "What score is this one I'm pointing at?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "second-design",
+      "open": "/index.html?screen={screen}",
+      "end": 7200,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 1200,
+          "to": 5000,
+          "say": "第二个评审给的「Design」是几分？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

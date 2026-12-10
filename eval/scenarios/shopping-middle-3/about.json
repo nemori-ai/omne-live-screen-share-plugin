@@ -1,0 +1,21 @@
+{
+  "id": "shopping-middle-3",
+  "title": "A brand's cheapest, among results that are not all the brand's",
+  "domain": "shopping",
+  "tier": "middle",
+  "factors": {
+    "screen": 1,
+    "reference": 1,
+    "reasoning": 2,
+    "time": 0
+  },
+  "arena": "shopping",
+  "layer": 1,
+  "data": "The search result pages, sorted by price, for the three brands of WebArena tasks 229 (ugreen), 228 (sephora) and 230 (Perricone MD; searched as Perricone). This scenario uses the page sorted from the lowest price.",
+  "licence": "See the arena. No page, picture or text of the shop is in this repository. Task ids and one-sentence paraphrases are from WebArena and WebArena-Verified (Apache-2.0).",
+  "version": 1,
+  "demo": false,
+  "source": "WebArena-Verified (https://github.com/ServiceNow/webarena-verified, assets/dataset/webarena-verified.json, revision 2 of each task; the same task ids as WebArena config_files/test.raw.json, https://github.com/web-arena-x/webarena): tasks 229, 228, 230, intent_template_id 370, \"What is the price range for products from {{brand}}?\" Retrieved 2026-12-10.",
+  "family": "webarena-t370-brand-price-range",
+  "language": "mixed"
+}

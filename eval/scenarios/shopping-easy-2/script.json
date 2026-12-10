@@ -1,0 +1,170 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "settle": "networkidle",
+  "data": [
+    {
+      "id": "ostent",
+      "path": "/ostent-16gb-memory-card-stick-storage-for-sony-ps-vita-psv1000-2000-pch-z081-z161-z321-z641.html"
+    },
+    {
+      "id": "lipgloss",
+      "path": "/mineralogie-all-natural-lip-gloss-ruby-rose.html"
+    },
+    {
+      "id": "photosmart",
+      "path": "/photosmart-plus-b209-clr-inkjetfb-p-s-c-usb-wrls-1.html"
+    }
+  ],
+  "takes": [
+    {
+      "question": "pointed-title",
+      "open": "{path}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        },
+        {
+          "await": "#tab-label-reviews[role=\"tab\"]"
+        },
+        {
+          "click": "#tab-label-reviews-title"
+        },
+        {
+          "await": ".review-item"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "click": ".review-item:has(.rating-result[title=\"20%\"]) .review-content"
+        },
+        {
+          "at": 1500,
+          "point": ".review-item:has(.rating-result[title=\"20%\"]) .review-title",
+          "target": "review",
+          "rest": 2400
+        },
+        {
+          "from": 4000,
+          "to": 6800,
+          "say": "我指的这条评价，标题是什么？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "pointed-author",
+      "open": "{path}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        },
+        {
+          "await": "#tab-label-reviews[role=\"tab\"]"
+        },
+        {
+          "click": "#tab-label-reviews-title"
+        },
+        {
+          "await": ".review-item"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "click": ".review-item:has(.rating-result[title=\"20%\"]) .review-content"
+        },
+        {
+          "at": 1500,
+          "point": ".review-item:has(.rating-result[title=\"20%\"]) .review-title",
+          "target": "review",
+          "rest": 2400
+        },
+        {
+          "from": 4000,
+          "to": 6600,
+          "say": "Who wrote this review?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "review-count",
+      "open": "{path}",
+      "end": 7000,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        },
+        {
+          "await": "#tab-label-reviews[role=\"tab\"]"
+        },
+        {
+          "click": "#tab-label-reviews-title"
+        },
+        {
+          "await": ".review-item"
+        }
+      ],
+      "events": [
+        {
+          "from": 1200,
+          "to": 4200,
+          "say": "How many reviews does this product have?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "first-stars",
+      "open": "{path}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        },
+        {
+          "await": "#tab-label-reviews[role=\"tab\"]"
+        },
+        {
+          "click": "#tab-label-reviews-title"
+        },
+        {
+          "await": ".review-item"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "point": ":nth-match(.review-item .rating-result, 1)",
+          "target": "stars",
+          "rest": 2400
+        },
+        {
+          "from": 3800,
+          "to": 6400,
+          "say": "我指的这条打了几颗星？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

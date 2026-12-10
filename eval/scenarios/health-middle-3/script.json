@@ -1,0 +1,137 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "data": [
+    {
+      "id": "gould",
+      "patient": "S2703270"
+    },
+    {
+      "id": "rodriguez",
+      "patient": "S3057899"
+    },
+    {
+      "id": "hernandez",
+      "patient": "S1311412"
+    }
+  ],
+  "takes": [
+    {
+      "question": "latest-mg",
+      "open": "/index.html?patient={patient}&rows=40",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "scroll": 500
+        },
+        {
+          "at": 2000,
+          "scroll": 1000
+        },
+        {
+          "from": 3500,
+          "to": 6500,
+          "say": "What's my most recent magnesium?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "pointed-date",
+      "open": "/index.html?patient={patient}&rows=40",
+      "end": 10000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "scroll": 1000
+        },
+        {
+          "at": 1800,
+          "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"MG\")) td[data-kind=\"value\"]",
+          "target": "row",
+          "rest": 2400
+        },
+        {
+          "from": 4500,
+          "to": 7200,
+          "say": "这个是哪天测的？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "pointed-unit",
+      "open": "/index.html?patient={patient}&rows=40",
+      "end": 10000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "scroll": 1000
+        },
+        {
+          "at": 1800,
+          "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"MG\")) td[data-kind=\"value\"]",
+          "target": "row",
+          "rest": 2400
+        },
+        {
+          "from": 4500,
+          "to": 7200,
+          "say": "What's the number I'm on, with its unit?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "earlier-mg",
+      "open": "/index.html?patient={patient}&rows=40",
+      "end": 11500,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "scroll": 1000
+        },
+        {
+          "at": 1800,
+          "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"MG\")) td[data-kind=\"value\"]",
+          "target": "row",
+          "rest": 2000
+        },
+        {
+          "at": 5000,
+          "scroll": 0
+        },
+        {
+          "from": 6500,
+          "to": 9500,
+          "say": "刚才指的那个镁，是多少来着？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

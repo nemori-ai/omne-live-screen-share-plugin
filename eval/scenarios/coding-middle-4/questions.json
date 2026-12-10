@@ -1,0 +1,69 @@
+{
+  "questions": [
+    {
+      "id": "top-name",
+      "ask": "Who has the most commits here? Just the name.",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "screen": 1,
+      "check": {
+        "selector": ":nth-match(div.col-lg-6.gl-my-5 h4, 1)"
+      },
+      "answer": {
+        "administrate": "Grayson Wright",
+        "sliding-panel": "tokudu",
+        "pytorch-gan": "Erik Linder-Norén"
+      },
+      "needs_picture": true
+    },
+    {
+      "id": "second-count",
+      "ask": "排第二的那个人提交了多少次？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "screen": 1,
+      "answer": {
+        "administrate": "190",
+        "sliding-panel": "11",
+        "pytorch-gan": "60"
+      },
+      "needs_picture": true
+    },
+    {
+      "id": "top-three",
+      "ask": "Who are the top three contributors by commit count?",
+      "language": "en",
+      "judge": {
+        "kind": "set"
+      },
+      "screen": 2,
+      "answer": {
+        "administrate": "Grayson Wright, dependabot-preview[bot], Nick Charlton",
+        "sliding-panel": "tokudu, Sergii Pechenizkyi, ChaYoung You",
+        "pytorch-gan": "Erik Linder-Norén, eriklindernoren, pinnacle"
+      },
+      "needs_picture": true
+    },
+    {
+      "id": "gap",
+      "ask": "第一名比第二名多提交了多少次？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "screen": 1,
+      "answer": {
+        "administrate": "10",
+        "sliding-panel": "139",
+        "pytorch-gan": "25"
+      },
+      "needs_picture": true
+    }
+  ]
+}

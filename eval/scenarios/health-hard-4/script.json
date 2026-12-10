@@ -1,0 +1,192 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "data": [
+    {
+      "id": "carlson-robinson",
+      "first": "S2823623",
+      "second": "S6531922"
+    },
+    {
+      "id": "stafford-frye",
+      "first": "S6534835",
+      "second": "S6550473"
+    },
+    {
+      "id": "thomas-everett",
+      "first": "S6474456",
+      "second": "S1698248"
+    }
+  ],
+  "takes": [
+    {
+      "question": "difference",
+      "open": "/index.html?patient={first}&rows=40",
+      "end": 16000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "scroll": 300
+        },
+        {
+          "at": 1500,
+          "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"GLU\")) td[data-kind=\"value\"]",
+          "target": "first",
+          "rest": 1800
+        },
+        {
+          "at": 4500,
+          "open": "/index.html?patient={second}&rows=40"
+        },
+        {
+          "at": 5000,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "at": 6000,
+          "scroll": 300
+        },
+        {
+          "at": 7000,
+          "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"GLU\")) td[data-kind=\"value\"]",
+          "target": "second",
+          "rest": 1800
+        },
+        {
+          "from": 10000,
+          "to": 14500,
+          "say": "How much higher was the blood sugar on the last record than on this one?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "now-cbg",
+      "open": "/index.html?patient={first}&rows=40",
+      "end": 13000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "scroll": 300
+        },
+        {
+          "at": 1500,
+          "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"GLU\")) td[data-kind=\"value\"]",
+          "target": "first",
+          "rest": 1800
+        },
+        {
+          "at": 4500,
+          "open": "/index.html?patient={second}&rows=40"
+        },
+        {
+          "at": 5000,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "at": 6000,
+          "scroll": 300
+        },
+        {
+          "from": 8500,
+          "to": 11000,
+          "say": "现在这份的血糖是多少？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "earlier-name",
+      "open": "/index.html?patient={first}&rows=40",
+      "end": 13000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "scroll": 300
+        },
+        {
+          "at": 1500,
+          "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"GLU\")) td[data-kind=\"value\"]",
+          "target": "first",
+          "rest": 1800
+        },
+        {
+          "at": 4500,
+          "open": "/index.html?patient={second}&rows=40"
+        },
+        {
+          "at": 5000,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "at": 6000,
+          "scroll": 300
+        },
+        {
+          "from": 8500,
+          "to": 11500,
+          "say": "Whose record did I have open before this one?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "earlier-date",
+      "open": "/index.html?patient={first}&rows=40",
+      "end": 13000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "scroll": 300
+        },
+        {
+          "at": 1500,
+          "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"GLU\")) td[data-kind=\"value\"]",
+          "target": "first",
+          "rest": 1800
+        },
+        {
+          "at": 4500,
+          "open": "/index.html?patient={second}&rows=40"
+        },
+        {
+          "at": 5000,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "at": 6000,
+          "scroll": 300
+        },
+        {
+          "from": 8500,
+          "to": 11500,
+          "say": "刚才那份的血糖是哪天测的？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

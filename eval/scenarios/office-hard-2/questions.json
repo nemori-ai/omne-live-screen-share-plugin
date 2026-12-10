@@ -1,0 +1,65 @@
+{
+  "questions": [
+    {
+      "id": "head-office",
+      "ask": "刚才那张表里，{who} 归哪个 HeadOffice 管？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "adajan": "Surat",
+        "vastral": "Ahmedabad",
+        "kirti-mandir": "Porbandar"
+      }
+    },
+    {
+      "id": "officer",
+      "ask": "On the sheet I had open before this one, who is the officer for {who}?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "adajan": "A. B. Bose",
+        "vastral": "C. D. Dey",
+        "kirti-mandir": "I. J. Jain"
+      }
+    },
+    {
+      "id": "areas",
+      "ask": "刚才那张表里，跟 {who} 同一个 HeadOffice 的地区一共有几个？算上它自己。",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "adajan": "2",
+        "vastral": "1",
+        "kirti-mandir": "2"
+      }
+    },
+    {
+      "id": "now-file",
+      "ask": "What's the name of the file I have open now?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "adajan": "Customers_New_7digit_Id.xlsx",
+        "vastral": "Customers_New_7digit_Id.xlsx",
+        "kirti-mandir": "Customers_New_7digit_Id.xlsx"
+      }
+    }
+  ]
+}

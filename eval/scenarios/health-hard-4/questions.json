@@ -1,0 +1,44 @@
+{
+  "questions": [
+    {
+      "id": "difference",
+      "ask": "How much higher was the blood sugar on the last record than on this one?",
+      "language": "en",
+      "judge": { "kind": "number", "tolerance": 0.005 },
+      "needs_picture": true,
+      "target": "first",
+      "screen": 2,
+      "answer": { "carlson-robinson": "38", "stafford-frye": "59", "thomas-everett": "17" }
+    },
+    {
+      "id": "now-cbg",
+      "ask": "现在这份的血糖是多少？",
+      "language": "zh",
+      "judge": { "kind": "number", "tolerance": 0.005 },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": { "carlson-robinson": "85", "stafford-frye": "81", "thomas-everett": "94" }
+    },
+    {
+      "id": "earlier-name",
+      "ask": "Whose record did I have open before this one?",
+      "language": "en",
+      "judge": { "kind": "exact" },
+      "needs_picture": true,
+      "screen": 1,
+      "check": { "selector": "[data-field=\"name\"]" },
+      "answer": { "carlson-robinson": "Charles Carlson", "stafford-frye": "Peter Stafford", "thomas-everett": "Linda Thomas" }
+    },
+    {
+      "id": "earlier-date",
+      "ask": "刚才那份的血糖是哪天测的？",
+      "language": "zh",
+      "judge": { "kind": "exact" },
+      "needs_picture": true,
+      "target": "first",
+      "screen": 1,
+      "check": { "selector": "[data-table=\"results\"] tbody tr:has(td:text-is(\"GLU\")) td:last-child" },
+      "answer": { "carlson-robinson": "2023-11-13", "stafford-frye": "2023-11-13", "thomas-everett": "2023-11-12" }
+    }
+  ]
+}

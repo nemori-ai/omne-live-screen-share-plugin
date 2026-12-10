@@ -1,0 +1,262 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "settle": "networkidle",
+  "data": [
+    {
+      "id": "better-initial",
+      "path": "/byteblaze/empathy-prompts/-/issues/8"
+    },
+    {
+      "id": "homepage",
+      "path": "/a11yproject/a11yproject.com/-/issues/719"
+    },
+    {
+      "id": "discussions",
+      "path": "/a11yproject/a11yproject.com/-/issues/1517"
+    }
+  ],
+  "takes": [
+    {
+      "question": "status",
+      "open": "{path}",
+      "end": 6000,
+      "enter": [
+        {
+          "await": "h1.title"
+        }
+      ],
+      "events": [
+        {
+          "at": 0,
+          "click": ".toggle-sidebar-button"
+        },
+        {
+          "at": 0,
+          "await": ".nav-sidebar.sidebar-collapsed-desktop"
+        },
+        {
+          "at": 0,
+          "click": ".toggle-sidebar-button"
+        },
+        {
+          "at": 0,
+          "await": ".nav-sidebar:not(.sidebar-collapsed-desktop)"
+        },
+        {
+          "at": 0,
+          "click": "aside.right-sidebar a.gutter-toggle:visible"
+        },
+        {
+          "at": 0,
+          "await": "aside.right-sidebar-collapsed"
+        },
+        {
+          "at": 0,
+          "click": "aside.right-sidebar a.gutter-toggle:visible"
+        },
+        {
+          "at": 0,
+          "await": "aside.right-sidebar-expanded"
+        },
+        {
+          "at": 0,
+          "click": "h1.title"
+        },
+        {
+          "at": 0,
+          "await": "body:not(:has(.tooltip))"
+        },
+        {
+          "from": 1000,
+          "to": 3400,
+          "say": "Is this issue open or closed?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "title",
+      "open": "{path}",
+      "end": 7500,
+      "enter": [
+        {
+          "await": "h1.title"
+        }
+      ],
+      "events": [
+        {
+          "at": 0,
+          "click": ".toggle-sidebar-button"
+        },
+        {
+          "at": 0,
+          "await": ".nav-sidebar.sidebar-collapsed-desktop"
+        },
+        {
+          "at": 0,
+          "click": ".toggle-sidebar-button"
+        },
+        {
+          "at": 0,
+          "await": ".nav-sidebar:not(.sidebar-collapsed-desktop)"
+        },
+        {
+          "at": 0,
+          "click": "aside.right-sidebar a.gutter-toggle:visible"
+        },
+        {
+          "at": 0,
+          "await": "aside.right-sidebar-collapsed"
+        },
+        {
+          "at": 0,
+          "click": "aside.right-sidebar a.gutter-toggle:visible"
+        },
+        {
+          "at": 0,
+          "await": "aside.right-sidebar-expanded"
+        },
+        {
+          "at": 0,
+          "click": "h1.title"
+        },
+        {
+          "at": 0,
+          "await": "body:not(:has(.tooltip))"
+        },
+        {
+          "at": 600,
+          "point": "h1.title",
+          "target": "title",
+          "rest": 2200
+        },
+        {
+          "from": 3000,
+          "to": 5400,
+          "say": "我指的这个标题写的是什么？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "number",
+      "open": "{path}",
+      "end": 6000,
+      "enter": [
+        {
+          "await": "h1.title"
+        }
+      ],
+      "events": [
+        {
+          "at": 0,
+          "click": ".toggle-sidebar-button"
+        },
+        {
+          "at": 0,
+          "await": ".nav-sidebar.sidebar-collapsed-desktop"
+        },
+        {
+          "at": 0,
+          "click": ".toggle-sidebar-button"
+        },
+        {
+          "at": 0,
+          "await": ".nav-sidebar:not(.sidebar-collapsed-desktop)"
+        },
+        {
+          "at": 0,
+          "click": "aside.right-sidebar a.gutter-toggle:visible"
+        },
+        {
+          "at": 0,
+          "await": "aside.right-sidebar-collapsed"
+        },
+        {
+          "at": 0,
+          "click": "aside.right-sidebar a.gutter-toggle:visible"
+        },
+        {
+          "at": 0,
+          "await": "aside.right-sidebar-expanded"
+        },
+        {
+          "at": 0,
+          "click": "h1.title"
+        },
+        {
+          "at": 0,
+          "await": "body:not(:has(.tooltip))"
+        },
+        {
+          "from": 1000,
+          "to": 3000,
+          "say": "这是几号 issue？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "author",
+      "open": "{path}",
+      "end": 6000,
+      "enter": [
+        {
+          "await": "h1.title"
+        }
+      ],
+      "events": [
+        {
+          "at": 0,
+          "click": ".toggle-sidebar-button"
+        },
+        {
+          "at": 0,
+          "await": ".nav-sidebar.sidebar-collapsed-desktop"
+        },
+        {
+          "at": 0,
+          "click": ".toggle-sidebar-button"
+        },
+        {
+          "at": 0,
+          "await": ".nav-sidebar:not(.sidebar-collapsed-desktop)"
+        },
+        {
+          "at": 0,
+          "click": "aside.right-sidebar a.gutter-toggle:visible"
+        },
+        {
+          "at": 0,
+          "await": "aside.right-sidebar-collapsed"
+        },
+        {
+          "at": 0,
+          "click": "aside.right-sidebar a.gutter-toggle:visible"
+        },
+        {
+          "at": 0,
+          "await": "aside.right-sidebar-expanded"
+        },
+        {
+          "at": 0,
+          "click": "h1.title"
+        },
+        {
+          "at": 0,
+          "await": "body:not(:has(.tooltip))"
+        },
+        {
+          "from": 1000,
+          "to": 3200,
+          "say": "Who opened this issue?",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

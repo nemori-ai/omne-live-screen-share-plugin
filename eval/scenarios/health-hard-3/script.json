@@ -1,0 +1,171 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "data": [
+    {
+      "id": "doyle",
+      "patient": "S3241217"
+    },
+    {
+      "id": "castro",
+      "patient": "S6550627"
+    },
+    {
+      "id": "carroll",
+      "patient": "S1374652"
+    }
+  ],
+  "takes": [
+    {
+      "question": "two-pointed",
+      "open": "/index.html?patient={patient}&rows=40",
+      "end": 13000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "scroll": 300
+        },
+        {
+          "at": 1500,
+          "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"GLU\")) td[data-kind=\"value\"]",
+          "target": "first",
+          "rest": 1600
+        },
+        {
+          "at": 4200,
+          "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"K\")) td[data-kind=\"value\"]",
+          "target": "second",
+          "rest": 1600
+        },
+        {
+          "from": 7500,
+          "to": 11500,
+          "say": "The first one I pointed at and this one, what are the two numbers?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "earlier-name",
+      "open": "/index.html?patient={patient}&rows=40",
+      "end": 14000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "scroll": 300
+        },
+        {
+          "at": 1500,
+          "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"GLU\")) td[data-kind=\"value\"]",
+          "target": "first",
+          "rest": 1600
+        },
+        {
+          "at": 4200,
+          "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"K\")) td[data-kind=\"value\"]",
+          "target": "second",
+          "rest": 1600
+        },
+        {
+          "at": 7000,
+          "scroll": 1700
+        },
+        {
+          "from": 9000,
+          "to": 12000,
+          "say": "我先指的那一项是什么检查？只说代号。",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "earlier-potassium",
+      "open": "/index.html?patient={patient}&rows=40",
+      "end": 14000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "scroll": 300
+        },
+        {
+          "at": 1500,
+          "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"GLU\")) td[data-kind=\"value\"]",
+          "target": "first",
+          "rest": 1600
+        },
+        {
+          "at": 4200,
+          "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"K\")) td[data-kind=\"value\"]",
+          "target": "second",
+          "rest": 1600
+        },
+        {
+          "at": 7000,
+          "scroll": 1700
+        },
+        {
+          "from": 9000,
+          "to": 12500,
+          "say": "What was the potassium I pointed at a moment ago?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "potassium-date",
+      "open": "/index.html?patient={patient}&rows=40",
+      "end": 14000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 800,
+          "scroll": 300
+        },
+        {
+          "at": 1500,
+          "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"GLU\")) td[data-kind=\"value\"]",
+          "target": "first",
+          "rest": 1600
+        },
+        {
+          "at": 4200,
+          "point": "[data-table=\"results\"] tbody tr:has(td:text-is(\"K\")) td[data-kind=\"value\"]",
+          "target": "second",
+          "rest": 1600
+        },
+        {
+          "at": 7000,
+          "scroll": 1700
+        },
+        {
+          "from": 9000,
+          "to": 12500,
+          "say": "后指的那个钾，是哪天测的？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

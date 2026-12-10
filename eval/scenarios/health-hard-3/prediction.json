@@ -1,0 +1,12 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": { "two-pointed": false, "earlier-name": false, "earlier-potassium": false, "potassium-date": false },
+    "words": { "two-pointed": false, "earlier-name": false, "earlier-potassium": false, "potassium-date": false },
+    "lean": { "two-pointed": true, "earlier-name": true, "earlier-potassium": true, "potassium-date": false },
+    "full": { "two-pointed": true, "earlier-name": true, "earlier-potassium": true, "potassium-date": true },
+    "every": { "two-pointed": false, "earlier-name": false, "earlier-potassium": false, "potassium-date": false }
+  },
+  "why": "Two rows are pointed at, one after the other, and for three of the four questions the page is then scrolled down to the medicines, so the moment of speaking shows neither row. Only a way that keeps the screens at the two rests, with their rings, can say which is first and which is second. \"First one\" is the harder half: the lean way may keep only the screen nearest the words. The date of the potassium sits on the same row, at the far right, and a small kept picture may not hold it legibly, so I expect the lean way to miss it and the accurate way to get it. The word 钾 alone would let a way that reads the whole list find K, but the list has scrolled off."
+}

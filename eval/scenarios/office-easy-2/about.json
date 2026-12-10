@@ -1,0 +1,34 @@
+{
+  "id": "office-easy-2",
+  "title": "An ID in a customer list, and what padding it would give",
+  "domain": "office",
+  "tier": "easy",
+  "factors": {
+    "screen": 0,
+    "reference": 1,
+    "reasoning": 1,
+    "time": 0
+  },
+  "data": "One spreadsheet of OSWorld (the customers with old IDs), three customers named by the person.",
+  "source": {
+    "tasks": [
+      {
+        "benchmark": "OSWorld",
+        "task": "0bf05a7d-b28b-44d2-955a-50b41e24012a",
+        "url": "https://github.com/xlang-ai/OSWorld/blob/main/evaluation_examples/examples/libreoffice_calc/0bf05a7d-b28b-44d2-955a-50b41e24012a.json",
+        "instruction": "I would like to copy all the numbers in the 'Old ID' column to the 'New 7 Digit Id' column, and pad them with zeros in front, to fill them up to seven digits."
+      }
+    ],
+    "files": "xlangai/ubuntu_osworld_file_cache on Hugging Face, by URL and sha256 in the arena",
+    "retrieved": "2026-12-10",
+    "licence": "OSWorld is Apache-2.0",
+    "how": "The task asks to change the file; the questions here ask for what the file shows, or what the change would give, read off the screen. Answers were computed from the file and checked against the task gold file where the task has one."
+  },
+  "family": "osworld-calc-0bf05a7d-customer-ids",
+  "language": "mixed",
+  "arena": "office",
+  "layer": 2,
+  "licence": "The file is fetched from OSWorld's file cache at run time (Apache-2.0); none is held here.",
+  "version": 1,
+  "demo": false
+}

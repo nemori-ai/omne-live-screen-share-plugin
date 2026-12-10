@@ -1,0 +1,22 @@
+{
+  "id": "health-middle-4",
+  "title": "My latest potassium, pointed at below the fold",
+  "domain": "health",
+  "tier": "middle",
+  "factors": { "screen": 1, "reference": 2, "reasoning": 0, "time": 1 },
+  "arena": "health",
+  "layer": 3,
+  "data": "Three patients named in MedAgentBench's task 9 (check the most recent potassium), opened on the patient page with forty results listed.",
+  "licence": "MedAgentBench is MIT. Only task ids and restated questions are here; no record is in this repository.",
+  "version": 1,
+  "demo": false,
+  "source": {
+    "benchmark": "MedAgentBench",
+    "url": "https://github.com/stanfordmlgroup/MedAgentBench/blob/main/data/medagentbench/test_data_v2.json",
+    "tasks": ["task9_7", "task9_8", "task9_12"],
+    "how": "Task 9 starts \"Check patient …'s most recent potassium level\" (code K); only the reading is kept, not the replacement order or its dosing rule. The questions ask the value by name, the value and unit at the pointer, and the date after scrolling away.",
+    "retrieved": "2026-12-10"
+  },
+  "family": "medagentbench-task9-potassium",
+  "language": "mixed"
+}

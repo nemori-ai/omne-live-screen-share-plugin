@@ -1,0 +1,77 @@
+{
+  "questions": [
+    {
+      "id": "pointed-price",
+      "ask": "这个多少钱？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.005
+      },
+      "needs_picture": true,
+      "target": "item",
+      "screen": 1,
+      "check": {
+        "selector": ":nth-match(.product-item .price, 1)",
+        "strip": "$"
+      },
+      "answer": {
+        "ugreen": "38.99",
+        "sephora": "94.99",
+        "perricone": "149.00"
+      }
+    },
+    {
+      "id": "second-price",
+      "ask": "那我指的这个呢，多少钱？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.005
+      },
+      "needs_picture": true,
+      "target": "item",
+      "screen": 1,
+      "check": {
+        "selector": ":nth-match(.product-item .price, 2)",
+        "strip": "$"
+      },
+      "answer": {
+        "ugreen": "24.99",
+        "sephora": "60.95",
+        "perricone": "129.00"
+      }
+    },
+    {
+      "id": "searched",
+      "ask": "What did I search for?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "ugreen": "ugreen",
+        "sephora": "sephora",
+        "perricone": "Perricone"
+      }
+    },
+    {
+      "id": "result-count",
+      "ask": "How many results did this search find?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "ugreen": "21",
+        "sephora": "8",
+        "perricone": "4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "health-middle-3",
+  "title": "My latest magnesium, deep in the list",
+  "domain": "health",
+  "tier": "middle",
+  "factors": {
+    "screen": 1,
+    "reference": 2,
+    "reasoning": 0,
+    "time": 1
+  },
+  "arena": "health",
+  "layer": 3,
+  "data": "Three patients named in MedAgentBench's task 4 (the most recent magnesium within 24 hours), opened on the patient page with forty results listed; the MG row is near the end of the table.",
+  "licence": "MedAgentBench is MIT. Only task ids and restated questions are here; no record is in this repository.",
+  "version": 1,
+  "demo": false,
+  "source": {
+    "benchmark": "MedAgentBench",
+    "url": "https://github.com/stanfordmlgroup/MedAgentBench/blob/main/data/medagentbench/test_data_v2.json",
+    "tasks": [
+      "task4_15",
+      "task4_25",
+      "task4_26"
+    ],
+    "how": "Task 4 asks \"What's the most recent magnesium level of the patient … within last 24 hours?\" (code MG, in mg/dL, anchored at 2023-11-13T10:15:00+00:00). For these three patients the newest MG is inside that window, so the task's answer and the page's newest MG agree. The questions restate it as the most recent value, its date, its unit, and the value after scrolling away.",
+    "retrieved": "2026-12-10"
+  },
+  "family": "medagentbench-task4-magnesium",
+  "language": "mixed"
+}
