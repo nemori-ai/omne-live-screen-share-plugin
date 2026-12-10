@@ -1,4 +1,5 @@
-//! The numbers the kernel is tuned by. Every one is set by the benchmark, not by taste.
+//! The numbers the kernel is tuned by. Every one is for the benchmark to set, not taste: until it has run, the
+//! presets hold first guesses.
 
 use crate::{change::Grid, dwell::Resting, encode::Encoding, ladder::Ladder};
 

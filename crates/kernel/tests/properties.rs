@@ -351,3 +351,31 @@ fn the_same_events_give_the_same_effects_and_one_stream_is_the_same_beside_a_clo
         "too few sentences ended to say anything: {entries}"
     );
 }
+
+#[test]
+fn a_window_left_open_beside_it_does_change_what_is_given_and_the_check_sees_it() {
+    let mut numbers = Sequence(63);
+    let mut told_apart = 0;
+    for _ in 0..200 {
+        let timeline = events(&mut numbers, A);
+        let beside_open = [
+            Event::StreamOpened {
+                stream: B,
+                label: "other".to_owned(),
+            },
+            Event::Frame {
+                stream: B,
+                at: Ms(0),
+                image: screen(200),
+            },
+        ];
+        if run(&timeline, &beside_open) != run(&timeline, &[]) {
+            told_apart += 1;
+        }
+    }
+    println!("negative control: {told_apart} of 200 timelines differ beside a window left open");
+    assert!(
+        told_apart > 100,
+        "only {told_apart} timelines told a second window apart from none"
+    );
+}
