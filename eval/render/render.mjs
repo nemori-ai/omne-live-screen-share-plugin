@@ -35,6 +35,11 @@ async function prepared(page, steps) {
     if (step.click !== undefined)
       await page.locator(step.click).first().click({ timeout: step.timeout ?? 30_000 })
     if (step.press !== undefined) await page.keyboard.press(step.press)
+    if (step.escape === true) await page.keyboard.press('Escape')
+    if (step.dismiss !== undefined) {
+      const frame = page.frames().find(each => each.url().includes(step.dismiss))
+      if (frame !== undefined) await frame.locator('#closebutton, .closebutton, [id*=close]').first().click({ timeout: 15_000 }).catch(() => undefined)
+    }
     if (step.await !== undefined) await page.locator(step.await).first().waitFor({ timeout: 120_000 })
     if (step.gone !== undefined)
       await page.locator(step.gone).first().waitFor({ state: 'detached', timeout: 120_000 })
@@ -42,18 +47,19 @@ async function prepared(page, steps) {
   }
 }
 
-async function shown(page, url, steps, settle) {
-  await page.goto(url, { waitUntil: settle ?? 'networkidle', timeout: 120_000 })
+async function shown(page, url, steps, script) {
+  await page.goto(url, { waitUntil: script.settle ?? 'networkidle', timeout: 120_000 })
   await prepared(page, steps)
-  // An application may forbid an inline style or hold no image at all: neither step is worth failing a take over.
-  await page.addStyleTag({ content: STILL }).catch(() => undefined)
-  await page
-    .evaluate(async () => {
+  // An application that draws on a canvas has no CSS animation to still, and one that forbids an inline style may
+  // close its own session over the refusal: such a scenario says freeze false and nothing is injected.
+  if (script.freeze !== false) {
+    await page.addStyleTag({ content: STILL })
+    await page.evaluate(async () => {
       await document.fonts.ready
       const pending = [...document.images].filter(image => !image.complete)
       await Promise.all(pending.map(image => new Promise(done => (image.onload = image.onerror = done))))
     })
-    .catch(() => undefined)
+  }
 }
 
 /** Waits for the page to have painted, but not for ever: an application that draws on a canvas may never ask for a frame. */
@@ -182,7 +188,7 @@ async function main() {
         const page = await context.newPage()
         page.setDefaultTimeout(60_000)
         say('take', data.id, taken.question, 'opening')
-        await shown(page, given['base-url'] + filled(taken.open, data), [...(script.enter ?? []), ...(taken.enter ?? [])], script.settle)
+        await shown(page, given['base-url'] + filled(taken.open, data), [...(script.enter ?? []), ...(taken.enter ?? [])], script)
         await checked(page, question, data)
         const seed = seedOf(`${about.id}/${data.id}/${question.id}`)
         say('take', data.id, taken.question, 'shown')

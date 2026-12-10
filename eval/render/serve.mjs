@@ -35,6 +35,11 @@ createServer((request, response) => {
       return
     }
     if (wopi[2] !== undefined) {
+      if (request.method === 'POST') {
+        // An editor may try to save; an arena is read-only, so take it and change nothing.
+        response.writeHead(200, { 'content-type': 'application/json' }).end('{}')
+        return
+      }
       response.writeHead(200, { 'content-type': 'application/octet-stream' })
       createReadStream(file).pipe(response)
       return
@@ -47,7 +52,9 @@ createServer((request, response) => {
         OwnerId: 'bench',
         UserId: 'bench',
         UserFriendlyName: 'Bench',
-        UserCanWrite: true,
+        UserCanWrite: false,
+        UserCanNotWriteRelative: true,
+        DisablePrint: false,
         PostMessageOrigin: 'http://localhost',
         LastModifiedTime: statSync(file).mtime.toISOString(),
       }),
