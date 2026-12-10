@@ -558,6 +558,40 @@ fn two_windows_share_the_pictures_of_an_entry_and_each_is_named() {
 }
 
 #[test]
+fn beside_a_window_with_a_new_screen_one_already_shown_gets_words_when_lean_and_its_picture_when_full()
+ {
+    for (params, shown) in [
+        (Params::LEAN, vec![(B, 2)]),
+        (Params::FULL, vec![(A, 1), (B, 2)]),
+    ] {
+        let mut kernel = Kernel::new(params);
+        open(&mut kernel, A, "Shop A");
+        hold(&mut kernel, A, 0, 9000, &screen(40));
+        say(&mut kernel, 500, 1500);
+        open(&mut kernel, B, "Shop B");
+        hold(&mut kernel, B, 5000, 9000, &screen(160));
+        let effects = say(&mut kernel, 6000, 8000);
+        let said = entry(&effects);
+        assert_eq!((said.row, said.level), (Row::NewScreen, Level::Pictures));
+        assert_eq!(
+            said.pictures
+                .iter()
+                .map(|p| (p.stream, p.shot.0))
+                .collect::<Vec<_>>(),
+            shown
+        );
+        if shown.len() == 1 {
+            assert_eq!(
+                said.text,
+                "[screen] While this was said (6.0s to 8.0s on the call clock):\n2 windows are watched.\n\
+                 Window \"Shop A\": screen #1 is unchanged. No picture is attached.\n\
+                 Window \"Shop B\":\n  picture 1: screen #2 (first screen), shown since 1.0s before\n"
+            );
+        }
+    }
+}
+
+#[test]
 fn one_window_blind_beside_one_seen_is_named_as_unseen_in_the_same_entry() {
     let mut kernel = Kernel::new(Params::LEAN);
     open(&mut kernel, A, "Shop A");

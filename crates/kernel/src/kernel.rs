@@ -394,16 +394,30 @@ impl Kernel {
             changed: found.iter().any(|(_, each)| each.changed),
         };
         let row = ladder::row(facts);
-        let level = ladder::level(row, self.params.ladder);
-        if level == Level::Nothing {
+        if ladder::level(row, self.params.ladder) == Level::Nothing {
             return effects;
         }
-        let budget = (self.params.max_pictures / found.len().max(1)).max(1);
+        // The first two rows speak of all the windows; from the third on, each window is judged by itself.
+        let levels: Vec<Level> = found
+            .iter()
+            .map(|(_, each)| ladder::level(ladder::row(each.facts()), self.params.ladder))
+            .collect();
+        let level = levels
+            .iter()
+            .copied()
+            .max()
+            .unwrap_or(Level::Words)
+            .max(Level::Words);
+        let with_pictures = levels
+            .iter()
+            .filter(|level| **level == Level::Pictures)
+            .count();
+        let budget = (self.params.max_pictures / with_pictures.max(1)).max(1);
         let mut parts = Vec::new();
         let mut pictures = Vec::new();
-        for (id, each) in found {
-            let part = each.into_part(&self.streams[&id], level, budget);
-            if level == Level::Pictures {
+        for ((id, each), own) in found.into_iter().zip(levels) {
+            let part = each.into_part(&self.streams[&id], own, budget);
+            if part.pictured > 0 {
                 self.pictures(id, &part, &mut pictures);
             }
             self.streams
@@ -413,7 +427,7 @@ impl Kernel {
                 .forget_before(window.from);
             parts.push(part);
         }
-        let text = words::entry_text(&parts, sentence, level);
+        let text = words::entry_text(&parts, sentence);
         effects.push(Effect::Entry(Entry {
             sentence,
             row,
@@ -507,6 +521,17 @@ impl Found {
                         .any(|shot| shot.since > window.from && shot.why != Keep::Refreshed)),
             rings: if seen { rings } else { Vec::new() },
             shots,
+        }
+    }
+
+    /// What this window alone would be, were it the only one watched.
+    fn facts(&self) -> Facts {
+        Facts {
+            open: 1,
+            blind: usize::from(self.unseen.is_some()),
+            new_screen: self.new_screen,
+            rested: !self.rings.is_empty(),
+            changed: self.changed,
         }
     }
 

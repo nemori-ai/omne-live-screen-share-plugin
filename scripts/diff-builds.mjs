@@ -1,5 +1,5 @@
-// Runs the same frames through the native build and the WebAssembly build of the kernel and compares what
-// each answers, line by line. Exit 0 when every line is the same; 1 when any differs.
+// Runs the same frames and the same recorded clip through the native build and the WebAssembly build of the
+// kernel and compares what each answers, line by line. Exit 0 when every line is the same; 1 when any differs.
 // usage: node scripts/diff-builds.mjs [--keep <dir>]
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
@@ -14,6 +14,7 @@ const work = keep >= 0 ? resolve(process.argv[keep + 1]) : mkdtempSync(join(tmpd
 const run = (command, args) => execFileSync(command, args, { cwd: root, stdio: ['ignore', 'pipe', 'inherit'] })
 
 run('node', ['scripts/make-frames.mjs', join(work, 'frames')])
+run('node', ['scripts/make-clip.mjs', join(work, 'clip')])
 run('cargo', ['build', '--release', '-p', 'screen-eval'])
 run('cargo', ['build', '--release', '-p', 'screen-kernel-wasm', '--target', 'wasm32-unknown-unknown'])
 run('wasm-bindgen', [
@@ -28,9 +29,15 @@ const frames = readdirSync(join(work, 'frames'))
   .filter(name => name.endsWith('.png'))
   .sort()
   .map(name => join(work, 'frames', name))
-const native = run(join(root, 'target/release/screen-eval'), ['picture-digests', ...frames]).toString()
+const evalBin = join(root, 'target/release/screen-eval')
 const kernel = createRequire(import.meta.url)(join(work, 'wasm', 'screen_kernel_wasm.js'))
-const wasm = frames.map(frame => kernel.pictureDigests(readFileSync(frame))).join('')
+const replay = new kernel.Replay(readFileSync(join(work, 'clip', 'trace.txt'), 'utf8'))
+for (const name of readdirSync(join(work, 'clip', 'frames')))
+  replay.frame(name.replace(/\.png$/u, ''), readFileSync(join(work, 'clip', 'frames', name)))
+const native =
+  run(evalBin, ['picture-digests', ...frames]).toString() +
+  run(evalBin, ['replay-digests', join(work, 'clip')]).toString()
+const wasm = frames.map(frame => kernel.pictureDigests(readFileSync(frame))).join('') + replay.digests()
 
 const [left, right] = [native.split('\n'), wasm.split('\n')]
 const differing = left.flatMap((line, at) => (line === right[at] ? [] : [`native ${line}\n  wasm ${right[at]}`]))

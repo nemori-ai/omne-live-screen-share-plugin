@@ -7,6 +7,8 @@ use crate::{
     draw::{self, Pixel},
     encode::{self, Encoding},
     image::Image,
+    params::Params,
+    replay::{self, Written},
     scale,
 };
 
@@ -83,6 +85,29 @@ pub fn picture_digests(png: &[u8]) -> String {
             &marked,
             Encoding::Jpeg { quality: 82 },
         );
+    }
+    out
+}
+
+/// Runs a trace through a kernel with the lean and the full preset and answers what each wrote down.
+///
+/// A trace that cannot be run answers one line saying why.
+pub fn replay_digests(trace: &str, frame: &dyn Fn(&str) -> Option<Vec<u8>>) -> String {
+    let mut out = String::new();
+    for (name, params) in [("lean", Params::LEAN), ("full", Params::FULL)] {
+        match replay::run(trace, params, frame) {
+            Ok(effects) => {
+                let _ = writeln!(
+                    out,
+                    "# {name}: {} effects\n{}",
+                    effects.len(),
+                    Written(&effects)
+                );
+            }
+            Err(error) => {
+                let _ = writeln!(out, "# {name}: {error}");
+            }
+        }
     }
     out
 }

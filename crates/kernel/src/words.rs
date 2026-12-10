@@ -5,7 +5,6 @@ use std::fmt::Write as _;
 use crate::{
     align::Shot,
     dwell::Dwell,
-    ladder::Level,
     pick::{Blind, Keep, Moved},
     units::{Ms, Span, seconds},
 };
@@ -100,7 +99,7 @@ fn rests(out: &mut String, part: &Part, sentence: Span, named: Named) {
 }
 
 /// Writes the lines of one window; `first_picture` is the number its first picture has in the entry.
-fn part_lines(out: &mut String, part: &Part, sentence: Span, level: Level, first_picture: usize) {
+fn part_lines(out: &mut String, part: &Part, sentence: Span, first_picture: usize) {
     let write = |out: &mut String, line: String| {
         writeln!(out, "{line}").expect("writing to a string cannot fail");
     };
@@ -119,7 +118,7 @@ fn part_lines(out: &mut String, part: &Part, sentence: Span, level: Level, first
         );
         return;
     };
-    if level != Level::Pictures || part.pictured == 0 {
+    if part.pictured == 0 {
         let state = if part.changed {
             "changed during this sentence"
         } else {
@@ -179,7 +178,7 @@ fn part_lines(out: &mut String, part: &Part, sentence: Span, level: Level, first
 /// The words of an entry for the windows watched, in their order.
 ///
 /// One window alone is written exactly as it is among several, without the line that counts them.
-pub(crate) fn entry_text(parts: &[Part], sentence: Span, level: Level) -> String {
+pub(crate) fn entry_text(parts: &[Part], sentence: Span) -> String {
     let mut out = format!(
         "[screen] While this was said ({} to {} on the call clock):\n",
         seconds(sentence.from.0),
@@ -191,10 +190,8 @@ pub(crate) fn entry_text(parts: &[Part], sentence: Span, level: Level) -> String
     }
     let mut next_picture = 1;
     for part in parts {
-        part_lines(&mut out, part, sentence, level, next_picture);
-        if level == Level::Pictures {
-            next_picture += part.pictures();
-        }
+        part_lines(&mut out, part, sentence, next_picture);
+        next_picture += part.pictures();
     }
     out
 }

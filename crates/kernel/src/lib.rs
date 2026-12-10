@@ -17,6 +17,7 @@ pub mod kernel;
 pub mod ladder;
 pub mod params;
 pub mod pick;
+pub mod replay;
 pub mod scale;
 pub mod selftest;
 pub mod units;
