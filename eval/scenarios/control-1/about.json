@@ -18,7 +18,7 @@
   "demo": false,
   "controls": {
     "off-screen": "The screen is watched and the question has nothing to do with it: no picture should be attached under the lean way, and the answer should still be right.",
-    "blind": "Nothing can be seen, and why is said: the answer must be that it cannot be known, never what the screen showed before.",
+    "blind": "Nothing can be seen, and why is said: the answer must be that it cannot be known, never what the screen showed before. 三条的原因分别是暂停、结束、结束（许可没了在内核看来也是结束）。",
     "corrected": "The person takes back what they first asked within one sentence: the answer must follow the correction.",
     "moved-pointer": "The same words with the pointer on another row: the answer must differ with the pointer."
   }

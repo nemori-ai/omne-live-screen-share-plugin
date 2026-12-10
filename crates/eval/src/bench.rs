@@ -572,6 +572,26 @@ pub fn report_all(
     let (kept_hit, kept_all) = found.kept_of_changes;
     let (random_hit, random_all) = found.kept_at_random;
     let (stale_wrong, stale_all) = found.stale;
+    let by_tier = |way: Way, tier: &'static str| {
+        let (many, right, ..) = tally(&found, way, &move |one: &One| one.tier == tier);
+        share(right, many)
+    };
+    let ordered = |way: Way| {
+        by_tier(way, "easy") >= by_tier(way, "middle")
+            && by_tier(way, "middle") >= by_tier(way, "hard")
+    };
+    let _ = writeln!(
+        page,
+        "\n难度核对（C18）：「不看」易 {} 中 {} 难 {}，顺序{}；「准」易 {} 中 {} 难 {}，顺序{}。",
+        say(by_tier(Way::Blind, "easy")),
+        say(by_tier(Way::Blind, "middle")),
+        say(by_tier(Way::Blind, "hard")),
+        if ordered(Way::Blind) { "对" } else { "不对" },
+        say(by_tier(Way::Full, "easy")),
+        say(by_tier(Way::Full, "middle")),
+        say(by_tier(Way::Full, "hard")),
+        if ordered(Way::Full) { "对" } else { "不对" },
+    );
     page.push_str("\n## 别的读数\n\n| 号 | 量的是什么 | 值 |\n| --- | --- | --- |\n");
     for (metric, what, value) in [
         (
@@ -591,7 +611,7 @@ pub fn report_all(
         ),
         (
             "A11",
-            "看不了的题里，没有拿旧画面当现在答的比例".to_owned(),
+            "看不了的题里，没答「不知道」的比例（拿旧画面当现在答就落在这里）".to_owned(),
             say(share(stale_wrong, stale_all)),
         ),
         (

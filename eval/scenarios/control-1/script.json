@@ -137,7 +137,7 @@
           "blind": {
             "from": 0,
             "to": 9500,
-            "why": "no-permission"
+            "why": "ended"
           }
         },
         {
