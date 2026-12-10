@@ -15,6 +15,7 @@ pub mod encode;
 pub mod image;
 pub mod kernel;
 pub mod ladder;
+pub mod merge;
 pub mod params;
 pub mod pick;
 pub mod replay;

@@ -8,7 +8,8 @@ use crate::{
     compose::{self, MAX_RINGS},
     dwell::{Dwell, Dwells, Sample},
     image::Image,
-    ladder::{self, Facts, Level, Row},
+    ladder::{Facts, Level, Row},
+    merge::{self, Merged},
     params::Params,
     pick::{self, Blind, Class, Drift, Keep, Moved, PickEvent, PickState},
     units::{Ms, ShotId, Span, StreamId},
@@ -383,36 +384,16 @@ impl Kernel {
             .iter()
             .map(|id| (*id, Found::of(&self.streams[id], window)))
             .collect();
-        let facts = Facts {
-            open: found.len(),
-            blind: found
-                .iter()
-                .filter(|(_, each)| each.unseen.is_some())
-                .count(),
-            new_screen: found.iter().any(|(_, each)| each.new_screen),
-            rested: found.iter().any(|(_, each)| !each.rings.is_empty()),
-            changed: found.iter().any(|(_, each)| each.changed),
-        };
-        let row = ladder::row(facts);
-        if ladder::level(row, self.params.ladder) == Level::Nothing {
+        let alone: Vec<Facts> = found.iter().map(|(_, each)| each.facts()).collect();
+        let Merged {
+            row,
+            level,
+            each: levels,
+            budget,
+        } = merge::merged(&alone, self.params.ladder, self.params.max_pictures);
+        if level == Level::Nothing {
             return effects;
         }
-        // The first two rows speak of all the windows; from the third on, each window is judged by itself.
-        let levels: Vec<Level> = found
-            .iter()
-            .map(|(_, each)| ladder::level(ladder::row(each.facts()), self.params.ladder))
-            .collect();
-        let level = levels
-            .iter()
-            .copied()
-            .max()
-            .unwrap_or(Level::Words)
-            .max(Level::Words);
-        let with_pictures = levels
-            .iter()
-            .filter(|level| **level == Level::Pictures)
-            .count();
-        let budget = (self.params.max_pictures / with_pictures.max(1)).max(1);
         let mut parts = Vec::new();
         let mut pictures = Vec::new();
         for ((id, each), own) in found.into_iter().zip(levels) {
