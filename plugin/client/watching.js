@@ -96,15 +96,15 @@ export function saying(state) {
     case 'shut':
       return ''
     case 'asking':
-      return 'Click the window you want it to see.'
+      return '点一下你要它看的那个窗口。'
     case 'waiting':
-      return 'Waiting for you to pick a window.'
+      return '等你点一个窗口。'
     case 'watching':
-      return `Watching ${state.window.app} · ${state.window.title}`.trim()
+      return `看着 ${state.window.app} · ${state.window.title}`.trim()
     case 'paused':
-      return 'Watching is paused. Only you can start it again.'
+      return '暂停了。只有你能让它接着看。'
     case 'over':
-      return `Watching ended: ${state.why}`
+      return `不看了：${state.why}`
     default:
       return ''
   }

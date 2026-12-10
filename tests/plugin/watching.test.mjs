@@ -43,7 +43,7 @@ test('a person who does not pick ends it, and says why', () => {
   const waiting = after(SHUT, { kind: 'start' }, { kind: 'lent', lend: 'lend-1' })
   const over = after(waiting, { kind: 'settled', answer: { kind: 'ended', why: 'person-did-not-pick' } })
   assert.deepEqual(over, { kind: 'over', why: 'person-did-not-pick' })
-  assert.equal(saying(over), 'Watching ended: person-did-not-pick')
+  assert.equal(saying(over), '不看了：person-did-not-pick')
 })
 
 test('a lend refused outright ends it before anything is watched', () => {
@@ -57,7 +57,7 @@ test('a lend refused outright ends it before anything is watched', () => {
 test('what the person paused only the person starts again', () => {
   const paused = after(watching(), { kind: 'frame', answer: { kind: 'paused', why: 'the-person-paused-it' } })
   assert.equal(paused.kind, 'paused')
-  assert.equal(saying(paused), 'Watching is paused. Only you can start it again.')
+  assert.equal(saying(paused), '暂停了。只有你能让它接着看。')
   // A tick while paused asks for nothing: the page is not to nag.
   assert.deepEqual(effectsOf(paused, { kind: 'tick' }), [])
   // A frame that does come means they lifted it.

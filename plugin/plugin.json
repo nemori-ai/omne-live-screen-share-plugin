@@ -18,13 +18,23 @@
         "title": "看屏幕",
         "module": "client/panel.js",
         "export": "panel"
+      },
+      {
+        "point": "session.dock",
+        "key": "",
+        "id": "screen-share",
+        "rank": 55,
+        "title": "看屏幕的一行",
+        "module": "client/dock.js",
+        "export": "dock"
       }
     ]
   },
   "server": {
     "needs": [
       "storage",
-      "intake"
+      "intake",
+      "settings"
     ],
     "members": [
       {
@@ -51,6 +61,48 @@
         "key": "shared-window",
         "title": "怎样用通话里的屏幕",
         "directory": "skills/shared-window"
+      },
+      {
+        "point": "settings.independent",
+        "key": "[\"plugin:screen-share\",\"watching\"]",
+        "title": "看屏幕的设置",
+        "data": {
+          "providerId": "plugin:screen-share",
+          "definitionId": "watching",
+          "version": "1",
+          "groups": [
+            {
+              "id": "watching",
+              "parentId": null,
+              "title": "看屏幕",
+              "description": "通话里它怎样看你分享的窗口。",
+              "order": 0
+            }
+          ],
+          "items": [
+            {
+              "id": "preset",
+              "groupId": "watching",
+              "category": "preference",
+              "presentation": {
+                "title": "画面给得多一些",
+                "description": "开着：你说的每一句都带上这个窗口的画面。关着：画面没变的那几句只带一行字。",
+                "impact": "下一通通话起照新值。这一通不变。",
+                "clear": "回到默认：关着。",
+                "adoption": "next-read"
+              },
+              "valueSchema": {
+                "type": "boolean"
+              },
+              "default": {
+                "kind": "value",
+                "value": false
+              },
+              "merge": "override",
+              "sensitivity": "ordinary"
+            }
+          ]
+        }
       }
     ]
   }

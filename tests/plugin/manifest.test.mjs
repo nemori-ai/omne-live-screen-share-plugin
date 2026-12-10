@@ -31,5 +31,5 @@ test('every member of code names a file that is there and a port the side asks f
   for (const side of ['client', 'server'])
     for (const member of manifest[side].members)
       if (member.module !== undefined) assert.ok(existsSync(new URL(member.module, root)), member.module)
-  assert.deepEqual(manifest.server.needs, ['storage', 'intake'])
+  assert.deepEqual(manifest.server.needs, ['storage', 'intake', 'settings'])
 })

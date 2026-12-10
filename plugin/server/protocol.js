@@ -1,6 +1,8 @@
 // The server side of the plugin: it keeps the screens of a call on a timeline and hands each sentence's entry
 // into the call. The pictures are not here: they are in the host's media store, and this holds references.
 import { reminded } from './reminder.js'
+import { presetOf } from './settings.js'
+import { counted, tallyOf } from './tally.js'
 import { SOURCE } from './source.js'
 import { flipped, kept, looked, shown, validCall } from './timeline.js'
 
@@ -68,6 +70,19 @@ export function protocol() {
           body: object({ call: rule(text), screen: rule(count), shows: rule(text), ref: rule(reference) }),
           result: object({ kept: rule({ kind: 'boolean' }) }),
         },
+        // What this call is running under and what it has used: the one line above the composer reads it.
+        watching: {
+          effect: 'read',
+          limit: 'small',
+          body: object({ call: rule(text) }),
+          result: object({
+            preset: rule(text),
+            screens: rule(count),
+            pictures: rule(count),
+            entries: rule(count),
+            bytes: rule(count),
+          }),
+        },
         flip: {
           effect: 'read',
           limit: 'small',
@@ -84,7 +99,9 @@ export function protocol() {
     },
     handlers: {
       async keep(body, { ports }) {
-        return { outcome: 'succeeded', body: await kept(ports.storage, body) }
+        const answer = await kept(ports.storage, body)
+        if (answer.kept) await counted(ports.storage, { call: body.call, of: 'screen', bytes: Number(body.ref.bytes) })
+        return { outcome: 'succeeded', body: answer }
       },
       // An entry the call did not take is said so with the reason, and one whose answer is not known is said
       // so: neither is handed again here. Whoever made it knows what to do with its words.
@@ -97,10 +114,18 @@ export function protocol() {
           entry: { text: reminded({ text: body.text, call: body.call }), contents: body.contents },
           request: body.request,
         })
-        return { outcome: 'succeeded', body: fateOf(answer) }
+        const fate = fateOf(answer)
+        if (fate.fate === 'taken') await counted(ports.storage, { call: body.call, of: 'entry' })
+        return { outcome: 'succeeded', body: fate }
       },
       async show(body, { ports }) {
-        return { outcome: 'succeeded', body: await shown(ports.storage, body) }
+        const answer = await shown(ports.storage, body)
+        if (answer.kept) await counted(ports.storage, { call: body.call, of: 'picture', bytes: Number(body.ref.bytes) })
+        return { outcome: 'succeeded', body: answer }
+      },
+      async watching(body, { ports }) {
+        const [preset, tally] = await Promise.all([presetOf(ports), tallyOf(ports.storage, body.call)])
+        return { outcome: 'succeeded', body: { preset, ...tally } }
       },
       async flip(body, { ports }) {
         return { outcome: 'succeeded', body: await flipped(ports.storage, body) }

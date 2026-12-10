@@ -5,13 +5,34 @@
 // another session's tab.
 import { NOTHING, handedOver } from './handing.js'
 import { uploaded } from './upload.js'
+import { meaning, watching as watchingIs } from './watched.js'
 import { SHUT, saying, stepped } from './watching.js'
 
 const EVERY_MS = 500
 // How many times a call to the plugin's own server side is asked again while its protocol is not there.
 const WAITS = 20
-/** What the person reads under an entry the call did not take, or may not have taken. */
-const NOTE = { taken: () => '', refused: why => `（没有交进去：${why}）`, unknown: () => '（不知道有没有交进去）' }
+/** A time on the call clock, as a person reads it. */
+function clock(ms) {
+  const all = Math.max(0, Math.round(ms / 1000))
+  return `${String(Math.floor(all / 60))}:${String(all % 60).padStart(2, '0')}`
+}
+
+/** What the person reads of one entry. The words that went to the call are not shown: they are not for them. */
+const said = ({ at, pictures, fate, why }) =>
+  [
+    clock(at),
+    pictures === 0 ? '只有一行字' : '带上了画面',
+    fate === 'taken' ? '' : why === '' ? '' : `（${why}）`,
+  ]
+    .filter(Boolean)
+    .join(' ')
+
+/** How each fate of an entry is shown: the status word is the shared one, the verb is this plugin's. */
+const FATE = {
+  taken: { status: 'done', label: '已交出', verb: '说了一句' },
+  refused: { status: 'stopped', label: '没有交出', verb: '说了一句，没交进去' },
+  unknown: { status: 'failed', label: '不知道', verb: '说了一句，不知道交进去没有' },
+}
 
 /** The number of a call: 128 random bits as thirty-two hex digits. It is made here and goes only into entries. */
 function callNumber() {
@@ -42,9 +63,9 @@ function thread() {
 }
 
 /** What one call holds: its number, its kernel, which lend is which stream, and what was uploaded already. */
-function callOf(session) {
+function callOf(session, preset) {
   const kernel = thread()
-  void kernel.ask('start', [{ preset: 'lean' }])
+  void kernel.ask('start', [{ preset }])
   return {
     number: callNumber(),
     session,
@@ -110,7 +131,7 @@ export function panel({ React, ui, ports, shell }) {
                 })
                 // A screen the timeline did not take is not shown as kept; its picture still goes with entries.
                 if (answer?.outcome === 'succeeded' && answer.body.kept === true)
-                  setKept(before => [{ screen: effect.screen, line: effect.line }, ...before].slice(0, 12))
+                  setKept(before => [{ screen: effect.screen, since: effect.since }, ...before].slice(0, 12))
                 else failed(`第 ${effect.screen} 屏没记进时间线：${answer?.outcome ?? '没有答复'}`)
               }
               if (effect.kind === 'entry') {
@@ -140,7 +161,7 @@ export function panel({ React, ui, ports, shell }) {
                 if (after.lost !== undefined) failed('更早的一条不知道有没有交进去，已经放掉')
                 const { fate, why } = after
                 setEntries(before =>
-                  [{ at: effect.to, text: effect.text, pictures: contents.length, fate, why }, ...before].slice(0, 12),
+                  [{ at: effect.to, pictures: contents.length, fate, why }, ...before].slice(0, 12),
                 )
               }
             }
@@ -197,6 +218,7 @@ export function panel({ React, ui, ports, shell }) {
           const found = stepped(now.state, event)
           now.state = found.state
           setState(found.state)
+          watchingIs(ours, { call: now.number, state: meaning(found.state.kind) })
           await carry(now, found.effects)
         } catch (failure) {
           failed(failure)
@@ -208,7 +230,9 @@ export function panel({ React, ui, ports, shell }) {
         const said = call.read()
         const on = said?.kind === 'in-call' && said.session === ours
         if (on && held.current === undefined) {
-          held.current = callOf(said.session)
+          // What the person set holds for the whole call: a call does not change preset halfway.
+          const asked = await reached('watching', { call: '0'.repeat(32) })
+          held.current = callOf(said.session, asked?.outcome === 'succeeded' ? asked.body.preset : 'lean')
           setInCall(true)
           setKept([])
           setEntries([])
@@ -221,6 +245,7 @@ export function panel({ React, ui, ports, shell }) {
           now.kernel.stop()
           setInCall(false)
           setState(SHUT)
+          watchingIs(ours, { call: now.number, state: 'idle' })
           return
         }
         const speaking = (said.spans ?? []).some(one => one.side === 'person' && one.to === null)
@@ -246,33 +271,107 @@ export function panel({ React, ui, ports, shell }) {
     }, [])
 
     const words = saying(state)
+    const watching = state.kind === 'watching'
+    const can = inCall && (state.kind === 'shut' || state.kind === 'over')
     return React.createElement(
       'div',
-      { 'data-screen': 'state', 'data-kind': state.kind, 'data-in-call': String(inCall) },
+      {
+        className: 'screen-share-tab',
+        'data-screen': 'state',
+        'data-kind': state.kind,
+        'data-in-call': String(inCall),
+      },
       React.createElement(
-        ui.Button,
-        { disabled: !inCall, onClick: () => held.start?.() },
-        '让它看一个窗口',
+        'div',
+        {
+          className: 'screen-share-head',
+          style: {
+            display: 'flex',
+            alignItems: 'center',
+            gap: 'var(--omne-space-inline)',
+            marginBottom: 'var(--omne-space-block)',
+          },
+        },
+        can
+          ? React.createElement(ui.Button, { variant: 'secondary', onClick: () => held.start?.() }, '让它看一个窗口')
+          : null,
+        words === ''
+          ? null
+          : React.createElement('p', { 'data-screen': 'said', style: { flex: '1 1 auto', margin: 0 } }, words),
+        watching
+          ? React.createElement(
+              ui.IconButton,
+              { label: '不看了', tooltipSide: 'left', onClick: () => void step({ kind: 'stop' }) },
+              React.createElement(ui.StopIcon, { 'aria-hidden': 'true' }),
+            )
+          : null,
       ),
-      inCall ? null : React.createElement('p', { 'data-screen': 'idle' }, '通话接通后，可以让它看你指的一个窗口。'),
-      words === '' ? null : React.createElement('p', { 'data-screen': 'said' }, words),
-      trouble === '' ? null : React.createElement('p', { 'data-screen': 'trouble' }, trouble),
-      React.createElement(
-        'ol',
-        { 'data-screen': 'entries' },
-        entries.map(one =>
-          React.createElement(
-            'li',
-            { key: one.at, 'data-pictures': String(one.pictures), 'data-fate': one.fate, 'data-why': one.why },
-            `${one.text}${NOTE[one.fate](one.why)}`,
+      trouble === '' ? null : React.createElement(ui.InlineNotice, { tone: 'danger', title: '没能看成' }, trouble),
+      inCall
+        ? null
+        : React.createElement(ui.EmptyState, {
+            icon: ui.ViewIcon,
+            title: '通话里它才看得见',
+            hint: '接通之后，你指一个窗口，它就能看着那个窗口说话。',
+            'data-screen': 'idle',
+          }),
+      inCall && entries.length === 0 && kept.length === 0 && state.kind === 'shut'
+        ? React.createElement(ui.EmptyState, {
+            icon: ui.ViewIcon,
+            title: '还没看任何窗口',
+            hint: '点上面那个钮，再在屏上点你要它看的窗口。',
+            'data-screen': 'nothing',
+          })
+        : null,
+      entries.length === 0
+        ? null
+        : React.createElement(
+            'div',
+            { 'data-screen': 'entries' },
+            React.createElement(
+              ui.TraceRows,
+              null,
+              entries.map(one =>
+                React.createElement(
+                  'div',
+                  {
+                    key: one.at,
+                    'data-entry': '',
+                    'data-pictures': String(one.pictures),
+                    'data-fate': one.fate,
+                    'data-why': one.why,
+                  },
+                  React.createElement(
+                    ui.TraceRow,
+                    {
+                      status: FATE[one.fate].status,
+                      statusLabel: FATE[one.fate].label,
+                      verb: FATE[one.fate].verb,
+                      ...(one.pictures === 0 ? {} : { chip: `${String(one.pictures)} 张图` }),
+                    },
+                    said(one),
+                  ),
+                ),
+              ),
+            ),
           ),
-        ),
-      ),
-      React.createElement(
-        'ol',
-        { 'data-screen': 'kept' },
-        kept.map(one => React.createElement('li', { key: one.screen }, one.line)),
-      ),
+      kept.length === 0
+        ? null
+        : React.createElement(
+            'div',
+            { 'data-screen': 'kept' },
+            React.createElement(
+              ui.FactList,
+              { 'aria-label': '留下的屏' },
+              kept.map(one =>
+                React.createElement(
+                  ui.FactRow,
+                  { key: one.screen, term: `#${String(one.screen)}` },
+                  React.createElement('span', { 'data-kept': '' }, clock(one.since)),
+                ),
+              ),
+            ),
+          ),
     )
   }
 
