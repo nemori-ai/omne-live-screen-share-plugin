@@ -44,9 +44,9 @@ jobs:
       - name: The path of the pointer
         run: node --test eval/render/pointer.test.mjs
       - name: What a reading of a real call comes to
-        run: node --test journeys/lib/
+        run: node --test journeys/lib/*.test.mjs
       - name: The loop that asks for frames
-        run: node --test tests/plugin/
+        run: node --test tests/plugin/*.test.mjs
       - name: The kernel pushed one event at a time answers what the replay answers
         run: node scripts/device-check.mjs
       - name: The plugin package puts together
