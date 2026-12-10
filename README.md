@@ -16,7 +16,7 @@ The plugin package itself (`plugin/`), the benchmark scenes (`eval/`) and the re
 
 ## Status
 
-Early. The picture work of the kernel and the check that the two builds answer the same bytes are in place; the rest is under construction.
+Early. The kernel is in place: it tells which screens to keep, where the pointer rested, which screens a sentence was said about and what to show for it, with a check that the native and the WebAssembly builds answer the same bytes. The plugin package, the benchmark and the journeys are under construction.
 
 ## Build and check
 

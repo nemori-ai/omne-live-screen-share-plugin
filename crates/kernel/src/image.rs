@@ -167,9 +167,13 @@ impl Image {
 
     /// The bytes of one row.
     pub(crate) fn row(&self, y: u32) -> &[u8] {
+        self.row_at(index(y))
+    }
+
+    /// The bytes of one row, by its index.
+    pub(crate) fn row_at(&self, y: usize) -> &[u8] {
         let stride = index(self.width) * CHANNELS;
-        let from = index(y) * stride;
-        &self.rgba[from..from + stride]
+        &self.rgba[y * stride..(y + 1) * stride]
     }
 
     /// Paints one pixel; a place outside the frame is left alone.

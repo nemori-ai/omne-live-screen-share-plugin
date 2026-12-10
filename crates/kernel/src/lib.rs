@@ -5,9 +5,19 @@
 //! no network: every time is in an event, so the same events give the same answers, on this machine and compiled
 //! to WebAssembly alike.
 
+pub mod align;
+pub mod change;
+pub mod compose;
 pub mod digest;
 pub mod draw;
+pub mod dwell;
 pub mod encode;
 pub mod image;
+pub mod kernel;
+pub mod ladder;
+pub mod params;
+pub mod pick;
 pub mod scale;
 pub mod selftest;
+pub mod units;
+mod words;
