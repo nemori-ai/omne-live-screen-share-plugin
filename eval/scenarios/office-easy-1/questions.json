@@ -1,0 +1,45 @@
+{
+  "questions": [
+    {
+      "id": "cell",
+      "ask": "{who} 这一行，第一个月的那个数是多少？",
+      "judge": { "kind": "number", "tolerance": 0 },
+      "needs_picture": true,
+      "target": "sheet",
+      "screen": 1,
+      "answer": { "sales": "696", "income": "78000", "students": "36" }
+    },
+    {
+      "id": "header",
+      "ask": "这张表第一列的表头写的是什么？",
+      "judge": { "kind": "exact" },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": { "sales": "Sales Rep", "income": "Year", "students": "Level" }
+    },
+    {
+      "id": "file",
+      "ask": "我现在开着的文件叫什么名字？",
+      "judge": { "kind": "exact" },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "sales": "SalesRep.xlsx",
+        "income": "IncomeStatement2.xlsx",
+        "students": "Student_Level_Fill_Blank.xlsx"
+      }
+    },
+    {
+      "id": "rows",
+      "ask": "屏幕上这张表，表头下面头两行的第一列分别写着什么？",
+      "judge": { "kind": "set" },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "sales": "Ivelisse Peel, Sigrid Grooms",
+        "income": "2015, 2016",
+        "students": "Primary, Secondary"
+      }
+    }
+  ]
+}

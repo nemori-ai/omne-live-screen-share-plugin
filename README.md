@@ -12,7 +12,7 @@ The repository holds three things:
 | `crates/kernel-wasm` | The same kernel compiled to WebAssembly for the page of the plugin. |
 | `crates/eval` | The command line of the benchmark: it replays recorded clips through the kernel, scores the answers and writes the report. |
 
-The plugin package itself (`plugin/`), the benchmark scenes (`eval/`) and the real-call journeys (`journeys/`) are added as they are built. The design is in [`docs/spec.md`](docs/spec.md) and [`docs/benchmark.md`](docs/benchmark.md) (in Chinese).
+The plugin package itself (`plugin/`), the benchmark scenes (`eval/`) and the real-call journeys (`journeys/`) are added as they are built. The design is in [`docs/spec.md`](docs/spec.md) and [`docs/benchmark.md`](docs/benchmark.md), and what we took from elsewhere is listed in [`docs/sources.md`](docs/sources.md) (all three in Chinese).
 
 ## Status
 

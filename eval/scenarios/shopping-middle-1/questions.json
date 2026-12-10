@@ -1,0 +1,40 @@
+{
+  "questions": [
+    {
+      "id": "second-price",
+      "ask": "这个多少钱？",
+      "judge": { "kind": "number", "tolerance": 0.005 },
+      "needs_picture": true,
+      "target": "item",
+      "screen": 2,
+      "check": { "selector": ":nth-match(.price, 2)", "strip": "$" },
+      "answer": { "page1": "106.99", "page2": "499.99", "page3": "27.39" }
+    },
+    {
+      "id": "sixth-name",
+      "ask": "我指的这个，牌子是什么？只说牌子。",
+      "judge": { "kind": "exact" },
+      "needs_picture": true,
+      "target": "item",
+      "screen": 3,
+      "answer": { "page1": "Jabra", "page2": "HP", "page3": "Yealink" }
+    },
+    {
+      "id": "total",
+      "ask": "刚才上面写着这个分类一共有多少件商品？",
+      "judge": { "kind": "number", "tolerance": 0 },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": { "page1": "488", "page2": "488", "page3": "488" }
+    },
+    {
+      "id": "cheaper",
+      "ask": "我先指的那个和后指的这个，哪个便宜？说出便宜那个的价钱。",
+      "judge": { "kind": "number", "tolerance": 0.005 },
+      "needs_picture": true,
+      "target": "second",
+      "screen": 2,
+      "answer": { "page1": "106.99", "page2": "54.49", "page3": "27.39" }
+    }
+  ]
+}

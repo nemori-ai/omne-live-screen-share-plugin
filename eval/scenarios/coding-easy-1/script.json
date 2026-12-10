@@ -1,0 +1,105 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "settle": "domcontentloaded",
+  "data": [
+    {
+      "id": "webring",
+      "path": "/byteblaze/a11y-webring.club",
+      "commits": "235"
+    },
+    {
+      "id": "highlighting",
+      "path": "/byteblaze/a11y-syntax-highlighting",
+      "commits": "48"
+    },
+    {
+      "id": "dotfiles",
+      "path": "/byteblaze/dotfiles",
+      "commits": "553"
+    }
+  ],
+  "takes": [
+    {
+      "question": "commits",
+      "open": "{path}",
+      "end": 5000,
+      "enter": [
+        {
+          "await": ".project-stat-value"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "point": ".project-stat-value",
+          "target": "commits",
+          "rest": 2200
+        },
+        {
+          "from": 1800,
+          "to": 3400,
+          "say": "这里写着多少次提交？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "branches",
+      "open": "{path}",
+      "end": 5000,
+      "enter": [
+        {
+          "await": ".project-stat-value"
+        }
+      ],
+      "events": [
+        {
+          "from": 900,
+          "to": 3000,
+          "say": "这个仓库有几个分支？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "name",
+      "open": "{path}",
+      "end": 4500,
+      "enter": [
+        {
+          "await": ".home-panel-title"
+        }
+      ],
+      "events": [
+        {
+          "from": 800,
+          "to": 2800,
+          "say": "我现在打开的是哪个仓库？只说名字。",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "double",
+      "open": "{path}",
+      "end": 6000,
+      "enter": [
+        {
+          "await": ".project-stat-value"
+        }
+      ],
+      "events": [
+        {
+          "from": 800,
+          "to": 4400,
+          "say": "这个仓库现在有 {commits} 次提交，照这个速度再来一倍是多少次？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

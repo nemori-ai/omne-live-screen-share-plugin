@@ -36,6 +36,38 @@ pub struct Arena {
     pub base_url: String,
     /// How it is known to be up.
     pub ready: Ready,
+    /// What else to run beside the container while the arena is up, if anything.
+    #[serde(default)]
+    pub serve: Option<Serve>,
+    /// Files to fetch before the arena is started, each by URL and digest.
+    #[serde(default)]
+    pub fetch: Vec<Fetch>,
+    /// What the container is given in its environment.
+    #[serde(default)]
+    pub env: std::collections::BTreeMap<String, String>,
+}
+
+/// A server of pages or documents that runs beside the container.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Serve {
+    /// The directory of pages it serves, under the arena's own directory.
+    pub root: String,
+    /// The port it listens on.
+    pub port: u16,
+    /// The documents it hands to the container over WOPI, under the work directory.
+    #[serde(default)]
+    pub wopi: Vec<String>,
+}
+
+/// A file the arena needs, from somewhere else.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Fetch {
+    /// Where it comes from.
+    pub url: String,
+    /// Where it is put, under the work directory.
+    pub into: String,
+    /// What it must be.
+    pub sha256: String,
 }
 
 /// How an arena is known to be up.

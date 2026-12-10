@@ -1,0 +1,12 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": { "cell": false, "header": false, "file": false, "rows": false },
+    "words": { "cell": true, "header": true, "file": true, "rows": true },
+    "lean": { "cell": true, "header": true, "file": true, "rows": true },
+    "full": { "cell": true, "header": true, "file": true, "rows": true },
+    "every": { "cell": true, "header": true, "file": true, "rows": true }
+  },
+  "why": "The web build of LibreOffice draws the sheet on a canvas, so nothing here can be read from the page's text: every question needs the picture. Not one of the four can be answered without the screen, so this scenario is where the blind way should be at zero. The last question asks for two things at once and the students' sheet leaves the first column blank except at the head of each group: that is the cell most likely to go wrong."
+}

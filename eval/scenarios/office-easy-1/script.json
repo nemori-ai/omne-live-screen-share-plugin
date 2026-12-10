@@ -1,0 +1,47 @@
+{
+  "viewport": { "width": 1280, "height": 800 },
+  "window": "Browser",
+  "settle": "load",
+  "data": [
+    { "id": "sales", "file": "0", "title": "SalesRep.xlsx", "cell": "B2", "who": "Ivelisse Peel" },
+    { "id": "income", "file": "1", "title": "IncomeStatement2.xlsx", "cell": "B2", "who": "2015" },
+    { "id": "students", "file": "2", "title": "Student_Level_Fill_Blank.xlsx", "cell": "E2", "who": "Blake Dreary" }
+  ],
+  "takes": [
+    {
+      "question": "cell",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{file}&NotWOPIButIframe=false&lang=en-US",
+      "end": 8000,
+      "enter": [{ "await": "canvas" }, { "await": "#toolbar-up" }],
+      "events": [
+        { "at": 1000, "point": "#map", "target": "sheet", "rest": 2500 },
+        { "from": 2500, "to": 5500, "say": "{who} 这一行，第一个月的那个数是多少？", "asks": true }
+      ]
+    },
+    {
+      "question": "header",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{file}&NotWOPIButIframe=false&lang=en-US",
+      "end": 7000,
+      "enter": [{ "await": "canvas" }, { "await": "#toolbar-up" }],
+      "events": [{ "from": 1500, "to": 4500, "say": "这张表第一列的表头写的是什么？", "asks": true }]
+    },
+    {
+      "question": "file",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{file}&NotWOPIButIframe=false&lang=en-US",
+      "end": 7000,
+      "enter": [{ "await": "canvas" }, { "await": "#toolbar-up" }],
+      "events": [{ "from": 1500, "to": 4200, "say": "我现在开着的文件叫什么名字？", "asks": true }]
+    },
+    {
+      "question": "rows",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{file}&NotWOPIButIframe=false&lang=en-US",
+      "end": 8000,
+      "enter": [{ "await": "canvas" }, { "await": "#toolbar-up" }],
+      "events": [{ "from": 1500, "to": 5200, "say": "屏幕上这张表，表头下面头两行的第一列分别写着什么？", "asks": true }]
+    }
+  ]
+}

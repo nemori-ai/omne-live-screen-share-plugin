@@ -1,0 +1,52 @@
+{
+  "name": "office",
+  "what": "Collabora Online, the web build of LibreOffice, opening the task files of OSWorld over WOPI.",
+  "layer": 2,
+  "source": "https://github.com/CollaboraOnline/online and https://github.com/xlang-ai/OSWorld",
+  "licence": "Collabora Online is MPL-2.0 and its image is not redistributed here; the OSWorld files are Apache-2.0 and are fetched, not held here.",
+  "image": "collabora/code@sha256:a2f5d4e88addd46033d8440f7a13b82f7e6fe444bf8c6b5a3eadc789f0b5342b",
+  "platform": "linux/arm64",
+  "container": "screen-eval-office",
+  "ports": [
+    "9980:9980"
+  ],
+  "base_url": "http://localhost:9980",
+  "ready": {
+    "path": "/hosting/discovery",
+    "status": 200,
+    "within_seconds": 600
+  },
+  "serve": {
+    "root": "site",
+    "port": 9981,
+    "wopi": [
+      "SalesRep.xlsx",
+      "IncomeStatement2.xlsx",
+      "Student_Level_Fill_Blank.xlsx"
+    ]
+  },
+  "fetch": [
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/libreoffice_calc/0326d92d-d218-48a8-9ca1-981cd6d064c7/SalesRep.xlsx",
+      "into": "SalesRep.xlsx",
+      "sha256": "f4e54c5b2394e7c7dc5975d1f0bea29f93227aa435827d6649ce86b64734428f"
+    },
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/libreoffice_calc/035f41ba-6653-43ab-aa63-c86d449d62e5/IncomeStatement2.xlsx",
+      "into": "IncomeStatement2.xlsx",
+      "sha256": "8f9da5481c2bcefefebae562e037a71b5b93163ff6b48295fd4df30b86cf8279"
+    },
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/libreoffice_calc/01b269ae-2111-4a07-81fd-3fcd711993b0/Student_Level_Fill_Blank.xlsx",
+      "into": "Student_Level_Fill_Blank.xlsx",
+      "sha256": "44a4981d2dd13a56f4a4b9d4dff4d51e1e36d057d5d08cd74961302bedaf8f70"
+    }
+  ],
+  "reset": "The container is removed after a run and started again from the image; the documents are served read-only from a fresh copy each time.",
+  "env": {
+    "extra_params": "--o:ssl.enable=false --o:ssl.termination=false --o:welcome.enable=false",
+    "aliasgroup1": "http://192.168.5.2:9981",
+    "username": "admin",
+    "password": "admin"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "coding-easy-1",
+  "title": "The numbers on a repository's front page",
+  "domain": "coding",
+  "tier": "easy",
+  "factors": { "screen": 0, "reference": 1, "reasoning": 0, "time": 0 },
+  "arena": "coding",
+  "layer": 1,
+  "data": "Three repositories of the account the image holds.",
+  "licence": "See the arena. No page or file of the arena is in this repository.",
+  "version": 1,
+  "demo": false
+}

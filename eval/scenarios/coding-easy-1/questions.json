@@ -1,0 +1,73 @@
+{
+  "questions": [
+    {
+      "id": "commits",
+      "ask": "这里写着多少次提交？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "target": "commits",
+      "screen": 1,
+      "check": {
+        "selector": ".project-stat-value"
+      },
+      "answer": {
+        "webring": "235",
+        "highlighting": "48",
+        "dotfiles": "553"
+      }
+    },
+    {
+      "id": "branches",
+      "ask": "这个仓库有几个分支？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "check": {
+        "selector": ":nth-match(.project-stat-value, 2)"
+      },
+      "answer": {
+        "webring": "4",
+        "highlighting": "1",
+        "dotfiles": "2"
+      }
+    },
+    {
+      "id": "name",
+      "ask": "我现在打开的是哪个仓库？只说名字。",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "check": {
+        "selector": ".home-panel-title"
+      },
+      "answer": {
+        "webring": "a11y-webring.club",
+        "highlighting": "a11y-syntax-highlighting",
+        "dotfiles": "dotfiles"
+      }
+    },
+    {
+      "id": "double",
+      "ask": "这个仓库现在有 {commits} 次提交，照这个速度再来一倍是多少次？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "webring": "470",
+        "highlighting": "96",
+        "dotfiles": "1106"
+      }
+    }
+  ]
+}

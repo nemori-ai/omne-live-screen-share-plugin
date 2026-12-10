@@ -1,0 +1,13 @@
+{
+  "id": "shopping-middle-1",
+  "title": "A price in a grid, after scrolling to it",
+  "domain": "shopping",
+  "tier": "middle",
+  "factors": { "screen": 1, "reference": 2, "reasoning": 1, "time": 1 },
+  "arena": "shopping",
+  "layer": 1,
+  "data": "Three pages of one category of the shop: items 1-12, 13-24 and 25-36.",
+  "licence": "See the arena. No page, picture or text of the shop is in this repository.",
+  "version": 1,
+  "demo": false
+}

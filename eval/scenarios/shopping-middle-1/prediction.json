@@ -1,0 +1,12 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": { "second-price": false, "sixth-name": false, "total": false, "cheaper": false },
+    "words": { "second-price": false, "sixth-name": false, "total": false, "cheaper": false },
+    "lean": { "second-price": true, "sixth-name": true, "total": true, "cheaper": true },
+    "full": { "second-price": true, "sixth-name": true, "total": true, "cheaper": true },
+    "every": { "second-price": true, "sixth-name": false, "total": false, "cheaper": false }
+  },
+  "why": "Every question says 这个 or 刚才, so the words alone cannot say which item is meant: the way that gives only words should fail unless it fetches a picture and happens to find the ring on it, which it cannot, because the rings are drawn on the picture an entry carries, not on the timeline's screens. The way that attaches the whole window with every sentence has no ring either, and the grid holds twelve items: it should get the second one right only by chance, and the count that scrolled off the top not at all. This is the scenario where picking screens and drawing rings should pay."
+}

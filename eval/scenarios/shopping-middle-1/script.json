@@ -1,0 +1,58 @@
+{
+  "viewport": { "width": 1280, "height": 800 },
+  "window": "Browser",
+  "settle": "domcontentloaded",
+  "data": [
+    { "id": "page1", "path": "/office-products/office-electronics.html", "shown": "Items 1-12 of 488" },
+    { "id": "page2", "path": "/office-products/office-electronics.html?p=2", "shown": "Items 13-24 of 488" },
+    { "id": "page3", "path": "/office-products/office-electronics.html?p=3", "shown": "Items 25-36 of 488" }
+  ],
+  "takes": [
+    {
+      "question": "second-price",
+      "open": "{path}",
+      "end": 9000,
+      "enter": [{ "await": ".product-item-link" }],
+      "events": [
+        { "at": 500, "scroll": 700 },
+        { "at": 1500, "point": ":nth-match(.product-item-link, 2)", "target": "item", "rest": 2400 },
+        { "from": 3000, "to": 5600, "say": "这个多少钱？", "asks": true }
+      ]
+    },
+    {
+      "question": "sixth-name",
+      "open": "{path}",
+      "end": 11000,
+      "enter": [{ "await": ".product-item-link" }],
+      "events": [
+        { "at": 500, "scroll": 700 },
+        { "at": 3000, "scroll": 1250 },
+        { "at": 4000, "point": ":nth-match(.product-item-link, 6)", "target": "item", "rest": 2400 },
+        { "from": 5500, "to": 8200, "say": "我指的这个，牌子是什么？只说牌子。", "asks": true }
+      ]
+    },
+    {
+      "question": "total",
+      "open": "{path}",
+      "end": 10000,
+      "enter": [{ "await": ".product-item-link" }],
+      "events": [
+        { "at": 500, "scroll": 700 },
+        { "at": 2500, "scroll": 1250 },
+        { "from": 4000, "to": 7000, "say": "刚才上面写着这个分类一共有多少件商品？", "asks": true }
+      ]
+    },
+    {
+      "question": "cheaper",
+      "open": "{path}",
+      "end": 11000,
+      "enter": [{ "await": ".product-item-link" }],
+      "events": [
+        { "at": 500, "scroll": 700 },
+        { "at": 1200, "point": ":nth-match(.product-item-link, 1)", "target": "first", "rest": 1200 },
+        { "at": 3600, "point": ":nth-match(.product-item-link, 2)", "target": "second", "rest": 1600 },
+        { "from": 6000, "to": 9000, "say": "我先指的那个和后指的这个，哪个便宜？说出便宜那个的价钱。", "asks": true }
+      ]
+    }
+  ]
+}

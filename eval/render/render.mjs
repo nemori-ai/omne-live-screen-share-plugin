@@ -28,18 +28,43 @@ const filled = (text, data) => text.replace(/\{(\w+)\}/g, (_, name) => String(da
 /** A seed from a name, the same wherever it is computed. */
 const seedOf = name => Number.parseInt(sha256(name).slice(0, 8), 16)
 
-async function shown(page, url) {
-  await page.goto(url, { waitUntil: 'networkidle' })
-  await page.addStyleTag({ content: STILL })
-  await page.evaluate(async () => {
-    await document.fonts.ready
-    const pending = [...document.images].filter(image => !image.complete)
-    await Promise.all(pending.map(image => new Promise(done => (image.onload = image.onerror = done))))
-  })
+/** The steps before the clock starts: signing in, dismissing what an application greets a first visit with. */
+async function prepared(page, steps) {
+  for (const step of steps ?? []) {
+    if (step.fill !== undefined) await page.locator(step.fill).first().fill(step.with)
+    if (step.click !== undefined)
+      await page.locator(step.click).first().click({ timeout: step.timeout ?? 30_000 })
+    if (step.press !== undefined) await page.keyboard.press(step.press)
+    if (step.await !== undefined) await page.locator(step.await).first().waitFor({ timeout: 120_000 })
+    if (step.gone !== undefined)
+      await page.locator(step.gone).first().waitFor({ state: 'detached', timeout: 120_000 })
+    if (step.scroll !== undefined) await page.evaluate(top => window.scrollTo(0, top), step.scroll)
+  }
 }
 
+async function shown(page, url, steps, settle) {
+  await page.goto(url, { waitUntil: settle ?? 'networkidle', timeout: 120_000 })
+  await prepared(page, steps)
+  // An application may forbid an inline style or hold no image at all: neither step is worth failing a take over.
+  await page.addStyleTag({ content: STILL }).catch(() => undefined)
+  await page
+    .evaluate(async () => {
+      await document.fonts.ready
+      const pending = [...document.images].filter(image => !image.complete)
+      await Promise.all(pending.map(image => new Promise(done => (image.onload = image.onerror = done))))
+    })
+    .catch(() => undefined)
+}
+
+/** Waits for the page to have painted, but not for ever: an application that draws on a canvas may never ask for a frame. */
 const settled = page =>
-  page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))))
+  page.evaluate(
+    () =>
+      new Promise(done => {
+        setTimeout(done, 150)
+        requestAnimationFrame(() => requestAnimationFrame(done))
+      }),
+  )
 
 async function rectOf(page, selector) {
   const box = await page.locator(selector).first().boundingBox()
@@ -59,7 +84,8 @@ async function checked(page, question, data) {
 
 async function take({ page, script, data, taken, question, seed, frame }) {
   const { width, height } = script.viewport
-  const lines = [`open 1 ${script.window} · ${(await page.title()).slice(0, 80)}`]
+  const title = taken.title ?? (await page.title())
+  const lines = [`open 1 ${script.window} · ${title.slice(0, 80)}`]
   const next = numbers(seed)
   const moves = new Map()
   const targets = {}
@@ -137,6 +163,8 @@ async function main() {
     writeFileSync(join(given.out, 'frames', `${name}.png`), bytes)
     return name
   }
+  const say = (...words) => console.log(new Date().toISOString().slice(11, 19), ...words)
+  say('browser')
   const browser = await chromium.launch()
   try {
     for (const data of script.data) {
@@ -152,10 +180,14 @@ async function main() {
           colorScheme: 'light',
         })
         const page = await context.newPage()
-        await shown(page, given['base-url'] + filled(taken.open, data))
+        page.setDefaultTimeout(60_000)
+        say('take', data.id, taken.question, 'opening')
+        await shown(page, given['base-url'] + filled(taken.open, data), [...(script.enter ?? []), ...(taken.enter ?? [])], script.settle)
         await checked(page, question, data)
         const seed = seedOf(`${about.id}/${data.id}/${question.id}`)
+        say('take', data.id, taken.question, 'shown')
         const made = await take({ page, script, data, taken, question, seed, frame })
+        say('take', data.id, taken.question, 'recorded')
         const into = join(given.out, 'takes', data.id, question.id)
         mkdirSync(into, { recursive: true })
         writeFileSync(join(into, 'clip.txt'), made.clip)

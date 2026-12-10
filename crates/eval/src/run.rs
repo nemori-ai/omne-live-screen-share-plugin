@@ -54,7 +54,11 @@ pub fn record(scenario: &Path, out: &Path) -> Result<String, String> {
     }
     let about: About = scenario::read(&scenario.join("about.json"))?;
     let eval = scenario.join("..").join("..");
-    let arena: Arena = scenario::read(&eval.join("arenas").join(&about.arena).join("arena.json"))?;
+    let at = eval.join("arenas").join(&about.arena);
+    let arena: Arena = scenario::read(&at.join("arena.json"))?;
+    let work = eval.join("work").join(&about.arena);
+    arena::fetched(&arena, &work)?;
+    let mut server = arena::serving(&arena, &at, &work)?;
     arena::up(&arena)?;
     let rendered = Command::new("node")
         .arg(eval.join("render").join("render.mjs"))
@@ -71,6 +75,10 @@ pub fn record(scenario: &Path, out: &Path) -> Result<String, String> {
         .output()
         .map_err(|error| format!("node: {error}"));
     arena::down(&arena)?;
+    if let Some(server) = server.as_mut() {
+        let _ = server.kill();
+        let _ = server.wait();
+    }
     let rendered = rendered?;
     if !rendered.status.success() {
         return Err(format!(

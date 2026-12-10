@@ -1,0 +1,13 @@
+{
+  "id": "office-easy-1",
+  "title": "A figure in a spreadsheet, read off the screen",
+  "domain": "office",
+  "tier": "easy",
+  "factors": { "screen": 0, "reference": 1, "reasoning": 1, "time": 0 },
+  "arena": "office",
+  "layer": 2,
+  "data": "Three spreadsheets of OSWorld's office tasks, opened in the web build of LibreOffice.",
+  "licence": "The files are fetched from OSWorld's file cache at run time; none is held here.",
+  "version": 1,
+  "demo": false
+}

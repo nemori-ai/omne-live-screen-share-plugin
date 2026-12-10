@@ -1,0 +1,12 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": { "commits": false, "branches": false, "name": false, "double": true },
+    "words": { "commits": true, "branches": true, "name": true, "double": true },
+    "lean": { "commits": true, "branches": true, "name": true, "double": true },
+    "full": { "commits": true, "branches": true, "name": true, "double": true },
+    "every": { "commits": true, "branches": true, "name": true, "double": true }
+  },
+  "why": "One screen that does not move. The three numbers and the name are printed on it; the fourth question says its number aloud, so it can be worked out without the screen. The branch count sits beside the commit count without the pointer on it, so a way that only shows the whole window may read the wrong number: that is the one cell to watch."
+}
