@@ -1,0 +1,60 @@
+{
+  "viewport": { "width": 1280, "height": 800 },
+  "window": "Browser",
+  "settle": "domcontentloaded",
+  "data": [
+    { "id": "page1", "path": "/office-products/office-electronics.html" },
+    { "id": "page2", "path": "/office-products/office-electronics.html?p=2" },
+    { "id": "page3", "path": "/office-products/office-electronics.html?p=3" }
+  ],
+  "takes": [
+    {
+      "question": "cheapest",
+      "open": "{path}",
+      "end": 14000,
+      "enter": [{ "await": ".product-item-link" }],
+      "events": [
+        { "at": 500, "scroll": 700 },
+        { "at": 3000, "scroll": 1250 },
+        { "at": 5500, "scroll": 1850 },
+        { "from": 7500, "to": 12500, "say": "我从上往下划过的这些里面，最便宜的是多少钱？", "asks": true }
+      ]
+    },
+    {
+      "question": "dearest-name",
+      "open": "{path}",
+      "end": 14000,
+      "enter": [{ "await": ".product-item-link" }],
+      "events": [
+        { "at": 500, "scroll": 700 },
+        { "at": 3000, "scroll": 1250 },
+        { "at": 5500, "scroll": 1850 },
+        { "from": 7500, "to": 12500, "say": "划过的这些里最贵的那个，是什么牌子？只说牌子。", "asks": true }
+      ]
+    },
+    {
+      "question": "earlier-item",
+      "open": "{path}",
+      "end": 15000,
+      "enter": [{ "await": ".product-item-link" }],
+      "events": [
+        { "at": 500, "scroll": 700 },
+        { "at": 1200, "point": ":nth-match(.product-item-link, 3)", "target": "early", "rest": 1600 },
+        { "at": 5000, "scroll": 1850 },
+        { "from": 8000, "to": 13000, "say": "刚才在上面指过的那个，多少钱？", "asks": true }
+      ]
+    },
+    {
+      "question": "span",
+      "open": "{path}",
+      "end": 14000,
+      "enter": [{ "await": ".product-item-link" }],
+      "events": [
+        { "at": 500, "scroll": 700 },
+        { "at": 3000, "scroll": 1250 },
+        { "at": 5500, "scroll": 1850 },
+        { "from": 7500, "to": 12500, "say": "划过的这些里，最贵的减去最便宜的差多少钱？", "asks": true }
+      ]
+    }
+  ]
+}

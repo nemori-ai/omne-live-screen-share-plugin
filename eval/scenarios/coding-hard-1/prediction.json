@@ -1,0 +1,12 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": { "commits-then-file": false, "earlier-number": false, "now-file": false, "per-commit": false },
+    "words": { "commits-then-file": false, "earlier-number": false, "now-file": false, "per-commit": false },
+    "lean": { "commits-then-file": true, "earlier-number": true, "now-file": true, "per-commit": true },
+    "full": { "commits-then-file": true, "earlier-number": true, "now-file": true, "per-commit": true },
+    "every": { "commits-then-file": false, "earlier-number": false, "now-file": true, "per-commit": false }
+  },
+  "why": "The page changes during the call: a number is on the first screen and the file on the second. Only a way that keeps both screens can answer three of the four; the way that attaches one whole window per sentence sees the file and not the number. The last question needs the number and then arithmetic, so it fails wherever the number is lost."
+}

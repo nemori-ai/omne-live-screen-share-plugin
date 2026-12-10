@@ -1,0 +1,13 @@
+{
+  "id": "coding-middle-1",
+  "title": "A field of a file, after scrolling in it",
+  "domain": "coding",
+  "tier": "middle",
+  "factors": { "screen": 1, "reference": 1, "reasoning": 1, "time": 1 },
+  "arena": "coding",
+  "layer": 1,
+  "data": "The package.json of three repositories of the account the image holds.",
+  "licence": "See the arena. No page or file of the arena is in this repository.",
+  "version": 1,
+  "demo": false
+}

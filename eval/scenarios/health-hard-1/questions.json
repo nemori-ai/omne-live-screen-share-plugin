@@ -1,0 +1,68 @@
+{
+  "questions": [
+    {
+      "id": "two-rows",
+      "ask": "我先指的那一项和后指的这一项，两个数加起来是多少？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.005
+      },
+      "needs_picture": true,
+      "target": "second",
+      "screen": 1,
+      "answer": {
+        "alvarez": "117",
+        "rivera": "29.4",
+        "vasquez": "108.2"
+      }
+    },
+    {
+      "id": "earlier-row",
+      "ask": "刚才在上面指过的那一项，叫什么名称？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "target": "first",
+      "screen": 1,
+      "check": {
+        "selector": ":nth-match([data-table=\"results\"] tbody tr, 2) td"
+      },
+      "answer": {
+        "alvarez": "AG",
+        "rivera": "AG",
+        "vasquez": "ALB"
+      }
+    },
+    {
+      "id": "count-procedures",
+      "ask": "下面那一栏「做了什么」，屏幕上列了几条？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "alvarez": "12",
+        "rivera": "12",
+        "vasquez": "12"
+      }
+    },
+    {
+      "id": "medicine-then-test",
+      "ask": "我先指的那个化验值，和我现在指的这个药，分别是什么？药只说第一个词。",
+      "judge": {
+        "kind": "set"
+      },
+      "needs_picture": true,
+      "target": "medicine",
+      "screen": 2,
+      "answer": {
+        "alvarez": "190, ACETAMINOPHEN",
+        "rivera": "247, ACETAMINOPHEN",
+        "vasquez": "12, ACETAMINOPHEN"
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "id": "version",
+      "ask": "这个文件里写的版本号是多少？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "webring": "1.0.0",
+        "highlighting": "0.2.0",
+        "prompts": "0.1.3"
+      }
+    },
+    {
+      "id": "name",
+      "ask": "这个包叫什么名字？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "webring": "a11y-webring.club",
+        "highlighting": "a11y-syntax-highlighting",
+        "prompts": "empathy-prompts"
+      }
+    },
+    {
+      "id": "licence",
+      "ask": "这个包写了什么许可？文件里没写就说 unknown。",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 3,
+      "answer": {
+        "webring": "unknown",
+        "highlighting": "MIT",
+        "prompts": "MIT"
+      }
+    },
+    {
+      "id": "which-file",
+      "ask": "我指的这里写的是什么文件？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "target": "file",
+      "screen": 1,
+      "check": {
+        "selector": ".file-title-name"
+      },
+      "answer": {
+        "webring": "package.json",
+        "highlighting": "package.json",
+        "prompts": "package.json"
+      }
+    }
+  ]
+}

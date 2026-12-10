@@ -1,0 +1,13 @@
+{
+  "id": "health-hard-1",
+  "title": "Two things seen at different times, put together",
+  "domain": "health",
+  "tier": "hard",
+  "factors": { "screen": 2, "reference": 2, "reasoning": 2, "time": 2 },
+  "arena": "health",
+  "layer": 3,
+  "data": "Three patients of the records the image holds.",
+  "licence": "See the arena. No record is in this repository.",
+  "version": 1,
+  "demo": false
+}

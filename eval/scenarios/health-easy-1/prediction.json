@@ -1,0 +1,12 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": { "top-result": false, "whose": false, "born": false, "top-name": false },
+    "words": { "top-result": true, "whose": true, "born": true, "top-name": true },
+    "lean": { "top-result": true, "whose": true, "born": true, "top-name": true },
+    "full": { "top-result": true, "whose": true, "born": true, "top-name": true },
+    "every": { "top-result": true, "whose": true, "born": true, "top-name": true }
+  },
+  "why": "One screen that does not move, all four facts printed on it. The first question says 这个 of a cell in a table of twelve rows, so a way without a ring has to take the first row to be meant: here the pointer is on the first row, so it will get it right for the wrong reason. The question that tells the two apart is in the middle scenario, where the pointer is further down."
+}

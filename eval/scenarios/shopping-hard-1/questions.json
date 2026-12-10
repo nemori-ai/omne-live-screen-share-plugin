@@ -1,0 +1,68 @@
+{
+  "questions": [
+    {
+      "id": "cheapest",
+      "ask": "我从上往下划过的这些里面，最便宜的是多少钱？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.005
+      },
+      "needs_picture": true,
+      "screen": 3,
+      "answer": {
+        "page1": "94.99",
+        "page2": "19.58",
+        "page3": "14.55"
+      }
+    },
+    {
+      "id": "dearest-name",
+      "ask": "划过的这些里最贵的那个，是什么牌子？只说牌子。",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 3,
+      "answer": {
+        "page1": "Intermec",
+        "page2": "Canon",
+        "page3": "Zebra"
+      }
+    },
+    {
+      "id": "earlier-item",
+      "ask": "刚才在上面指过的那个，多少钱？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.005
+      },
+      "needs_picture": true,
+      "target": "early",
+      "screen": 2,
+      "check": {
+        "selector": ":nth-match(.price, 3)",
+        "strip": "$"
+      },
+      "answer": {
+        "page1": "499.00",
+        "page2": "149.99",
+        "page3": "199.91"
+      }
+    },
+    {
+      "id": "span",
+      "ask": "划过的这些里，最贵的减去最便宜的差多少钱？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.005
+      },
+      "needs_picture": true,
+      "screen": 3,
+      "answer": {
+        "page1": "605.01",
+        "page2": "630.41",
+        "page3": "589.90"
+      }
+    }
+  ]
+}

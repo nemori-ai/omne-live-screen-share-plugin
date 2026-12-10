@@ -1,0 +1,12 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": { "cheapest": false, "dearest-name": false, "earlier-item": false, "span": false },
+    "words": { "cheapest": false, "dearest-name": false, "earlier-item": false, "span": false },
+    "lean": { "cheapest": false, "dearest-name": false, "earlier-item": true, "span": false },
+    "full": { "cheapest": true, "dearest-name": true, "earlier-item": true, "span": false },
+    "every": { "cheapest": false, "dearest-name": false, "earlier-item": false, "span": false }
+  },
+  "why": "The answer is spread over three screens, and only the ways that keep several screens and attach them all can hold it. The lean way keeps the screens but attaches the newest, so it should have to go to the timeline, and it may not think to; the full way attaches more. The way that shows one whole window per sentence sees only the last screen. The last question needs every price of three screens and then arithmetic: I expect none of the five to get it, which makes it the question that says whether this scenario is too hard to be useful."
+}

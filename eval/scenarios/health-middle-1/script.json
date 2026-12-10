@@ -1,0 +1,52 @@
+{
+  "viewport": { "width": 1280, "height": 800 },
+  "window": "Browser",
+  "data": [
+    { "id": "alvarez", "patient": "S6426560" },
+    { "id": "rivera", "patient": "S1023381" },
+    { "id": "vasquez", "patient": "S6200102" }
+  ],
+  "takes": [
+    {
+      "question": "fifth-row",
+      "open": "/index.html?patient={patient}",
+      "end": 9000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [
+        { "at": 600, "point": ":nth-match([data-table=\"results\"] tbody tr, 5) td[data-kind=\"value\"]", "target": "row", "rest": 2400 },
+        { "from": 3000, "to": 6400, "say": "我指着的这一项，结果是多少？", "asks": true }
+      ]
+    },
+    {
+      "question": "fifth-name",
+      "open": "/index.html?patient={patient}",
+      "end": 9000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [
+        { "at": 600, "point": ":nth-match([data-table=\"results\"] tbody tr, 5) td[data-kind=\"value\"]", "target": "row", "rest": 2400 },
+        { "from": 3000, "to": 6400, "say": "我指的这个，是什么检查？只说名称。", "asks": true }
+      ]
+    },
+    {
+      "question": "first-medicine",
+      "open": "/index.html?patient={patient}",
+      "end": 11000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [
+        { "at": 600, "scroll": 640 },
+        { "at": 2500, "point": ":nth-match([data-list=\"medicines\"] li, 1)", "target": "medicine", "rest": 2200 },
+        { "from": 5000, "to": 8600, "say": "我指的这个药，第一个词是什么？", "asks": true }
+      ]
+    },
+    {
+      "question": "last-row-date",
+      "open": "/index.html?patient={patient}",
+      "end": 10000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [
+        { "at": 600, "point": ":nth-match([data-table=\"results\"] tbody tr, 12) td[data-kind=\"value\"]", "target": "row", "rest": 2200 },
+        { "from": 3200, "to": 7400, "say": "我指的这一项是哪天做的？", "asks": true }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": { "fifth-row": false, "fifth-name": false, "first-medicine": false, "last-row-date": false },
+    "words": { "fifth-row": false, "fifth-name": false, "first-medicine": false, "last-row-date": false },
+    "lean": { "fifth-row": true, "fifth-name": true, "first-medicine": true, "last-row-date": true },
+    "full": { "fifth-row": true, "fifth-name": true, "first-medicine": true, "last-row-date": true },
+    "every": { "fifth-row": false, "fifth-name": false, "first-medicine": false, "last-row-date": false }
+  },
+  "why": "This is the scenario the easy one could not tell apart: the pointer rests on the fifth row and on the twelfth, not the first. A way that attaches the whole window and no ring sees twelve rows and has to guess which is meant; it should land on the first or the last and so be wrong. The medicine is below the fold, so it also needs the screen that was scrolled to."
+}

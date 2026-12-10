@@ -1,0 +1,124 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "settle": "domcontentloaded",
+  "data": [
+    {
+      "id": "webring",
+      "path": "/byteblaze/a11y-webring.club/-/blob/main/package.json"
+    },
+    {
+      "id": "highlighting",
+      "path": "/byteblaze/a11y-syntax-highlighting/-/blob/main/package.json"
+    },
+    {
+      "id": "prompts",
+      "path": "/byteblaze/empathy-prompts/-/blob/main/package.json"
+    }
+  ],
+  "takes": [
+    {
+      "question": "version",
+      "open": "{path}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": ".blob-content"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "scroll": 300
+        },
+        {
+          "at": 1600,
+          "point": ".file-title-name",
+          "target": "file",
+          "rest": 1800
+        },
+        {
+          "from": 3200,
+          "to": 6200,
+          "say": "这个文件里写的版本号是多少？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "name",
+      "open": "{path}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": ".blob-content"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "scroll": 300
+        },
+        {
+          "from": 1800,
+          "to": 5000,
+          "say": "这个包叫什么名字？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "licence",
+      "open": "{path}",
+      "end": 10000,
+      "enter": [
+        {
+          "await": ".blob-content"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "scroll": 300
+        },
+        {
+          "at": 3000,
+          "scroll": 700
+        },
+        {
+          "from": 4500,
+          "to": 7800,
+          "say": "这个包写了什么许可？文件里没写就说 unknown。",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "which-file",
+      "open": "{path}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": ".blob-content"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "point": ".file-title-name",
+          "target": "file",
+          "rest": 1600
+        },
+        {
+          "from": 2400,
+          "to": 5600,
+          "say": "我指的这里写的是什么文件？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

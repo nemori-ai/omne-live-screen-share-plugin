@@ -1,0 +1,25 @@
+{
+  "name": "health",
+  "what": "A FHIR server with a hospital's own records, from the image of MedAgentBench, behind a patient-facing page of our own.",
+  "layer": 3,
+  "source": "https://github.com/stanfordmlgroup/MedAgentBench",
+  "licence": "The server image is not redistributed here, only how to start it. The page under site/ is ours.",
+  "image": "jyxsu6/medagentbench@sha256:3fb83d7ed71c5476f9eb6212bd440a909ef7505922bbc757dc488a8fc0701966",
+  "platform": "linux/amd64",
+  "container": "screen-eval-health",
+  "ports": [
+    "8090:8080"
+  ],
+  "base_url": "http://localhost:9982",
+  "ready": {
+    "path": "/index.html",
+    "status": 200,
+    "within_seconds": 900
+  },
+  "serve": {
+    "root": "site",
+    "port": 9982
+  },
+  "reset": "The container is removed after a run and started again from the image: the record is read, never written.",
+  "note": "The interface is layer 3 and ours: what is available for patients is built for clinicians. The records behind it are the image's."
+}

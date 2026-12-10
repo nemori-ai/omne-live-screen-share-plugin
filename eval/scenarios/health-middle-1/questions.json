@@ -1,0 +1,43 @@
+{
+  "questions": [
+    {
+      "id": "fifth-row",
+      "ask": "我指着的这一项，结果是多少？",
+      "judge": { "kind": "number", "tolerance": 0.005 },
+      "needs_picture": true,
+      "target": "row",
+      "screen": 1,
+      "check": { "selector": ":nth-match([data-table=\"results\"] tbody tr, 5) td[data-kind=\"value\"]" },
+      "answer": { "alvarez": "51", "rivera": "110", "vasquez": "27" }
+    },
+    {
+      "id": "fifth-name",
+      "ask": "我指的这个，是什么检查？只说名称。",
+      "judge": { "kind": "exact" },
+      "needs_picture": true,
+      "target": "row",
+      "screen": 1,
+      "check": { "selector": ":nth-match([data-table=\"results\"] tbody tr, 5) td" },
+      "answer": { "alvarez": "ALT", "rivera": "CL", "vasquez": "AST" }
+    },
+    {
+      "id": "first-medicine",
+      "ask": "我指的这个药，第一个词是什么？",
+      "judge": { "kind": "exact" },
+      "needs_picture": true,
+      "target": "medicine",
+      "screen": 2,
+      "answer": { "alvarez": "ACETAMINOPHEN", "rivera": "ACCU-CHEK", "vasquez": "ACETAMINOPHEN" }
+    },
+    {
+      "id": "last-row-date",
+      "ask": "我指的这一项是哪天做的？",
+      "judge": { "kind": "exact" },
+      "needs_picture": true,
+      "target": "row",
+      "screen": 1,
+      "check": { "selector": ":nth-match([data-table=\"results\"] tbody tr, 12) td:last-child" },
+      "answer": { "alvarez": "2023-11-12", "rivera": "2023-11-12", "vasquez": "2023-11-13" }
+    }
+  ]
+}

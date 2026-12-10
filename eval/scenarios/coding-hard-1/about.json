@@ -1,0 +1,13 @@
+{
+  "id": "coding-hard-1",
+  "title": "A number read on one screen, used on another",
+  "domain": "coding",
+  "tier": "hard",
+  "factors": { "screen": 2, "reference": 2, "reasoning": 2, "time": 2 },
+  "arena": "coding",
+  "layer": 1,
+  "data": "Three repositories of the account the image holds.",
+  "licence": "See the arena. No page or file of the arena is in this repository.",
+  "version": 1,
+  "demo": false
+}

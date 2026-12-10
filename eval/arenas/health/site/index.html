@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My health record</title>
+    <link rel="stylesheet" href="patient.css" />
+  </head>
+  <body>
+    <header>
+      <h1>My health record</h1>
+      <p class="who"><span data-field="name">…</span> · born <span data-field="born">…</span> · record <span data-field="id">…</span></p>
+    </header>
+    <main>
+      <section>
+        <h2>Latest results</h2>
+        <table data-table="results">
+          <thead>
+            <tr><th>Test</th><th>Result</th><th>Unit</th><th>Taken</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+      <section>
+        <h2>My medicines</h2>
+        <ol data-list="medicines"></ol>
+      </section>
+      <section>
+        <h2>What was done</h2>
+        <ol data-list="procedures"></ol>
+      </section>
+    </main>
+    <script src="patient.js"></script>
+  </body>
+</html>

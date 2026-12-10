@@ -1,0 +1,56 @@
+{
+  "viewport": { "width": 1280, "height": 800 },
+  "window": "Browser",
+  "data": [
+    { "id": "alvarez", "patient": "S6426560" },
+    { "id": "rivera", "patient": "S1023381" },
+    { "id": "vasquez", "patient": "S6200102" }
+  ],
+  "takes": [
+    {
+      "question": "two-rows",
+      "open": "/index.html?patient={patient}",
+      "end": 14000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [
+        { "at": 600, "point": ":nth-match([data-table=\"results\"] tbody tr, 2) td[data-kind=\"value\"]", "target": "first", "rest": 1800 },
+        { "at": 4200, "point": ":nth-match([data-table=\"results\"] tbody tr, 9) td[data-kind=\"value\"]", "target": "second", "rest": 1800 },
+        { "from": 8000, "to": 12400, "say": "我先指的那一项和后指的这一项，两个数加起来是多少？", "asks": true }
+      ]
+    },
+    {
+      "question": "earlier-row",
+      "open": "/index.html?patient={patient}",
+      "end": 15000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [
+        { "at": 600, "point": ":nth-match([data-table=\"results\"] tbody tr, 2) td[data-kind=\"value\"]", "target": "first", "rest": 1800 },
+        { "at": 4500, "scroll": 900 },
+        { "from": 7500, "to": 12500, "say": "刚才在上面指过的那一项，叫什么名称？", "asks": true }
+      ]
+    },
+    {
+      "question": "count-procedures",
+      "open": "/index.html?patient={patient}",
+      "end": 14000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [
+        { "at": 600, "scroll": 640 },
+        { "at": 3000, "scroll": 1200 },
+        { "from": 5500, "to": 11000, "say": "下面那一栏「做了什么」，屏幕上列了几条？", "asks": true }
+      ]
+    },
+    {
+      "question": "medicine-then-test",
+      "open": "/index.html?patient={patient}",
+      "end": 16000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [
+        { "at": 600, "point": ":nth-match([data-table=\"results\"] tbody tr, 1) td[data-kind=\"value\"]", "target": "test", "rest": 1600 },
+        { "at": 4500, "scroll": 640 },
+        { "at": 6000, "point": ":nth-match([data-list=\"medicines\"] li, 2)", "target": "medicine", "rest": 1800 },
+        { "from": 9500, "to": 14000, "say": "我先指的那个化验值，和我现在指的这个药，分别是什么？药只说第一个词。", "asks": true }
+      ]
+    }
+  ]
+}

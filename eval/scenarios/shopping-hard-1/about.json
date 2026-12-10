@@ -1,0 +1,13 @@
+{
+  "id": "shopping-hard-1",
+  "title": "The cheapest of what scrolled past",
+  "domain": "shopping",
+  "tier": "hard",
+  "factors": { "screen": 2, "reference": 2, "reasoning": 2, "time": 2 },
+  "arena": "shopping",
+  "layer": 1,
+  "data": "Three pages of one category of the shop.",
+  "licence": "See the arena. No page, picture or text of the shop is in this repository.",
+  "version": 1,
+  "demo": false
+}

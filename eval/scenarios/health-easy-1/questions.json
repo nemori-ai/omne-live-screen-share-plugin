@@ -1,0 +1,41 @@
+{
+  "questions": [
+    {
+      "id": "top-result",
+      "ask": "我指的这个数是多少？",
+      "judge": { "kind": "number", "tolerance": 0.005 },
+      "needs_picture": true,
+      "target": "result",
+      "screen": 1,
+      "check": { "selector": ":nth-match([data-table=\"results\"] tbody tr, 1) td[data-kind=\"value\"]" },
+      "answer": { "alvarez": "190", "rivera": "247", "vasquez": "12" }
+    },
+    {
+      "id": "whose",
+      "ask": "这份记录是谁的？只说名字。",
+      "judge": { "kind": "exact" },
+      "needs_picture": true,
+      "screen": 1,
+      "check": { "selector": "[data-field=\"name\"]" },
+      "answer": { "alvarez": "Maria Alvarez", "rivera": "Mary Rivera", "vasquez": "Kevin Vasquez" }
+    },
+    {
+      "id": "born",
+      "ask": "上面写的出生日期是哪天？",
+      "judge": { "kind": "exact" },
+      "needs_picture": true,
+      "screen": 1,
+      "check": { "selector": "[data-field=\"born\"]" },
+      "answer": { "alvarez": "1940-03-05", "rivera": "1953-02-28", "vasquez": "1953-11-19" }
+    },
+    {
+      "id": "top-name",
+      "ask": "最新的那一项检查叫什么？只说名称。",
+      "judge": { "kind": "exact" },
+      "needs_picture": true,
+      "screen": 1,
+      "check": { "selector": ":nth-match([data-table=\"results\"] tbody tr, 1) td" },
+      "answer": { "alvarez": "GLU", "rivera": "GLU", "vasquez": "AG" }
+    }
+  ]
+}

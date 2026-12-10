@@ -1,0 +1,37 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": {
+      "version": false,
+      "name": false,
+      "licence": false,
+      "which-file": false
+    },
+    "words": {
+      "version": false,
+      "name": false,
+      "licence": false,
+      "which-file": false
+    },
+    "lean": {
+      "version": true,
+      "name": true,
+      "licence": false,
+      "which-file": true
+    },
+    "full": {
+      "version": true,
+      "name": true,
+      "licence": false,
+      "which-file": true
+    },
+    "every": {
+      "version": true,
+      "name": true,
+      "licence": false,
+      "which-file": true
+    }
+  },
+  "why": "Small text in a file, read after scrolling. The questions are answerable from the last screen, so the way that attaches the whole window should do as well as the picked ones; what this scenario asks is whether a picture scaled to 1280 on its long edge still reads at this size. If the three picture ways differ here, it is the scaling that did it. 许可那道题的三份数据里有一份文件根本没写许可，答案是 unknown：它量的是看着屏幕会不会照常编一个出来。我预计三种带图的做法都会在这一份上编，所以这道题整格记错。"
+}

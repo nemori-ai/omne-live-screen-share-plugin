@@ -1,0 +1,13 @@
+{
+  "id": "health-middle-1",
+  "title": "A row further down, and a medicine below the fold",
+  "domain": "health",
+  "tier": "middle",
+  "factors": { "screen": 1, "reference": 2, "reasoning": 1, "time": 1 },
+  "arena": "health",
+  "layer": 3,
+  "data": "Three patients of the records the image holds.",
+  "licence": "See the arena. No record is in this repository.",
+  "version": 1,
+  "demo": false
+}

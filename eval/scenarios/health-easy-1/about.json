@@ -1,0 +1,13 @@
+{
+  "id": "health-easy-1",
+  "title": "A result in my own record",
+  "domain": "health",
+  "tier": "easy",
+  "factors": { "screen": 0, "reference": 1, "reasoning": 0, "time": 0 },
+  "arena": "health",
+  "layer": 3,
+  "data": "Three patients of the records the image holds.",
+  "licence": "See the arena. No record is in this repository.",
+  "version": 1,
+  "demo": false
+}

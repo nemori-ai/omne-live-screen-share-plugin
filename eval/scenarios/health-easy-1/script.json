@@ -1,0 +1,42 @@
+{
+  "viewport": { "width": 1280, "height": 800 },
+  "window": "Browser",
+  "data": [
+    { "id": "alvarez", "patient": "S6426560" },
+    { "id": "rivera", "patient": "S1023381" },
+    { "id": "vasquez", "patient": "S6200102" }
+  ],
+  "takes": [
+    {
+      "question": "top-result",
+      "open": "/index.html?patient={patient}",
+      "end": 8000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [
+        { "at": 600, "point": ":nth-match([data-table=\"results\"] tbody tr, 1) td[data-kind=\"value\"]", "target": "result", "rest": 2200 },
+        { "from": 2600, "to": 5600, "say": "我指的这个数是多少？", "asks": true }
+      ]
+    },
+    {
+      "question": "whose",
+      "open": "/index.html?patient={patient}",
+      "end": 7000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [{ "from": 1000, "to": 4200, "say": "这份记录是谁的？只说名字。", "asks": true }]
+    },
+    {
+      "question": "born",
+      "open": "/index.html?patient={patient}",
+      "end": 7000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [{ "from": 1000, "to": 4200, "say": "上面写的出生日期是哪天？", "asks": true }]
+    },
+    {
+      "question": "top-name",
+      "open": "/index.html?patient={patient}",
+      "end": 8000,
+      "enter": [{ "await": "body[data-ready=\"true\"]" }],
+      "events": [{ "from": 1200, "to": 4800, "say": "最新的那一项检查叫什么？只说名称。", "asks": true }]
+    }
+  ]
+}

@@ -102,6 +102,8 @@ async function take({ page, script, data, taken, question, seed, frame }) {
       if (event.at !== at) continue
       if (event.scroll !== undefined) await page.evaluate(top => window.scrollTo(0, top), event.scroll)
       if (event.click !== undefined) await page.locator(event.click).first().click()
+      if (event.await !== undefined)
+        await page.locator(event.await).first().waitFor({ timeout: 120_000 })
       if (event.point !== undefined) {
         const rect = await rectOf(page, event.point)
         const to = {
@@ -129,7 +131,9 @@ async function take({ page, script, data, taken, question, seed, frame }) {
       for (const event of taken.events) {
         if (event.target === undefined) continue
         targets[event.target] ??= []
-        targets[event.target].push({ at, ...(await rectOf(page, event.point)) })
+        // A target is on the screen only while its page is: after the window moves on, it has no rectangle.
+        const where = await rectOf(page, event.point).catch(() => null)
+        if (where !== null) targets[event.target].push({ at, ...where })
       }
     }
     for (const event of taken.events) {

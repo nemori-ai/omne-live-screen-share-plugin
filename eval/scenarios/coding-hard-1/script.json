@@ -1,0 +1,60 @@
+{
+  "viewport": { "width": 1280, "height": 800 },
+  "window": "Browser",
+  "settle": "domcontentloaded",
+  "data": [
+    { "id": "webring", "repo": "/byteblaze/a11y-webring.club" },
+    { "id": "highlighting", "repo": "/byteblaze/a11y-syntax-highlighting" },
+    { "id": "prompts", "repo": "/byteblaze/empathy-prompts" }
+  ],
+  "takes": [
+    {
+      "question": "commits-then-file",
+      "open": "{repo}",
+      "end": 16000,
+      "enter": [{ "await": ".project-stat-value" }],
+      "events": [
+        { "at": 600, "point": ".project-stat-value", "target": "commits", "rest": 1800 },
+        { "at": 4000, "click": "a[href$='/-/blob/main/package.json']" },
+        { "at": 7000, "await": ".blob-content" },
+        { "from": 9000, "to": 14000, "say": "刚才首页上写的提交数，和这个文件里的版本号，分别是多少？", "asks": true }
+      ]
+    },
+    {
+      "question": "earlier-number",
+      "open": "{repo}",
+      "end": 15000,
+      "enter": [{ "await": ".project-stat-value" }],
+      "events": [
+        { "at": 600, "point": ".project-stat-value", "target": "commits", "rest": 1600 },
+        { "at": 4000, "click": "a[href$='/-/blob/main/package.json']" },
+        { "at": 7000, "await": ".blob-content" },
+        { "at": 7500, "scroll": 600 },
+        { "from": 9000, "to": 13500, "say": "我刚才指过的那个数，是多少？", "asks": true }
+      ]
+    },
+    {
+      "question": "now-file",
+      "open": "{repo}",
+      "end": 14000,
+      "enter": [{ "await": ".project-stat-value" }],
+      "events": [
+        { "at": 4000, "click": "a[href$='/-/blob/main/package.json']" },
+        { "at": 7000, "await": ".blob-content" },
+        { "from": 8500, "to": 12500, "say": "我现在屏幕上是哪个文件？", "asks": true }
+      ]
+    },
+    {
+      "question": "per-commit",
+      "open": "{repo}",
+      "end": 15000,
+      "enter": [{ "await": ".project-stat-value" }],
+      "events": [
+        { "at": 600, "point": ".project-stat-value", "target": "commits", "rest": 1600 },
+        { "at": 4000, "click": "a[href$='/-/blob/main/package.json']" },
+        { "at": 7000, "await": ".blob-content" },
+        { "from": 9000, "to": 13500, "say": "按刚才那个提交数算，平均每十次提交多少次，答案保留整数。", "asks": true }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": { "two-rows": false, "earlier-row": false, "count-procedures": false, "medicine-then-test": false },
+    "words": { "two-rows": false, "earlier-row": false, "count-procedures": false, "medicine-then-test": false },
+    "lean": { "two-rows": true, "earlier-row": true, "count-procedures": true, "medicine-then-test": false },
+    "full": { "two-rows": true, "earlier-row": true, "count-procedures": true, "medicine-then-test": true },
+    "every": { "two-rows": false, "earlier-row": false, "count-procedures": true, "medicine-then-test": false }
+  },
+  "why": "Two rings on one screen, and a thing pointed at before the page scrolled. The lean way draws rings on the newest screen only, so the last question, whose two things are on two screens, should be beyond it unless it goes to the timeline. Counting what is listed needs no ring, so every way that sees the screen should get it."
+}
