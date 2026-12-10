@@ -37,6 +37,7 @@ export function page({ React, ui, ports }) {
   const observe = ports.observe
   const call = ports.call
   const mine = ports['screen-share/v1']
+  const lacking = ['observe', 'call', 'screen-share/v1'].filter(name => ports[name] === undefined)
 
   function Screen() {
     const [state, setState] = React.useState(SHUT)
@@ -75,10 +76,15 @@ export function page({ React, ui, ports }) {
 
     const step = React.useCallback(
       async event => {
-        const found = stepped(held.current.state, event)
-        held.current.state = found.state
-        setState(found.state)
-        await carry(found.effects)
+        // What goes wrong here is the person's to see: a port that is not there, a worker that did not start.
+        try {
+          const found = stepped(held.current.state, event)
+          held.current.state = found.state
+          setState(found.state)
+          await carry(found.effects)
+        } catch (failure) {
+          setTrouble(String(failure?.stack ?? failure).slice(0, 300))
+        }
       },
       [carry],
     )
@@ -172,9 +178,12 @@ export function page({ React, ui, ports }) {
       ui.PageColumn,
       null,
       React.createElement(ui.PageHeader, { title: '看屏幕' }),
+      lacking.length === 0
+        ? null
+        : React.createElement('p', { 'data-screen': 'lacking' }, `这些没借到：${lacking.join('、')}`),
       React.createElement(
         'div',
-        { 'data-screen': 'state' },
+        { 'data-screen': 'state', 'data-kind': state.kind },
         React.createElement('button', { onClick: () => void step({ kind: 'start' }) }, '让它看一个窗口'),
         words === '' ? null : React.createElement('p', { 'data-screen': 'said' }, words),
         trouble === '' ? null : React.createElement('p', { 'data-screen': 'trouble' }, trouble),
