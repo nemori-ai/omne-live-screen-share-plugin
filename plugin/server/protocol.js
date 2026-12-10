@@ -7,13 +7,9 @@ const text = { kind: 'text' }
 const count = { kind: 'count' }
 
 export function protocol() {
-  // One timeline for each tenant: a screen by its number, an entry in the order it was made.
-  const held = new Map()
-  const of = tenant => {
-    const key = typeof tenant === 'string' ? tenant : JSON.stringify(tenant)
-    if (!held.has(key)) held.set(key, { screens: new Map(), entries: [] })
-    return held.get(key)
-  }
+  // A protocol belongs to the tenant whose plugin gave it, and only callers acting for that tenant reach it,
+  // so what it holds is already theirs alone.
+  const mine = { screens: new Map(), entries: [] }
 
   return {
     contract: {
@@ -21,7 +17,7 @@ export function protocol() {
       major: 1,
       operations: {
         keep: {
-          effect: 'write',
+          effect: 'commit',
           limit: 'small',
           body: {
             kind: 'object',
@@ -35,7 +31,7 @@ export function protocol() {
           result: { kind: 'object', fields: { screens: { rule: count } } },
         },
         entry: {
-          effect: 'write',
+          effect: 'commit',
           limit: 'small',
           body: {
             kind: 'object',
@@ -94,8 +90,7 @@ export function protocol() {
       },
     },
     handlers: {
-      async keep(call, body) {
-        const mine = of(call?.tenant)
+      async keep(body) {
         mine.screens.set(body.screen, {
           screen: body.screen,
           line: body.line,
@@ -103,8 +98,7 @@ export function protocol() {
         })
         return { outcome: 'succeeded', body: { screens: mine.screens.size } }
       },
-      async entry(call, body) {
-        const mine = of(call?.tenant)
+      async entry(body) {
         mine.entries.push({
           from: body.from,
           to: body.to,
@@ -115,8 +109,7 @@ export function protocol() {
         if (mine.entries.length > MOST) mine.entries.splice(0, mine.entries.length - MOST)
         return { outcome: 'succeeded', body: { entries: mine.entries.length } }
       },
-      async read(call) {
-        const mine = of(call?.tenant)
+      async read() {
         return {
           outcome: 'succeeded',
           body: { screens: [...mine.screens.values()], entries: mine.entries.slice(-20) },

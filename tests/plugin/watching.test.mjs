@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { SHUT, saying, stepped } from '../../plugin/client/watching.mjs'
+import { SHUT, saying, stepped } from '../../plugin/client/watching.js'
 
 const after = (state, ...events) => events.reduce((now, event) => stepped(now, event).state, state)
 const effectsOf = (state, event) => stepped(state, event).effects.map(one => one.kind)

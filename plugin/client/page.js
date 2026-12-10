@@ -1,6 +1,6 @@
 // The page of the plugin: it asks the person for a window, feeds what the device sees to the kernel in a
 // worker, and hands what the kernel makes to its own server side. It knows nothing of how the kernel decides.
-import { SHUT, saying, stepped } from './watching.mjs'
+import { SHUT, saying, stepped } from './watching.js'
 
 const EVERY_MS = 500
 
