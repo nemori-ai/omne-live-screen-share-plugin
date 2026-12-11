@@ -8,6 +8,9 @@ for (const [why, said] of [
   ['person-did-not-pick', '你没有点窗口'],
   ['failed', '取画面出了问题'],
   ['window-closed', '那个窗口关了'],
+  ['closed', '那个窗口关了'],
+  ['gone', '那个窗口不在了'],
+  ['not-shareable', '这个窗口不让看'],
 ])
   test(`watching stopped for ${why} reads as ${said}`, () => assert.equal(whyWatching(why), said))
 

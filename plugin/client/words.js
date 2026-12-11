@@ -10,6 +10,9 @@ const WATCHING = {
   failed: '取画面出了问题',
   'no-permission': '系统没有允许读屏幕',
   'window-closed': '那个窗口关了',
+  closed: '那个窗口关了',
+  gone: '那个窗口不在了',
+  'not-shareable': '这个窗口不让看',
 }
 
 const HANDING = [
