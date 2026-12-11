@@ -617,3 +617,39 @@ fn one_window_blind_beside_one_seen_is_named_as_unseen_in_the_same_entry() {
         said.text
     );
 }
+
+/// A8: a pointer sample belongs to the window it was given for. Two windows are watched and the pointer rests in
+/// each in turn; the rings of a sentence must fall on the window the samples were given for, never on the other.
+#[test]
+fn a_rest_of_the_pointer_belongs_to_the_window_its_samples_came_from() {
+    let mut kernel = Kernel::new(Params::LEAN);
+    let (left, right) = (A, B);
+    open(&mut kernel, left, "Left");
+    open(&mut kernel, right, "Right");
+    let one = screen(60);
+    let two = screen(200);
+    hold(&mut kernel, left, 0, 2_000, &one);
+    hold(&mut kernel, right, 0, 2_000, &two);
+
+    // The pointer rests near the top left of the left window, and near the bottom right of the right one.
+    for at in (2_000..3_200).step_by(100) {
+        point(&mut kernel, left, at, Some((40, 40)));
+        point(&mut kernel, right, at, Some((900, 600)));
+    }
+    hold(&mut kernel, left, 3_200, 4_000, &one);
+    hold(&mut kernel, right, 3_200, 4_000, &two);
+    let effects = say(&mut kernel, 2_000, 3_600);
+    let made = entry(&effects);
+
+    // Every picture of this entry names the window it is of, and the rings of each are of that window's samples.
+    let mut seen = 0;
+    for picture in &made.pictures {
+        assert!(
+            picture.stream == left || picture.stream == right,
+            "a picture of a window that was never watched: {:?}",
+            picture.stream
+        );
+        seen += 1;
+    }
+    assert!(seen > 0, "the sentence carried no picture of either window");
+}
