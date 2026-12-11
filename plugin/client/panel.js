@@ -3,6 +3,7 @@
 // the host's media store, and hands the entries to its own server side.
 // It knows nothing of how the kernel decides. It is in the session it watches: a call in another session is
 // another session's tab.
+import { FATE } from './fate.js'
 import { NOTHING, handedOver } from './handing.js'
 import { uploaded } from './upload.js'
 import { shown } from './monitor.js'
@@ -29,11 +30,26 @@ const said = ({ at, pictures, fate, why }) =>
     .filter(Boolean)
     .join(' ')
 
-/** How each fate of an entry is shown: the status word is the shared one, the verb is this plugin's. */
-const FATE = {
-  taken: { status: 'done', label: '已交出', verb: '说了一句' },
-  refused: { status: 'stopped', label: '没有交出', verb: '说了一句，没交进去' },
-  unknown: { status: 'failed', label: '不知道', verb: '说了一句，不知道交进去没有' },
+
+/** Where every look of this tab is written down: one entry a part, so a reader sees them together. */
+const LOOK = {
+  tab: { display: 'flex', flexDirection: 'column', gap: 'var(--omne-space-block)', padding: 'var(--omne-space-block)' },
+  heading: { margin: 0, font: 'var(--omne-text-caption)', fontWeight: 'var(--omne-weight-strong)', color: 'var(--omne-ink-muted)' },
+  card: { border: '1px solid var(--omne-line)', borderRadius: 'var(--omne-radius-card)', background: 'var(--omne-surface-panel)', overflow: 'hidden' },
+  view: { position: 'relative', background: 'var(--omne-surface-field)', borderBottom: '1px solid var(--omne-line-subtle)', aspectRatio: '16 / 10', display: 'flex', alignItems: 'center', justifyContent: 'center' },
+  // The one look that is not a constant: a window whose frames stopped is drained of colour.
+  picture: look => ({ width: '100%', height: '100%', objectFit: 'contain', display: 'block', filter: look === 'still' ? 'grayscale(1) brightness(0.82)' : 'none' }),
+  said: { position: 'absolute', padding: '0 var(--omne-space-inline)', borderRadius: 'var(--omne-radius-chip)', background: 'var(--omne-surface-overlay)', color: 'var(--omne-ink-muted)', font: 'var(--omne-text-caption)' },
+  row: { display: 'flex', alignItems: 'center', gap: 'var(--omne-space-inline)', padding: 'var(--omne-space-inline)' },
+  title: { flex: '1 1 auto', minWidth: 0, font: 'var(--omne-text-ui)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
+  monitor: { display: 'flex', alignItems: 'center', gap: 'var(--omne-space-inline)' },
+  head: { flex: '1 1 auto', margin: 0 },
+  kept: { display: 'flex', flexDirection: 'column', gap: 'var(--omne-space-block)' },
+}
+
+/** One part of the tab: its heading and what is under it. A part with nothing under it is not drawn at all. */
+function part(React, title, body) {
+  return body === null ? null : React.createElement('section', null, React.createElement('h3', { style: LOOK.heading }, title), body)
 }
 
 /**
@@ -50,39 +66,20 @@ function card(kit, one, look, stop) {
       key: one.lend,
       'data-window': one.lend,
       'data-window-kind': one.kind,
-      style: {
-        border: '1px solid var(--omne-line)',
-        borderRadius: 'var(--omne-radius-card)',
-        background: 'var(--omne-surface-panel)',
-        overflow: 'hidden',
-      },
+      style: LOOK.card,
     },
     React.createElement(
       'div',
       {
         'data-window-view': said.look,
-        style: {
-          position: 'relative',
-          background: 'var(--omne-surface-field)',
-          borderBottom: '1px solid var(--omne-line-subtle)',
-          aspectRatio: '16 / 10',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        },
+        style: LOOK.view,
       },
       said.picture === null
         ? null
         : React.createElement('img', {
             src: said.picture,
             alt: `「${said.title}」现在的画面`,
-            style: {
-              width: '100%',
-              height: '100%',
-              objectFit: 'contain',
-              display: 'block',
-              filter: said.look === 'still' ? 'grayscale(1) brightness(0.82)' : 'none',
-            },
+            style: LOOK.picture(said.look),
           }),
       said.said === ''
         ? null
@@ -90,14 +87,7 @@ function card(kit, one, look, stop) {
             'span',
             {
               'data-window-said': '',
-              style: {
-                position: 'absolute',
-                padding: '0 var(--omne-space-inline)',
-                borderRadius: 'var(--omne-radius-chip)',
-                background: 'var(--omne-surface-overlay)',
-                color: 'var(--omne-ink-muted)',
-                font: 'var(--omne-text-caption)',
-              },
+              style: LOOK.said,
             },
             said.said,
           ),
@@ -105,24 +95,12 @@ function card(kit, one, look, stop) {
     React.createElement(
       'div',
       {
-        style: {
-          display: 'flex',
-          alignItems: 'center',
-          gap: 'var(--omne-space-inline)',
-          padding: 'var(--omne-space-inline)',
-        },
+        style: LOOK.row,
       },
       React.createElement(
         'span',
         {
-          style: {
-            flex: '1 1 auto',
-            minWidth: 0,
-            font: 'var(--omne-text-ui)',
-            whiteSpace: 'nowrap',
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-          },
+          style: LOOK.title,
         },
         said.title,
       ),
@@ -416,6 +394,7 @@ export function panel({ React, ui, ports, shell }) {
       'div',
       {
         className: 'screen-share-tab',
+        style: LOOK.tab,
         'data-screen': 'state',
         'data-kind': kindOf(state),
         'data-in-call': String(inCall),
@@ -426,12 +405,7 @@ export function panel({ React, ui, ports, shell }) {
         'div',
         {
           className: 'screen-share-head',
-          style: {
-            display: 'flex',
-            alignItems: 'center',
-            gap: 'var(--omne-space-inline)',
-            marginBottom: 'var(--omne-space-block)',
-          },
+          style: LOOK.monitor,
         },
         can
           ? React.createElement(
@@ -442,7 +416,7 @@ export function panel({ React, ui, ports, shell }) {
           : null,
         words === ''
           ? null
-          : React.createElement('p', { 'data-screen': 'said', style: { flex: '1 1 auto', margin: 0 } }, words),
+          : React.createElement('p', { 'data-screen': 'said', style: LOOK.head }, words),
         seen.length === 0
           ? null
           : React.createElement(
@@ -452,23 +426,19 @@ export function panel({ React, ui, ports, shell }) {
             ),
       ),
       // The monitor: one card a window, its latest frame in it. What has happened is the ledger below.
-      seen.length === 0
-        ? null
-        : React.createElement(
-            'div',
-            {
-              'data-screen': 'monitor',
-              style: {
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 'var(--omne-space-block)',
-                marginBottom: 'var(--omne-space-section)',
-              },
-            },
-            seen.map(one =>
-              card({ React, ui }, one, looks.get(one.lend), () => void held.step?.({ kind: 'stop', lend: one.lend })),
+      part(
+        React,
+        '看着的窗口',
+        seen.length === 0
+          ? null
+          : React.createElement(
+              'div',
+              { 'data-screen': 'monitor', style: LOOK.kept },
+              seen.map(one =>
+                card({ React, ui }, one, looks.get(one.lend), () => void held.step?.({ kind: 'stop', lend: one.lend })),
+              ),
             ),
-          ),
+      ),
       trouble === '' ? null : React.createElement(ui.InlineNotice, { tone: 'danger', title: '没能看成' }, trouble),
       inCall
         ? null
@@ -486,11 +456,14 @@ export function panel({ React, ui, ports, shell }) {
             'data-screen': 'nothing',
           })
         : null,
-      entries.length === 0
-        ? null
-        : React.createElement(
-            'div',
-            { 'data-screen': 'entries' },
+      part(
+        React,
+        '这一通的来往',
+        entries.length === 0
+          ? null
+          : React.createElement(
+              'div',
+              { 'data-screen': 'entries' },
             React.createElement(
               ui.TraceRows,
               null,
@@ -522,6 +495,7 @@ export function panel({ React, ui, ports, shell }) {
               ),
             ),
           ),
+      ),
       kept.length === 0
         ? null
         : React.createElement(
