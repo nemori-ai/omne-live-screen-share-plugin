@@ -3,6 +3,7 @@
 // the host's media store, and hands the entries to its own server side.
 // It knows nothing of how the kernel decides. It is in the session it watches: a call in another session is
 // another session's tab.
+import { entryBody, keepBody, showBody, waitedBody, watchingBody } from './bodies.js'
 import { FATE } from './fate.js'
 import { NOTHING, handedOver } from './handing.js'
 import { reaching } from './reaching.js'
@@ -228,15 +229,10 @@ export function panel({ React, ui, ports, shell }) {
               if (effect.kind === 'keep') {
                 const ref = await uploaded(media, tenant, effect.picture, effect.mediaType)
                 now.refs.set(effect.screen, ref)
-                const answer = await reached('keep', {
-                  call: now.number,
-                  screen: effect.screen,
-                  stream: effect.stream,
-                  since: effect.since,
-                  keptAt: effect.keptAt,
-                  line: effect.line,
-                  ref,
-                })
+                const answer = await reached(
+                  'keep',
+                  keepBody({ call: now.number, ...effect, ref }),
+                )
                 // A screen the timeline did not take is not shown as kept; its picture still goes with entries.
                 if (answer?.outcome === 'succeeded' && answer.body.kept === true)
                   setKept(before => [{ screen: effect.screen, since: effect.since, keptAt: effect.keptAt }, ...before].slice(0, 12))
@@ -261,7 +257,7 @@ export function panel({ React, ui, ports, shell }) {
                   })
                   if (answer.fate !== 'taken') failed(`等的第 ${String(effect.watch)} 件没能告诉它：${whyNotHanded(answer.why ?? "")}`)
                 }
-                await reached('waited', { call: now.number, id: effect.watch })
+                await reached('waited', waitedBody({ call: now.number, id: effect.watch }))
               }
               if (effect.kind === 'entry') {
                 const contents = []
@@ -274,7 +270,7 @@ export function panel({ React, ui, ports, shell }) {
                   contents.push(ref)
                   // A picture made for this sentence (rings, a close-up) is kept by its screen, to be asked for later.
                   if (one.picture !== null) {
-                    const answer = await reached('show', { call: now.number, screen: one.screen, shows: one.shows, ref })
+                    const answer = await reached('show', showBody({ call: now.number, ...one, ref }))
                     if (answer?.outcome !== 'succeeded' || answer.body.kept !== true)
                       failed(`第 ${one.screen} 屏的${one.shows === 'close-up' ? '近看' : '带圈的图'}没能记下来`)
                   }
@@ -311,7 +307,7 @@ export function panel({ React, ui, ports, shell }) {
       }
       /** Hands one entry to this plugin's server side. A request the server did not take as one took nothing. */
       const give = now => async entry => {
-        const answer = await reached('entry', { call: now.number, session: now.session, ...entry })
+        const answer = await reached('entry', entryBody({ call: now.number, session: now.session, ...entry }))
         return answer?.outcome === 'succeeded'
           ? answer.body
           : { fate: 'refused', why: String(answer?.outcome ?? 'no answer') }
@@ -371,7 +367,7 @@ export function panel({ React, ui, ports, shell }) {
       const waiting = async now => {
         now.beats += 1
         if (now.beats % WAITS_EVERY !== 0) return
-        const answer = await reached('watching', { call: now.number })
+        const answer = await reached('watching', watchingBody({ call: now.number }))
         if (answer?.outcome !== 'succeeded') return
         // The agent asked the person for a window: the same step as the person pressing the button themselves,
         // so they see the one picker they know, with the reason this plugin always gives.
@@ -397,7 +393,7 @@ export function panel({ React, ui, ports, shell }) {
               contents: [],
               wake: false,
             })
-            await reached('waited', { call: now.number, id: one.id })
+            await reached('waited', waitedBody({ call: now.number, id: one.id }))
             continue
           }
           await asked(now, 'watch', [one.id, stream, one.stillSeconds * 1000])
@@ -428,7 +424,7 @@ export function panel({ React, ui, ports, shell }) {
         const on = said?.kind === 'in-call' && said.session === ours
         if (on && held.current === undefined) {
           // What the person set holds for the whole call: a call does not change preset halfway.
-          const asked = await reached('watching', { call: '0'.repeat(32) })
+          const asked = await reached('watching', watchingBody({ call: '0'.repeat(32) }))
           held.current = callOf(said.session, asked?.outcome === 'succeeded' ? asked.body.preset : 'lean')
           setInCall(true)
           setKept([])

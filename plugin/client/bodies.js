@@ -1,0 +1,34 @@
+// The bodies this side sends to its own server side. They are here, not in the tab, so a test can hold each
+// one against the operation that receives it: a body that leaves out a field the operation requires, or
+// carries one it does not know, is refused by the host before any handler runs, and that refusal reaches no
+// log on either side. One such field cost four real calls to find.
+
+/** A screen the kernel kept, to be put on the timeline. */
+export const keepBody = ({ call, screen, stream, since, keptAt, line, ref }) => ({
+  call,
+  screen,
+  stream,
+  since,
+  keptAt,
+  line,
+  ref,
+})
+
+/** A picture of a kept screen that shows more than the screen as kept. */
+export const showBody = ({ call, screen, shows, ref }) => ({ call, screen, shows, ref })
+
+/** One the device answered: it happened, or its window closed. */
+export const waitedBody = ({ call, id }) => ({ call, id })
+
+/** What the call is waiting for, what it pointed at, and what it used so far. */
+export const watchingBody = ({ call }) => ({ call })
+
+/** One sentence's entry. `wake` is sent only when it is true: the operation makes it optional. */
+export const entryBody = ({ call, session, request, text, contents, wake }) => ({
+  call,
+  session,
+  request,
+  text,
+  contents,
+  ...(wake === true ? { wake: true } : {}),
+})

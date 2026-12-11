@@ -14,6 +14,8 @@ const count = { kind: 'count' }
 const object = fields => ({ kind: 'object', fields })
 const list = item => ({ kind: 'array', item })
 const rule = of => ({ rule: of })
+// A field that may be left out; the handler reads its absence as the quiet case.
+const maybe = of => ({ rule: of, optional: true })
 
 const reference = object({
   storage: rule(text),
@@ -68,7 +70,9 @@ export function protocol() {
             text: rule(text),
             contents: rule(list(reference)),
             // True hands the entry to whoever is behind the call now, instead of with the next thing said.
-            wake: rule({ kind: 'boolean' }),
+            // Left out for the usual entry: a required field this side does not send is refused before any
+            // handler runs, and the refusal reaches no log on either side.
+            wake: maybe({ kind: 'boolean' }),
           }),
           // fate is taken, refused (nothing was taken, why says the reason) or unknown.
           result: object({ fate: rule(text), why: rule(words) }),

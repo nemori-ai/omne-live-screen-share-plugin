@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { entryBody, keepBody, showBody, waitedBody, watchingBody } from '../../plugin/client/bodies.js'
+import { protocol } from '../../plugin/server/protocol.js'
+
+const fieldsOf = name => protocol().contract.operations[name].body.fields
+const requiredOf = name =>
+  Object.entries(fieldsOf(name))
+    .filter(([, field]) => field.optional !== true)
+    .map(([key]) => key)
+
+const anything = { call: 'c', session: 's', request: 'r', text: 't', contents: [], screen: 1, stream: 1, since: 1, keptAt: 1, line: 'l', ref: {}, shows: 'marked', id: 1 }
+const SENT = { keep: keepBody, show: showBody, waited: waitedBody, watching: watchingBody, entry: entryBody }
+
+for (const [name, body] of Object.entries(SENT)) {
+  test(`the ${name} body carries every field the ${name} operation requires`, () => {
+    const sent = body(anything)
+    assert.deepEqual(requiredOf(name).filter(key => !Object.hasOwn(sent, key)), [])
+  })
+
+  test(`the ${name} body sends no field the ${name} operation does not know`, () => {
+    const sent = body({ ...anything, wake: true })
+    assert.deepEqual(Object.keys(sent).filter(key => !Object.hasOwn(fieldsOf(name), key)), [])
+  })
+}
+
+test('wake is sent only when it is true', () => {
+  assert.equal(Object.hasOwn(entryBody({ wake: false }), 'wake'), false)
+  assert.equal(entryBody({ wake: true }).wake, true)
+})
