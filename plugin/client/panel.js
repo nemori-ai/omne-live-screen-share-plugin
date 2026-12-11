@@ -5,6 +5,7 @@
 // another session's tab.
 import { FATE } from './fate.js'
 import { NOTHING, handedOver } from './handing.js'
+import { reaching } from './reaching.js'
 import { uploaded } from './upload.js'
 import { shown } from './monitor.js'
 import { meaning, watching as watchingIs } from './watched.js'
@@ -180,6 +181,7 @@ export function panel({ React, ui, ports, shell }) {
     const [inCall, setInCall] = React.useState(false)
     const [state, setState] = React.useState(NONE)
     const [looks, setLooks] = React.useState(() => new Map())
+    const [reach, setReach] = React.useState({ tried: 0, gave: false })
     const [kept, setKept] = React.useState([])
     const [entries, setEntries] = React.useState([])
     const [trouble, setTrouble] = React.useState('')
@@ -197,7 +199,15 @@ export function panel({ React, ui, ports, shell }) {
       const reached = async (name, body) => {
         for (let tries = 0; ; tries += 1) {
           const answer = typeof mine[name] === 'function' ? await mine[name](body) : undefined
-          if ((answer !== undefined && answer.outcome !== 'unavailable') || tries === WAITS) return answer
+          if (answer !== undefined && answer.outcome !== 'unavailable') {
+            setReach({ tried: tries, gave: false, reached: true })
+            return answer
+          }
+          if (tries === WAITS) {
+            setReach({ tried: tries, gave: true })
+            return answer
+          }
+          setReach({ tried: tries + 1, gave: false })
           await new Promise(done => setTimeout(done, EVERY_MS))
         }
       }
@@ -388,6 +398,7 @@ export function panel({ React, ui, ports, shell }) {
     }, [])
 
     const words = telling(state)
+    const reach_ = reaching(reach)
     const seen = watched(state)
     const can = inCall && !state.asking
     return React.createElement(
@@ -439,6 +450,17 @@ export function panel({ React, ui, ports, shell }) {
               ),
             ),
       ),
+      // Before this plugin's own side answers, and after it is given up on: neither moment is left silent.
+      reach_.kind === 'reaching' && inCall
+        ? React.createElement(ui.LoadingState, { label: reach_.said, 'data-screen': 'reaching' })
+        : null,
+      reach_.kind === 'gave-up'
+        ? React.createElement(
+            ui.InlineNotice,
+            { tone: 'danger', title: '接不上', 'data-screen': 'gave-up' },
+            said.said,
+          )
+        : null,
       trouble === '' ? null : React.createElement(ui.InlineNotice, { tone: 'danger', title: '没能看成' }, trouble),
       inCall
         ? null
