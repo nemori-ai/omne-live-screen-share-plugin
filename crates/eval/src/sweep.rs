@@ -83,6 +83,18 @@ impl Knob {
         }
     }
 
+    /// Its name, the one a sweep takes.
+    #[must_use]
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::SmallPerMille => "small-per-mille",
+            Self::BigPerMille => "big-per-mille",
+            Self::SettleMs => "settle-ms",
+            Self::LongEdge => "long-edge",
+            Self::MaxPictures => "max-pictures",
+        }
+    }
+
     /// The names a sweep takes.
     pub const NAMES: [&'static str; 5] = [
         "small-per-mille",
@@ -237,8 +249,10 @@ pub fn sweep(
         points.push(at(scenarios, bench, knob, *value)?);
     }
     let mut page = format!(
-        "# 扫一个参数：{}\n\n第 0 阶，只回放内核，不问模型。每一行是一个取值。\n\n| 取值 | 每题图数 | 每题图的字节 | 每题留屏 | 一张图都没有的题 |\n| --- | --- | --- | --- | --- |\n",
-        values.len(),
+        "# 扫一个参数：`{}`\n\n第 0 阶，只回放内核，不问模型。每一行是一个取值；场景 {} 个，内核 {}。\n\n         | 取值 | 每题图数 | 每题图的字节 | 每题留屏 | 一张图都没有的题 |\n| --- | --- | --- | --- | --- |\n",
+        knob.name(),
+        points.first().map_or(0, |point| point.questions),
+        screen_kernel::VERSION,
     );
     for point in &points {
         let _ = writeln!(
@@ -248,8 +262,11 @@ pub fn sweep(
         );
     }
     fs::create_dir_all(into).map_err(|error| format!("{}: {error}", into.display()))?;
-    fs::write(into.join("sweep.md"), &page).map_err(|error| error.to_string())?;
+    // One file a knob: five sweeps that all write `sweep.md` leave one reading and four lost ones.
+    fs::write(into.join(format!("sweep-{}.md", knob.name())), &page)
+        .map_err(|error| error.to_string())?;
     let json = serde_json::to_string_pretty(&points).map_err(|error| error.to_string())?;
-    fs::write(into.join("sweep.json"), json).map_err(|error| error.to_string())?;
+    fs::write(into.join(format!("sweep-{}.json", knob.name())), json)
+        .map_err(|error| error.to_string())?;
     Ok(page)
 }

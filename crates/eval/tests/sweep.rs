@@ -103,3 +103,11 @@ fn a_knob_or_a_value_not_understood_is_said_not_ignored() {
         );
     }
 }
+
+#[test]
+fn every_knob_is_known_by_the_name_it_gives_itself() {
+    for name in Knob::NAMES {
+        let knob = Knob::named(name).expect("a name it offers");
+        assert_eq!(knob.name(), name, "{name} does not answer its own name");
+    }
+}
