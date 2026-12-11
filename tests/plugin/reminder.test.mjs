@@ -10,12 +10,11 @@ import { CALL } from './store.mjs'
 test('the line says, in this order: the timeline, what the call is to do, what the worker is to do, and the skill', () => {
   assert.equal(
     LINE('0123456789abcdef0123456789abcdef'),
-    '[screen] timeline 0123456789abcdef0123456789abcdef. The pictures above went to the worker, not to you: on the ' +
-      'call you see no screen, and the share is working. A worker can look at one, but only after you hand over a ' +
-      'delegation: until you do, nobody is looking and you have no answer. ' +
-      'Worker, through Tools, for screens you were not shown: sharedwindow__history, ' +
-      "sharedwindow__picture; sharedwindow__wait says when the window goes still. Screen pictures the " +
-      "server's machine. Skill: shared-window.",
+    '[screen] timeline 0123456789abcdef0123456789abcdef. The pictures above went to the worker, not to you: ' +
+      'on the call you see no screen, and the share is working. Anything about that screen — reading it, ' +
+      'waiting on it, ringing a place on it for the person to see — a worker does, and only after you hand ' +
+      'over a delegation saying what you want done. Until you do, nobody is looking and you have no answer. ' +
+      'Do not say you cannot: hand over. Worker, Tools under sharedwindow__. Skill: shared-window.',
   )
 })
 
@@ -33,8 +32,15 @@ test('the line is one line that names this call', () => {
   assert.ok(LINE(CALL).includes(CALL))
 })
 
-test('the line names the tools a worker answers a note with, and the skill that holds the rest', () => {
-  for (const name of ['history', 'picture', 'wait']) assert.ok(LINE(CALL).includes(`${PREFIX}${name}`), name)
+test('the line says what a worker can do at all: fetch a screen, wait on the window, ring a place', () => {
+  // By the prefix, not by each name. A call that reads this line and is asked for something it does not
+  // mention says it cannot — which is what a real call did before the ring was named here.
+  assert.ok(LINE(CALL).includes(PREFIX))
+  assert.match(LINE(CALL), /reading it/u)
+  assert.match(LINE(CALL), /waiting on it/u)
+  assert.match(LINE(CALL), /ringing a place on it/u)
+  // A real call, asked to ring a button, answered that it could not. It must hand over instead of refusing.
+  assert.match(LINE(CALL), /Do not say you cannot: hand over/u)
   assert.ok(LINE(CALL).includes(`Skill: ${SKILL}`))
 })
 
