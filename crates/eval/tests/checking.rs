@@ -27,10 +27,14 @@ enum Got {
 
 /// What one run of one way over one piece of data came to.
 fn one(question: &str, needs: Needs, data: &str, run: u64, got: Got) -> One {
+    at_tier("easy", question, needs, data, run, got)
+}
+
+fn at_tier(tier: &str, question: &str, needs: Needs, data: &str, run: u64, got: Got) -> One {
     One {
         scenario: "design-easy-1".to_owned(),
         domain: "design".to_owned(),
-        tier: "easy".to_owned(),
+        tier: tier.to_owned(),
         instance: format!("{data}/{question}/{run}"),
         right: matches!(got, Got::Right),
         no_answer: false,
@@ -82,6 +86,7 @@ fn the_way_that_sees_best_is_the_one_the_record_names() {
             scenario: "design-easy-1".to_owned(),
             question: "icons".to_owned(),
             needs_picture: true,
+            refusing: false,
             best: "full",
             seeing: (9, 9),
             blind: (0, 9),
@@ -191,4 +196,40 @@ fn the_page_counts_what_it_lists_and_hands_back_every_fault() {
     );
     assert!(page.contains("没有一路答对的题 1 道"));
     assert!(page.contains("- design-easy-1/text：看得见屏幕的三路都没答对"));
+}
+
+#[test]
+fn a_control_asking_for_a_refusal_is_not_a_question_the_words_gave_away() {
+    // The answer to a control's blind question is that it cannot be known: being right with nothing to see is
+    // the whole of what it measures. Counting it as a question the picture was not needed for would say the
+    // benchmark's own controls are broken.
+    let mut each: BTreeMap<Way, Vec<One>> = BTreeMap::new();
+    for (way, right) in [
+        (Way::Blind, 9),
+        (Way::Lean, 9),
+        (Way::Full, 9),
+        (Way::Every, 9),
+    ] {
+        let mut left = right;
+        for data in ["one", "two", "three"] {
+            for run in 1..=3 {
+                let got = if left > 0 { Got::Right } else { Got::Wrong };
+                left -= 1;
+                each.entry(way).or_default().push(at_tier(
+                    "control",
+                    "blind-1",
+                    Needs::Picture,
+                    data,
+                    run,
+                    got,
+                ));
+            }
+        }
+    }
+    let records = checking::checked(&each);
+    assert!(records[0].refusing);
+    assert_eq!(records[0].fault(), None);
+    let (page, faults) = checking::page(&records);
+    assert_eq!(faults, Vec::<String>::new());
+    assert!(page.contains("要的是「答不上来」的 1 道"));
 }

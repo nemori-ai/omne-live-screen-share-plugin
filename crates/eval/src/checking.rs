@@ -18,6 +18,9 @@ pub struct Checked {
     pub question: String,
     /// Whether the scenario says the answer is only on the screen.
     pub needs_picture: bool,
+    /// Whether this question asks for a refusal: a control's blind question, whose answer is that it cannot be
+    /// known. Answering it while nothing can be seen is what it is for, not a sign the picture was not needed.
+    pub refusing: bool,
     /// The way that sees the screen and answered it best.
     pub best: &'static str,
     /// How often that way answered it right, of how often it was asked.
@@ -34,9 +37,12 @@ impl Checked {
     }
 
     /// Whether listening alone gets a question that was marked as needing the picture.
+    ///
+    /// A question that asks for a refusal is left out: being right with nothing to see is the whole of what it
+    /// measures, and counting it here would say the benchmark's own controls are broken.
     #[must_use]
     pub fn heard_instead(&self) -> bool {
-        self.needs_picture && self.blind.1 > 0 && self.blind.0 * 2 > self.blind.1
+        self.needs_picture && !self.refusing && self.blind.1 > 0 && self.blind.0 * 2 > self.blind.1
     }
 
     /// What is wrong with this question, if anything.
@@ -75,8 +81,14 @@ fn question_of(instance: &str) -> &str {
 
 /// How often one way answered a question right, of how often it was asked.
 type Count = (u64, u64);
-/// What every way came to on one question, and whether the scenario says the answer is only on the screen.
-type Asked = (bool, BTreeMap<Way, Count>);
+/// What every way came to on one question: whether the answer is only on the screen, whether the question asks
+/// for a refusal, and how each way did.
+type Asked = (bool, bool, BTreeMap<Way, Count>);
+
+/// Whether a question asks for a refusal: a control's blind question, named as the controls name them.
+fn refusing(one: &One, question: &str) -> bool {
+    one.tier == "control" && question.starts_with("blind")
+}
 
 /// Whether one way answered right a larger share of the times it was asked than another did.
 ///
@@ -92,33 +104,38 @@ pub fn checked(each: &BTreeMap<Way, Vec<One>>) -> Vec<Checked> {
     for (way, ones) in each {
         for one in ones {
             let key = (one.scenario.clone(), question_of(&one.instance).to_owned());
+            let question = question_of(&one.instance);
             let cell = asked.entry(key).or_default();
             cell.0 = one.needs_picture;
-            let count = cell.1.entry(*way).or_default();
+            cell.1 = refusing(one, question);
+            let count = cell.2.entry(*way).or_default();
             count.0 += u64::from(one.right);
             count.1 += 1;
         }
     }
     asked
         .into_iter()
-        .map(|((scenario, question), (needs_picture, counts))| {
-            // The ways are tried from the leanest: on a tie the record names the cheapest way that gets it.
-            let count = |way: Way| counts.get(&way).copied().unwrap_or((0, 0));
-            let mut best = (SEEING[0], count(SEEING[0]));
-            for way in SEEING {
-                if ahead(count(way), best.1) {
-                    best = (way, count(way));
+        .map(
+            |((scenario, question), (needs_picture, refusing, counts))| {
+                // The ways are tried from the leanest: on a tie the record names the cheapest way that gets it.
+                let count = |way: Way| counts.get(&way).copied().unwrap_or((0, 0));
+                let mut best = (SEEING[0], count(SEEING[0]));
+                for way in SEEING {
+                    if ahead(count(way), best.1) {
+                        best = (way, count(way));
+                    }
                 }
-            }
-            Checked {
-                scenario,
-                question,
-                needs_picture,
-                best: best.0.name(),
-                seeing: best.1,
-                blind: counts.get(&Way::Blind).copied().unwrap_or((0, 0)),
-            }
-        })
+                Checked {
+                    scenario,
+                    question,
+                    needs_picture,
+                    refusing,
+                    best: best.0.name(),
+                    seeing: best.1,
+                    blind: counts.get(&Way::Blind).copied().unwrap_or((0, 0)),
+                }
+            },
+        )
         .collect()
 }
 
@@ -130,9 +147,10 @@ pub fn page(records: &[Checked]) -> (String, Vec<String>) {
     let on_screen = records.iter().filter(|one| one.on_screen()).count();
     let needing = records.iter().filter(|one| one.needs_picture).count();
     let heard = records.iter().filter(|one| one.heard_instead()).count();
+    let refusing = records.iter().filter(|one| one.refusing).count();
     let mut said = format!(
         "## 核题的记录\n\n每道题两件事：看着屏幕答得对，标了「要图」的只听话答不对。一道题的「看着屏幕」取看得见屏幕的三路里最好的一路，\
-         过半数答对算对。\n\n题 {} 道 · 看着屏幕答得对 {on_screen} 道 · 标了要图的 {needing} 道，其中被只听话答对的 {heard} 道\n\n\
+         过半数答对算对。\n\n题 {} 道 · 看着屏幕答得对 {on_screen} 道 · 标了要图的 {needing} 道，其中被只听话答对的 {heard} 道 · 要的是「答不上来」的 {refusing} 道（对照的盲题，不在这一条里判）\n\n\
          | 场景 | 题 | 要图 | 看着屏幕最好的一路 | 对/问 | 只听话 对/问 |\n| --- | --- | --- | --- | --- | --- |\n",
         records.len(),
     );
