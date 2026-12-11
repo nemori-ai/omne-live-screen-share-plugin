@@ -9,10 +9,13 @@ import { reaching } from './reaching.js'
 import { uploaded } from './upload.js'
 import { shown } from './monitor.js'
 import { meaning, watching as watchingIs } from './watched.js'
-import { whyNotHanded } from './words.js'
+import { noLongerShared, wentStill, whyNotHanded } from './words.js'
 import { NONE, stepping, telling, watched } from './watchers.js'
+import { NONE as NO_WAITS, after, difference, over, owed } from './waits.js'
 
 const EVERY_MS = 500
+/** How many beats between asking the call what the agent is waiting for: often enough to feel kept, cheap enough. */
+const WAITS_EVERY = 4
 // How many times a call to the plugin's own server side is asked again while its protocol is not there.
 const WAITS = 20
 /** A time on the call clock, as a person reads it. */
@@ -168,6 +171,10 @@ function callOf(session, preset) {
     speaking: false,
     handing: NOTHING,
     work: Promise.resolve(),
+    // What the agent asked to be told about, as this page has told the device, and the beats since it last asked.
+    waits: NO_WAITS,
+    beats: 0,
+    windows: new Map(),
   }
 }
 
@@ -234,6 +241,27 @@ export function panel({ React, ui, ports, shell }) {
                 if (answer?.outcome === 'succeeded' && answer.body.kept === true)
                   setKept(before => [{ screen: effect.screen, since: effect.since, keptAt: effect.keptAt }, ...before].slice(0, 12))
                 else failed(`第 ${effect.screen} 屏没能记下来，等下再试试`)
+              }
+              if (effect.kind === 'watch-hit' || effect.kind === 'watch-gone') {
+                const hit = effect.kind === 'watch-hit'
+                const seconds = now.waits.get(effect.watch)?.stillSeconds ?? 0
+                const window = now.windows.get(effect.stream) ?? '那个窗口'
+                now.waits = over(now.waits, effect.watch)
+                // The agent asked to be told. One that happened is handed over now, which is the point of
+                // asking; one whose window is gone is owed too, and rides along with the next thing said.
+                // One the agent took back itself needs no note: it knows.
+                const owes = owed(effect)
+                if (owes !== 'nothing') {
+                  const text = hit ? wentStill({ window, seconds, id: effect.watch }) : noLongerShared({ window, id: effect.watch })
+                  const answer = await give(now)({
+                    request: `${now.number}-wait-${String(effect.watch)}`,
+                    text,
+                    contents: [],
+                    wake: owes === 'now',
+                  })
+                  if (answer.fate !== 'taken') failed(`等的第 ${String(effect.watch)} 件没能告诉它：${whyNotHanded(answer.why ?? "")}`)
+                }
+                await reached('waited', { call: now.number, id: effect.watch })
               }
               if (effect.kind === 'entry') {
                 const contents = []
@@ -304,6 +332,7 @@ export function panel({ React, ui, ports, shell }) {
           if (effect.kind === 'opened') {
             now.nextStream += 1
             now.streams.set(effect.lend, now.nextStream)
+            now.windows.set(now.nextStream, `${effect.window.app} · ${effect.window.title}`)
             await asked(now, 'opened', [now.nextStream, `${effect.window.app} · ${effect.window.title}`])
           }
           const stream = now.streams.get(effect.lend)
@@ -333,6 +362,40 @@ export function panel({ React, ui, ports, shell }) {
         }
       }
 
+      /**
+       * What the agent asked to be told about, told to the device.
+       *
+       * The call is the authority: the page holds only what it has told the device, and tells it the difference.
+       * A beat that cannot reach the server leaves what the device holds alone rather than taking it all back.
+       */
+      const waiting = async now => {
+        now.beats += 1
+        if (now.beats % WAITS_EVERY !== 0) return
+        const answer = await reached('watching', { call: now.number })
+        if (answer?.outcome !== 'succeeded') return
+        const wanted = answer.body.watches ?? []
+        const change = difference(now.waits, wanted)
+        // Of the windows being watched, the one picked last: a note names it by its title, so the agent sees
+        // which one it is waiting on.
+        const stream = [...now.streams.values()].at(-1)
+        for (const one of change.set) {
+          if (stream === undefined) {
+            // Nothing is being watched, so nothing could ever go still: say so instead of waiting for ever.
+            await give(now)({
+              request: `${now.number}-wait-${String(one.id)}`,
+              text: noLongerShared({ window: '没有在共享的窗口', id: one.id }),
+              contents: [],
+              wake: false,
+            })
+            await reached('waited', { call: now.number, id: one.id })
+            continue
+          }
+          await asked(now, 'watch', [one.id, stream, one.stillSeconds * 1000])
+        }
+        for (const id of change.stop) await asked(now, 'unwatch', [id])
+        now.waits = after(now.waits, change, stream === undefined ? [] : wanted)
+      }
+
       const step = async event => {
         const now = held.current
         if (now === undefined) return
@@ -343,6 +406,7 @@ export function panel({ React, ui, ports, shell }) {
           setState(found.state)
           watchingIs(ours, { call: now.number, state: meaning(kindOf(found.state)) })
           await carry(now, found.effects)
+          if (event.kind === 'tick') await waiting(now)
         } catch (failure) {
           failed(failure)
         }

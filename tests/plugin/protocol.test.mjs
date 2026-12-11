@@ -117,3 +117,13 @@ test('an entry marked to wake hands it over now; one that is not says nothing of
   assert.equal(given[0].wake, true)
   assert.equal('wake' in given[1], false, 'an ordinary entry does not carry the field at all')
 })
+
+test('a watch the device answered stops the call waiting for it', async () => {
+  const store = storage()
+  const { handlers } = protocol()
+  const ports = { storage: store }
+  await watchSet(store, { call: CALL, stillSeconds: 20 })
+  assert.deepEqual((await handlers.waited({ call: CALL, id: 1 }, { ports })).body, { stopped: true })
+  // Saying so twice says it stopped nothing the second time, rather than pretending it stopped something.
+  assert.deepEqual((await handlers.waited({ call: CALL, id: 1 }, { ports })).body, { stopped: false })
+})

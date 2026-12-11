@@ -31,3 +31,12 @@ export function whyNotHanded(why) {
   const known = HANDING.find(([code]) => why.startsWith(code))
   return known === undefined ? '没有交进去' : known[1]
 }
+
+/** What a note says when a window the agent was waiting on has held still for as long as it asked. */
+export const wentStill = ({ window, seconds, id }) =>
+  `[screen] 「${window}」已经 ${String(seconds)} 秒没有变化了（你等的第 ${String(id)} 件）。` +
+  '这只是说画面停了；是不是你等的那件事完了，看过屏幕再说。'
+
+/** What a note says when a window the agent was waiting on is no longer shared, so it can never be told. */
+export const noLongerShared = ({ window, id }) =>
+  `[screen] 「${window}」不再共享了，你等的第 ${String(id)} 件不会有结果了。`

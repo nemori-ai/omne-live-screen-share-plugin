@@ -5,7 +5,7 @@ import { presetOf } from './settings.js'
 import { counted, tallyOf } from './tally.js'
 import { SOURCE } from './source.js'
 import { flipped, kept, looked, shown, validCall } from './timeline.js'
-import { watchesOf } from './watches.js'
+import { watchStop, watchesOf } from './watches.js'
 
 const text = { kind: 'text' }
 // A text that may be empty: `text` is refused when empty, and a result the host refuses is answered as unknown.
@@ -93,6 +93,13 @@ export function protocol() {
             watches: rule(list(waiting)),
           }),
         },
+        // One the device answered: it happened, or its window closed. Either way the call stops waiting for it.
+        waited: {
+          effect: 'commit',
+          limit: 'small',
+          body: object({ call: rule(text), id: rule(count) }),
+          result: object({ stopped: rule({ kind: 'boolean' }) }),
+        },
         flip: {
           effect: 'read',
           limit: 'small',
@@ -145,6 +152,10 @@ export function protocol() {
         ])
         const watches = watching.map(one => ({ id: one.id, stillSeconds: one.stillSeconds }))
         return { outcome: 'succeeded', body: { preset, ...tally, watches } }
+      },
+      async waited(body, { ports }) {
+        const answer = await watchStop(ports.storage, { call: body.call, id: body.id })
+        return { outcome: 'succeeded', body: { stopped: answer.stopped === true } }
       },
       async flip(body, { ports }) {
         return { outcome: 'succeeded', body: await flipped(ports.storage, body) }

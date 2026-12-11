@@ -1,7 +1,7 @@
 // A reason a person reads: the ones this plugin knows, and the ones it does not.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { whyNotHanded, whyWatching } from '../../plugin/client/words.js'
+import { noLongerShared, wentStill, whyNotHanded, whyWatching } from '../../plugin/client/words.js'
 
 for (const [why, said] of [
   ['paused', '你暂停了'],
@@ -31,4 +31,15 @@ for (const [why, said] of [
 test('a refusal of no known kind is not shown raw: it says only that it did not go in', () => {
   assert.equal(whyNotHanded('ETIMEDOUT at socket.ts:88'), '没有交进去')
   assert.equal(whyNotHanded('no answer'), '没有交进去')
+})
+
+test('being told a window went still says what was seen, not what it means', () => {
+  const said = wentStill({ window: 'Terminal', seconds: 20, id: 1 })
+  assert.match(said, /「Terminal」已经 20 秒没有变化了/u)
+  assert.match(said, /第 1 件/u)
+  assert.match(said, /是不是你等的那件事完了，看过屏幕再说/u)
+})
+
+test('a window that stopped being shared is said to be over, not left waiting', () => {
+  assert.equal(noLongerShared({ window: 'Terminal', id: 2 }), '[screen] 「Terminal」不再共享了，你等的第 2 件不会有结果了。')
 })

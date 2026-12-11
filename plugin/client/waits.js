@@ -48,3 +48,16 @@ export function over(told, id) {
 export function waiting(told, id) {
   return told.get(id)?.state === 'told'
 }
+
+/**
+ * What is owed to the agent when the device answers one of these.
+ *
+ * `now` hands a note over at once, which is the whole point of asking to be told. `later` is owed all the same
+ * but is not urgent, so it rides with the next thing said. `nothing` is for the one the agent took back itself,
+ * and for one replaced by another under the same number: it knows, and a note would only repeat it.
+ */
+export function owed(effect) {
+  if (effect.kind === 'watch-hit') return 'now'
+  if (effect.kind === 'watch-gone' && effect.why === 'ended') return 'later'
+  return 'nothing'
+}

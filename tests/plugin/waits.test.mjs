@@ -1,7 +1,7 @@
 // What the page tells the device it is waiting for, against what the server says the agent asked for.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { NONE, after, difference, over, waiting } from '../../plugin/client/waits.js'
+import { NONE, after, difference, over, owed, waiting } from '../../plugin/client/waits.js'
 
 const asked = (...pairs) => pairs.map(([id, stillSeconds]) => ({ id, stillSeconds }))
 /** What the page holds after telling the device everything of this list. */
@@ -64,4 +64,12 @@ test('what was told is not changed by working out the difference', () => {
   const told = telling(NONE, asked([1, 20]))
   difference(told, asked([2, 5]))
   assert.deepEqual([...told.keys()], [1])
+})
+
+test('what is owed when the device answers: told now, told later, or nothing', () => {
+  assert.equal(owed({ kind: 'watch-hit', watch: 1, stream: 1, screen: 3, at: 9000 }), 'now')
+  assert.equal(owed({ kind: 'watch-gone', watch: 1, why: 'ended' }), 'later')
+  assert.equal(owed({ kind: 'watch-gone', watch: 1, why: 'taken' }), 'nothing')
+  assert.equal(owed({ kind: 'watch-gone', watch: 1, why: 'replaced' }), 'nothing')
+  assert.equal(owed({ kind: 'watch-gone', watch: 1, why: 'something new' }), 'nothing')
 })
