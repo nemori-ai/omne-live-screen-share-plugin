@@ -27,6 +27,9 @@ pub struct Stamp {
     pub model: String,
     /// How many times each question was put.
     pub runs: u64,
+    /// The knobs this run turned, if any; empty when it ran on the presets as they stand.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub knobs: String,
 }
 
 /// One number of a report.
@@ -99,6 +102,16 @@ fn whole(count: u64) -> f64 {
     }
 }
 
+/// How a report says which knobs a run turned: nothing at all when it ran on the presets as they stand.
+#[must_use]
+pub fn said_knobs(knobs: &str) -> String {
+    if knobs.is_empty() {
+        String::new()
+    } else {
+        format!(" · 旋钮 `{knobs}`")
+    }
+}
+
 fn percent(value: f64) -> String {
     format!("{:.0}%", value * 100.0)
 }
@@ -125,6 +138,7 @@ pub fn report(scenario_at: &Path, out: &Path, model: &str, runs: u64) -> Result<
         kernel: screen_kernel::VERSION.to_owned(),
         model: model.to_owned(),
         runs,
+        knobs: crate::way::knobs(),
     };
     let mut tallies: BTreeMap<Way, Tally> = BTreeMap::new();
     let mut by_question: BTreeMap<(Way, String), (u64, u64)> = BTreeMap::new();
@@ -176,7 +190,7 @@ pub fn report(scenario_at: &Path, out: &Path, model: &str, runs: u64) -> Result<
     let blind = tallies.get(&Way::Blind).copied().unwrap_or_default();
     let mut readings = Vec::new();
     let mut page = format!(
-        "# {} 第 {} 版\n\n录制件 `{}` · 内核 {} · 型号 `{}` · 每题 {} 遍 · {} 个题目实例\n\n",
+        "# {} 第 {} 版\n\n录制件 `{}` · 内核 {} · 型号 `{}` · 每题 {} 遍 · {} 个题目实例{}\n\n",
         about.id,
         about.version,
         &recording.manifest.recording[..16],
@@ -184,6 +198,7 @@ pub fn report(scenario_at: &Path, out: &Path, model: &str, runs: u64) -> Result<
         model,
         runs,
         blind.instances,
+        said_knobs(&stamp.knobs),
     );
     page.push_str("| 做法 | 答对率 | 每遍都对 | 要图的题 | 不要图的题 | 每题图数 | 输入 token | 输出 token | 工具调用 | 每题花费（美元） | 没按格式答 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n");
     for way in Way::ALL {

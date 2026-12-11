@@ -63,16 +63,38 @@ impl Way {
     }
 
     fn params(self) -> Option<Params> {
-        match self {
-            Self::Words => Some(Params {
+        let base = match self {
+            Self::Words => Params {
                 ladder: Ladder::WORDS_ONLY,
                 ..Params::LEAN
-            }),
-            Self::Lean | Self::LeanText => Some(Params::LEAN),
-            Self::Full => Some(Params::FULL),
-            Self::Blind | Self::Every => None,
-        }
+            },
+            Self::Lean | Self::LeanText => Params::LEAN,
+            Self::Full => Params::FULL,
+            Self::Blind | Self::Every => return None,
+        };
+        Some(turned(base))
     }
+}
+
+/// What the environment says the knobs are turned to, read once.
+///
+/// This is how the second step of the ladder compares one setting against another: the ways keep their own
+/// shapes, and every knob named here is turned on all of them. A report says what it was run with.
+#[must_use]
+pub fn knobs() -> String {
+    std::env::var("SCREEN_EVAL_KNOBS").unwrap_or_default()
+}
+
+/// The parameters with the environment's knobs turned.
+///
+/// # Panics
+///
+/// When `SCREEN_EVAL_KNOBS` names something that is no knob: a run under a setting that is not understood would
+/// quietly report the default's readings under that setting's name.
+fn turned(params: Params) -> Params {
+    let said = knobs();
+    crate::sweep::turned_by(params, &said)
+        .unwrap_or_else(|error| panic!("SCREEN_EVAL_KNOBS: {error}"))
 }
 
 /// A screen on the timeline of the call.

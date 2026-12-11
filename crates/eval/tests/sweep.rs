@@ -5,6 +5,7 @@ use std::collections::BTreeMap;
 use screen_eval::sweep::{self, Knob};
 use screen_kernel::{
     kernel::{Picture, PictureKind},
+    params::Params,
     units::{ShotId, StreamId},
 };
 
@@ -72,4 +73,33 @@ fn a_picture_of_a_screen_on_the_timeline_counts_that_screens_bytes() {
 #[test]
 fn a_picture_of_a_screen_nothing_holds_counts_nothing() {
     assert_eq!(sweep::carried(&[picture(3, None)], &BTreeMap::new()), 0);
+}
+
+#[test]
+fn knobs_named_in_one_line_are_all_turned() {
+    let turned =
+        sweep::turned_by(Params::LEAN, "long-edge=640, max-pictures=2").expect("two knobs");
+    assert_eq!(turned.long_edge, 640);
+    assert_eq!(turned.max_pictures, 2);
+    // Everything not named stays as the preset has it.
+    assert_eq!(turned.settle_ms, Params::LEAN.settle_ms);
+    assert_eq!(turned.small_per_mille, Params::LEAN.small_per_mille);
+}
+
+#[test]
+fn turning_nothing_leaves_the_preset_alone() {
+    assert_eq!(
+        sweep::turned_by(Params::LEAN, "").expect("nothing"),
+        Params::LEAN
+    );
+}
+
+#[test]
+fn a_knob_or_a_value_not_understood_is_said_not_ignored() {
+    for said in ["grid=4", "long-edge", "long-edge=wide"] {
+        assert!(
+            sweep::turned_by(Params::LEAN, said).is_err(),
+            "{said} should not be understood"
+        );
+    }
 }

@@ -8,6 +8,29 @@ use screen_kernel::{
 };
 use serde::Serialize;
 
+/// The parameters with every knob named in `said` turned, as `long-edge=640,max-pictures=2`.
+///
+/// # Errors
+///
+/// When a name is no knob of this kernel, or a value is no number; the error names what was not understood.
+pub fn turned_by(params: Params, said: &str) -> Result<Params, String> {
+    said.split(',')
+        .map(str::trim)
+        .filter(|one| !one.is_empty())
+        .try_fold(params, |params, one| {
+            let (name, value) = one
+                .split_once('=')
+                .ok_or_else(|| format!("no `=` in `{one}`: write it as `long-edge=640`"))?;
+            let knob = Knob::named(name.trim())
+                .ok_or_else(|| format!("no such knob: {name}; try {}", Knob::NAMES.join(", ")))?;
+            let to: u64 = value
+                .trim()
+                .parse()
+                .map_err(|_| format!("not a number: {value}"))?;
+            Ok(knob.turned(params, to))
+        })
+}
+
 /// How many bytes of picture one entry sends.
 ///
 /// A picture of a whole screen carries no bytes of its own: the request takes them from the screen it names, which
@@ -69,7 +92,9 @@ impl Knob {
         "max-pictures",
     ];
 
-    fn turned(self, params: Params, to: u64) -> Params {
+    /// The same parameters with this knob at this value.
+    #[must_use]
+    pub fn turned(self, params: Params, to: u64) -> Params {
         let small = u32::try_from(to).unwrap_or(u32::MAX);
         match self {
             Self::SmallPerMille => Params {

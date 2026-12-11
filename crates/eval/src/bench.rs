@@ -17,6 +17,7 @@ use crate::{
     grade::{Verdict, graded},
     model::Answer,
     recording::Recording,
+    report,
     run::{answer_of, recording_of, replay_of},
     scenario::{self, About, Questions},
     stats::{Cluster, Stands, interval, smallest_told_apart, stands},
@@ -447,10 +448,11 @@ pub fn report_all(
     };
     let _ = writeln!(
         page,
-        "# 看屏幕的基准：第一份报告\n\n场景 {} 个 · 型号 `{model}` · 每题 {runs} 遍 · 内核 {} · 等价门槛 ε {:.0}% · 抽样种子 {SEED}\n",
+        "# 看屏幕的基准：第一份报告\n\n场景 {} 个 · 型号 `{model}` · 每题 {runs} 遍 · 内核 {} · 等价门槛 ε {:.0}% · 抽样种子 {SEED}{}\n",
         found.scenarios.len(),
         screen_kernel::VERSION,
         MARGIN * 100.0,
+        report::said_knobs(&crate::way::knobs()),
     );
     if !found.missing.is_empty() {
         page.push_str("没有读到的场景：\n\n");
