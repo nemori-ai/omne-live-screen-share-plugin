@@ -1,9 +1,28 @@
 //! Sweeping one parameter on the cheapest step of the ladder: the kernel is replayed, no model is asked.
 
-use std::{fmt::Write as _, fs, path::Path};
+use std::{collections::BTreeMap, fmt::Write as _, fs, path::Path};
 
-use screen_kernel::{kernel::Effect, params::Params};
+use screen_kernel::{
+    kernel::{Effect, Picture},
+    params::Params,
+};
 use serde::Serialize;
+
+/// How many bytes of picture one entry sends.
+///
+/// A picture of a whole screen carries no bytes of its own: the request takes them from the screen it names, which
+/// `held` holds by its number. Counting only the bytes an entry carries itself makes every parameter cost alike.
+#[must_use]
+pub fn carried(pictures: &[Picture], held: &BTreeMap<u32, usize>) -> usize {
+    pictures
+        .iter()
+        .map(|one| {
+            one.bytes
+                .as_ref()
+                .map_or_else(|| held.get(&one.shot.0).copied().unwrap_or(0), Vec::len)
+        })
+        .sum()
+}
 
 use crate::{
     recording::Recording,
@@ -147,17 +166,20 @@ pub fn at(scenarios: &Path, bench: &Path, knob: Knob, to: u64) -> Result<Point, 
                 .map_err(|error| error.to_string())?;
             point.questions += 1;
             let mut here = 0;
+            // A picture of a screen already on the timeline carries no bytes of its own, but the same bytes go
+            // to the model all the same: the request takes them from the screen it names. Count them once here
+            // too, or every parameter looks to cost the same.
+            let mut held: BTreeMap<u32, usize> = BTreeMap::new();
             for effect in &effects {
                 match effect {
-                    Effect::Keep(_) => kept += 1,
+                    Effect::Keep(one) => {
+                        kept += 1;
+                        held.insert(one.shot.id.0, one.picture.len());
+                    }
                     Effect::Entry(entry) if entry.sentence.to.0 == asks.to => {
                         here = entry.pictures.len();
                         pictures += here;
-                        bytes += entry
-                            .pictures
-                            .iter()
-                            .map(|one| one.bytes.as_ref().map_or(0, Vec::len))
-                            .sum::<usize>();
+                        bytes += carried(&entry.pictures, &held);
                     }
                     _ => {}
                 }
