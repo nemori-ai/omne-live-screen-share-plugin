@@ -73,3 +73,45 @@ export function readiness(entries) {
     over: limit => waits.filter(one => one > limit).length,
   }
 }
+
+/**
+ * How much of the words an entry carries no screen for. A screen shows from its own moment until the next one's,
+ * so the screens an entry carries account for parts of the words; the gap is what is left. Entries are
+ * `{ from, to, screens }` and screens are `{ screen, since }`, all on one clock.
+ */
+export function coverage(entries, screens) {
+  const order = [...screens].sort((a, b) => a.since - b.since)
+  const until = one => order.find(each => each.since > one.since)?.since ?? Number.MAX_SAFE_INTEGER
+  const gaps = entries.map(one => {
+    let covered = 0
+    for (const number of one.screens ?? []) {
+      const shown = order.find(each => each.screen === number)
+      if (shown === undefined) continue
+      covered += Math.max(0, Math.min(one.to, until(shown)) - Math.max(one.from, shown.since))
+    }
+    return Math.max(0, one.to - one.from - covered)
+  })
+  return {
+    entries: gaps.length,
+    whole: gaps.filter(one => one === 0).length,
+    median: median(gaps),
+    ninety: share(gaps, 0.9),
+    worst: gaps.length === 0 ? Number.NaN : Math.max(...gaps),
+    over: limit => gaps.filter(one => one > limit).length,
+  }
+}
+
+/**
+ * How long after a screen appeared its picture was taken. Screens are `{ since, keptAt }` on one clock; a lag
+ * larger than the interval between frames means a screen the loop did not pick up at its first chance.
+ */
+export function lag(screens) {
+  const lags = screens.map(one => one.keptAt - one.since).filter(Number.isFinite)
+  return {
+    screens: lags.length,
+    median: median(lags),
+    ninety: share(lags, 0.9),
+    worst: lags.length === 0 ? Number.NaN : Math.max(...lags),
+    driftPerMinute: driftPerMinute(screens.filter(one => Number.isFinite(one.keptAt)).map(one => ({ at: one.since, error: one.keptAt - one.since }))),
+  }
+}

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { alignment, driftPerMinute, median, readiness, share } from './align.mjs'
+import { alignment, coverage, driftPerMinute, lag, median, readiness, share } from './align.mjs'
 
 /** Entries whose screen is always this many milliseconds behind the middle of the words. */
 const behindBy = (lag, count = 10, every = 20_000) =>
@@ -63,4 +63,38 @@ test('how long an entry took after the words ended, and how many were over a lim
   assert.equal(found.worst, 800)
   assert.equal(found.over(500), 2, 'the ones at 600 and 800')
   assert.equal(found.over(1_000), 0)
+})
+
+const shown = (screen, since, keptAt) => ({ screen, since, keptAt })
+
+test('an entry whose screens span its words leaves no gap', () => {
+  const screens = [shown(1, 0, 10), shown(2, 1000, 1100)]
+  const { whole, worst } = coverage([{ from: 500, to: 1500, screens: [1, 2] }], screens)
+  assert.equal(whole, 1)
+  assert.equal(worst, 0)
+})
+
+test('the part of the words after the last screen it carries is the gap', () => {
+  const screens = [shown(1, 0, 10), shown(2, 1000, 1100)]
+  const { whole, worst } = coverage([{ from: 500, to: 1500, screens: [1] }], screens)
+  assert.equal(whole, 0)
+  assert.equal(worst, 500)
+})
+
+test('an entry carrying no screen at all is a gap of the whole sentence', () => {
+  const { worst, over } = coverage([{ from: 0, to: 2000, screens: [] }], [shown(1, 0, 10)])
+  assert.equal(worst, 2000)
+  assert.equal(over(500), 1)
+})
+
+test('the lag of a screen is from its own moment to the taking of its picture', () => {
+  const { median: half, worst, screens } = lag([shown(1, 0, 100), shown(2, 1000, 1400), shown(3, 2000, 2200)])
+  assert.equal(screens, 3)
+  assert.equal(half, 200)
+  assert.equal(worst, 400)
+})
+
+test('a lag that grows through the call shows as drift', () => {
+  const { driftPerMinute } = lag([shown(1, 0, 0), shown(2, 60_000, 60_100), shown(3, 120_000, 120_200)])
+  assert.ok(Math.abs(driftPerMinute - 100) < 1, String(driftPerMinute))
 })
