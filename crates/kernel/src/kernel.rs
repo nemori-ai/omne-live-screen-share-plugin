@@ -12,7 +12,7 @@ use crate::{
     merge::{self, Merged},
     params::Params,
     pick::{self, Blind, Class, Drift, Keep, Moved, PickEvent, PickState},
-    units::{Ms, ShotId, Span, StreamId},
+    units::{Ms, ShotId, Span, StreamId, WatchId},
     words::{self, Part},
 };
 
@@ -67,6 +67,46 @@ pub enum Event {
         /// When.
         at: Ms,
     },
+    /// Tell me when this window does this. A number already watching is replaced.
+    Watch {
+        /// What to call it when it happens.
+        id: WatchId,
+        /// Which window to watch.
+        stream: StreamId,
+        /// What to wait for.
+        what: Watching,
+    },
+    /// Stop waiting for that; nothing happens when nothing was waiting.
+    Unwatch {
+        /// Which one.
+        id: WatchId,
+    },
+}
+
+/// What the device can judge of a window on its own, without asking anyone.
+///
+/// It can see that a window stopped changing. It cannot see that a thing is *finished*: whether the stillness
+/// means what the person asked about is for whoever reads the entry to say.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
+pub enum Watching {
+    /// The window has shown the same screen for this long.
+    Still {
+        /// How long.
+        ms: Ms,
+    },
+}
+
+/// Why something watched is no longer watched.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
+pub enum Gone {
+    /// The window it watched is no longer watched, so it can never happen.
+    Ended,
+    /// Another watch was set under the same number.
+    Replaced,
+    /// Whoever set it took it back.
+    Taken,
 }
 
 /// A screen to keep on the timeline.
@@ -157,6 +197,24 @@ pub enum Effect {
     Keep(Kept),
     /// This is the entry of the sentence that just ended.
     Entry(Entry),
+    /// Something watched happened.
+    WatchHit {
+        /// Which watch.
+        id: WatchId,
+        /// Of which window.
+        stream: StreamId,
+        /// The newest screen of that window, where there is one.
+        shot: Option<ShotId>,
+        /// When it was seen.
+        at: Ms,
+    },
+    /// Something watched will not happen, and nobody else would know.
+    WatchGone {
+        /// Which watch.
+        id: WatchId,
+        /// Why.
+        why: Gone,
+    },
 }
 
 #[derive(Debug)]
@@ -231,6 +289,17 @@ pub struct Kernel {
     streams: BTreeMap<StreamId, Stream>,
     next_shot: u32,
     speaking_since: Option<Ms>,
+    /// What the agent asked to be told about, by the number it gave.
+    watches: BTreeMap<WatchId, Watch>,
+}
+
+/// One thing the agent is waiting for.
+#[derive(Debug, Clone, Copy)]
+struct Watch {
+    /// Which window it watches.
+    stream: StreamId,
+    /// What it waits for.
+    what: Watching,
 }
 
 impl Kernel {
@@ -242,6 +311,7 @@ impl Kernel {
             streams: BTreeMap::new(),
             next_shot: 1,
             speaking_since: None,
+            watches: BTreeMap::new(),
         }
     }
 
@@ -259,11 +329,48 @@ impl Kernel {
             }
             Event::StreamClosed { stream } => {
                 self.step(stream, Ms(0), PickEvent::Closed);
-                Vec::new()
+                // Nothing watching that window can ever happen now, and nobody else is in a place to say so.
+                let ended: Vec<WatchId> = self
+                    .watches
+                    .iter()
+                    .filter(|(_, watch)| watch.stream == stream)
+                    .map(|(id, _)| *id)
+                    .collect();
+                ended
+                    .into_iter()
+                    .map(|id| {
+                        self.watches.remove(&id);
+                        Effect::WatchGone {
+                            id,
+                            why: Gone::Ended,
+                        }
+                    })
+                    .collect()
             }
             Event::Frame { stream, at, image } => {
-                self.frame(stream, at, image).into_iter().collect()
+                let mut effects: Vec<Effect> = self.frame(stream, at, image).into_iter().collect();
+                effects.extend(self.hits(stream, at));
+                effects
             }
+            Event::Watch { id, stream, what } => {
+                let replaced =
+                    self.watches
+                        .insert(id, Watch { stream, what })
+                        .map(|_| Effect::WatchGone {
+                            id,
+                            why: Gone::Replaced,
+                        });
+                replaced.into_iter().collect()
+            }
+            Event::Unwatch { id } => self
+                .watches
+                .remove(&id)
+                .map(|_| Effect::WatchGone {
+                    id,
+                    why: Gone::Taken,
+                })
+                .into_iter()
+                .collect(),
             Event::Blind { stream, at, why } => {
                 if let Some(held) = self.streams.get_mut(&stream).filter(|held| held.open()) {
                     held.blind = Some(why);
@@ -284,6 +391,37 @@ impl Kernel {
             }
             Event::SpeechEnd { at } => self.sentence(at),
         }
+    }
+
+    /// What of this window the agent is waiting for has now happened, judged on the frame just taken.
+    ///
+    /// Stillness is judged only when a frame arrives: a window nobody can see is not still, it is unseen.
+    fn hits(&mut self, stream: StreamId, at: Ms) -> Vec<Effect> {
+        let Some(held) = self.streams.get(&stream) else {
+            return Vec::new();
+        };
+        let still = at.0.saturating_sub(held.since.0);
+        let shot = held.kept.last().map(|shot| shot.id);
+        let hit: Vec<WatchId> = self
+            .watches
+            .iter()
+            .filter(|(_, watch)| watch.stream == stream)
+            .filter(|(_, watch)| match watch.what {
+                Watching::Still { ms } => still >= ms.0,
+            })
+            .map(|(id, _)| *id)
+            .collect();
+        hit.into_iter()
+            .map(|id| {
+                self.watches.remove(&id);
+                Effect::WatchHit {
+                    id,
+                    stream,
+                    shot,
+                    at,
+                }
+            })
+            .collect()
     }
 
     fn step(&mut self, stream: StreamId, at: Ms, event: PickEvent) -> Option<Keep> {

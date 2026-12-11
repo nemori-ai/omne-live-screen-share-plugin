@@ -22,10 +22,10 @@ use crate::{
     digest::fnv1a64,
     dwell::Sample,
     image::Image,
-    kernel::{Effect, Event, Kernel, PictureKind},
+    kernel::{Effect, Event, Kernel, PictureKind, Watching},
     params::Params,
     pick::Blind,
-    units::{Ms, Place, StreamId},
+    units::{Ms, Place, StreamId, WatchId},
 };
 
 /// A line of a trace that is no event.
@@ -104,6 +104,20 @@ fn event(line: &str, frame: &dyn Fn(&str) -> Option<Vec<u8>>) -> Result<Event, S
                 sample: Sample { at, place },
             })
         }
+        "watch" => {
+            let id = WatchId(number(words.next(), "the watch")?);
+            let stream = stream(&mut words)?;
+            let what = match words.next() {
+                Some("still") => Watching::Still {
+                    ms: Ms(number(words.next(), "how long")?),
+                },
+                other => return Err(format!("the kernel watches for none of still: {other:?}")),
+            };
+            Ok(Event::Watch { id, stream, what })
+        }
+        "unwatch" => Ok(Event::Unwatch {
+            id: WatchId(number(words.next(), "the watch")?),
+        }),
         "speech-start" => Ok(Event::SpeechStart {
             at: at(&mut words)?,
         }),
@@ -199,6 +213,22 @@ impl fmt::Display for Written<'_> {
                     for line in entry.text.lines() {
                         writeln!(f, "  | {line}")?;
                     }
+                }
+                Effect::WatchHit {
+                    id,
+                    stream,
+                    shot,
+                    at,
+                } => writeln!(
+                    f,
+                    "watch-hit id={} stream={} shot={} at={}",
+                    id.0,
+                    stream.0,
+                    shot.map_or_else(|| "-".to_owned(), |shot| shot.0.to_string()),
+                    at.0
+                )?,
+                Effect::WatchGone { id, why } => {
+                    writeln!(f, "watch-gone id={} why={why:?}", id.0)?;
                 }
             }
         }

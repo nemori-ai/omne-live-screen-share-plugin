@@ -60,6 +60,10 @@ pub struct StreamId(pub u32);
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct ShotId(pub u32);
 
+/// One thing the agent asked to be told about; numbers come from whoever set it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct WatchId(pub u32);
+
 /// A place in a window, in ten-thousandths of its width and height from the top left corner.
 ///
 /// Whole numbers, so the same samples give the same answers on every target.
