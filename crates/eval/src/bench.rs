@@ -13,6 +13,7 @@ use serde::Serialize;
 use serde_json::Value;
 
 use crate::{
+    checking,
     grade::{Verdict, graded},
     model::Answer,
     recording::Recording,
@@ -42,6 +43,8 @@ pub struct One {
     pub right: bool,
     /// Whether no answer was stated in the form asked for.
     pub no_answer: bool,
+    /// Whether the scenario says the answer is only on the screen.
+    pub needs_picture: bool,
     /// How many pictures it was shown.
     pub pictures: usize,
     /// How many bytes those pictures were.
@@ -118,6 +121,7 @@ fn one_scenario(at: &Path, out: &Path, runs: u64, found: &mut Found) -> Result<(
                     instance: format!("{data}/{name}/{run}"),
                     right: verdict == Verdict::Right,
                     no_answer: verdict == Verdict::NoAnswer,
+                    needs_picture: question.needs_picture,
                     pictures,
                     bytes: usize::try_from(bytes).unwrap_or(usize::MAX),
                     prompt: answer.usage.prompt,
@@ -636,10 +640,26 @@ pub fn report_all(
     }
     page.push_str("\nP9（两种构建的产出差几处）由仓库的持续集成每次跑，值是 0。\n");
 
+    // C17's second artefact: the record of the questions themselves, which this run is what answers.
+    let records = checking::checked(&found.each);
+    let (record_page, record_faults) = checking::page(&records);
+    page.push('\n');
+    page.push_str(&record_page);
+    if record_faults.is_empty() {
+        page.push_str("\n这份记录里没有说不通的题。\n");
+    } else {
+        let _ = writeln!(page, "\n说不通的题 {} 道：\n", record_faults.len());
+        for why in &record_faults {
+            let _ = writeln!(page, "- {why}");
+        }
+    }
+
     fs::create_dir_all(into).map_err(|error| format!("{}: {error}", into.display()))?;
     fs::write(into.join("README.md"), &page).map_err(|error| error.to_string())?;
     let json = serde_json::to_string_pretty(&readings).map_err(|error| error.to_string())?;
     fs::write(into.join("readings.json"), json).map_err(|error| error.to_string())?;
+    let checked = serde_json::to_string_pretty(&records).map_err(|error| error.to_string())?;
+    fs::write(into.join("checked.json"), checked).map_err(|error| error.to_string())?;
     Ok(page)
 }
 

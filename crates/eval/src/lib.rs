@@ -2,6 +2,7 @@
 
 pub mod arena;
 pub mod bench;
+pub mod checking;
 pub mod grade;
 pub mod inventory;
 pub mod model;
