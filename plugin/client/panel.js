@@ -132,7 +132,7 @@ export function panel({ React, ui, ports, shell }) {
                 })
                 // A screen the timeline did not take is not shown as kept; its picture still goes with entries.
                 if (answer?.outcome === 'succeeded' && answer.body.kept === true)
-                  setKept(before => [{ screen: effect.screen, since: effect.since }, ...before].slice(0, 12))
+                  setKept(before => [{ screen: effect.screen, since: effect.since, keptAt: effect.keptAt }, ...before].slice(0, 12))
                 else failed(`第 ${effect.screen} 屏没能记下来，等下再试试`)
               }
               if (effect.kind === 'entry') {
@@ -161,12 +161,13 @@ export function panel({ React, ui, ports, shell }) {
                 now.handing = after.state
                 if (after.lost !== undefined) failed('更早的一条不知道有没有交进去，已经放掉')
                 const { fate, why } = after
+                const taken = await observe.now()
                 setEntries(before =>
                   [
                     {
                       from: effect.from,
                       at: effect.to,
-                      taken: performance.now(),
+                      taken,
                       screens: (effect.pictures ?? []).map(one => one.screen),
                       pictures: contents.length,
                       fate,
@@ -387,7 +388,12 @@ export function panel({ React, ui, ports, shell }) {
                   { key: one.screen, term: `#${String(one.screen)}` },
                   React.createElement(
                     'span',
-                    { 'data-kept': '', 'data-screen-no': String(one.screen), 'data-since': String(one.since) },
+                    {
+                      'data-kept': '',
+                      'data-screen-no': String(one.screen),
+                      'data-since': String(one.since),
+                      'data-kept-at': String(one.keptAt),
+                    },
                     clock(one.since),
                   ),
                 ),
