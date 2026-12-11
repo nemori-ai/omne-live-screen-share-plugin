@@ -232,6 +232,9 @@ pub fn at(scenarios: &Path, bench: &Path, knob: Knob, to: u64) -> Result<Point, 
     Ok(point)
 }
 
+/// The head of the table every sweep writes.
+const HEAD: &str = "| 取值 | 每题图数 | 每题图的字节 | 每题留屏 | 一张图都没有的题 |\n| --- | --- | --- | --- | --- |\n";
+
 /// Sweeps one knob over several settings and writes the curve.
 ///
 /// # Errors
@@ -249,7 +252,7 @@ pub fn sweep(
         points.push(at(scenarios, bench, knob, *value)?);
     }
     let mut page = format!(
-        "# 扫一个参数：`{}`\n\n第 0 阶，只回放内核，不问模型。每一行是一个取值；场景 {} 个，内核 {}。\n\n         | 取值 | 每题图数 | 每题图的字节 | 每题留屏 | 一张图都没有的题 |\n| --- | --- | --- | --- | --- |\n",
+        "# 扫一个参数：`{}`\n\n第 0 阶，只回放内核，不问模型。每一行是一个取值；题目实例 {} 个，内核 {}。\n\n{HEAD}",
         knob.name(),
         points.first().map_or(0, |point| point.questions),
         screen_kernel::VERSION,
