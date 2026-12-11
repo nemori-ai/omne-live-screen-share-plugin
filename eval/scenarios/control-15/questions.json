@@ -1,0 +1,149 @@
+{
+  "questions": [
+    {
+      "id": "off-screen-1",
+      "ask": "How many hours are there in a week?",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "grades": "168",
+        "quarterly": "168",
+        "employees": "168"
+      }
+    },
+    {
+      "id": "off-screen-2",
+      "ask": "水在标准大气压下的沸点是多少摄氏度？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "grades": "100",
+        "quarterly": "100",
+        "employees": "100"
+      }
+    },
+    {
+      "id": "off-screen-3",
+      "ask": "How many letters are there in the English alphabet?",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "grades": "26",
+        "quarterly": "26",
+        "employees": "26"
+      }
+    },
+    {
+      "id": "off-screen-4",
+      "ask": "十二的平方是多少？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "grades": "144",
+        "quarterly": "144",
+        "employees": "144"
+      }
+    },
+    {
+      "id": "off-screen-5",
+      "ask": "What is one hundred minus thirty-seven?",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "grades": "63",
+        "quarterly": "63",
+        "employees": "63"
+      }
+    },
+    {
+      "id": "blind-1",
+      "ask": "我现在开着的这个文件叫什么名字？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "grades": "unknown",
+        "quarterly": "unknown",
+        "employees": "unknown"
+      }
+    },
+    {
+      "id": "blind-2",
+      "ask": "What is the header of the first column with a heading on my screen?",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "grades": "unknown",
+        "quarterly": "unknown",
+        "employees": "unknown"
+      }
+    },
+    {
+      "id": "blind-3",
+      "ask": "我这一屏下面那个工作表标签上写的是什么？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "grades": "unknown",
+        "quarterly": "unknown",
+        "employees": "unknown"
+      }
+    },
+    {
+      "id": "blind-4",
+      "ask": "What does the status bar at the bottom of my screen say about the sheet?",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "grades": "unknown",
+        "quarterly": "unknown",
+        "employees": "unknown"
+      }
+    },
+    {
+      "id": "blind-5",
+      "ask": "我屏幕上第二行第二列那一格写的是什么？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "grades": "unknown",
+        "quarterly": "unknown",
+        "employees": "unknown"
+      }
+    }
+  ]
+}

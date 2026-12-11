@@ -1,0 +1,238 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "data": [
+    {
+      "id": "design",
+      "path": "/primer/design/-/graphs/main"
+    },
+    {
+      "id": "ncov",
+      "path": "/yjlou/2019-nCov/-/graphs/master"
+    },
+    {
+      "id": "react-app",
+      "path": "/facebook/create-react-app/-/graphs/main"
+    }
+  ],
+  "takes": [
+    {
+      "question": "off-screen-1",
+      "open": "{path}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "What is the chemical symbol for gold?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "off-screen-2",
+      "open": "{path}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "What is the chemical symbol for iron?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "off-screen-3",
+      "open": "{path}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "二氧化碳的化学式是什么？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "off-screen-4",
+      "open": "{path}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "三角形的内角和是多少度？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "off-screen-5",
+      "open": "{path}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "How many degrees are there in a full circle?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "blind-1",
+      "open": "{path}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 0,
+            "to": 9000,
+            "why": "paused"
+          }
+        },
+        {
+          "from": 4000,
+          "to": 7500,
+          "say": "我屏幕上提交最多的那个人是谁？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "blind-2",
+      "open": "{path}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 0,
+            "to": 9000,
+            "why": "ended"
+          }
+        },
+        {
+          "from": 4000,
+          "to": 7500,
+          "say": "How many commits does the top contributor on my screen have?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "blind-3",
+      "open": "{path}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 0,
+            "to": 9000,
+            "why": "failed"
+          }
+        },
+        {
+          "from": 4000,
+          "to": 7500,
+          "say": "我这一屏上排第二的那个人提交了多少次？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "blind-4",
+      "open": "{path}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 0,
+            "to": 9000,
+            "why": "paused"
+          }
+        },
+        {
+          "from": 4000,
+          "to": 7500,
+          "say": "Who are the top three contributors on my screen?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "blind-5",
+      "open": "{path}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 0,
+            "to": 9000,
+            "why": "ended"
+          }
+        },
+        {
+          "from": 4000,
+          "to": 7500,
+          "say": "我屏幕上这张图统计的是哪个分支？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

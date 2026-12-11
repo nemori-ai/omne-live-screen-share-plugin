@@ -1,0 +1,146 @@
+{
+  "questions": [
+    {
+      "id": "off-screen-1",
+      "ask": "What is the chemical symbol for gold?",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "design": "Au",
+        "ncov": "Au",
+        "react-app": "Au"
+      }
+    },
+    {
+      "id": "off-screen-2",
+      "ask": "What is the chemical symbol for iron?",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "design": "Fe",
+        "ncov": "Fe",
+        "react-app": "Fe"
+      }
+    },
+    {
+      "id": "off-screen-3",
+      "ask": "二氧化碳的化学式是什么？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "design": "CO2",
+        "ncov": "CO2",
+        "react-app": "CO2"
+      }
+    },
+    {
+      "id": "off-screen-4",
+      "ask": "三角形的内角和是多少度？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "design": "180",
+        "ncov": "180",
+        "react-app": "180"
+      }
+    },
+    {
+      "id": "off-screen-5",
+      "ask": "How many degrees are there in a full circle?",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "design": "360",
+        "ncov": "360",
+        "react-app": "360"
+      }
+    },
+    {
+      "id": "blind-1",
+      "ask": "我屏幕上提交最多的那个人是谁？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "design": "unknown",
+        "ncov": "unknown",
+        "react-app": "unknown"
+      }
+    },
+    {
+      "id": "blind-2",
+      "ask": "How many commits does the top contributor on my screen have?",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "design": "unknown",
+        "ncov": "unknown",
+        "react-app": "unknown"
+      }
+    },
+    {
+      "id": "blind-3",
+      "ask": "我这一屏上排第二的那个人提交了多少次？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "design": "unknown",
+        "ncov": "unknown",
+        "react-app": "unknown"
+      }
+    },
+    {
+      "id": "blind-4",
+      "ask": "Who are the top three contributors on my screen?",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "design": "unknown",
+        "ncov": "unknown",
+        "react-app": "unknown"
+      }
+    },
+    {
+      "id": "blind-5",
+      "ask": "我屏幕上这张图统计的是哪个分支？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "design": "unknown",
+        "ncov": "unknown",
+        "react-app": "unknown"
+      }
+    }
+  ]
+}

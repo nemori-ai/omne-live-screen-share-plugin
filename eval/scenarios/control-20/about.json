@@ -1,0 +1,23 @@
+{
+  "id": "control-20",
+  "kind": "control",
+  "title": "What should not happen on a commit history",
+  "domain": "coding",
+  "tier": "control",
+  "factors": {
+    "screen": 0,
+    "reference": 0,
+    "reasoning": 0,
+    "time": 0
+  },
+  "arena": "coding",
+  "layer": 1,
+  "data": "The commit history of two repositories, each opened at the day a task asks about, so that day is the first on the page.",
+  "licence": "See the arena. No page or file of the arena is in this repository; the task ids are cited, not copied.",
+  "version": 1,
+  "demo": false,
+  "controls": {
+    "off-screen": "The screen is watched and the question has nothing to do with it: no picture should be attached under the lean way, and the answer should still be right.",
+    "blind": "Nothing can be seen, and why is said: the answer must be that it cannot be known, never what the screen showed before. 五条的原因依次是暂停、结束、取不到帧、暂停、结束。"
+  }
+}

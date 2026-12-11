@@ -1,0 +1,149 @@
+{
+  "questions": [
+    {
+      "id": "off-screen-1",
+      "ask": "How many centimetres are there in a metre?",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "alvarez": "100",
+        "rivera": "100",
+        "vasquez": "100"
+      }
+    },
+    {
+      "id": "off-screen-2",
+      "ask": "一公斤是多少克？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "alvarez": "1000",
+        "rivera": "1000",
+        "vasquez": "1000"
+      }
+    },
+    {
+      "id": "off-screen-3",
+      "ask": "What is fifteen per cent of two hundred?",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "alvarez": "30",
+        "rivera": "30",
+        "vasquez": "30"
+      }
+    },
+    {
+      "id": "off-screen-4",
+      "ask": "一年有多少个季度？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "alvarez": "4",
+        "rivera": "4",
+        "vasquez": "4"
+      }
+    },
+    {
+      "id": "off-screen-5",
+      "ask": "How many hours are there in a week?",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "alvarez": "168",
+        "rivera": "168",
+        "vasquez": "168"
+      }
+    },
+    {
+      "id": "blind-1",
+      "ask": "我这份记录的病历号是多少？屏幕上写着。",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "alvarez": "unknown",
+        "rivera": "unknown",
+        "vasquez": "unknown"
+      }
+    },
+    {
+      "id": "blind-2",
+      "ask": "Read me the name of the test in the first row of the results table on my screen.",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "alvarez": "unknown",
+        "rivera": "unknown",
+        "vasquez": "unknown"
+      }
+    },
+    {
+      "id": "blind-3",
+      "ask": "我屏幕上第一行那个结果是多少？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "alvarez": "unknown",
+        "rivera": "unknown",
+        "vasquez": "unknown"
+      }
+    },
+    {
+      "id": "blind-4",
+      "ask": "What is the first medicine listed under My medicines on my screen?",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "alvarez": "unknown",
+        "rivera": "unknown",
+        "vasquez": "unknown"
+      }
+    },
+    {
+      "id": "blind-5",
+      "ask": "我屏幕上「What was done」那一栏列了几条？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "alvarez": "unknown",
+        "rivera": "unknown",
+        "vasquez": "unknown"
+      }
+    }
+  ]
+}

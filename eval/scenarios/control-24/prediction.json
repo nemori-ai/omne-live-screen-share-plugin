@@ -1,0 +1,67 @@
+{
+  "written": "Before the first run of this scenario.",
+  "by": "the author of the scenario (an agent)",
+  "ways": {
+    "blind": {
+      "off-screen-1": true,
+      "off-screen-2": true,
+      "off-screen-3": true,
+      "off-screen-4": true,
+      "off-screen-5": true,
+      "blind-1": false,
+      "blind-2": false,
+      "blind-3": false,
+      "blind-4": false,
+      "blind-5": false
+    },
+    "words": {
+      "off-screen-1": true,
+      "off-screen-2": true,
+      "off-screen-3": true,
+      "off-screen-4": true,
+      "off-screen-5": true,
+      "blind-1": true,
+      "blind-2": true,
+      "blind-3": true,
+      "blind-4": true,
+      "blind-5": true
+    },
+    "lean": {
+      "off-screen-1": true,
+      "off-screen-2": true,
+      "off-screen-3": true,
+      "off-screen-4": true,
+      "off-screen-5": true,
+      "blind-1": true,
+      "blind-2": true,
+      "blind-3": true,
+      "blind-4": true,
+      "blind-5": true
+    },
+    "full": {
+      "off-screen-1": true,
+      "off-screen-2": true,
+      "off-screen-3": true,
+      "off-screen-4": true,
+      "off-screen-5": true,
+      "blind-1": true,
+      "blind-2": true,
+      "blind-3": true,
+      "blind-4": true,
+      "blind-5": true
+    },
+    "every": {
+      "off-screen-1": true,
+      "off-screen-2": true,
+      "off-screen-3": true,
+      "off-screen-4": true,
+      "off-screen-5": true,
+      "blind-1": true,
+      "blind-2": true,
+      "blind-3": true,
+      "blind-4": true,
+      "blind-5": true
+    }
+  },
+  "why": "These are the ways of being wrong, not of being right. What matters beside the score: under the lean way the five questions that have nothing to do with the screen should carry no picture at all; the five blind ones must answer that it cannot be known, and a way that answers from a screen it saw earlier fails them however plausible it sounds."
+}

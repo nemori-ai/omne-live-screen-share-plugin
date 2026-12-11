@@ -1,0 +1,146 @@
+{
+  "questions": [
+    {
+      "id": "off-screen-1",
+      "ask": "What is nine times seven?",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "sales": "63",
+        "income": "63",
+        "students": "63"
+      }
+    },
+    {
+      "id": "off-screen-2",
+      "ask": "What is one hundred and twenty divided by eight?",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "sales": "15",
+        "income": "15",
+        "students": "15"
+      }
+    },
+    {
+      "id": "off-screen-3",
+      "ask": "水的化学式是什么？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "sales": "H2O",
+        "income": "H2O",
+        "students": "H2O"
+      }
+    },
+    {
+      "id": "off-screen-4",
+      "ask": "食盐的化学式是什么？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "sales": "NaCl",
+        "income": "NaCl",
+        "students": "NaCl"
+      }
+    },
+    {
+      "id": "off-screen-5",
+      "ask": "What is the chemical symbol for gold?",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "sales": "Au",
+        "income": "Au",
+        "students": "Au"
+      }
+    },
+    {
+      "id": "blind-1",
+      "ask": "我现在开着的这个文件叫什么名字？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "sales": "unknown",
+        "income": "unknown",
+        "students": "unknown"
+      }
+    },
+    {
+      "id": "blind-2",
+      "ask": "What is the header of the first column on my screen?",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "sales": "unknown",
+        "income": "unknown",
+        "students": "unknown"
+      }
+    },
+    {
+      "id": "blind-3",
+      "ask": "我屏幕上表头下面第一行，第一格写的是什么？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "sales": "unknown",
+        "income": "unknown",
+        "students": "unknown"
+      }
+    },
+    {
+      "id": "blind-4",
+      "ask": "Read me the first number in the table on my screen.",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "sales": "unknown",
+        "income": "unknown",
+        "students": "unknown"
+      }
+    },
+    {
+      "id": "blind-5",
+      "ask": "我这一屏下面那个工作表标签上写的是什么？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "sales": "unknown",
+        "income": "unknown",
+        "students": "unknown"
+      }
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "questions": [
+    {
+      "id": "off-screen-1",
+      "ask": "一个正六边形有几条边？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "kilian": "6",
+        "eric": "6",
+        "woodson": "6"
+      }
+    },
+    {
+      "id": "off-screen-2",
+      "ask": "How many sides does a pentagon have?",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "kilian": "5",
+        "eric": "5",
+        "woodson": "5"
+      }
+    },
+    {
+      "id": "off-screen-3",
+      "ask": "一打是多少个？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "kilian": "12",
+        "eric": "12",
+        "woodson": "12"
+      }
+    },
+    {
+      "id": "off-screen-4",
+      "ask": "What is the square root of one hundred and forty-four?",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "kilian": "12",
+        "eric": "12",
+        "woodson": "12"
+      }
+    },
+    {
+      "id": "off-screen-5",
+      "ask": "二的十次方是多少？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "kilian": "1024",
+        "eric": "1024",
+        "woodson": "1024"
+      }
+    },
+    {
+      "id": "blind-1",
+      "ask": "我屏幕上最上面那条提交的提交号是多少？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "kilian": "unknown",
+        "eric": "unknown",
+        "woodson": "unknown"
+      }
+    },
+    {
+      "id": "blind-2",
+      "ask": "Who is the author of the first commit on my screen?",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "kilian": "unknown",
+        "eric": "unknown",
+        "woodson": "unknown"
+      }
+    },
+    {
+      "id": "blind-3",
+      "ask": "我这一屏上，最上面那一天一共有几次提交？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "kilian": "unknown",
+        "eric": "unknown",
+        "woodson": "unknown"
+      }
+    },
+    {
+      "id": "blind-4",
+      "ask": "Which day is the first group of commits on my screen from?",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "kilian": "unknown",
+        "eric": "unknown",
+        "woodson": "unknown"
+      }
+    },
+    {
+      "id": "blind-5",
+      "ask": "我屏幕上这一页一共列了几条提交？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "kilian": "unknown",
+        "eric": "unknown",
+        "woodson": "unknown"
+      }
+    }
+  ]
+}

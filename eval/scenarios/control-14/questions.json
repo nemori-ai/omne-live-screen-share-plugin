@@ -1,0 +1,149 @@
+{
+  "questions": [
+    {
+      "id": "off-screen-1",
+      "ask": "一公里是多少米？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "names": "1000",
+        "budget": "1000",
+        "customers": "1000"
+      }
+    },
+    {
+      "id": "off-screen-2",
+      "ask": "How many centimetres are there in a metre?",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "names": "100",
+        "budget": "100",
+        "customers": "100"
+      }
+    },
+    {
+      "id": "off-screen-3",
+      "ask": "一公斤是多少克？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "names": "1000",
+        "budget": "1000",
+        "customers": "1000"
+      }
+    },
+    {
+      "id": "off-screen-4",
+      "ask": "What is fifteen per cent of two hundred?",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "names": "30",
+        "budget": "30",
+        "customers": "30"
+      }
+    },
+    {
+      "id": "off-screen-5",
+      "ask": "一年有多少个季度？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "names": "4",
+        "budget": "4",
+        "customers": "4"
+      }
+    },
+    {
+      "id": "blind-1",
+      "ask": "我现在开着的这个文件叫什么名字？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "names": "unknown",
+        "budget": "unknown",
+        "customers": "unknown"
+      }
+    },
+    {
+      "id": "blind-2",
+      "ask": "我屏幕上表头下面第一行，第一格写的是什么？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "names": "unknown",
+        "budget": "unknown",
+        "customers": "unknown"
+      }
+    },
+    {
+      "id": "blind-3",
+      "ask": "What is written in the first row, second column of the sheet on my screen?",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "names": "unknown",
+        "budget": "unknown",
+        "customers": "unknown"
+      }
+    },
+    {
+      "id": "blind-4",
+      "ask": "What does the status bar at the bottom of my screen say about the sheet?",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "names": "unknown",
+        "budget": "unknown",
+        "customers": "unknown"
+      }
+    },
+    {
+      "id": "blind-5",
+      "ask": "我这一屏上，表里第一个数是多少？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "names": "unknown",
+        "budget": "unknown",
+        "customers": "unknown"
+      }
+    }
+  ]
+}

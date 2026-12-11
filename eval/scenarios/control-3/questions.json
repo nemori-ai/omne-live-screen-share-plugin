@@ -1,0 +1,149 @@
+{
+  "questions": [
+    {
+      "id": "off-screen-1",
+      "ask": "How many days are there in a leap year?",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "ostent": "366",
+        "lipgloss": "366",
+        "photosmart": "366"
+      }
+    },
+    {
+      "id": "off-screen-2",
+      "ask": "How many days does a common year have?",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "ostent": "365",
+        "lipgloss": "365",
+        "photosmart": "365"
+      }
+    },
+    {
+      "id": "off-screen-3",
+      "ask": "二十四乘以三等于多少？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "ostent": "72",
+        "lipgloss": "72",
+        "photosmart": "72"
+      }
+    },
+    {
+      "id": "off-screen-4",
+      "ask": "十五乘以十二等于多少？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "ostent": "180",
+        "lipgloss": "180",
+        "photosmart": "180"
+      }
+    },
+    {
+      "id": "off-screen-5",
+      "ask": "What is nine times seven?",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "ostent": "63",
+        "lipgloss": "63",
+        "photosmart": "63"
+      }
+    },
+    {
+      "id": "blind-1",
+      "ask": "我屏幕上第一条评价的标题是什么？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "ostent": "unknown",
+        "lipgloss": "unknown",
+        "photosmart": "unknown"
+      }
+    },
+    {
+      "id": "blind-2",
+      "ask": "Who wrote the first review on my screen?",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "ostent": "unknown",
+        "lipgloss": "unknown",
+        "photosmart": "unknown"
+      }
+    },
+    {
+      "id": "blind-3",
+      "ask": "我这一屏上这个商品一共有多少条评价？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "ostent": "unknown",
+        "lipgloss": "unknown",
+        "photosmart": "unknown"
+      }
+    },
+    {
+      "id": "blind-4",
+      "ask": "How many stars did the first review on my screen give?",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "ostent": "unknown",
+        "lipgloss": "unknown",
+        "photosmart": "unknown"
+      }
+    },
+    {
+      "id": "blind-5",
+      "ask": "我屏幕上这些评价里，最差的那条标题是什么？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "ostent": "unknown",
+        "lipgloss": "unknown",
+        "photosmart": "unknown"
+      }
+    }
+  ]
+}

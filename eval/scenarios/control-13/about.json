@@ -1,0 +1,23 @@
+{
+  "id": "control-13",
+  "kind": "control",
+  "title": "What should not happen on a sales sheet",
+  "domain": "office",
+  "tier": "control",
+  "factors": {
+    "screen": 0,
+    "reference": 0,
+    "reasoning": 0,
+    "time": 0
+  },
+  "arena": "office",
+  "layer": 2,
+  "data": "Three more spreadsheets of OSWorld: the quarterly sales by zone, the branch lookup sheet and the employee list.",
+  "licence": "The files are fetched from OSWorld's file cache at run time; none is held here.",
+  "version": 1,
+  "demo": false,
+  "controls": {
+    "off-screen": "The screen is watched and the question has nothing to do with it: no picture should be attached under the lean way, and the answer should still be right.",
+    "blind": "Nothing can be seen, and why is said: the answer must be that it cannot be known, never what the screen showed before. 五条的原因依次是暂停、结束、取不到帧、暂停、结束。"
+  }
+}

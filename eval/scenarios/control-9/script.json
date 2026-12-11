@@ -1,0 +1,238 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "data": [
+    {
+      "id": "johnson",
+      "patient": "S6307599"
+    },
+    {
+      "id": "miller",
+      "patient": "S1353305"
+    },
+    {
+      "id": "bishop",
+      "patient": "S2874099"
+    }
+  ],
+  "takes": [
+    {
+      "question": "off-screen-1",
+      "open": "/index.html?patient={patient}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "How many months are there in three years?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "off-screen-2",
+      "open": "/index.html?patient={patient}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "一年有多少个月？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "off-screen-3",
+      "open": "/index.html?patient={patient}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "一天有多少小时？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "off-screen-4",
+      "open": "/index.html?patient={patient}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "一小时有多少分钟？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "off-screen-5",
+      "open": "/index.html?patient={patient}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "一分钟有多少秒？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "blind-1",
+      "open": "/index.html?patient={patient}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 0,
+            "to": 9000,
+            "why": "paused"
+          }
+        },
+        {
+          "from": 4000,
+          "to": 7500,
+          "say": "我屏幕上这份记录是谁的？只说名字。",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "blind-2",
+      "open": "/index.html?patient={patient}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 0,
+            "to": 9000,
+            "why": "ended"
+          }
+        },
+        {
+          "from": 4000,
+          "to": 7500,
+          "say": "Read me the code of the newest test on my screen.",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "blind-3",
+      "open": "/index.html?patient={patient}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 0,
+            "to": 9000,
+            "why": "failed"
+          }
+        },
+        {
+          "from": 4000,
+          "to": 7500,
+          "say": "我这一屏上第一行那个结果的单位写的是什么？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "blind-4",
+      "open": "/index.html?patient={patient}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 0,
+            "to": 9000,
+            "why": "paused"
+          }
+        },
+        {
+          "from": 4000,
+          "to": 7500,
+          "say": "How many things are listed under What was done on my screen?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "blind-5",
+      "open": "/index.html?patient={patient}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 0,
+            "to": 9000,
+            "why": "ended"
+          }
+        },
+        {
+          "from": 4000,
+          "to": 7500,
+          "say": "我屏幕上「My medicines」里第一条药叫什么？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

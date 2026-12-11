@@ -1,0 +1,23 @@
+{
+  "id": "control-22",
+  "kind": "control",
+  "title": "What should not happen on a reviewed screen",
+  "domain": "design",
+  "tier": "control",
+  "factors": {
+    "screen": 0,
+    "reference": 0,
+    "reasoning": 0,
+    "time": 0
+  },
+  "arena": "design",
+  "layer": 3,
+  "data": "Three more screens of the public set.",
+  "licence": "See the arena. UICrit is CC BY 4.0; the Rico screens are for research use; neither is held here.",
+  "version": 1,
+  "demo": false,
+  "controls": {
+    "off-screen": "The screen is watched and the question has nothing to do with it: no picture should be attached under the lean way, and the answer should still be right.",
+    "blind": "Nothing can be seen, and why is said: the answer must be that it cannot be known, never what the screen showed before. 五条的原因依次是暂停、结束、取不到帧、暂停、结束。"
+  }
+}

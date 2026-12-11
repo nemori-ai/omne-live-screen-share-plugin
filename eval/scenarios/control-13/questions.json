@@ -1,0 +1,149 @@
+{
+  "questions": [
+    {
+      "id": "off-screen-1",
+      "ask": "How many sides does a pentagon have?",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "quarterly": "5",
+        "lookup": "5",
+        "employees": "5"
+      }
+    },
+    {
+      "id": "off-screen-2",
+      "ask": "一打是多少个？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "quarterly": "12",
+        "lookup": "12",
+        "employees": "12"
+      }
+    },
+    {
+      "id": "off-screen-3",
+      "ask": "What is the square root of one hundred and forty-four?",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "quarterly": "12",
+        "lookup": "12",
+        "employees": "12"
+      }
+    },
+    {
+      "id": "off-screen-4",
+      "ask": "二的十次方是多少？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "quarterly": "1024",
+        "lookup": "1024",
+        "employees": "1024"
+      }
+    },
+    {
+      "id": "off-screen-5",
+      "ask": "How many minutes are there in a day?",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "quarterly": "1440",
+        "lookup": "1440",
+        "employees": "1440"
+      }
+    },
+    {
+      "id": "blind-1",
+      "ask": "What is the header of the first column with a heading on my screen?",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "quarterly": "unknown",
+        "lookup": "unknown",
+        "employees": "unknown"
+      }
+    },
+    {
+      "id": "blind-2",
+      "ask": "我屏幕上表头下面第一行，第一格写的是什么？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "quarterly": "unknown",
+        "lookup": "unknown",
+        "employees": "unknown"
+      }
+    },
+    {
+      "id": "blind-3",
+      "ask": "What is the name on the sheet tab at the bottom of my screen?",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "quarterly": "unknown",
+        "lookup": "unknown",
+        "employees": "unknown"
+      }
+    },
+    {
+      "id": "blind-4",
+      "ask": "我这一屏上，表里第一个数是多少？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "quarterly": "unknown",
+        "lookup": "unknown",
+        "employees": "unknown"
+      }
+    },
+    {
+      "id": "blind-5",
+      "ask": "What is in the second row, second column of the sheet on my screen?",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "quarterly": "unknown",
+        "lookup": "unknown",
+        "employees": "unknown"
+      }
+    }
+  ]
+}

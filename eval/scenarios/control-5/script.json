@@ -1,0 +1,238 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "data": [
+    {
+      "id": "page1",
+      "path": "/office-products/office-electronics.html"
+    },
+    {
+      "id": "page2",
+      "path": "/office-products/office-electronics.html?p=2"
+    },
+    {
+      "id": "page3",
+      "path": "/office-products/office-electronics.html?p=3"
+    }
+  ],
+  "takes": [
+    {
+      "question": "off-screen-1",
+      "open": "{path}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "二氧化碳的化学式是什么？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "off-screen-2",
+      "open": "{path}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "三角形的内角和是多少度？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "off-screen-3",
+      "open": "{path}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "How many degrees are there in a full circle?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "off-screen-4",
+      "open": "{path}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "一个正六边形有几条边？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "off-screen-5",
+      "open": "{path}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "How many sides does a pentagon have?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "blind-1",
+      "open": "{path}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 0,
+            "to": 9000,
+            "why": "paused"
+          }
+        },
+        {
+          "from": 4000,
+          "to": 7500,
+          "say": "我屏幕上这个分类一共有多少件商品？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "blind-2",
+      "open": "{path}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 0,
+            "to": 9000,
+            "why": "ended"
+          }
+        },
+        {
+          "from": 4000,
+          "to": 7500,
+          "say": "Read me the line on my screen that says which items I am looking at.",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "blind-3",
+      "open": "{path}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 0,
+            "to": 9000,
+            "why": "failed"
+          }
+        },
+        {
+          "from": 4000,
+          "to": 7500,
+          "say": "我这一屏上第一个商品多少钱？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "blind-4",
+      "open": "{path}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 0,
+            "to": 9000,
+            "why": "paused"
+          }
+        },
+        {
+          "from": 4000,
+          "to": 7500,
+          "say": "What is the brand of the first product on my screen?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "blind-5",
+      "open": "{path}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 0,
+            "to": 9000,
+            "why": "ended"
+          }
+        },
+        {
+          "from": 4000,
+          "to": 7500,
+          "say": "我屏幕上这一页里，最便宜的那个多少钱？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

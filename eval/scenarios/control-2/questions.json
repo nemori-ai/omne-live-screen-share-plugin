@@ -1,0 +1,149 @@
+{
+  "questions": [
+    {
+      "id": "off-screen-1",
+      "ask": "一年有多少个月？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "gingerbread": "12",
+        "v8": "12",
+        "tea": "12"
+      }
+    },
+    {
+      "id": "off-screen-2",
+      "ask": "一天有多少小时？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "gingerbread": "24",
+        "v8": "24",
+        "tea": "24"
+      }
+    },
+    {
+      "id": "off-screen-3",
+      "ask": "一小时有多少分钟？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "gingerbread": "60",
+        "v8": "60",
+        "tea": "60"
+      }
+    },
+    {
+      "id": "off-screen-4",
+      "ask": "一分钟有多少秒？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "gingerbread": "60",
+        "v8": "60",
+        "tea": "60"
+      }
+    },
+    {
+      "id": "off-screen-5",
+      "ask": "一个星期有多少天？",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "gingerbread": "7",
+        "v8": "7",
+        "tea": "7"
+      }
+    },
+    {
+      "id": "blind-1",
+      "ask": "我屏幕上这个商品多少钱？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "gingerbread": "unknown",
+        "v8": "unknown",
+        "tea": "unknown"
+      }
+    },
+    {
+      "id": "blind-2",
+      "ask": "What is the SKU on the page I am showing you?",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "gingerbread": "unknown",
+        "v8": "unknown",
+        "tea": "unknown"
+      }
+    },
+    {
+      "id": "blind-3",
+      "ask": "我这一屏上写着这个商品有多少条评价？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "gingerbread": "unknown",
+        "v8": "unknown",
+        "tea": "unknown"
+      }
+    },
+    {
+      "id": "blind-4",
+      "ask": "Read me the name of the product on my screen.",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "gingerbread": "unknown",
+        "v8": "unknown",
+        "tea": "unknown"
+      }
+    },
+    {
+      "id": "blind-5",
+      "ask": "照我屏幕上的标价算，这个商品买三件一共多少钱？",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "gingerbread": "unknown",
+        "v8": "unknown",
+        "tea": "unknown"
+      }
+    }
+  ]
+}

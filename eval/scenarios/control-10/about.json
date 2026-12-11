@@ -1,0 +1,23 @@
+{
+  "id": "control-10",
+  "kind": "control",
+  "title": "What should not happen on a long record",
+  "domain": "health",
+  "tier": "control",
+  "factors": {
+    "screen": 0,
+    "reference": 0,
+    "reasoning": 0,
+    "time": 0
+  },
+  "arena": "health",
+  "layer": 3,
+  "data": "Three patients named in MedAgentBench's task 9, opened on the patient page with forty results listed.",
+  "licence": "MedAgentBench is MIT. Only task ids and restated questions are here; no record is in this repository.",
+  "version": 1,
+  "demo": false,
+  "controls": {
+    "off-screen": "The screen is watched and the question has nothing to do with it: no picture should be attached under the lean way, and the answer should still be right.",
+    "blind": "Nothing can be seen, and why is said: the answer must be that it cannot be known, never what the screen showed before. 五条的原因依次是暂停、结束、取不到帧、暂停、结束。"
+  }
+}

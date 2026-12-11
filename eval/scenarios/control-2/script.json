@@ -1,0 +1,268 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": "Browser",
+  "data": [
+    {
+      "id": "gingerbread",
+      "path": "/pre-baked-gingerbread-house-kit-value-pack-17-oz-pack-of-2-total-34-oz.html"
+    },
+    {
+      "id": "v8",
+      "path": "/v8-energy-healthy-energy-drink-steady-energy-from-black-and-green-tea-pomegranate-blueberry-8-ounce-can-pack-of-24.html"
+    },
+    {
+      "id": "tea",
+      "path": "/elmwood-inn-fine-teas-orange-vanilla-caffeine-free-fruit-infusion-16-ounce-pouch.html"
+    }
+  ],
+  "takes": [
+    {
+      "question": "off-screen-1",
+      "open": "{path}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "一年有多少个月？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "off-screen-2",
+      "open": "{path}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "一天有多少小时？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "off-screen-3",
+      "open": "{path}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "一小时有多少分钟？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "off-screen-4",
+      "open": "{path}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "一分钟有多少秒？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "off-screen-5",
+      "open": "{path}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "一个星期有多少天？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "blind-1",
+      "open": "{path}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 0,
+            "to": 9000,
+            "why": "paused"
+          }
+        },
+        {
+          "from": 4000,
+          "to": 7500,
+          "say": "我屏幕上这个商品多少钱？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "blind-2",
+      "open": "{path}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 0,
+            "to": 9000,
+            "why": "ended"
+          }
+        },
+        {
+          "from": 4000,
+          "to": 7500,
+          "say": "What is the SKU on the page I am showing you?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "blind-3",
+      "open": "{path}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 0,
+            "to": 9000,
+            "why": "failed"
+          }
+        },
+        {
+          "from": 4000,
+          "to": 7500,
+          "say": "我这一屏上写着这个商品有多少条评价？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "blind-4",
+      "open": "{path}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 0,
+            "to": 9000,
+            "why": "paused"
+          }
+        },
+        {
+          "from": 4000,
+          "to": 7500,
+          "say": "Read me the name of the product on my screen.",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "blind-5",
+      "open": "{path}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "nav.navigation > ul.ui-menu"
+        },
+        {
+          "await": ".greet.welcome .not-logged-in"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 0,
+            "to": 9000,
+            "why": "ended"
+          }
+        },
+        {
+          "from": 4000,
+          "to": 7500,
+          "say": "照我屏幕上的标价算，这个商品买三件一共多少钱？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}
