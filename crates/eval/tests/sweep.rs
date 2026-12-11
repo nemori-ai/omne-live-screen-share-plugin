@@ -1,8 +1,9 @@
 //! The knobs a sweep can turn, by the names it takes.
 
-use std::collections::BTreeMap;
+use std::{collections::BTreeMap, path::Path};
 
 use screen_eval::sweep::{self, Knob};
+use screen_eval::way::Way;
 use screen_kernel::{
     kernel::{Picture, PictureKind},
     params::Params,
@@ -110,4 +111,23 @@ fn every_knob_is_known_by_the_name_it_gives_itself() {
         let knob = Knob::named(name).expect("a name it offers");
         assert_eq!(knob.name(), name, "{name} does not answer its own name");
     }
+}
+
+#[test]
+fn work_done_under_one_setting_of_the_knobs_is_not_read_as_another() {
+    // Nothing on disk says which setting made an answer, so a run with a knob turned must not reuse what the
+    // presets wrote: it would carry the right name over the wrong reading.
+    let out = Path::new("/bench/design-easy-1");
+    let plain = screen_eval::run::answer_of(out, "a", "q", Way::Lean, 1);
+    // SAFETY: tests of this file run in one thread each and this one sets it back before it ends.
+    unsafe { std::env::set_var("SCREEN_EVAL_KNOBS", "long-edge=640") };
+    let turned = screen_eval::run::answer_of(out, "a", "q", Way::Lean, 1);
+    // SAFETY: as above, and this puts the environment back as this test found it.
+    unsafe { std::env::remove_var("SCREEN_EVAL_KNOBS") };
+    assert_ne!(plain, turned);
+    assert!(
+        turned.to_string_lossy().contains("long-edge-640"),
+        "{}",
+        turned.display()
+    );
 }

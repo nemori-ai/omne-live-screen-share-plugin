@@ -141,10 +141,33 @@ fn described(shown: &Shown) -> Value {
 /// Where what a way shows for a take is written.
 #[must_use]
 pub fn replay_of(out: &Path, data: &str, question: &str, way: Way) -> PathBuf {
-    out.join("replay")
+    under(out, "replay")
         .join(data)
         .join(question)
         .join(way.name())
+}
+
+/// Where the work of one setting of the knobs goes.
+///
+/// A run with a knob turned answers different pictures and different words, so it cannot share what a run on
+/// the presets wrote: nothing on disk says which setting made it, and a reading taken from the wrong one would
+/// carry the right name. One directory a setting keeps them apart.
+fn under(out: &Path, what: &str) -> PathBuf {
+    let knobs = crate::way::knobs();
+    if knobs.is_empty() {
+        return out.join(what);
+    }
+    let named: String = knobs
+        .chars()
+        .map(|each| {
+            if each.is_ascii_alphanumeric() {
+                each
+            } else {
+                '-'
+            }
+        })
+        .collect();
+    out.join(format!("{what}-{named}"))
 }
 
 /// Replays every take under every way and writes what each shows and the request it makes: no model is asked.
@@ -178,7 +201,7 @@ pub fn replay(out: &Path, model: &str) -> Result<String, String> {
 /// Where the answer of one run of one take under one way is written.
 #[must_use]
 pub fn answer_of(out: &Path, data: &str, question: &str, way: Way, run: u64) -> PathBuf {
-    out.join("answers")
+    under(out, "answers")
         .join(data)
         .join(question)
         .join(way.name())
