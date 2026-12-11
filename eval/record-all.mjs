@@ -3,6 +3,7 @@
 // usage: node eval/record-all.mjs <bench dir> <arena> [scenario...]
 import { spawn, spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { connect } from 'node:net'
 import { join } from 'node:path'
 
 const here = import.meta.dirname
@@ -40,6 +41,39 @@ if (about.serve !== undefined && about.serve !== null) {
     await new Promise(done => setTimeout(done, 500))
   }
   console.log(`台子起在 ${port}`)
+}
+
+// A container of this arena can die between one day's recording and the next (ours was killed with 137 overnight),
+// and then every scenario fails one by one on a page that never fills. The page server is no answer to that: it
+// answers while the container is gone. What a container is, from here, is the ports it publishes, so ask those.
+const listening = port =>
+  new Promise(answer => {
+    const socket = connect({ port, host: '127.0.0.1' })
+    const settle = yes => {
+      socket.destroy()
+      answer(yes)
+    }
+    socket.setTimeout(2000)
+    socket.on('connect', () => settle(true))
+    socket.on('timeout', () => settle(false))
+    socket.on('error', () => settle(false))
+  })
+
+for (const published of about.ports ?? []) {
+  const port = Number(String(published).split(':')[0])
+  let up = false
+  for (let turn = 0; turn < 20 && !up; turn += 1) {
+    up = await listening(port)
+    if (!up) await new Promise(done => setTimeout(done, 1000))
+  }
+  if (!up) {
+    if (server !== undefined) server.kill()
+    throw new Error(
+      `台子 ${arena} 没有起来：端口 ${String(port)} 上没有人听。容器 ${about.container} 在不在？` +
+        ` \`docker start ${about.container}\``,
+    )
+  }
+  console.log(`台子 ${arena} 在：端口 ${String(port)} 听着`)
 }
 
 let done = 0
