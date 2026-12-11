@@ -180,7 +180,16 @@ async function main() {
   }
   const say = (...words) => console.log(new Date().toISOString().slice(11, 19), ...words)
   say('browser')
-  const browser = await chromium.launch()
+  // The headless shell is what a machine running this is likely to have; the full browser is not needed to render
+  // a page. A machine with neither says so here, with the one command that fixes it, instead of waiting forever.
+  const browser = await chromium
+    .launch({ channel: 'chromium-headless-shell' })
+    .catch(async () => chromium.launch())
+    .catch(failure => {
+      throw new Error(
+        `no browser to render with: ${String(failure).slice(0, 200)}\ninstall one: npx playwright install chromium-headless-shell`,
+      )
+    })
   try {
     for (const data of script.data) {
       for (const taken of script.takes) {

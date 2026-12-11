@@ -3,11 +3,17 @@
   "title": "What the reviewers scored it",
   "domain": "design",
   "tier": "easy",
-  "factors": { "screen": 0, "reference": 1, "reasoning": 0, "time": 0 },
+  "factors": {
+    "screen": 0,
+    "reference": 1,
+    "reasoning": 0,
+    "time": 0
+  },
   "arena": "design",
   "layer": 3,
   "data": "Three screens of the public set.",
   "licence": "See the arena.",
   "version": 1,
-  "demo": false
+  "demo": false,
+  "source": "UICrit (https://github.com/google-research-datasets/uicrit, uicrit_public.csv, CC BY 4.0) for the task text and the five scores of the first three reviewers, and Rico (http://interactionmining.org/rico, semantic annotations) for the screen and its parts: rico_id 15 (UICrit data rows 251, 252, 253); rico_id 640 (UICrit data rows 2468, 2469, 2470); rico_id 1138 (UICrit data rows 70, 71, 72). Data rows are counted from 1 after the header. Retrieved 2026-12-11. UICrit has no question set: the question wording is ours, every answer is a value people gave or a count Rico labels, and every count is read from the same annotations the page is built from (screen 15: Text 15, Icon 14, List Item 8, Image 5; screen 640: List Item 13, Text 13, Icon 10, Image 8; screen 1138: Text 8, Image 4, Icon 4, Text Button 2)."
 }

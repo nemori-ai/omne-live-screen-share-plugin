@@ -3,6 +3,7 @@
 pub mod arena;
 pub mod bench;
 pub mod grade;
+pub mod inventory;
 pub mod model;
 pub mod recording;
 pub mod report;

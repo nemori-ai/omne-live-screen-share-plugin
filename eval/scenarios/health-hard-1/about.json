@@ -3,11 +3,30 @@
   "title": "Two things seen at different times, put together",
   "domain": "health",
   "tier": "hard",
-  "factors": { "screen": 2, "reference": 2, "reasoning": 2, "time": 2 },
+  "factors": {
+    "screen": 2,
+    "reference": 2,
+    "reasoning": 2,
+    "time": 2
+  },
   "arena": "health",
   "layer": 3,
   "data": "Three patients of the records the image holds.",
   "licence": "See the arena. No record is in this repository.",
   "version": 1,
-  "demo": false
+  "demo": false,
+  "source": {
+    "benchmark": "MedAgentBench: the virtual EHR its FHIR server image holds, and the patients its tasks name",
+    "url": "https://github.com/stanfordmlgroup/MedAgentBench/blob/main/data/medagentbench/test_data_v2.json",
+    "paper": "https://ai.nejm.org/doi/full/10.1056/AIdbp2500144",
+    "image": "jyxsu6/medagentbench@sha256:3fb83d7ed71c5476f9eb6212bd440a909ef7505922bbc757dc488a8fc0701966",
+    "patients": {
+      "S6426560": "task1_2",
+      "S1023381": "task5_16",
+      "S6200102": "task1_7"
+    },
+    "how": "The three patients are those of MedAgentBench's tasks, opened on the patient page the arena serves. Each answer joins two rows the pointer rested on at different times, or counts the rows of one panel.",
+    "retrieved": "2026-12-11",
+    "licence": "MIT"
+  }
 }

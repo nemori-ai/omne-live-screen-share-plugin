@@ -4,7 +4,7 @@ use std::fmt::Write as _;
 
 use std::{env, fs, path::Path, process::ExitCode};
 
-use screen_eval::{bench, report, run, same, sweep};
+use screen_eval::{bench, inventory, report, run, same, sweep};
 use screen_kernel::{
     kernel::Effect,
     params::Params,
@@ -12,7 +12,7 @@ use screen_kernel::{
     selftest,
 };
 
-const USAGE: &str = "usage: screen-eval run <scenario dir> <run dir> [model] [runs]\n       screen-eval record <scenario dir> <run dir>\n       screen-eval replay <run dir> [model]\n       screen-eval ask <run dir> [model] [runs]\n       screen-eval report <scenario dir> <run dir> [model] [runs]\n       screen-eval report-all <scenarios dir> <bench dir> [model] [runs]\n       screen-eval sweep <scenarios dir> <bench dir> <knob> <value>...\n       screen-eval same <run dir> <run dir>\n       screen-eval picture-digests <frame.png>...\n       screen-eval replay-digests <clip dir>\n       screen-eval replay-pictures <clip dir> <out dir>\nThe model is asked with the key in OPENROUTER_API_KEY.";
+const USAGE: &str = "usage: screen-eval scenarios <scenarios dir>\n       screen-eval run <scenario dir> <run dir> [model] [runs]\n       screen-eval record <scenario dir> <run dir>\n       screen-eval replay <run dir> [model]\n       screen-eval ask <run dir> [model] [runs]\n       screen-eval report <scenario dir> <run dir> [model] [runs]\n       screen-eval report-all <scenarios dir> <bench dir> [model] [runs]\n       screen-eval sweep <scenarios dir> <bench dir> <knob> <value>...\n       screen-eval same <run dir> <run dir>\n       screen-eval picture-digests <frame.png>...\n       screen-eval replay-digests <clip dir>\n       screen-eval replay-pictures <clip dir> <out dir>\nThe model is asked with the key in OPENROUTER_API_KEY.";
 const MODEL: &str = "anthropic/claude-haiku-5.5";
 const RUNS: u64 = 3;
 
@@ -132,6 +132,7 @@ fn main() -> ExitCode {
                     runs,
                 )
             }),
+        Some(("scenarios", [dir])) => inventory::checked(Path::new(dir)),
         Some(("record", [scenario, out])) => run::record(Path::new(scenario), Path::new(out)),
         Some(("replay", [out, rest @ ..])) if rest.len() <= 1 => {
             run::replay(Path::new(out), model_of(rest.first()))

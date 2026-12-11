@@ -17,8 +17,54 @@ pub struct About {
     pub tier: String,
     /// Which arena it plays on.
     pub arena: String,
+    /// Which of the three layers its arena and data are taken at.
+    pub layer: u32,
+    /// Which data it is played over.
+    pub data: String,
+    /// Under what that data may be used.
+    pub licence: String,
+    /// The generator or catalogue the data is from, where one must be named: a sentence, or a record of fields.
+    #[serde(default)]
+    pub source: Option<serde_json::Value>,
     /// Its version: it changes when the script or a question does.
     pub version: u32,
+}
+
+/// One piece of data a scenario is played over.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Piece {
+    /// Its name among the pieces, as answers and runs name it.
+    pub id: String,
+    /// Everything else it holds, which the words of a take are filled from.
+    #[serde(flatten)]
+    pub fields: BTreeMap<String, serde_json::Value>,
+}
+
+/// One thing that happens during a take.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Event {
+    /// The words said, where this event is someone speaking.
+    #[serde(default)]
+    pub say: Option<String>,
+}
+
+/// One take of a script: the question it asks and what happens while it is asked.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Played {
+    /// Which question this take asks.
+    pub question: String,
+    /// What happens during it, in order.
+    #[serde(default)]
+    pub events: Vec<Event>,
+}
+
+/// How a scenario is played, as the list of scenarios reads it.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Script {
+    /// The pieces of data it is played over.
+    pub data: Vec<Piece>,
+    /// Its takes, one a question.
+    pub takes: Vec<Played>,
 }
 
 /// How an arena is started.
