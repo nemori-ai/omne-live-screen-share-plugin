@@ -25,6 +25,8 @@ Every note ends with a line that gives the timeline number of this call. Every t
 
 - `sharedwindow__wait` is for "let me know when this finishes". Give `seconds`: how long the window must hold still to count. It tells you only that the window stopped changing for that long — whether that is the thing finishing is yours to judge, so pick a length the thing could not pause for. A build that prints as it goes: 10 to 20. Something quiet that ends with a dialog: 60 or more. Only one note comes, and then it is over; `stop` with the number it gave you stops waiting. Nothing is looked at while you wait.
 
+- `sharedwindow__here` is for "that button, there". Give `x` and `y` as fractions of the window read off a picture of it — the pictures are the whole window, so half across and a third down is `x: 0.5, y: 0.33` — and a few words for `words`. The person sees a ring there for a few seconds. Say what you mean in words as well: they may be looking somewhere else, and a ring alone tells them nothing. It draws and looks at nothing; it does not work while they have the sharing paused.
+
 How to find "that one from before":
 
 1. The person names a screen number, or a note you already have names it: go straight to `sharedwindow__picture`.

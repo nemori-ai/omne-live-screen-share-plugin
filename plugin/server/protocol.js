@@ -5,7 +5,7 @@ import { presetOf } from './settings.js'
 import { counted, tallyOf } from './tally.js'
 import { SOURCE } from './source.js'
 import { flipped, kept, looked, shown, validCall } from './timeline.js'
-import { watchStop, watchesOf } from './watches.js'
+import { pointTaken, watchStop, watchesOf } from './watches.js'
 
 const text = { kind: 'text' }
 // A text that may be empty: `text` is refused when empty, and a result the host refuses is answered as unknown.
@@ -22,6 +22,8 @@ const reference = object({
   bytes: rule(text),
   digest: rule(text),
 })
+// Where the agent pointed, for the page to draw once: the host draws it, the page only passes it on.
+const pointing = object({ x: rule(count), y: rule(count), words: rule(words) })
 // One thing this call is waiting for: the page gives it to the device and tells the server what came of it.
 const waiting = object({
   id: rule(count),
@@ -91,6 +93,8 @@ export function protocol() {
             bytes: rule(count),
             // What the agent asked to be told about: the page gives these to the device as it reads them.
             watches: rule(list(waiting)),
+            // Where to point, if anywhere; it comes once, with whichever reading of the line reads it first.
+            point: rule(list(pointing)),
           }),
         },
         // One the device answered: it happened, or its window closed. Either way the call stops waiting for it.
@@ -145,13 +149,16 @@ export function protocol() {
         return { outcome: 'succeeded', body: answer }
       },
       async watching(body, { ports }) {
-        const [preset, tally, watching] = await Promise.all([
+        const [preset, tally, watching, at] = await Promise.all([
           presetOf(ports),
           tallyOf(ports.storage, body.call),
           watchesOf(ports.storage, body.call),
+          pointTaken(ports.storage, body.call),
         ])
         const watches = watching.map(one => ({ id: one.id, stillSeconds: one.stillSeconds }))
-        return { outcome: 'succeeded', body: { preset, ...tally, watches } }
+        // A list of none or one: the contract has no field that may be missing, and none is the usual answer.
+        const point = at === undefined ? [] : [at]
+        return { outcome: 'succeeded', body: { preset, ...tally, watches, point } }
       },
       async waited(body, { ports }) {
         const answer = await watchStop(ports.storage, { call: body.call, id: body.id })

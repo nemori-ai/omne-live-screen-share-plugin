@@ -9,7 +9,7 @@ import { reaching } from './reaching.js'
 import { uploaded } from './upload.js'
 import { shown } from './monitor.js'
 import { meaning, watching as watchingIs } from './watched.js'
-import { noLongerShared, wentStill, whyNotHanded } from './words.js'
+import { noLongerShared, wentStill, whyNotHanded, whyWatching } from './words.js'
 import { NONE, stepping, telling, watched } from './watchers.js'
 import { NONE as NO_WAITS, after, difference, over, owed } from './waits.js'
 
@@ -373,6 +373,13 @@ export function panel({ React, ui, ports, shell }) {
         if (now.beats % WAITS_EVERY !== 0) return
         const answer = await reached('watching', { call: now.number })
         if (answer?.outcome !== 'succeeded') return
+        // Where the agent pointed, if anywhere: the host draws it on the window the person is watching.
+        const [at] = answer.body.point ?? []
+        const where = [...now.streams.keys()].at(-1)
+        if (at !== undefined && where !== undefined) {
+          const told = await observe.point(where, { x: at.x, y: at.y }, at.words)
+          if (told?.kind !== 'pointed') failed(`没能在你的屏上标出它说的那一处：${whyWatching(String(told?.kind ?? ''))}`)
+        }
         const wanted = answer.body.watches ?? []
         const change = difference(now.waits, wanted)
         // Of the windows being watched, the one picked last: a note names it by its title, so the agent sees

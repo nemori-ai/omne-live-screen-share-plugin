@@ -13,7 +13,7 @@ test('the line says, in this order: the timeline, what the call is to do, what t
       'call you see no screen, and the share is working. A worker can look at one, but only after you hand over a ' +
       'delegation: until you do, nobody is looking and you have no answer. ' +
       'Worker, fetch through Tools only screens you were not shown: sharedwindow__history, ' +
-      "sharedwindow__picture, sharedwindow__wait. Screen pictures the server's machine. " +
+      "sharedwindow__picture, sharedwindow__wait, sharedwindow__here. Screen pictures the server's machine. " +
       'Skill: shared-window.',
   )
 })

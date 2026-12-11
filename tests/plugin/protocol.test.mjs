@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import { fateOf, protocol } from '../../plugin/server/protocol.js'
 import { reminded } from '../../plugin/server/reminder.js'
 import { SOURCE } from '../../plugin/server/source.js'
-import { watchSet } from '../../plugin/server/watches.js'
+import { pointSet, watchSet } from '../../plugin/server/watches.js'
 import { storage } from './store.mjs'
 
 test('done is taken', () => {
@@ -126,4 +126,15 @@ test('a watch the device answered stops the call waiting for it', async () => {
   assert.deepEqual((await handlers.waited({ call: CALL, id: 1 }, { ports })).body, { stopped: true })
   // Saying so twice says it stopped nothing the second time, rather than pretending it stopped something.
   assert.deepEqual((await handlers.waited({ call: CALL, id: 1 }, { ports })).body, { stopped: false })
+})
+
+test('where to point comes back once, with the readings, and is gone the next time', async () => {
+  const store = storage()
+  const { handlers } = protocol()
+  const ports = { storage: store, settings: { async read() { return { outcome: 'done', value: { found: false } } } } }
+  await pointSet(store, { call: CALL, x: 0.6, y: 0.4, words: '这个' })
+  const first = await handlers.watching({ call: CALL }, { ports })
+  assert.deepEqual(first.body.point, [{ x: 0.6, y: 0.4, words: '这个' }])
+  const again = await handlers.watching({ call: CALL }, { ports })
+  assert.deepEqual(again.body.point, [], 'the page draws each place once')
 })

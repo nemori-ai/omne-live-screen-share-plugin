@@ -1,7 +1,14 @@
 // The tools the agent behind the call uses on the timeline: two that read it, and one that waits on it. The
 // reading ones give words and references to pictures the host's media store keeps, never bytes.
 import { flipped, known, looked, validCall, viewsOf } from './timeline.js'
-import { LEAST_SECONDS, MOST_SECONDS, watchSet, watchStop, watchesOf } from './watches.js'
+import {
+  LEAST_SECONDS,
+  MOST_SECONDS,
+  pointSet,
+  watchSet,
+  watchStop,
+  watchesOf,
+} from './watches.js'
 
 const MOST = 8
 
@@ -95,6 +102,22 @@ async function wait({ timeline: call, seconds, stop }, { ports }) {
   )
 }
 
+/**
+ * Points at a place in the window the person is sharing, so they see which thing is meant.
+ *
+ * The place is a fraction of the window, read off a picture of it: the pictures are the whole window, so half
+ * across is 0.5. Nothing is looked at to do this; it only draws.
+ */
+async function here({ timeline: call, x, y, words: label }, { ports }) {
+  if (!validCall(call) || !(await known(ports.storage, call))) return words(NO_TIMELINE)
+  const answer = await pointSet(ports.storage, { call, x, y, words: label })
+  if (answer.set !== true) return words(answer.why)
+  return words(
+    `Marked. The person sees a ring there for a few seconds${answer.at.words === '' ? '' : `, labelled ${answer.at.words}`}. ` +
+      'Say what you mean as well: they may be looking elsewhere.',
+  )
+}
+
 /** What a call is still waiting for, for a reply that has to name them. */
 function left(watching) {
   return watching.length === 0
@@ -141,6 +164,22 @@ export function tools() {
         effect: 'read',
         modalities: ['image'],
         run: picture,
+      },
+      here: {
+        summary:
+          'Draws a ring on the person\u2019s own screen, in the window they shared, where you say — for "that button, there". It only draws; it looks at nothing.',
+        params: {
+          type: 'object',
+          properties: {
+            timeline,
+            x: { type: 'number', description: 'How far across the window, from 0 at its left edge to 1 at its right, as the pictures show it.' },
+            y: { type: 'number', description: 'How far down the window, from 0 at its top to 1 at its bottom.' },
+            words: { type: 'string', description: 'A short label for the place, a few words at most. Omit for a ring with no words.' },
+          },
+          required: ['timeline', 'x', 'y'],
+        },
+        effect: 'write',
+        run: here,
       },
       wait: {
         summary:

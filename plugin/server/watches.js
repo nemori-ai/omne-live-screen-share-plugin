@@ -56,3 +56,35 @@ export async function watchStop(storage, { call, id }) {
   done(await storage.put({ key: key(call), value: now }), 'stop waiting for a window')
   return { stopped: true, watching: now.watching }
 }
+
+/** Where the agent pointed, waiting for the page to draw it. One at a time: a second one replaces the first. */
+const pointKey = call => `calls/${call}/point`
+
+const fraction = value => Number.isFinite(value) && value >= 0 && value <= 1
+
+/**
+ * Points at a place in the shared window.
+ *
+ * The place is a fraction of the window from its top left, as the pictures show it. A place outside the window
+ * is refused rather than moved to the edge: a mark in the wrong place points the person at the wrong thing.
+ */
+export async function pointSet(storage, { call, x, y, words }) {
+  if (!validCall(call)) return { set: false, why: 'invalid: call is the number of this call' }
+  if (!fraction(x) || !fraction(y))
+    return { set: false, why: 'invalid: x and y are fractions of the window, from 0 to 1' }
+  const at = { x, y, words: String(words ?? '').slice(0, POINT_WORDS) }
+  done(await storage.put({ key: pointKey(call), value: at }), 'point at a place in the window')
+  return { set: true, at }
+}
+
+/** The most of the agent's own words a mark carries: a label, not a sentence the person must read. */
+export const POINT_WORDS = 40
+
+/** What is waiting to be drawn, taken away as it is read: the page draws each place once. */
+export async function pointTaken(storage, call) {
+  if (!validCall(call)) return undefined
+  const answer = done(await storage.get({ key: pointKey(call) }), 'read where to point')
+  if (answer.found !== true) return undefined
+  done(await storage.put({ key: pointKey(call), value: null }), 'take away where to point')
+  return answer.value ?? undefined
+}
