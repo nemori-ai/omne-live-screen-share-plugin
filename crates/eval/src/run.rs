@@ -4,7 +4,7 @@ use std::fmt::Write as _;
 
 use std::{
     collections::VecDeque,
-    fs,
+    env, fs,
     path::{Path, PathBuf},
     process::Command,
     sync::Mutex,
@@ -21,8 +21,16 @@ use crate::{
     way::{self, Shown, Way},
 };
 
-/// How many questions are put to the model at once.
+/// How many questions are put to the model at once, unless `SCREEN_EVAL_AT_ONCE` says another number.
 const AT_ONCE: usize = 8;
+
+/// How many questions to put at once: the default, or what the environment says, between one and sixty-four.
+fn at_once() -> usize {
+    env::var("SCREEN_EVAL_AT_ONCE")
+        .ok()
+        .and_then(|said| said.parse::<usize>().ok())
+        .map_or(AT_ONCE, |many| many.clamp(1, 64))
+}
 
 fn written(path: &Path, bytes: &[u8]) -> Result<(), String> {
     if let Some(parent) = path.parent() {
@@ -214,7 +222,7 @@ pub fn ask(out: &Path, model: &str, runs: u64, key: &str) -> Result<String, Stri
         written(&into.join("answer.json"), text.as_bytes())
     };
     thread::scope(|scope| {
-        for _ in 0..AT_ONCE {
+        for _ in 0..at_once() {
             scope.spawn(|| {
                 loop {
                     let next = jobs.lock().expect("the queue is not poisoned").pop_front();
