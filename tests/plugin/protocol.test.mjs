@@ -4,6 +4,7 @@ import { test } from 'node:test'
 import { fateOf, protocol } from '../../plugin/server/protocol.js'
 import { reminded } from '../../plugin/server/reminder.js'
 import { SOURCE } from '../../plugin/server/source.js'
+import { watchSet } from '../../plugin/server/watches.js'
 import { storage } from './store.mjs'
 
 test('done is taken', () => {
@@ -86,4 +87,33 @@ test('the reason of an entry may be empty: the rule of the result takes a text o
   // The host refuses an empty value under the rule `text`, and answers a commit whose result it refuses as unknown.
   assert.equal(fateOf({ outcome: 'done' }).why, '')
   assert.deepEqual(protocol().contract.operations.entry.result.fields.why, { rule: { kind: 'string' } })
+})
+
+test('what a call is waiting for comes back with the line of readings', async () => {
+  const store = storage()
+  const { handlers } = protocol()
+  const ports = { storage: store, settings: { async read() { return { outcome: 'done', value: { found: false } } } } }
+  await watchSet(store, { call: CALL, stillSeconds: 20 })
+  const answer = await handlers.watching({ call: CALL }, { ports })
+  assert.deepEqual(answer.body.watches, [{ id: 1, stillSeconds: 20 }])
+})
+
+test('a call waiting for nothing says so rather than leaving the field out', async () => {
+  const { handlers } = protocol()
+  const ports = { storage: storage(), settings: { async read() { return { outcome: 'done', value: { found: false } } } } }
+  const answer = await handlers.watching({ call: CALL }, { ports })
+  assert.deepEqual(answer.body.watches, [])
+})
+
+test('an entry marked to wake hands it over now; one that is not says nothing of waking', async () => {
+  const given = []
+  const ports = {
+    storage: storage(),
+    intake: { async give(one) { given.push(one.entry); return { outcome: 'done' } } },
+  }
+  const { handlers } = protocol()
+  await handlers.entry({ call: CALL, session: 's', request: 'r', text: 'went still', contents: [], wake: true }, { ports })
+  await handlers.entry({ call: CALL, session: 's', request: 'r', text: 'said something', contents: [] }, { ports })
+  assert.equal(given[0].wake, true)
+  assert.equal('wake' in given[1], false, 'an ordinary entry does not carry the field at all')
 })

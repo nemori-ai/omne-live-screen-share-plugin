@@ -5,6 +5,7 @@ import { presetOf } from './settings.js'
 import { counted, tallyOf } from './tally.js'
 import { SOURCE } from './source.js'
 import { flipped, kept, looked, shown, validCall } from './timeline.js'
+import { watchesOf } from './watches.js'
 
 const text = { kind: 'text' }
 // A text that may be empty: `text` is refused when empty, and a result the host refuses is answered as unknown.
@@ -20,6 +21,11 @@ const reference = object({
   mediaType: rule(text),
   bytes: rule(text),
   digest: rule(text),
+})
+// One thing this call is waiting for: the page gives it to the device and tells the server what came of it.
+const waiting = object({
+  id: rule(count),
+  stillSeconds: rule(count),
 })
 const screen = object({
   screen: rule(count),
@@ -59,6 +65,8 @@ export function protocol() {
             request: rule(text),
             text: rule(text),
             contents: rule(list(reference)),
+            // True hands the entry to whoever is behind the call now, instead of with the next thing said.
+            wake: rule({ kind: 'boolean' }),
           }),
           // fate is taken, refused (nothing was taken, why says the reason) or unknown.
           result: object({ fate: rule(text), why: rule(words) }),
@@ -81,6 +89,8 @@ export function protocol() {
             pictures: rule(count),
             entries: rule(count),
             bytes: rule(count),
+            // What the agent asked to be told about: the page gives these to the device as it reads them.
+            watches: rule(list(waiting)),
           }),
         },
         flip: {
@@ -111,7 +121,11 @@ export function protocol() {
         const answer = await ports.intake.give({
           source: SOURCE,
           session: body.session,
-          entry: { text: reminded({ text: body.text, call: body.call }), contents: body.contents },
+          entry: {
+            text: reminded({ text: body.text, call: body.call }),
+            contents: body.contents,
+            ...(body.wake === true ? { wake: true } : {}),
+          },
           request: body.request,
         })
         const fate = fateOf(answer)
@@ -124,8 +138,13 @@ export function protocol() {
         return { outcome: 'succeeded', body: answer }
       },
       async watching(body, { ports }) {
-        const [preset, tally] = await Promise.all([presetOf(ports), tallyOf(ports.storage, body.call)])
-        return { outcome: 'succeeded', body: { preset, ...tally } }
+        const [preset, tally, watching] = await Promise.all([
+          presetOf(ports),
+          tallyOf(ports.storage, body.call),
+          watchesOf(ports.storage, body.call),
+        ])
+        const watches = watching.map(one => ({ id: one.id, stillSeconds: one.stillSeconds }))
+        return { outcome: 'succeeded', body: { preset, ...tally, watches } }
       },
       async flip(body, { ports }) {
         return { outcome: 'succeeded', body: await flipped(ports.storage, body) }
