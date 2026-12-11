@@ -51,3 +51,5 @@ jobs:
         run: node scripts/device-check.mjs
       - name: The plugin package puts together
         run: node scripts/build-plugin.mjs
+      - name: The list of scenarios holds what the benchmark is asked for
+        run: cargo run --locked -q -p screen-eval -- scenarios eval/scenarios
