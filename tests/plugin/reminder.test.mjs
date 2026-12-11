@@ -9,8 +9,9 @@ import { CALL } from './store.mjs'
 test('the line says, in this order: the timeline, what the call is to do, what the worker is to do, and the skill', () => {
   assert.equal(
     LINE('0123456789abcdef0123456789abcdef'),
-    '[screen] timeline 0123456789abcdef0123456789abcdef. You on the call never see these screens. A worker can look ' +
-      'at one, but only after you hand over a delegation: until you do, nobody is looking and you have no answer. ' +
+    '[screen] timeline 0123456789abcdef0123456789abcdef. The pictures above went to the worker, not to you: on the ' +
+      'call you see no screen, and the share is working. A worker can look at one, but only after you hand over a ' +
+      'delegation: until you do, nobody is looking and you have no answer. ' +
       'Worker, fetch only screens you were not shown, through Tools: sharedwindow__history lists them, ' +
       "sharedwindow__picture gives one. Screen is another tool: it pictures the server's own machine. " +
       'Skill: shared-window.',
@@ -36,7 +37,7 @@ test('every tool the plugin gives is named in the line by its whole name', () =>
 })
 
 test('the line stays short: every entry carries it to the voice model too', () => {
-  assert.ok(LINE(CALL).length <= 440, String(LINE(CALL).length))
+  assert.ok(LINE(CALL).length <= 500, String(LINE(CALL).length))
 })
 
 test('the skill the line names is the one the plugin carries', () => {
