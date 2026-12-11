@@ -1,6 +1,7 @@
-// The two tools the agent behind the call reads the timeline with. Both only read. They give words and
-// references to pictures the host's media store keeps, never bytes.
+// The tools the agent behind the call uses on the timeline: two that read it, and one that waits on it. The
+// reading ones give words and references to pictures the host's media store keeps, never bytes.
 import { flipped, known, looked, validCall, viewsOf } from './timeline.js'
+import { LEAST_SECONDS, MOST_SECONDS, watchSet, watchStop, watchesOf } from './watches.js'
 
 const MOST = 8
 
@@ -69,6 +70,38 @@ async function picture(input, { ports }) {
 
 const timeline = { type: 'string', description: 'The timeline number from the [screen] line of a note of this call.' }
 
+/**
+ * Waits for a window to stop changing, or stops waiting.
+ *
+ * What the device can see is that the window stopped changing. Whether that means the thing the person asked
+ * about is finished is for whoever reads the note to say, so this says what it will tell and no more.
+ */
+async function wait({ timeline: call, seconds, stop }, { ports }) {
+  if (!validCall(call) || !(await known(ports.storage, call))) return words(NO_TIMELINE)
+  if (stop !== undefined) {
+    const answer = await watchStop(ports.storage, { call, id: stop })
+    return words(
+      answer.stopped === true
+        ? `Not waiting for ${String(stop)} any more.`
+        : `Nothing of this call is waiting under ${String(stop)}. ${left(await watchesOf(ports.storage, call))}`,
+    )
+  }
+  const answer = await watchSet(ports.storage, { call, stillSeconds: seconds })
+  if (answer.set !== true) return words(answer.why)
+  return words(
+    `Waiting as ${String(answer.id)}: when the shared window has shown the same screen for ${String(seconds)} seconds, ` +
+      'a note of this call will say so, and it will reach you then. Nothing is being looked at meanwhile. ' +
+      `To stop waiting, give stop: ${String(answer.id)}.`,
+  )
+}
+
+/** What a call is still waiting for, for a reply that has to name them. */
+function left(watching) {
+  return watching.length === 0
+    ? 'It is waiting for nothing.'
+    : `It is waiting for ${watching.map(one => `${String(one.id)} (${String(one.stillSeconds)}s)`).join(', ')}.`
+}
+
 export function tools() {
   return {
     tools: {
@@ -108,6 +141,24 @@ export function tools() {
         effect: 'read',
         modalities: ['image'],
         run: picture,
+      },
+      wait: {
+        summary:
+          'Tells you when the window the person shared stops changing for a while — for "let me know when this finishes". It says the window went still; whether that is the thing finishing is yours to judge.',
+        params: {
+          type: 'object',
+          properties: {
+            timeline,
+            seconds: {
+              type: 'number',
+              description: `How long the window must hold still, from ${String(LEAST_SECONDS)} to ${String(MOST_SECONDS)} seconds. A build that prints as it goes needs more than one that is quiet.`,
+            },
+            stop: { type: 'number', description: 'Stop waiting for this one, by the number this tool gave. Omit to start waiting.' },
+          },
+          required: ['timeline'],
+        },
+        effect: 'write',
+        run: wait,
       },
     },
   }

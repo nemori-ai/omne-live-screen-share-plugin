@@ -18,10 +18,12 @@ A note says which window, which numbered screen it showed while the person spoke
 
 ## Fetch a screen you were not shown
 
-Every note ends with a line that gives the timeline number of this call. Both tools need it. Call them through `Tools`.
+Every note ends with a line that gives the timeline number of this call. Every tool here needs it. Call them through `Tools`.
 
 - `sharedwindow__history` lists the screens of the call as text, oldest first: the time on the call clock, the window, the screen number, one line. Give `from_seconds` and `to_seconds` to narrow it.
 - `sharedwindow__picture` gives the picture of the screens you name: `screen`, and `to_screen` for several in a row, at most 8. `view: "close-up"` gives the part around where the pointer last rested, at full size, to read small text. `pointer: true` gives the whole window with the rings. When a screen has no such picture, the tool says so and gives the whole window.
+
+- `sharedwindow__wait` is for "let me know when this finishes". Give `seconds`: how long the window must hold still to count. It tells you only that the window stopped changing for that long — whether that is the thing finishing is yours to judge, so pick a length the thing could not pause for. A build that prints as it goes: 10 to 20. Something quiet that ends with a dialog: 60 or more. Only one note comes, and then it is over; `stop` with the number it gave you stops waiting. Nothing is looked at while you wait.
 
 How to find "that one from before":
 
@@ -31,6 +33,6 @@ How to find "that one from before":
 
 ## What these tools are not
 
-`Screen` pictures the machine this server runs on. It does not see the person's computer. For anything the person shows or points at, use the note and the two tools above. Use `Screen` only when the person asks about the machine you run on.
+`Screen` pictures the machine this server runs on. It does not see the person's computer. For anything the person shows or points at, use the note and the tools above. Use `Screen` only when the person asks about the machine you run on.
 
 Pictures are kept for a limited time. When a picture can no longer be read, the call of `sharedwindow__picture` fails and says which one; the line of that screen is still in `sharedwindow__history`.

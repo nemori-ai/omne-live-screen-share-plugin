@@ -16,6 +16,6 @@ export const SKILL = 'shared-window'
 
 /** The line: the timeline, what the call is to do, what the worker is to do, and where more is said. */
 export const LINE = call =>
-  `[screen] timeline ${call}. The pictures above went to the worker, not to you: on the call you see no screen, and the share is working. A worker can look at one, but only after you hand over a delegation: until you do, nobody is looking and you have no answer. Worker, fetch only screens you were not shown, through Tools: ${PREFIX}history lists them, ${PREFIX}picture gives one. Screen is another tool: it pictures the server's own machine. Skill: ${SKILL}.`
+  `[screen] timeline ${call}. The pictures above went to the worker, not to you: on the call you see no screen, and the share is working. A worker can look at one, but only after you hand over a delegation: until you do, nobody is looking and you have no answer. Worker, fetch through Tools only screens you were not shown: ${PREFIX}history, ${PREFIX}picture, ${PREFIX}wait. Screen pictures the server's machine. Skill: ${SKILL}.`
 
 export const reminded = ({ text, call }) => `${text}\n${LINE(call)}`

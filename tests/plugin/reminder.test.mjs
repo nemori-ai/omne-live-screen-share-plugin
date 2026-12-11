@@ -12,8 +12,8 @@ test('the line says, in this order: the timeline, what the call is to do, what t
     '[screen] timeline 0123456789abcdef0123456789abcdef. The pictures above went to the worker, not to you: on the ' +
       'call you see no screen, and the share is working. A worker can look at one, but only after you hand over a ' +
       'delegation: until you do, nobody is looking and you have no answer. ' +
-      'Worker, fetch only screens you were not shown, through Tools: sharedwindow__history lists them, ' +
-      "sharedwindow__picture gives one. Screen is another tool: it pictures the server's own machine. " +
+      'Worker, fetch through Tools only screens you were not shown: sharedwindow__history, ' +
+      "sharedwindow__picture, sharedwindow__wait. Screen pictures the server's machine. " +
       'Skill: shared-window.',
   )
 })
