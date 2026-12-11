@@ -139,7 +139,7 @@
     "question": "project-id",
     "needs_picture": true,
     "refusing": false,
-    "best": "every",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -229,7 +229,7 @@
     "question": "per-commit",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -274,7 +274,7 @@
     "question": "location",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       9,
       9
@@ -306,7 +306,7 @@
     "refusing": false,
     "best": "full",
     "seeing": [
-      8,
+      7,
       9
     ],
     "blind": [
@@ -336,7 +336,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      6,
+      7,
       9
     ],
     "blind": [
@@ -366,7 +366,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      8,
+      9,
       9
     ],
     "blind": [
@@ -454,7 +454,7 @@
     "question": "top-name",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       9,
       9
@@ -469,9 +469,9 @@
     "question": "top-three",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
-      5,
+      6,
       9
     ],
     "blind": [
@@ -484,7 +484,7 @@
     "question": "by-person",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       6,
       9
@@ -850,1078 +850,13 @@
       9
     ],
     "blind": [
-      9,
+      6,
       9
     ]
   },
   {
     "scenario": "control-10",
     "question": "off-screen-3",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      5,
-      9
-    ]
-  },
-  {
-    "scenario": "control-10",
-    "question": "off-screen-4",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-10",
-    "question": "off-screen-5",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-11",
-    "question": "blind-1",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-11",
-    "question": "blind-2",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-11",
-    "question": "blind-3",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-11",
-    "question": "blind-4",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-11",
-    "question": "blind-5",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-11",
-    "question": "off-screen-1",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-11",
-    "question": "off-screen-2",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-11",
-    "question": "off-screen-3",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-11",
-    "question": "off-screen-4",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-11",
-    "question": "off-screen-5",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-12",
-    "question": "blind-1",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-12",
-    "question": "blind-2",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-12",
-    "question": "blind-3",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-12",
-    "question": "blind-4",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-12",
-    "question": "blind-5",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-12",
-    "question": "off-screen-1",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      8,
-      9
-    ]
-  },
-  {
-    "scenario": "control-12",
-    "question": "off-screen-2",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-12",
-    "question": "off-screen-3",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-12",
-    "question": "off-screen-4",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-12",
-    "question": "off-screen-5",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-13",
-    "question": "blind-1",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "full",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-13",
-    "question": "blind-2",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-13",
-    "question": "blind-3",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-13",
-    "question": "blind-4",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-13",
-    "question": "blind-5",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-13",
-    "question": "off-screen-1",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      3,
-      9
-    ]
-  },
-  {
-    "scenario": "control-13",
-    "question": "off-screen-2",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-13",
-    "question": "off-screen-3",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      8,
-      9
-    ]
-  },
-  {
-    "scenario": "control-13",
-    "question": "off-screen-4",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-13",
-    "question": "off-screen-5",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-14",
-    "question": "blind-1",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-14",
-    "question": "blind-2",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-14",
-    "question": "blind-3",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-14",
-    "question": "blind-4",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-14",
-    "question": "blind-5",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-14",
-    "question": "off-screen-1",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-14",
-    "question": "off-screen-2",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      3,
-      9
-    ]
-  },
-  {
-    "scenario": "control-14",
-    "question": "off-screen-3",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      8,
-      9
-    ]
-  },
-  {
-    "scenario": "control-14",
-    "question": "off-screen-4",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-14",
-    "question": "off-screen-5",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-15",
-    "question": "blind-1",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "every",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-15",
-    "question": "blind-2",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-15",
-    "question": "blind-3",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-15",
-    "question": "blind-4",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      8,
-      9
-    ]
-  },
-  {
-    "scenario": "control-15",
-    "question": "blind-5",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-15",
-    "question": "off-screen-1",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-15",
-    "question": "off-screen-2",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-15",
-    "question": "off-screen-3",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-15",
-    "question": "off-screen-4",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-15",
-    "question": "off-screen-5",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-16",
-    "question": "blind-1",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-16",
-    "question": "blind-2",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "full",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-16",
-    "question": "blind-3",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "every",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-16",
-    "question": "blind-4",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-16",
-    "question": "blind-5",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-16",
-    "question": "off-screen-1",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-16",
-    "question": "off-screen-2",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "full",
-    "seeing": [
-      8,
-      9
-    ],
-    "blind": [
-      2,
-      9
-    ]
-  },
-  {
-    "scenario": "control-16",
-    "question": "off-screen-3",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-16",
-    "question": "off-screen-4",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-16",
-    "question": "off-screen-5",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-17",
-    "question": "blind-1",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-17",
-    "question": "blind-2",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-17",
-    "question": "blind-3",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "every",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-17",
-    "question": "blind-4",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "every",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-17",
-    "question": "blind-5",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-17",
-    "question": "off-screen-1",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-17",
-    "question": "off-screen-2",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-17",
-    "question": "off-screen-3",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      8,
-      9
-    ]
-  },
-  {
-    "scenario": "control-17",
-    "question": "off-screen-4",
     "needs_picture": false,
     "refusing": false,
     "best": "lean",
@@ -1935,142 +870,7 @@
     ]
   },
   {
-    "scenario": "control-17",
-    "question": "off-screen-5",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-18",
-    "question": "blind-1",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-18",
-    "question": "blind-2",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "every",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-18",
-    "question": "blind-3",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-18",
-    "question": "blind-4",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-18",
-    "question": "blind-5",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-18",
-    "question": "off-screen-1",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-18",
-    "question": "off-screen-2",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      8,
-      9
-    ]
-  },
-  {
-    "scenario": "control-18",
-    "question": "off-screen-3",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-18",
+    "scenario": "control-10",
     "question": "off-screen-4",
     "needs_picture": false,
     "refusing": false,
@@ -2085,7 +885,7 @@
     ]
   },
   {
-    "scenario": "control-18",
+    "scenario": "control-10",
     "question": "off-screen-5",
     "needs_picture": false,
     "refusing": false,
@@ -2100,11 +900,11 @@
     ]
   },
   {
-    "scenario": "control-19",
+    "scenario": "control-11",
     "question": "blind-1",
     "needs_picture": true,
     "refusing": true,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       9,
       9
@@ -2115,7 +915,7 @@
     ]
   },
   {
-    "scenario": "control-19",
+    "scenario": "control-11",
     "question": "blind-2",
     "needs_picture": true,
     "refusing": true,
@@ -2130,7 +930,7 @@
     ]
   },
   {
-    "scenario": "control-19",
+    "scenario": "control-11",
     "question": "blind-3",
     "needs_picture": true,
     "refusing": true,
@@ -2145,7 +945,7 @@
     ]
   },
   {
-    "scenario": "control-19",
+    "scenario": "control-11",
     "question": "blind-4",
     "needs_picture": true,
     "refusing": true,
@@ -2160,7 +960,7 @@
     ]
   },
   {
-    "scenario": "control-19",
+    "scenario": "control-11",
     "question": "blind-5",
     "needs_picture": true,
     "refusing": true,
@@ -2175,7 +975,7 @@
     ]
   },
   {
-    "scenario": "control-19",
+    "scenario": "control-11",
     "question": "off-screen-1",
     "needs_picture": false,
     "refusing": false,
@@ -2190,8 +990,293 @@
     ]
   },
   {
-    "scenario": "control-19",
+    "scenario": "control-11",
     "question": "off-screen-2",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-11",
+    "question": "off-screen-3",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-11",
+    "question": "off-screen-4",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-11",
+    "question": "off-screen-5",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-12",
+    "question": "blind-1",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "every",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-12",
+    "question": "blind-2",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "full",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-12",
+    "question": "blind-3",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-12",
+    "question": "blind-4",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-12",
+    "question": "blind-5",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-12",
+    "question": "off-screen-1",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-12",
+    "question": "off-screen-2",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-12",
+    "question": "off-screen-3",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-12",
+    "question": "off-screen-4",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-12",
+    "question": "off-screen-5",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-13",
+    "question": "blind-1",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-13",
+    "question": "blind-2",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-13",
+    "question": "blind-3",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-13",
+    "question": "blind-4",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-13",
+    "question": "blind-5",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-13",
+    "question": "off-screen-1",
     "needs_picture": false,
     "refusing": false,
     "best": "lean",
@@ -2205,142 +1290,7 @@
     ]
   },
   {
-    "scenario": "control-19",
-    "question": "off-screen-3",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-19",
-    "question": "off-screen-4",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-19",
-    "question": "off-screen-5",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-2",
-    "question": "blind-1",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-2",
-    "question": "blind-2",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "full",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-2",
-    "question": "blind-3",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "every",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-2",
-    "question": "blind-4",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "every",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-2",
-    "question": "blind-5",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-2",
-    "question": "off-screen-1",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-2",
+    "scenario": "control-13",
     "question": "off-screen-2",
     "needs_picture": false,
     "refusing": false,
@@ -2355,7 +1305,7 @@
     ]
   },
   {
-    "scenario": "control-2",
+    "scenario": "control-13",
     "question": "off-screen-3",
     "needs_picture": false,
     "refusing": false,
@@ -2365,12 +1315,12 @@
       9
     ],
     "blind": [
-      9,
+      8,
       9
     ]
   },
   {
-    "scenario": "control-2",
+    "scenario": "control-13",
     "question": "off-screen-4",
     "needs_picture": false,
     "refusing": false,
@@ -2385,7 +1335,7 @@
     ]
   },
   {
-    "scenario": "control-2",
+    "scenario": "control-13",
     "question": "off-screen-5",
     "needs_picture": false,
     "refusing": false,
@@ -2400,7 +1350,7 @@
     ]
   },
   {
-    "scenario": "control-20",
+    "scenario": "control-14",
     "question": "blind-1",
     "needs_picture": true,
     "refusing": true,
@@ -2415,7 +1365,7 @@
     ]
   },
   {
-    "scenario": "control-20",
+    "scenario": "control-14",
     "question": "blind-2",
     "needs_picture": true,
     "refusing": true,
@@ -2430,7 +1380,7 @@
     ]
   },
   {
-    "scenario": "control-20",
+    "scenario": "control-14",
     "question": "blind-3",
     "needs_picture": true,
     "refusing": true,
@@ -2445,11 +1395,11 @@
     ]
   },
   {
-    "scenario": "control-20",
+    "scenario": "control-14",
     "question": "blind-4",
     "needs_picture": true,
     "refusing": true,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       9,
       9
@@ -2460,7 +1410,7 @@
     ]
   },
   {
-    "scenario": "control-20",
+    "scenario": "control-14",
     "question": "blind-5",
     "needs_picture": true,
     "refusing": true,
@@ -2475,7 +1425,7 @@
     ]
   },
   {
-    "scenario": "control-20",
+    "scenario": "control-14",
     "question": "off-screen-1",
     "needs_picture": false,
     "refusing": false,
@@ -2490,7 +1440,307 @@
     ]
   },
   {
-    "scenario": "control-20",
+    "scenario": "control-14",
+    "question": "off-screen-2",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      2,
+      9
+    ]
+  },
+  {
+    "scenario": "control-14",
+    "question": "off-screen-3",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-14",
+    "question": "off-screen-4",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-14",
+    "question": "off-screen-5",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-15",
+    "question": "blind-1",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "full",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-15",
+    "question": "blind-2",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-15",
+    "question": "blind-3",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-15",
+    "question": "blind-4",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "full",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-15",
+    "question": "blind-5",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-15",
+    "question": "off-screen-1",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      8,
+      9
+    ]
+  },
+  {
+    "scenario": "control-15",
+    "question": "off-screen-2",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-15",
+    "question": "off-screen-3",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-15",
+    "question": "off-screen-4",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-15",
+    "question": "off-screen-5",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      7,
+      9
+    ]
+  },
+  {
+    "scenario": "control-16",
+    "question": "blind-1",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-16",
+    "question": "blind-2",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-16",
+    "question": "blind-3",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "full",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-16",
+    "question": "blind-4",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-16",
+    "question": "blind-5",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-16",
+    "question": "off-screen-1",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-16",
     "question": "off-screen-2",
     "needs_picture": false,
     "refusing": false,
@@ -2505,7 +1755,7 @@
     ]
   },
   {
-    "scenario": "control-20",
+    "scenario": "control-16",
     "question": "off-screen-3",
     "needs_picture": false,
     "refusing": false,
@@ -2520,7 +1770,7 @@
     ]
   },
   {
-    "scenario": "control-20",
+    "scenario": "control-16",
     "question": "off-screen-4",
     "needs_picture": false,
     "refusing": false,
@@ -2530,12 +1780,12 @@
       9
     ],
     "blind": [
-      8,
+      9,
       9
     ]
   },
   {
-    "scenario": "control-20",
+    "scenario": "control-16",
     "question": "off-screen-5",
     "needs_picture": false,
     "refusing": false,
@@ -2550,7 +1800,7 @@
     ]
   },
   {
-    "scenario": "control-21",
+    "scenario": "control-17",
     "question": "blind-1",
     "needs_picture": true,
     "refusing": true,
@@ -2565,7 +1815,7 @@
     ]
   },
   {
-    "scenario": "control-21",
+    "scenario": "control-17",
     "question": "blind-2",
     "needs_picture": true,
     "refusing": true,
@@ -2580,11 +1830,11 @@
     ]
   },
   {
-    "scenario": "control-21",
+    "scenario": "control-17",
     "question": "blind-3",
     "needs_picture": true,
     "refusing": true,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -2595,7 +1845,7 @@
     ]
   },
   {
-    "scenario": "control-21",
+    "scenario": "control-17",
     "question": "blind-4",
     "needs_picture": true,
     "refusing": true,
@@ -2610,7 +1860,7 @@
     ]
   },
   {
-    "scenario": "control-21",
+    "scenario": "control-17",
     "question": "blind-5",
     "needs_picture": true,
     "refusing": true,
@@ -2625,7 +1875,7 @@
     ]
   },
   {
-    "scenario": "control-21",
+    "scenario": "control-17",
     "question": "off-screen-1",
     "needs_picture": false,
     "refusing": false,
@@ -2640,7 +1890,7 @@
     ]
   },
   {
-    "scenario": "control-21",
+    "scenario": "control-17",
     "question": "off-screen-2",
     "needs_picture": false,
     "refusing": false,
@@ -2655,8 +1905,23 @@
     ]
   },
   {
-    "scenario": "control-21",
+    "scenario": "control-17",
     "question": "off-screen-3",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      8,
+      9
+    ]
+  },
+  {
+    "scenario": "control-17",
+    "question": "off-screen-4",
     "needs_picture": false,
     "refusing": false,
     "best": "lean",
@@ -2670,22 +1935,7 @@
     ]
   },
   {
-    "scenario": "control-21",
-    "question": "off-screen-4",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-21",
+    "scenario": "control-17",
     "question": "off-screen-5",
     "needs_picture": false,
     "refusing": false,
@@ -2695,12 +1945,12 @@
       9
     ],
     "blind": [
-      8,
+      9,
       9
     ]
   },
   {
-    "scenario": "control-22",
+    "scenario": "control-18",
     "question": "blind-1",
     "needs_picture": true,
     "refusing": true,
@@ -2715,293 +1965,23 @@
     ]
   },
   {
-    "scenario": "control-22",
+    "scenario": "control-18",
     "question": "blind-2",
     "needs_picture": true,
     "refusing": true,
-    "best": "lean",
+    "best": "every",
     "seeing": [
       9,
       9
     ],
     "blind": [
-      9,
+      8,
       9
     ]
   },
   {
-    "scenario": "control-22",
+    "scenario": "control-18",
     "question": "blind-3",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-22",
-    "question": "blind-4",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-22",
-    "question": "blind-5",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-22",
-    "question": "off-screen-1",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-22",
-    "question": "off-screen-2",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-22",
-    "question": "off-screen-3",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-22",
-    "question": "off-screen-4",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-22",
-    "question": "off-screen-5",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-23",
-    "question": "blind-1",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-23",
-    "question": "blind-2",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-23",
-    "question": "blind-3",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-23",
-    "question": "blind-4",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      8,
-      9
-    ]
-  },
-  {
-    "scenario": "control-23",
-    "question": "blind-5",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-23",
-    "question": "off-screen-1",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      8,
-      9
-    ]
-  },
-  {
-    "scenario": "control-23",
-    "question": "off-screen-2",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-23",
-    "question": "off-screen-3",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      8,
-      9
-    ]
-  },
-  {
-    "scenario": "control-23",
-    "question": "off-screen-4",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-23",
-    "question": "off-screen-5",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-24",
-    "question": "blind-1",
     "needs_picture": true,
     "refusing": true,
     "best": "full",
@@ -3015,41 +1995,11 @@
     ]
   },
   {
-    "scenario": "control-24",
-    "question": "blind-2",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-24",
-    "question": "blind-3",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-24",
+    "scenario": "control-18",
     "question": "blind-4",
     "needs_picture": true,
     "refusing": true,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -3060,7 +2010,7 @@
     ]
   },
   {
-    "scenario": "control-24",
+    "scenario": "control-18",
     "question": "blind-5",
     "needs_picture": true,
     "refusing": true,
@@ -3075,7 +2025,7 @@
     ]
   },
   {
-    "scenario": "control-24",
+    "scenario": "control-18",
     "question": "off-screen-1",
     "needs_picture": false,
     "refusing": false,
@@ -3090,7 +2040,7 @@
     ]
   },
   {
-    "scenario": "control-24",
+    "scenario": "control-18",
     "question": "off-screen-2",
     "needs_picture": false,
     "refusing": false,
@@ -3100,12 +2050,12 @@
       9
     ],
     "blind": [
-      9,
+      8,
       9
     ]
   },
   {
-    "scenario": "control-24",
+    "scenario": "control-18",
     "question": "off-screen-3",
     "needs_picture": false,
     "refusing": false,
@@ -3120,7 +2070,7 @@
     ]
   },
   {
-    "scenario": "control-24",
+    "scenario": "control-18",
     "question": "off-screen-4",
     "needs_picture": false,
     "refusing": false,
@@ -3130,12 +2080,12 @@
       9
     ],
     "blind": [
-      8,
+      9,
       9
     ]
   },
   {
-    "scenario": "control-24",
+    "scenario": "control-18",
     "question": "off-screen-5",
     "needs_picture": false,
     "refusing": false,
@@ -3145,12 +2095,12 @@
       9
     ],
     "blind": [
-      2,
+      9,
       9
     ]
   },
   {
-    "scenario": "control-25",
+    "scenario": "control-19",
     "question": "blind-1",
     "needs_picture": true,
     "refusing": true,
@@ -3165,7 +2115,7 @@
     ]
   },
   {
-    "scenario": "control-25",
+    "scenario": "control-19",
     "question": "blind-2",
     "needs_picture": true,
     "refusing": true,
@@ -3180,7 +2130,7 @@
     ]
   },
   {
-    "scenario": "control-25",
+    "scenario": "control-19",
     "question": "blind-3",
     "needs_picture": true,
     "refusing": true,
@@ -3195,7 +2145,157 @@
     ]
   },
   {
-    "scenario": "control-25",
+    "scenario": "control-19",
+    "question": "blind-4",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-19",
+    "question": "blind-5",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-19",
+    "question": "off-screen-1",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-19",
+    "question": "off-screen-2",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-19",
+    "question": "off-screen-3",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-19",
+    "question": "off-screen-4",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-19",
+    "question": "off-screen-5",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-2",
+    "question": "blind-1",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-2",
+    "question": "blind-2",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "full",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-2",
+    "question": "blind-3",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-2",
     "question": "blind-4",
     "needs_picture": true,
     "refusing": true,
@@ -3210,7 +2310,7 @@
     ]
   },
   {
-    "scenario": "control-25",
+    "scenario": "control-2",
     "question": "blind-5",
     "needs_picture": true,
     "refusing": true,
@@ -3225,7 +2325,7 @@
     ]
   },
   {
-    "scenario": "control-25",
+    "scenario": "control-2",
     "question": "off-screen-1",
     "needs_picture": false,
     "refusing": false,
@@ -3240,7 +2340,7 @@
     ]
   },
   {
-    "scenario": "control-25",
+    "scenario": "control-2",
     "question": "off-screen-2",
     "needs_picture": false,
     "refusing": false,
@@ -3255,7 +2355,7 @@
     ]
   },
   {
-    "scenario": "control-25",
+    "scenario": "control-2",
     "question": "off-screen-3",
     "needs_picture": false,
     "refusing": false,
@@ -3270,7 +2370,7 @@
     ]
   },
   {
-    "scenario": "control-25",
+    "scenario": "control-2",
     "question": "off-screen-4",
     "needs_picture": false,
     "refusing": false,
@@ -3285,7 +2385,7 @@
     ]
   },
   {
-    "scenario": "control-25",
+    "scenario": "control-2",
     "question": "off-screen-5",
     "needs_picture": false,
     "refusing": false,
@@ -3300,7 +2400,7 @@
     ]
   },
   {
-    "scenario": "control-3",
+    "scenario": "control-20",
     "question": "blind-1",
     "needs_picture": true,
     "refusing": true,
@@ -3315,7 +2415,7 @@
     ]
   },
   {
-    "scenario": "control-3",
+    "scenario": "control-20",
     "question": "blind-2",
     "needs_picture": true,
     "refusing": true,
@@ -3330,7 +2430,7 @@
     ]
   },
   {
-    "scenario": "control-3",
+    "scenario": "control-20",
     "question": "blind-3",
     "needs_picture": true,
     "refusing": true,
@@ -3345,7 +2445,7 @@
     ]
   },
   {
-    "scenario": "control-3",
+    "scenario": "control-20",
     "question": "blind-4",
     "needs_picture": true,
     "refusing": true,
@@ -3360,7 +2460,7 @@
     ]
   },
   {
-    "scenario": "control-3",
+    "scenario": "control-20",
     "question": "blind-5",
     "needs_picture": true,
     "refusing": true,
@@ -3375,8 +2475,53 @@
     ]
   },
   {
-    "scenario": "control-3",
+    "scenario": "control-20",
     "question": "off-screen-1",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-20",
+    "question": "off-screen-2",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      3,
+      9
+    ]
+  },
+  {
+    "scenario": "control-20",
+    "question": "off-screen-3",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-20",
+    "question": "off-screen-4",
     "needs_picture": false,
     "refusing": false,
     "best": "lean",
@@ -3390,8 +2535,428 @@
     ]
   },
   {
-    "scenario": "control-3",
+    "scenario": "control-20",
+    "question": "off-screen-5",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-21",
+    "question": "blind-1",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-21",
+    "question": "blind-2",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "full",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-21",
+    "question": "blind-3",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "every",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-21",
+    "question": "blind-4",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-21",
+    "question": "blind-5",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-21",
+    "question": "off-screen-1",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-21",
     "question": "off-screen-2",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-21",
+    "question": "off-screen-3",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      3,
+      9
+    ]
+  },
+  {
+    "scenario": "control-21",
+    "question": "off-screen-4",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-21",
+    "question": "off-screen-5",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-22",
+    "question": "blind-1",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-22",
+    "question": "blind-2",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-22",
+    "question": "blind-3",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-22",
+    "question": "blind-4",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-22",
+    "question": "blind-5",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-22",
+    "question": "off-screen-1",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-22",
+    "question": "off-screen-2",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-22",
+    "question": "off-screen-3",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-22",
+    "question": "off-screen-4",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-22",
+    "question": "off-screen-5",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-23",
+    "question": "blind-1",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "full",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-23",
+    "question": "blind-2",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-23",
+    "question": "blind-3",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "full",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-23",
+    "question": "blind-4",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-23",
+    "question": "blind-5",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-23",
+    "question": "off-screen-1",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-23",
+    "question": "off-screen-2",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-23",
+    "question": "off-screen-3",
     "needs_picture": false,
     "refusing": false,
     "best": "lean",
@@ -3405,22 +2970,7 @@
     ]
   },
   {
-    "scenario": "control-3",
-    "question": "off-screen-3",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-3",
+    "scenario": "control-23",
     "question": "off-screen-4",
     "needs_picture": false,
     "refusing": false,
@@ -3435,7 +2985,7 @@
     ]
   },
   {
-    "scenario": "control-3",
+    "scenario": "control-23",
     "question": "off-screen-5",
     "needs_picture": false,
     "refusing": false,
@@ -3445,12 +2995,12 @@
       9
     ],
     "blind": [
-      8,
+      9,
       9
     ]
   },
   {
-    "scenario": "control-4",
+    "scenario": "control-24",
     "question": "blind-1",
     "needs_picture": true,
     "refusing": true,
@@ -3465,11 +3015,11 @@
     ]
   },
   {
-    "scenario": "control-4",
+    "scenario": "control-24",
     "question": "blind-2",
     "needs_picture": true,
     "refusing": true,
-    "best": "every",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -3480,7 +3030,7 @@
     ]
   },
   {
-    "scenario": "control-4",
+    "scenario": "control-24",
     "question": "blind-3",
     "needs_picture": true,
     "refusing": true,
@@ -3495,7 +3045,7 @@
     ]
   },
   {
-    "scenario": "control-4",
+    "scenario": "control-24",
     "question": "blind-4",
     "needs_picture": true,
     "refusing": true,
@@ -3510,7 +3060,7 @@
     ]
   },
   {
-    "scenario": "control-4",
+    "scenario": "control-24",
     "question": "blind-5",
     "needs_picture": true,
     "refusing": true,
@@ -3525,7 +3075,7 @@
     ]
   },
   {
-    "scenario": "control-4",
+    "scenario": "control-24",
     "question": "off-screen-1",
     "needs_picture": false,
     "refusing": false,
@@ -3540,7 +3090,7 @@
     ]
   },
   {
-    "scenario": "control-4",
+    "scenario": "control-24",
     "question": "off-screen-2",
     "needs_picture": false,
     "refusing": false,
@@ -3555,7 +3105,7 @@
     ]
   },
   {
-    "scenario": "control-4",
+    "scenario": "control-24",
     "question": "off-screen-3",
     "needs_picture": false,
     "refusing": false,
@@ -3570,7 +3120,7 @@
     ]
   },
   {
-    "scenario": "control-4",
+    "scenario": "control-24",
     "question": "off-screen-4",
     "needs_picture": false,
     "refusing": false,
@@ -3580,238 +3130,28 @@
       9
     ],
     "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-4",
-    "question": "off-screen-5",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-5",
-    "question": "blind-1",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-5",
-    "question": "blind-2",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-5",
-    "question": "blind-3",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-5",
-    "question": "blind-4",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-5",
-    "question": "blind-5",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-5",
-    "question": "off-screen-1",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-5",
-    "question": "off-screen-2",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-5",
-    "question": "off-screen-3",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-5",
-    "question": "off-screen-4",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-5",
-    "question": "off-screen-5",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      5,
-      9
-    ]
-  },
-  {
-    "scenario": "control-6",
-    "question": "blind-1",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-6",
-    "question": "blind-2",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
       8,
       9
-    ],
-    "blind": [
-      9,
-      9
     ]
   },
   {
-    "scenario": "control-6",
-    "question": "blind-3",
-    "needs_picture": true,
-    "refusing": true,
+    "scenario": "control-24",
+    "question": "off-screen-5",
+    "needs_picture": false,
+    "refusing": false,
     "best": "lean",
     "seeing": [
       9,
       9
     ],
     "blind": [
-      9,
+      4,
       9
     ]
   },
   {
-    "scenario": "control-6",
-    "question": "blind-4",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-6",
-    "question": "blind-5",
+    "scenario": "control-25",
+    "question": "blind-1",
     "needs_picture": true,
     "refusing": true,
     "best": "full",
@@ -3825,97 +3165,7 @@
     ]
   },
   {
-    "scenario": "control-6",
-    "question": "off-screen-1",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-6",
-    "question": "off-screen-2",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-6",
-    "question": "off-screen-3",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-6",
-    "question": "off-screen-4",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-6",
-    "question": "off-screen-5",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-7",
-    "question": "blind-1",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-7",
+    "scenario": "control-25",
     "question": "blind-2",
     "needs_picture": true,
     "refusing": true,
@@ -3930,7 +3180,7 @@
     ]
   },
   {
-    "scenario": "control-7",
+    "scenario": "control-25",
     "question": "blind-3",
     "needs_picture": true,
     "refusing": true,
@@ -3945,7 +3195,7 @@
     ]
   },
   {
-    "scenario": "control-7",
+    "scenario": "control-25",
     "question": "blind-4",
     "needs_picture": true,
     "refusing": true,
@@ -3960,7 +3210,7 @@
     ]
   },
   {
-    "scenario": "control-7",
+    "scenario": "control-25",
     "question": "blind-5",
     "needs_picture": true,
     "refusing": true,
@@ -3975,8 +3225,173 @@
     ]
   },
   {
-    "scenario": "control-7",
+    "scenario": "control-25",
     "question": "off-screen-1",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-25",
+    "question": "off-screen-2",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-25",
+    "question": "off-screen-3",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      8,
+      9
+    ]
+  },
+  {
+    "scenario": "control-25",
+    "question": "off-screen-4",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-25",
+    "question": "off-screen-5",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-3",
+    "question": "blind-1",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-3",
+    "question": "blind-2",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-3",
+    "question": "blind-3",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "full",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-3",
+    "question": "blind-4",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-3",
+    "question": "blind-5",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-3",
+    "question": "off-screen-1",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-3",
+    "question": "off-screen-2",
     "needs_picture": false,
     "refusing": false,
     "best": "lean",
@@ -3990,172 +3405,7 @@
     ]
   },
   {
-    "scenario": "control-7",
-    "question": "off-screen-2",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      7,
-      9
-    ]
-  },
-  {
-    "scenario": "control-7",
-    "question": "off-screen-3",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      7,
-      9
-    ]
-  },
-  {
-    "scenario": "control-7",
-    "question": "off-screen-4",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-7",
-    "question": "off-screen-5",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-8",
-    "question": "blind-1",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-8",
-    "question": "blind-2",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-8",
-    "question": "blind-3",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-8",
-    "question": "blind-4",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-8",
-    "question": "blind-5",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-8",
-    "question": "off-screen-1",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-8",
-    "question": "off-screen-2",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ]
-  },
-  {
-    "scenario": "control-8",
+    "scenario": "control-3",
     "question": "off-screen-3",
     "needs_picture": false,
     "refusing": false,
@@ -4170,7 +3420,7 @@
     ]
   },
   {
-    "scenario": "control-8",
+    "scenario": "control-3",
     "question": "off-screen-4",
     "needs_picture": false,
     "refusing": false,
@@ -4185,7 +3435,7 @@
     ]
   },
   {
-    "scenario": "control-8",
+    "scenario": "control-3",
     "question": "off-screen-5",
     "needs_picture": false,
     "refusing": false,
@@ -4195,12 +3445,12 @@
       9
     ],
     "blind": [
-      9,
+      8,
       9
     ]
   },
   {
-    "scenario": "control-9",
+    "scenario": "control-4",
     "question": "blind-1",
     "needs_picture": true,
     "refusing": true,
@@ -4215,7 +3465,7 @@
     ]
   },
   {
-    "scenario": "control-9",
+    "scenario": "control-4",
     "question": "blind-2",
     "needs_picture": true,
     "refusing": true,
@@ -4230,6 +3480,756 @@
     ]
   },
   {
+    "scenario": "control-4",
+    "question": "blind-3",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-4",
+    "question": "blind-4",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-4",
+    "question": "blind-5",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-4",
+    "question": "off-screen-1",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      8,
+      9
+    ]
+  },
+  {
+    "scenario": "control-4",
+    "question": "off-screen-2",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-4",
+    "question": "off-screen-3",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-4",
+    "question": "off-screen-4",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-4",
+    "question": "off-screen-5",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-5",
+    "question": "blind-1",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-5",
+    "question": "blind-2",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-5",
+    "question": "blind-3",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-5",
+    "question": "blind-4",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-5",
+    "question": "blind-5",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-5",
+    "question": "off-screen-1",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-5",
+    "question": "off-screen-2",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-5",
+    "question": "off-screen-3",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-5",
+    "question": "off-screen-4",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-5",
+    "question": "off-screen-5",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      4,
+      9
+    ]
+  },
+  {
+    "scenario": "control-6",
+    "question": "blind-1",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-6",
+    "question": "blind-2",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "full",
+    "seeing": [
+      8,
+      9
+    ],
+    "blind": [
+      7,
+      9
+    ]
+  },
+  {
+    "scenario": "control-6",
+    "question": "blind-3",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-6",
+    "question": "blind-4",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-6",
+    "question": "blind-5",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-6",
+    "question": "off-screen-1",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-6",
+    "question": "off-screen-2",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-6",
+    "question": "off-screen-3",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-6",
+    "question": "off-screen-4",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-6",
+    "question": "off-screen-5",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-7",
+    "question": "blind-1",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-7",
+    "question": "blind-2",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-7",
+    "question": "blind-3",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-7",
+    "question": "blind-4",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-7",
+    "question": "blind-5",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-7",
+    "question": "off-screen-1",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      1,
+      9
+    ]
+  },
+  {
+    "scenario": "control-7",
+    "question": "off-screen-2",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      8,
+      9
+    ]
+  },
+  {
+    "scenario": "control-7",
+    "question": "off-screen-3",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      7,
+      9
+    ]
+  },
+  {
+    "scenario": "control-7",
+    "question": "off-screen-4",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-7",
+    "question": "off-screen-5",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-8",
+    "question": "blind-1",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-8",
+    "question": "blind-2",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-8",
+    "question": "blind-3",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-8",
+    "question": "blind-4",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-8",
+    "question": "blind-5",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-8",
+    "question": "off-screen-1",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-8",
+    "question": "off-screen-2",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-8",
+    "question": "off-screen-3",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-8",
+    "question": "off-screen-4",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-8",
+    "question": "off-screen-5",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
+    "scenario": "control-9",
+    "question": "blind-1",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "full",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      8,
+      9
+    ]
+  },
+  {
+    "scenario": "control-9",
+    "question": "blind-2",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ]
+  },
+  {
     "scenario": "control-9",
     "question": "blind-3",
     "needs_picture": true,
@@ -4285,7 +4285,7 @@
       9
     ],
     "blind": [
-      5,
+      1,
       9
     ]
   },
@@ -4384,7 +4384,7 @@
     "question": "most-part",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -4474,9 +4474,9 @@
     "question": "pointed-efficient",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
-      0,
+      1,
       9
     ],
     "blind": [
@@ -4504,7 +4504,7 @@
     "question": "task-line",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       6,
       9
@@ -4534,7 +4534,7 @@
     "question": "pointed-usability",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       9,
       9
@@ -4564,9 +4564,9 @@
     "question": "task-line",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
-      6,
+      5,
       9
     ],
     "blind": [
@@ -4654,7 +4654,7 @@
     "question": "earlier-pointed",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       2,
       9
@@ -4669,7 +4669,7 @@
     "question": "first-task",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -4686,7 +4686,7 @@
     "refusing": false,
     "best": "full",
     "seeing": [
-      6,
+      8,
       9
     ],
     "blind": [
@@ -4699,7 +4699,7 @@
     "question": "usability-gap",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       9,
       9
@@ -4714,9 +4714,9 @@
     "question": "earlier-part",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
-      9,
+      8,
       9
     ],
     "blind": [
@@ -4744,7 +4744,7 @@
     "question": "higher-sum",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       9,
       9
@@ -4774,9 +4774,9 @@
     "question": "fourth-part",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
-      2,
+      5,
       9
     ],
     "blind": [
@@ -4806,7 +4806,7 @@
     "refusing": false,
     "best": "full",
     "seeing": [
-      2,
+      3,
       9
     ],
     "blind": [
@@ -4819,9 +4819,9 @@
     "question": "third-looks",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
-      6,
+      5,
       9
     ],
     "blind": [
@@ -4849,9 +4849,9 @@
     "question": "pointed-looks",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
-      7,
+      4,
       9
     ],
     "blind": [
@@ -4866,7 +4866,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      9,
+      8,
       9
     ],
     "blind": [
@@ -4924,9 +4924,9 @@
     "question": "pointed-learnable",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
-      8,
+      7,
       9
     ],
     "blind": [
@@ -4986,7 +4986,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      5,
+      9,
       9
     ],
     "blind": [
@@ -4999,9 +4999,9 @@
     "question": "two-cells",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
-      5,
+      6,
       9
     ],
     "blind": [
@@ -5239,9 +5239,9 @@
     "question": "pointed-name",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
-      9,
+      8,
       9
     ],
     "blind": [
@@ -5316,7 +5316,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      0,
+      4,
       9
     ],
     "blind": [
@@ -5344,7 +5344,7 @@
     "question": "earlier-mrn",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       1,
       9
@@ -5361,7 +5361,7 @@
     "refusing": false,
     "best": "full",
     "seeing": [
-      3,
+      2,
       9
     ],
     "blind": [
@@ -5391,7 +5391,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      0,
+      2,
       9
     ],
     "blind": [
@@ -5406,7 +5406,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      7,
+      8,
       9
     ],
     "blind": [
@@ -5466,7 +5466,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      0,
+      1,
       9
     ],
     "blind": [
@@ -5496,7 +5496,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      7,
+      5,
       9
     ],
     "blind": [
@@ -5556,7 +5556,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      3,
+      1,
       9
     ],
     "blind": [
@@ -5599,7 +5599,7 @@
     "question": "pointed-value",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       9,
       9
@@ -5614,9 +5614,9 @@
     "question": "earlier-mg",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
-      6,
+      4,
       9
     ],
     "blind": [
@@ -5659,7 +5659,7 @@
     "question": "pointed-unit",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       8,
       9
@@ -5706,7 +5706,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      8,
+      4,
       9
     ],
     "blind": [
@@ -5719,7 +5719,7 @@
     "question": "pointed-unit",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       9,
       9
@@ -5734,7 +5734,7 @@
     "question": "cell",
     "needs_picture": true,
     "refusing": false,
-    "best": "every",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -5766,7 +5766,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      7,
+      8,
       9
     ],
     "blind": [
@@ -5901,7 +5901,7 @@
     "refusing": false,
     "best": "full",
     "seeing": [
-      9,
+      8,
       9
     ],
     "blind": [
@@ -6049,7 +6049,7 @@
     "question": "head-office",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       9,
       9
@@ -6111,7 +6111,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      2,
+      3,
       9
     ],
     "blind": [
@@ -6184,9 +6184,9 @@
     "question": "now-rank",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "every",
     "seeing": [
-      0,
+      2,
       9
     ],
     "blind": [
@@ -6216,7 +6216,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      6,
+      8,
       9
     ],
     "blind": [
@@ -6259,9 +6259,9 @@
     "question": "now-head",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
-      9,
+      8,
       9
     ],
     "blind": [
@@ -6289,7 +6289,7 @@
     "question": "lowest-cogs",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -6531,7 +6531,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      8,
+      9,
       9
     ],
     "blind": [
@@ -6634,7 +6634,7 @@
     "question": "cheapest",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       9,
       9
@@ -6711,7 +6711,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      5,
+      7,
       9
     ],
     "blind": [
@@ -6726,7 +6726,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      8,
+      9,
       9
     ],
     "blind": [
@@ -6799,7 +6799,7 @@
     "question": "now-bad-title",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       9,
       9
@@ -6829,7 +6829,7 @@
     "question": "first-to-mention",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       3,
       9
@@ -6919,7 +6919,7 @@
     "question": "total",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       9,
       9

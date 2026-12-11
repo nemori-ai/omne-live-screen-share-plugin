@@ -3,14 +3,14 @@
     "metric": "U1",
     "way": "blind",
     "slice": "all",
-    "value": 0.5073286052009456,
+    "value": 0.5049645390070922,
     "questions": 4230
   },
   {
     "metric": "U10",
     "way": "blind",
     "slice": "all",
-    "value": 0.4900709219858156,
+    "value": 0.48865248226950353,
     "questions": 4230
   },
   {
@@ -38,14 +38,14 @@
     "metric": "C3",
     "way": "blind",
     "slice": "all",
-    "value": 0.00007798919621749417,
+    "value": 0.00007810503546099281,
     "questions": 4230
   },
   {
     "metric": "U1",
     "way": "words",
     "slice": "all",
-    "value": 0.8808510638297873,
+    "value": 0.8817966903073287,
     "questions": 4230
   },
   {
@@ -66,35 +66,35 @@
     "metric": "C1",
     "way": "words",
     "slice": "all",
-    "value": 2128.7886524822693,
+    "value": 1798.089598108747,
     "questions": 4230
   },
   {
     "metric": "C4",
     "way": "words",
     "slice": "all",
-    "value": 0.9264775413711583,
+    "value": 0.9260047281323877,
     "questions": 4230
   },
   {
     "metric": "C3",
     "way": "words",
     "slice": "all",
-    "value": 0.00035108205673758865,
+    "value": 0.00032013803782505963,
     "questions": 4230
   },
   {
     "metric": "U1",
     "way": "lean",
     "slice": "all",
-    "value": 0.8853427895981087,
+    "value": 0.8815602836879433,
     "questions": 4230
   },
   {
     "metric": "U10",
     "way": "lean",
     "slice": "all",
-    "value": 0.8531914893617021,
+    "value": 0.8460992907801419,
     "questions": 4230
   },
   {
@@ -108,35 +108,35 @@
     "metric": "C1",
     "way": "lean",
     "slice": "all",
-    "value": 2373.563120567376,
+    "value": 1808.6536643026004,
     "questions": 4230
   },
   {
     "metric": "C4",
     "way": "lean",
     "slice": "all",
-    "value": 0.23900709219858157,
+    "value": 0.24846335697399527,
     "questions": 4230
   },
   {
     "metric": "C3",
     "way": "lean",
     "slice": "all",
-    "value": 0.0003431881087470453,
+    "value": 0.0002909829787234044,
     "questions": 4230
   },
   {
     "metric": "U1",
     "way": "full",
     "slice": "all",
-    "value": 0.8898345153664302,
+    "value": 0.8919621749408984,
     "questions": 4230
   },
   {
     "metric": "U10",
     "way": "full",
     "slice": "all",
-    "value": 0.8609929078014185,
+    "value": 0.8666666666666667,
     "questions": 4230
   },
   {
@@ -150,35 +150,35 @@
     "metric": "C1",
     "way": "full",
     "slice": "all",
-    "value": 2499.136879432624,
+    "value": 2468.555319148936,
     "questions": 4230
   },
   {
     "metric": "C4",
     "way": "full",
     "slice": "all",
-    "value": 0.24066193853427895,
+    "value": 0.22907801418439716,
     "questions": 4230
   },
   {
     "metric": "C3",
     "way": "full",
     "slice": "all",
-    "value": 0.0003572925295508281,
+    "value": 0.0003534304728132385,
     "questions": 4230
   },
   {
     "metric": "U1",
     "way": "every",
     "slice": "all",
-    "value": 0.7737588652482269,
+    "value": 0.7683215130023641,
     "questions": 4230
   },
   {
     "metric": "U10",
     "way": "every",
     "slice": "all",
-    "value": 0.75177304964539,
+    "value": 0.7446808510638298,
     "questions": 4230
   },
   {
@@ -192,7 +192,7 @@
     "metric": "C1",
     "way": "every",
     "slice": "all",
-    "value": 1185.9893617021276,
+    "value": 769.5893617021277,
     "questions": 4230
   },
   {
@@ -206,21 +206,21 @@
     "metric": "C3",
     "way": "every",
     "slice": "all",
-    "value": 0.00019182919621749467,
+    "value": 0.000152271820330969,
     "questions": 4230
   },
   {
     "metric": "U1",
     "way": "lean-text",
     "slice": "all",
-    "value": 0.5300236406619385,
+    "value": 0.5281323877068558,
     "questions": 4230
   },
   {
     "metric": "U10",
     "way": "lean-text",
     "slice": "all",
-    "value": 0.5177304964539007,
+    "value": 0.5134751773049645,
     "questions": 4230
   },
   {
@@ -248,70 +248,70 @@
     "metric": "C3",
     "way": "lean-text",
     "slice": "all",
-    "value": 0.00010513884160756509,
+    "value": 0.00010515515366430267,
     "questions": 4230
   },
   {
     "metric": "U5",
     "way": "words",
     "slice": "all",
-    "value": 1367.7488965382802,
+    "value": 1556.94532406537,
     "questions": 4230
   },
   {
     "metric": "U5",
     "way": "lean",
     "slice": "all",
-    "value": 1425.3986971196234,
+    "value": 1769.0688800794496,
     "questions": 4230
   },
   {
     "metric": "U5",
     "way": "full",
     "slice": "all",
-    "value": 1369.4999826908038,
+    "value": 1405.6007307406526,
     "questions": 4230
   },
   {
     "metric": "U5",
     "way": "every",
     "slice": "all",
-    "value": 2340.39230540478,
+    "value": 3550.8748890351685,
     "questions": 4230
   },
   {
     "metric": "U1",
     "way": "blind",
     "slice": "全部",
-    "value": 0.5073286052009456,
+    "value": 0.5049645390070922,
     "questions": 4230
   },
   {
     "metric": "U1",
     "way": "words",
     "slice": "全部",
-    "value": 0.8808510638297873,
+    "value": 0.8817966903073287,
     "questions": 4230
   },
   {
     "metric": "U1",
     "way": "lean",
     "slice": "全部",
-    "value": 0.8853427895981087,
+    "value": 0.8815602836879433,
     "questions": 4230
   },
   {
     "metric": "U1",
     "way": "full",
     "slice": "全部",
-    "value": 0.8898345153664302,
+    "value": 0.8919621749408984,
     "questions": 4230
   },
   {
     "metric": "U1",
     "way": "every",
     "slice": "全部",
-    "value": 0.7737588652482269,
+    "value": 0.7683215130023641,
     "questions": 4230
   },
   {
@@ -332,21 +332,21 @@
     "metric": "U1",
     "way": "lean",
     "slice": "档 easy",
-    "value": 0.941358024691358,
+    "value": 0.9475308641975309,
     "questions": 648
   },
   {
     "metric": "U1",
     "way": "full",
     "slice": "档 easy",
-    "value": 0.9475308641975309,
+    "value": 0.9444444444444444,
     "questions": 648
   },
   {
     "metric": "U1",
     "way": "every",
     "slice": "档 easy",
-    "value": 0.8209876543209876,
+    "value": 0.8117283950617284,
     "questions": 648
   },
   {
@@ -360,28 +360,28 @@
     "metric": "U1",
     "way": "words",
     "slice": "档 middle",
-    "value": 0.8362573099415205,
+    "value": 0.8216374269005848,
     "questions": 684
   },
   {
     "metric": "U1",
     "way": "lean",
     "slice": "档 middle",
-    "value": 0.8611111111111112,
+    "value": 0.8333333333333334,
     "questions": 684
   },
   {
     "metric": "U1",
     "way": "full",
     "slice": "档 middle",
-    "value": 0.8450292397660819,
+    "value": 0.8494152046783626,
     "questions": 684
   },
   {
     "metric": "U1",
     "way": "every",
     "slice": "档 middle",
-    "value": 0.5730994152046783,
+    "value": 0.5628654970760234,
     "questions": 684
   },
   {
@@ -395,63 +395,63 @@
     "metric": "U1",
     "way": "words",
     "slice": "档 hard",
-    "value": 0.5416666666666666,
+    "value": 0.5648148148148148,
     "questions": 648
   },
   {
     "metric": "U1",
     "way": "lean",
     "slice": "档 hard",
-    "value": 0.5308641975308642,
+    "value": 0.5339506172839507,
     "questions": 648
   },
   {
     "metric": "U1",
     "way": "full",
     "slice": "档 hard",
-    "value": 0.5555555555555556,
+    "value": 0.558641975308642,
     "questions": 648
   },
   {
     "metric": "U1",
     "way": "every",
     "slice": "档 hard",
-    "value": 0.25308641975308643,
+    "value": 0.25771604938271603,
     "questions": 648
   },
   {
     "metric": "U1",
     "way": "blind",
     "slice": "档 control",
-    "value": 0.9444444444444444,
+    "value": 0.94,
     "questions": 2250
   },
   {
     "metric": "U1",
     "way": "words",
     "slice": "档 control",
-    "value": 0.9826666666666667,
+    "value": 0.9822222222222222,
     "questions": 2250
   },
   {
     "metric": "U1",
     "way": "lean",
     "slice": "档 control",
-    "value": 0.9786666666666667,
+    "value": 0.9773333333333334,
     "questions": 2250
   },
   {
     "metric": "U1",
     "way": "full",
     "slice": "档 control",
-    "value": 0.9831111111111112,
+    "value": 0.9857777777777778,
     "questions": 2250
   },
   {
     "metric": "U1",
     "way": "every",
     "slice": "档 control",
-    "value": 0.9711111111111111,
+    "value": 0.9653333333333334,
     "questions": 2250
   },
   {
@@ -465,28 +465,28 @@
     "metric": "U1",
     "way": "words",
     "slice": "领域 shopping",
-    "value": 0.7333333333333333,
+    "value": 0.7111111111111111,
     "questions": 360
   },
   {
     "metric": "U1",
     "way": "lean",
     "slice": "领域 shopping",
-    "value": 0.775,
+    "value": 0.7777777777777778,
     "questions": 360
   },
   {
     "metric": "U1",
     "way": "full",
     "slice": "领域 shopping",
-    "value": 0.7666666666666667,
+    "value": 0.7722222222222223,
     "questions": 360
   },
   {
     "metric": "U1",
     "way": "every",
     "slice": "领域 shopping",
-    "value": 0.4777777777777778,
+    "value": 0.4583333333333333,
     "questions": 360
   },
   {
@@ -507,21 +507,21 @@
     "metric": "U1",
     "way": "lean",
     "slice": "领域 coding",
-    "value": 0.8888888888888888,
+    "value": 0.8805555555555555,
     "questions": 360
   },
   {
     "metric": "U1",
     "way": "full",
     "slice": "领域 coding",
-    "value": 0.8916666666666667,
+    "value": 0.9,
     "questions": 360
   },
   {
     "metric": "U1",
     "way": "every",
     "slice": "领域 coding",
-    "value": 0.6722222222222223,
+    "value": 0.6694444444444444,
     "questions": 360
   },
   {
@@ -535,28 +535,28 @@
     "metric": "U1",
     "way": "words",
     "slice": "领域 office",
-    "value": 0.7986111111111112,
+    "value": 0.8425925925925926,
     "questions": 432
   },
   {
     "metric": "U1",
     "way": "lean",
+    "slice": "领域 office",
+    "value": 0.7916666666666666,
+    "questions": 432
+  },
+  {
+    "metric": "U1",
+    "way": "full",
     "slice": "领域 office",
     "value": 0.7777777777777778,
     "questions": 432
   },
   {
     "metric": "U1",
-    "way": "full",
-    "slice": "领域 office",
-    "value": 0.7847222222222222,
-    "questions": 432
-  },
-  {
-    "metric": "U1",
     "way": "every",
     "slice": "领域 office",
-    "value": 0.6620370370370371,
+    "value": 0.6527777777777778,
     "questions": 432
   },
   {
@@ -570,28 +570,28 @@
     "metric": "U1",
     "way": "words",
     "slice": "领域 health",
-    "value": 0.6898148148148148,
+    "value": 0.6712962962962963,
     "questions": 432
   },
   {
     "metric": "U1",
     "way": "lean",
     "slice": "领域 health",
-    "value": 0.7013888888888888,
+    "value": 0.6828703703703703,
     "questions": 432
   },
   {
     "metric": "U1",
     "way": "full",
     "slice": "领域 health",
-    "value": 0.6898148148148148,
+    "value": 0.6782407407407407,
     "questions": 432
   },
   {
     "metric": "U1",
     "way": "every",
     "slice": "领域 health",
-    "value": 0.4513888888888889,
+    "value": 0.4537037037037037,
     "questions": 432
   },
   {
@@ -605,28 +605,28 @@
     "metric": "U1",
     "way": "words",
     "slice": "领域 design",
-    "value": 0.76010101010101,
+    "value": 0.7651515151515151,
     "questions": 396
   },
   {
     "metric": "U1",
     "way": "lean",
     "slice": "领域 design",
-    "value": 0.7702020202020202,
+    "value": 0.7474747474747475,
     "questions": 396
   },
   {
     "metric": "U1",
     "way": "full",
     "slice": "领域 design",
-    "value": 0.803030303030303,
+    "value": 0.8181818181818182,
     "questions": 396
   },
   {
     "metric": "U1",
     "way": "every",
     "slice": "领域 design",
-    "value": 0.48737373737373735,
+    "value": 0.4898989898989899,
     "questions": 396
   },
   {
