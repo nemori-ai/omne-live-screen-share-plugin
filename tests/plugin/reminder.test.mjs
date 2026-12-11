@@ -13,9 +13,9 @@ test('the line says, in this order: the timeline, what the call is to do, what t
     '[screen] timeline 0123456789abcdef0123456789abcdef. The pictures above went to the worker, not to you: on the ' +
       'call you see no screen, and the share is working. A worker can look at one, but only after you hand over a ' +
       'delegation: until you do, nobody is looking and you have no answer. ' +
-      'Worker, fetch only screens you were not shown, through Tools: sharedwindow__history lists them, ' +
-      "sharedwindow__picture gives one. Screen is another tool: it pictures the server's own machine. " +
-      'Skill: shared-window.',
+      'Worker, through Tools, for screens you were not shown: sharedwindow__history, ' +
+      "sharedwindow__picture; sharedwindow__wait says when the window goes still. Screen pictures the " +
+      "server's machine. Skill: shared-window.",
   )
 })
 
@@ -34,7 +34,7 @@ test('the line is one line that names this call', () => {
 })
 
 test('the line names the tools a worker answers a note with, and the skill that holds the rest', () => {
-  for (const name of ['history', 'picture']) assert.ok(LINE(CALL).includes(`${PREFIX}${name}`), name)
+  for (const name of ['history', 'picture', 'wait']) assert.ok(LINE(CALL).includes(`${PREFIX}${name}`), name)
   assert.ok(LINE(CALL).includes(`Skill: ${SKILL}`))
 })
 
