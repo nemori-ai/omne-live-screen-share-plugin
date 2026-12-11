@@ -102,7 +102,7 @@ fn a_question_the_best_seeing_way_mostly_answers_is_on_the_screen() {
 }
 
 #[test]
-fn a_question_no_seeing_way_mostly_answers_is_a_fault() {
+fn a_question_no_seeing_way_mostly_answers_is_listed_for_c18_not_called_a_fault() {
     let each = asked(
         "icons",
         Needs::Picture,
@@ -110,8 +110,10 @@ fn a_question_no_seeing_way_mostly_answers_is_a_fault() {
     );
     let records = checking::checked(&each);
     assert!(!records[0].on_screen());
+    // Not a fault: a question no way answers is what the benchmark is for, and C18 is what acts on it.
+    assert_eq!(records[0].fault(), None);
     assert_eq!(
-        records[0].fault().as_deref(),
+        records[0].unanswered().as_deref(),
         Some("design-easy-1/icons：看得见屏幕的三路都没答对，最好的一路是 lean，4/9")
     );
 }
@@ -183,6 +185,10 @@ fn the_page_counts_what_it_lists_and_hands_back_every_fault() {
         page.contains("题 2 道 · 看着屏幕答得对 1 道 · 标了要图的 2 道，其中被只听话答对的 1 道")
     );
     assert!(page.contains("| design-easy-1 | icons | 是 | lean | 9/9 | 0/9 |"));
-    assert_eq!(faults.len(), 1);
-    assert!(faults[0].starts_with("design-easy-1/text：看得见屏幕的三路都没答对"));
+    assert_eq!(
+        faults,
+        ["design-easy-1/text：标了要图，却被只听话的那一路答对 9/9"]
+    );
+    assert!(page.contains("没有一路答对的题 1 道"));
+    assert!(page.contains("- design-easy-1/text：看得见屏幕的三路都没答对"));
 }

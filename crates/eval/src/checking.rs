@@ -39,22 +39,30 @@ impl Checked {
         self.needs_picture && self.blind.1 > 0 && self.blind.0 * 2 > self.blind.1
     }
 
-    /// What is wrong with this record, if anything.
+    /// What is wrong with this question, if anything.
+    ///
+    /// A question no way answers is not wrong: that is what the benchmark is for, and C18 says such a scenario is
+    /// put at another tier or asked differently. A question marked as needing the picture that listening alone
+    /// answers is wrong: either the words carry the answer or the mark is false.
     #[must_use]
     pub fn fault(&self) -> Option<String> {
-        if !self.on_screen() {
-            return Some(format!(
-                "{}/{}：看得见屏幕的三路都没答对，最好的一路是 {}，{}/{}",
-                self.scenario, self.question, self.best, self.seeing.0, self.seeing.1
-            ));
-        }
-        if self.heard_instead() {
-            return Some(format!(
+        self.heard_instead().then(|| {
+            format!(
                 "{}/{}：标了要图，却被只听话的那一路答对 {}/{}",
                 self.scenario, self.question, self.blind.0, self.blind.1
-            ));
-        }
-        None
+            )
+        })
+    }
+
+    /// What a question no way answered looks like in the report, for C18 to act on.
+    #[must_use]
+    pub fn unanswered(&self) -> Option<String> {
+        (!self.on_screen()).then(|| {
+            format!(
+                "{}/{}：看得见屏幕的三路都没答对，最好的一路是 {}，{}/{}",
+                self.scenario, self.question, self.best, self.seeing.0, self.seeing.1
+            )
+        })
     }
 }
 
@@ -118,6 +126,7 @@ pub fn checked(each: &BTreeMap<Way, Vec<One>>) -> Vec<Checked> {
 #[must_use]
 pub fn page(records: &[Checked]) -> (String, Vec<String>) {
     let faults: Vec<String> = records.iter().filter_map(Checked::fault).collect();
+    let unanswered: Vec<String> = records.iter().filter_map(Checked::unanswered).collect();
     let on_screen = records.iter().filter(|one| one.on_screen()).count();
     let needing = records.iter().filter(|one| one.needs_picture).count();
     let heard = records.iter().filter(|one| one.heard_instead()).count();
@@ -140,6 +149,16 @@ pub fn page(records: &[Checked]) -> (String, Vec<String>) {
             one.blind.0,
             one.blind.1,
         );
+    }
+    if !unanswered.is_empty() {
+        let _ = writeln!(
+            said,
+            "\n没有一路答对的题 {} 道。它们不是缺陷，是这份基准要量的东西；照 C18，不顺难度次序的场景重定档或改题：\n",
+            unanswered.len()
+        );
+        for why in &unanswered {
+            let _ = writeln!(said, "- {why}");
+        }
     }
     (said, faults)
 }
