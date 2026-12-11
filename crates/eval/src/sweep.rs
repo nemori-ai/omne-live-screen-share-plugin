@@ -3,6 +3,7 @@
 use std::{collections::BTreeMap, fmt::Write as _, fs, path::Path};
 
 use screen_kernel::{
+    encode::Encoding,
     kernel::{Effect, Picture},
     params::Params,
 };
@@ -67,6 +68,10 @@ pub enum Knob {
     LongEdge,
     /// How many pictures one entry carries at most.
     MaxPictures,
+    /// How hard a picture is squeezed, from 1 to 100.
+    Quality,
+    /// The side of the square cut around a rest of the pointer, in pixels of the frame.
+    CloseUp,
 }
 
 impl Knob {
@@ -79,6 +84,8 @@ impl Knob {
             "settle-ms" => Some(Self::SettleMs),
             "long-edge" => Some(Self::LongEdge),
             "max-pictures" => Some(Self::MaxPictures),
+            "quality" => Some(Self::Quality),
+            "close-up" => Some(Self::CloseUp),
             _ => None,
         }
     }
@@ -92,16 +99,20 @@ impl Knob {
             Self::SettleMs => "settle-ms",
             Self::LongEdge => "long-edge",
             Self::MaxPictures => "max-pictures",
+            Self::Quality => "quality",
+            Self::CloseUp => "close-up",
         }
     }
 
     /// The names a sweep takes.
-    pub const NAMES: [&'static str; 5] = [
+    pub const NAMES: [&'static str; 7] = [
         "small-per-mille",
         "big-per-mille",
         "settle-ms",
         "long-edge",
         "max-pictures",
+        "quality",
+        "close-up",
     ];
 
     /// The same parameters with this knob at this value.
@@ -127,6 +138,16 @@ impl Knob {
             },
             Self::MaxPictures => Params {
                 max_pictures: usize::try_from(to).unwrap_or(1).max(1),
+                ..params
+            },
+            Self::Quality => Params {
+                encoding: Encoding::Jpeg {
+                    quality: u8::try_from(to.clamp(1, 100)).unwrap_or(82),
+                },
+                ..params
+            },
+            Self::CloseUp => Params {
+                close_up: small.max(1),
                 ..params
             },
         }

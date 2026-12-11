@@ -18,7 +18,7 @@ fn every_name_it_offers_is_a_knob_it_knows() {
             "{name} is offered but not known"
         );
     }
-    assert_eq!(Knob::NAMES.len(), 5);
+    assert_eq!(Knob::NAMES.len(), 7);
 }
 
 #[test]

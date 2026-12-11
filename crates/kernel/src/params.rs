@@ -43,7 +43,7 @@ impl Params {
             min_ms: 350,
         },
         lead_ms: 300,
-        long_edge: 640,
+        long_edge: 960,
         encoding: Encoding::Jpeg { quality: 82 },
         close_up: 512,
         max_pictures: 4,
