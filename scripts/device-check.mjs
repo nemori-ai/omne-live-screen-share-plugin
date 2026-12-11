@@ -50,15 +50,21 @@ function throughDevice(preset) {
                     rest[2] === '-' ? -1 : Number(rest[2]),
                     rest[2] === '-' ? -1 : Number(rest[3]),
                   )
-                : what === 'speech-start'
-                  ? device.speechStart(Number(rest[0]))
-                  : what === 'speech-end'
-                    ? device.speechEnd(Number(rest[0]))
-                    : []
+                : what === 'watch'
+                  ? device.watch(Number(rest[0]), Number(rest[1]), Number(rest[3]))
+                  : what === 'unwatch'
+                    ? device.unwatch(Number(rest[0]))
+                    : what === 'speech-start'
+                      ? device.speechStart(Number(rest[0]))
+                      : what === 'speech-end'
+                        ? device.speechEnd(Number(rest[0]))
+                        : []
     for (const effect of effects) {
       if (effect.kind === 'keep') said.push(`keep ${effect.screen} ${effect.picture.length}`)
       if (effect.kind === 'entry')
         said.push(`entry ${effect.from} ${effect.to} ${effect.level} pictures=${effect.pictures.length}`)
+      if (effect.kind === 'watch-hit') said.push(`watch-hit ${effect.watch} ${effect.screen ?? '-'} ${effect.at}`)
+      if (effect.kind === 'watch-gone') said.push(`watch-gone ${effect.watch} ${effect.why}`)
     }
   }
   return said
@@ -83,6 +89,10 @@ function throughNative(preset) {
     if (keep !== null) said.push(`keep ${keep[2]} ${keep[3]}`)
     const entry = /^entry from=(\d+) to=(\d+) row=\w+ level=(\w+) pictures=(\d+)/u.exec(line)
     if (entry !== null) said.push(`entry ${entry[1]} ${entry[2]} ${entry[3].toLowerCase()} pictures=${entry[4]}`)
+    const hit = /^watch-hit id=(\d+) stream=\d+ shot=(\S+) at=(\d+)/u.exec(line)
+    if (hit !== null) said.push(`watch-hit ${hit[1]} ${hit[2]} ${hit[3]}`)
+    const over = /^watch-gone id=(\d+) why=(\w+)/u.exec(line)
+    if (over !== null) said.push(`watch-gone ${over[1]} ${over[2].toLowerCase()}`)
   }
   return said
 }

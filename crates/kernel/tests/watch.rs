@@ -242,10 +242,11 @@ fn a_window_that_cannot_be_seen_is_not_still_it_is_unseen() {
         why: screen_kernel::pick::Blind::Paused,
     });
     assert_eq!(watched(&effects), Vec::<&Effect>::new());
-    // It is still waiting, not over: when frames come back and the window holds still, it happens.
+    // It is still waiting, not over: when frames come back and the window is seen to hold still for the two
+    // seconds asked for — counted from the frame that came back, not from before the pause — it happens.
     assert_eq!(
         watched(&hold(&mut kernel, A, 9000, 11_000, &one)),
-        [&hit(ONE, A, 9000, Some(1))]
+        [&hit(ONE, A, 11_000, Some(1))]
     );
 }
 
@@ -262,5 +263,33 @@ fn still_for_exactly_as_long_as_asked_is_long_enough_and_a_moment_less_is_not() 
     assert_eq!(
         watched(&frame(&mut kernel, A, 2000, &one)),
         [&hit(ONE, A, 2000, Some(1))]
+    );
+}
+
+#[test]
+fn a_stretch_nobody_could_see_does_not_count_towards_being_still() {
+    let (mut kernel, one) = watching();
+    watch(&mut kernel, ONE, A, 1000);
+    hold(&mut kernel, A, 500, 2000, &one);
+    // It happened at 1000 already, so set another and pause: the window shows the same screen either side.
+    watch(&mut kernel, TWO, A, 1000);
+    kernel.push(Event::Blind {
+        stream: A,
+        at: Ms(3000),
+        why: screen_kernel::pick::Blind::Paused,
+    });
+    // Back after four seconds on the same screen. It was not seen to hold still for any of them.
+    assert_eq!(
+        watched(&frame(&mut kernel, A, 7000, &one)),
+        Vec::<&Effect>::new()
+    );
+    assert_eq!(
+        watched(&frame(&mut kernel, A, 7500, &one)),
+        Vec::<&Effect>::new()
+    );
+    // A second of being seen to hold still, and now it is said.
+    assert_eq!(
+        watched(&frame(&mut kernel, A, 8000, &one)),
+        [&hit(TWO, A, 8000, Some(1))]
     );
 }

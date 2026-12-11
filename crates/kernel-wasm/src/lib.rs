@@ -5,11 +5,11 @@ use std::collections::BTreeMap;
 use screen_kernel::{
     dwell::Sample,
     image::Image,
-    kernel::{Effect, Event, Kernel},
+    kernel::{Effect, Event, Kernel, Watching},
     params::Params,
     pick::Blind,
     selftest,
-    units::{Ms, Place, StreamId},
+    units::{Ms, Place, StreamId, WatchId},
 };
 use wasm_bindgen::prelude::{JsValue, wasm_bindgen};
 
@@ -158,6 +158,20 @@ impl Device {
         self.push(Event::SpeechEnd { at: ms(at) })
     }
 
+    /// Tell me when this window stops changing for this long. A number already watching is replaced.
+    pub fn watch(&mut self, id: u32, stream: u32, still_ms: f64) -> Vec<JsValue> {
+        self.push(Event::Watch {
+            id: WatchId(id),
+            stream: StreamId(stream),
+            what: Watching::Still { ms: ms(still_ms) },
+        })
+    }
+
+    /// Stop waiting for that.
+    pub fn unwatch(&mut self, id: u32) -> Vec<JsValue> {
+        self.push(Event::Unwatch { id: WatchId(id) })
+    }
+
     fn push(&mut self, event: Event) -> Vec<JsValue> {
         self.kernel.push(event).iter().map(told).collect()
     }
@@ -239,6 +253,26 @@ fn told(effect: &Effect) -> JsValue {
             }
             set(&out, "pictures", &pictures);
         }
+        Effect::WatchHit {
+            id,
+            stream,
+            shot,
+            at,
+        } => {
+            set(&out, "kind", &JsValue::from_str("watch-hit"));
+            set(&out, "watch", &JsValue::from_f64(f64::from(id.0)));
+            set(&out, "stream", &JsValue::from_f64(f64::from(stream.0)));
+            match shot {
+                Some(shot) => set(&out, "screen", &JsValue::from_f64(f64::from(shot.0))),
+                None => set(&out, "screen", &JsValue::NULL),
+            }
+            set(&out, "at", &JsValue::from_f64(number(at.0)));
+        }
+        Effect::WatchGone { id, why } => {
+            set(&out, "kind", &JsValue::from_str("watch-gone"));
+            set(&out, "watch", &JsValue::from_f64(f64::from(id.0)));
+            set(&out, "why", &JsValue::from_str(why_gone(*why)));
+        }
         _ => set(&out, "kind", &JsValue::from_str("unknown")),
     }
     out.into()
@@ -251,6 +285,15 @@ fn told(effect: &Effect) -> JsValue {
 )]
 fn number(at: u64) -> f64 {
     at as f64
+}
+
+fn why_gone(why: screen_kernel::kernel::Gone) -> &'static str {
+    match why {
+        screen_kernel::kernel::Gone::Ended => "ended",
+        screen_kernel::kernel::Gone::Replaced => "replaced",
+        screen_kernel::kernel::Gone::Taken => "taken",
+        _ => "unknown",
+    }
 }
 
 fn level(level: screen_kernel::ladder::Level) -> &'static str {

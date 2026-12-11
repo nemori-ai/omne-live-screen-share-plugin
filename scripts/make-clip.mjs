@@ -52,6 +52,8 @@ say(9100, 10800) // the pointer rested
 lines.push('speech-start 11200')
 frames(1, 11500, 13500, 'cart')
 lines.push('speech-end 13600') // the screen changed while the sentence was said
+// Two things waited for: one happens while the cart holds still, one is still waiting when its window closes.
+lines.push('watch 7 1 still 1000', 'watch 8 1 still 600000')
 lines.push('blind 1 14000 paused')
 say(14200, 15000) // it cannot be seen
 frames(1, 15500, 17000, 'cart')

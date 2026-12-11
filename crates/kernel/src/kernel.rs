@@ -224,6 +224,8 @@ struct Stream {
     /// The frame in hand, and since when the window shows it.
     frame: Option<Image>,
     since: Ms,
+    /// Since when this window has been *seen* to show it: a stretch nobody could see does not count as still.
+    seen_since: Ms,
     /// The screens kept, oldest first, and the pixels of the newest.
     kept: Vec<Shot>,
     kept_frame: Option<Image>,
@@ -242,6 +244,7 @@ impl Stream {
             state: PickState::Empty,
             frame: None,
             since: Ms(0),
+            seen_since: Ms(0),
             kept: Vec::new(),
             kept_frame: None,
             newer: false,
@@ -400,7 +403,7 @@ impl Kernel {
         let Some(held) = self.streams.get(&stream) else {
             return Vec::new();
         };
-        let still = at.0.saturating_sub(held.since.0);
+        let still = at.0.saturating_sub(held.seen_since.0);
         let shot = held.kept.last().map(|shot| shot.id);
         let hit: Vec<WatchId> = self
             .watches
@@ -447,7 +450,12 @@ impl Kernel {
             .map_or(Class::Big, |change| class_of(change.per_mille(), &params));
         if change.as_ref().is_none_or(|change| !change.is_none()) {
             held.since = at;
+            held.seen_since = at;
             held.newer = true;
+        } else if held.blind.is_some() {
+            // The window shows what it showed before the pause, but whatever it did meanwhile was not seen.
+            // Being still is counted from here, not from before a stretch nobody could watch.
+            held.seen_since = at;
         }
         held.dwells.shaped(image.width(), image.height());
         held.frame = Some(image);
