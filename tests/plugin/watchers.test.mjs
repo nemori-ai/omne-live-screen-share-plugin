@@ -85,3 +85,36 @@ test('what the person is told names the windows while all is well, and says noth
   const after = stepping(state, frame('a', { kind: 'paused', why: '你暂停了' }))
   assert.match(telling(after.state), /One/u)
 })
+
+test('a window that ends says why, and goes on saying it while the others carry on', () => {
+  const { state } = two()
+  const ended = stepping(state, frame('b', { kind: 'ended', why: 'window-closed' })).state
+  assert.match(telling(ended), /Two/u)
+  assert.match(telling(ended), /关了/u)
+  // The window still watched takes frame after frame; the reason the other one went is not rubbed out by them.
+  let later = ended
+  for (let turn = 0; turn < 3; turn += 1) later = stepping(later, frame('a', { kind: 'frame', takenAt: turn })).state
+  assert.match(telling(later), /关了/u)
+})
+
+test('asking for another window clears the reason the last one went', () => {
+  const { state } = two()
+  const ended = stepping(state, frame('b', { kind: 'ended', why: 'window-closed' })).state
+  assert.equal(telling(stepping(ended, { kind: 'start' }).state), '')
+})
+
+test('a window asked for but never picked says so, though it was never watched', () => {
+  let now = stepping(NONE, { kind: 'start' }).state
+  now = stepping(now, lent('c')).state
+  now = stepping(now, { kind: 'settled', lend: 'c', answer: { kind: 'ended', why: 'person-did-not-pick' } }).state
+  assert.deepEqual(watched(now), [])
+  assert.match(telling(now), /没有点/u)
+})
+
+test('an ask the host would not lend says why, instead of ending in silence', () => {
+  const asked = stepping(NONE, { kind: 'start' }).state
+  const refused = stepping(asked, { kind: 'lent', lend: undefined, why: 'no-permission' }).state
+  assert.deepEqual(watched(refused), [])
+  assert.equal(refused.asking, false)
+  assert.match(telling(refused), /允许/u)
+})

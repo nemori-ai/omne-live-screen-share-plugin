@@ -7,7 +7,7 @@ import { NOTHING, handedOver } from './handing.js'
 import { uploaded } from './upload.js'
 import { meaning, watching as watchingIs } from './watched.js'
 import { whyNotHanded } from './words.js'
-import { SHUT, saying, stepped } from './watching.js'
+import { NONE, stepping, telling, watched } from './watchers.js'
 
 const EVERY_MS = 500
 // How many times a call to the plugin's own server side is asked again while its protocol is not there.
@@ -33,6 +33,17 @@ const FATE = {
   taken: { status: 'done', label: '已交出', verb: '说了一句' },
   refused: { status: 'stopped', label: '没有交出', verb: '说了一句，没交进去' },
   unknown: { status: 'failed', label: '不知道', verb: '说了一句，不知道交进去没有' },
+}
+
+/**
+ * The one word for what the tab is doing, from them all: watching while any window is, else paused while any is,
+ * else asking while the person has been asked, else shut. The whole tab shows it, and the shared map reads it.
+ */
+const kindOf = state => {
+  const seen = watched(state)
+  if (seen.some(one => one.kind === 'watching')) return 'watching'
+  if (seen.some(one => one.kind === 'paused')) return 'paused'
+  return state.asking ? 'asking' : 'shut'
 }
 
 /** The number of a call: 128 random bits as thirty-two hex digits. It is made here and goes only into entries. */
@@ -71,7 +82,7 @@ function callOf(session, preset) {
     number: callNumber(),
     session,
     kernel,
-    state: SHUT,
+    state: NONE,
     streams: new Map(),
     nextStream: 0,
     refs: new Map(),
@@ -89,7 +100,7 @@ export function panel({ React, ui, ports, shell }) {
 
   function Watching({ session: ours }) {
     const [inCall, setInCall] = React.useState(false)
-    const [state, setState] = React.useState(SHUT)
+    const [state, setState] = React.useState(NONE)
     const [kept, setKept] = React.useState([])
     const [entries, setEntries] = React.useState([])
     const [trouble, setTrouble] = React.useState('')
@@ -197,9 +208,9 @@ export function panel({ React, ui, ports, shell }) {
             await step({ kind: 'lent', lend: answer.lend, why: answer.why })
           }
           if (effect.kind === 'settle')
-            void observe.settled(effect.lend).then(answer => step({ kind: 'settled', answer }), failed)
+            void observe.settled(effect.lend).then(answer => step({ kind: 'settled', lend: effect.lend, answer }), failed)
           if (effect.kind === 'take')
-            void observe.frame(effect.lend).then(answer => step({ kind: 'frame', answer }), failed)
+            void observe.frame(effect.lend).then(answer => step({ kind: 'frame', lend: effect.lend, answer }), failed)
           if (effect.kind === 'release') void Promise.resolve(observe.release(effect.lend)).catch(failed)
           if (effect.kind === 'opened') {
             now.nextStream += 1
@@ -228,10 +239,10 @@ export function panel({ React, ui, ports, shell }) {
         if (now === undefined) return
         // What goes wrong here is the person's to see: a port that is not there, a worker that did not start.
         try {
-          const found = stepped(now.state, event)
+          const found = stepping(now.state, event)
           now.state = found.state
           setState(found.state)
-          watchingIs(ours, { call: now.number, state: meaning(found.state.kind) })
+          watchingIs(ours, { call: now.number, state: meaning(kindOf(found.state)) })
           await carry(now, found.effects)
         } catch (failure) {
           failed(failure)
@@ -257,7 +268,7 @@ export function panel({ React, ui, ports, shell }) {
           held.current = undefined
           now.kernel.stop()
           setInCall(false)
-          setState(SHUT)
+          setState(NONE)
           watchingIs(ours, { call: now.number, state: 'idle' })
           return
         }
@@ -285,16 +296,18 @@ export function panel({ React, ui, ports, shell }) {
       }
     }, [])
 
-    const words = saying(state)
-    const watching = state.kind === 'watching'
-    const can = inCall && (state.kind === 'shut' || state.kind === 'over')
+    const words = telling(state)
+    const seen = watched(state)
+    const can = inCall && !state.asking
     return React.createElement(
       'div',
       {
         className: 'screen-share-tab',
         'data-screen': 'state',
-        'data-kind': state.kind,
+        'data-kind': kindOf(state),
         'data-in-call': String(inCall),
+        'data-ones': state.ones.map(one => `${one.kind}:${String(one.lend ?? '')}`).join(','),
+        'data-ended': state.ended === null || state.ended === undefined ? '' : `${state.ended.title}:${state.ended.why}`,
       },
       React.createElement(
         'div',
@@ -308,19 +321,49 @@ export function panel({ React, ui, ports, shell }) {
           },
         },
         can
-          ? React.createElement(ui.Button, { variant: 'secondary', onClick: () => held.start?.() }, '让它看一个窗口')
+          ? React.createElement(
+              ui.Button,
+              { variant: 'secondary', onClick: () => held.start?.() },
+              seen.length === 0 ? '让它看一个窗口' : '再看一个窗口',
+            )
           : null,
         words === ''
           ? null
           : React.createElement('p', { 'data-screen': 'said', style: { flex: '1 1 auto', margin: 0 } }, words),
-        watching
-          ? React.createElement(
+        seen.length === 0
+          ? null
+          : React.createElement(
               ui.IconButton,
-              { label: '不看了', tooltipSide: 'left', onClick: () => void step({ kind: 'stop' }) },
+              { label: seen.length === 1 ? '不看了' : '都不看了', tooltipSide: 'left', onClick: () => void step({ kind: 'stop' }) },
               React.createElement(ui.StopIcon, { 'aria-hidden': 'true' }),
-            )
-          : null,
+            ),
       ),
+      // One window needs no list: the head already says what is watched and stops it. Several do.
+      seen.length < 2
+        ? null
+        : React.createElement(
+            ui.FactList,
+            { 'aria-label': '看着的窗口', 'data-screen': 'windows' },
+            seen.map(one =>
+              React.createElement(
+                ui.FactRow,
+                { key: one.lend, term: one.window.title },
+                React.createElement(
+                  'span',
+                  { 'data-window': one.lend, 'data-window-kind': one.kind },
+                  React.createElement(
+                    ui.IconButton,
+                    {
+                      label: `不看「${one.window.title}」了`,
+                      tooltipSide: 'left',
+                      onClick: () => void step({ kind: 'stop', lend: one.lend }),
+                    },
+                    React.createElement(ui.StopIcon, { 'aria-hidden': 'true' }),
+                  ),
+                ),
+              ),
+            ),
+          ),
       trouble === '' ? null : React.createElement(ui.InlineNotice, { tone: 'danger', title: '没能看成' }, trouble),
       inCall
         ? null
@@ -330,7 +373,7 @@ export function panel({ React, ui, ports, shell }) {
             hint: '接通之后，你指一个窗口，它就能看着那个窗口说话。',
             'data-screen': 'idle',
           }),
-      inCall && entries.length === 0 && kept.length === 0 && state.kind === 'shut'
+      inCall && entries.length === 0 && kept.length === 0 && seen.length === 0 && !state.asking
         ? React.createElement(ui.EmptyState, {
             icon: ui.ViewIcon,
             title: '还没看任何窗口',
