@@ -5,6 +5,7 @@
 // another session's tab.
 import { NOTHING, handedOver } from './handing.js'
 import { uploaded } from './upload.js'
+import { shown } from './monitor.js'
 import { meaning, watching as watchingIs } from './watched.js'
 import { whyNotHanded } from './words.js'
 import { NONE, stepping, telling, watched } from './watchers.js'
@@ -33,6 +34,105 @@ const FATE = {
   taken: { status: 'done', label: '已交出', verb: '说了一句' },
   refused: { status: 'stopped', label: '没有交出', verb: '说了一句，没交进去' },
   unknown: { status: 'failed', label: '不知道', verb: '说了一句，不知道交进去没有' },
+}
+
+/**
+ * One card of the monitor: the window's latest frame, its name, and a stop of its own. A window being watched is
+ * the normal state and the card says nothing then; a frame that stopped coming is drained of colour and the card
+ * says why. Nothing here is drawn that is not a fact: no counting, no made-up progress.
+ */
+function card(kit, one, look, stop) {
+  const { React, ui } = kit
+  const said = shown(one, look)
+  return React.createElement(
+    'div',
+    {
+      key: one.lend,
+      'data-window': one.lend,
+      'data-window-kind': one.kind,
+      style: {
+        border: '1px solid var(--omne-line)',
+        borderRadius: 'var(--omne-radius-card)',
+        background: 'var(--omne-surface-panel)',
+        overflow: 'hidden',
+      },
+    },
+    React.createElement(
+      'div',
+      {
+        'data-window-view': said.look,
+        style: {
+          position: 'relative',
+          background: 'var(--omne-surface-field)',
+          borderBottom: '1px solid var(--omne-line-subtle)',
+          aspectRatio: '16 / 10',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        },
+      },
+      said.picture === null
+        ? null
+        : React.createElement('img', {
+            src: said.picture,
+            alt: `「${said.title}」现在的画面`,
+            style: {
+              width: '100%',
+              height: '100%',
+              objectFit: 'contain',
+              display: 'block',
+              filter: said.look === 'still' ? 'grayscale(1) brightness(0.82)' : 'none',
+            },
+          }),
+      said.said === ''
+        ? null
+        : React.createElement(
+            'span',
+            {
+              'data-window-said': '',
+              style: {
+                position: 'absolute',
+                padding: '0 var(--omne-space-inline)',
+                borderRadius: 'var(--omne-radius-chip)',
+                background: 'var(--omne-surface-overlay)',
+                color: 'var(--omne-ink-muted)',
+                font: 'var(--omne-text-caption)',
+              },
+            },
+            said.said,
+          ),
+    ),
+    React.createElement(
+      'div',
+      {
+        style: {
+          display: 'flex',
+          alignItems: 'center',
+          gap: 'var(--omne-space-inline)',
+          padding: 'var(--omne-space-inline)',
+        },
+      },
+      React.createElement(
+        'span',
+        {
+          style: {
+            flex: '1 1 auto',
+            minWidth: 0,
+            font: 'var(--omne-text-ui)',
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+          },
+        },
+        said.title,
+      ),
+      React.createElement(
+        ui.Button,
+        { variant: 'ghost', size: 'icon', 'aria-label': `不看「${said.title}」了`, onClick: stop },
+        React.createElement(ui.StopIcon, { 'aria-hidden': 'true' }),
+      ),
+    ),
+  )
 }
 
 /**
@@ -101,6 +201,7 @@ export function panel({ React, ui, ports, shell }) {
   function Watching({ session: ours }) {
     const [inCall, setInCall] = React.useState(false)
     const [state, setState] = React.useState(NONE)
+    const [looks, setLooks] = React.useState(() => new Map())
     const [kept, setKept] = React.useState([])
     const [entries, setEntries] = React.useState([])
     const [trouble, setTrouble] = React.useState('')
@@ -223,6 +324,16 @@ export function panel({ React, ui, ports, shell }) {
           if (effect.kind === 'unseen') await asked(now, 'blind', [stream, await observe.now(), effect.why])
           if (effect.kind === 'saw') {
             const frame = effect.frame
+            // The person watches what it watches: the latest frame of this window stays in hand, the one before
+            // it is let go of, so the monitor shows now and holds nothing else.
+            const look = URL.createObjectURL(frame.picture)
+            setLooks(before => {
+              const after = new Map(before)
+              const gone = after.get(effect.lend)
+              if (gone !== undefined) URL.revokeObjectURL(gone)
+              after.set(effect.lend, look)
+              return after
+            })
             const bytes = new Uint8Array(await frame.picture.arrayBuffer())
             for (const sample of frame.pointer ?? []) {
               const [x, y] =
@@ -281,6 +392,8 @@ export function panel({ React, ui, ports, shell }) {
 
       const start = () => void step({ kind: 'start' })
       held.start = start
+      // The render reaches the loop only through here: `step` lives in this effect, nothing outside it can see it.
+      held.step = step
       const beat = setInterval(() => void step({ kind: 'tick' }), EVERY_MS)
       const unsubscribe = call.subscribe(listen)
       listen()
@@ -334,34 +447,26 @@ export function panel({ React, ui, ports, shell }) {
           ? null
           : React.createElement(
               ui.IconButton,
-              { label: seen.length === 1 ? '不看了' : '都不看了', tooltipSide: 'left', onClick: () => void step({ kind: 'stop' }) },
+              { label: seen.length === 1 ? '不看了' : '都不看了', tooltipSide: 'left', onClick: () => void held.step?.({ kind: 'stop' }) },
               React.createElement(ui.StopIcon, { 'aria-hidden': 'true' }),
             ),
       ),
-      // One window needs no list: the head already says what is watched and stops it. Several do.
-      seen.length < 2
+      // The monitor: one card a window, its latest frame in it. What has happened is the ledger below.
+      seen.length === 0
         ? null
         : React.createElement(
-            ui.FactList,
-            { 'aria-label': '看着的窗口', 'data-screen': 'windows' },
+            'div',
+            {
+              'data-screen': 'monitor',
+              style: {
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 'var(--omne-space-block)',
+                marginBottom: 'var(--omne-space-section)',
+              },
+            },
             seen.map(one =>
-              React.createElement(
-                ui.FactRow,
-                { key: one.lend, term: one.window.title },
-                React.createElement(
-                  'span',
-                  { 'data-window': one.lend, 'data-window-kind': one.kind },
-                  React.createElement(
-                    ui.IconButton,
-                    {
-                      label: `不看「${one.window.title}」了`,
-                      tooltipSide: 'left',
-                      onClick: () => void step({ kind: 'stop', lend: one.lend }),
-                    },
-                    React.createElement(ui.StopIcon, { 'aria-hidden': 'true' }),
-                  ),
-                ),
-              ),
+              card({ React, ui }, one, looks.get(one.lend), () => void held.step?.({ kind: 'stop', lend: one.lend })),
             ),
           ),
       trouble === '' ? null : React.createElement(ui.InlineNotice, { tone: 'danger', title: '没能看成' }, trouble),
@@ -455,3 +560,6 @@ export function panel({ React, ui, ports, shell }) {
     render: ({ subject }) => React.createElement(Watching, { session: subject }),
   }
 }
+
+// The card is drawn from the kit it is given, never from anything of the module: a test can draw one.
+export { card }
