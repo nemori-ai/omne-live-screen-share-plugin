@@ -373,6 +373,9 @@ export function panel({ React, ui, ports, shell }) {
         if (now.beats % WAITS_EVERY !== 0) return
         const answer = await reached('watching', { call: now.number })
         if (answer?.outcome !== 'succeeded') return
+        // The agent asked the person for a window: the same step as the person pressing the button themselves,
+        // so they see the one picker they know, with the reason this plugin always gives.
+        if (answer.body.asked === true) held.start?.()
         // Where the agent pointed, if anywhere: the host draws it on the window the person is watching.
         const [at] = answer.body.point ?? []
         const where = [...now.streams.keys()].at(-1)

@@ -88,3 +88,22 @@ export async function pointTaken(storage, call) {
   done(await storage.put({ key: pointKey(call), value: null }), 'take away where to point')
   return answer.value ?? undefined
 }
+
+/** Whether the agent has asked the person to show it a window, waiting for the page to put the picker up. */
+const askKey = call => `calls/${call}/asked`
+
+/** Asks the person to pick a window for it to watch. Asking twice before the page reads it asks once. */
+export async function askSet(storage, { call }) {
+  if (!validCall(call)) return { set: false, why: 'invalid: call is the number of this call' }
+  done(await storage.put({ key: askKey(call), value: true }), 'ask the person for a window')
+  return { set: true }
+}
+
+/** Whether to put the picker up, taken away as it is read: the person is asked once for each asking. */
+export async function askTaken(storage, call) {
+  if (!validCall(call)) return false
+  const answer = done(await storage.get({ key: askKey(call) }), 'read whether to ask')
+  if (answer.found !== true || answer.value !== true) return false
+  done(await storage.put({ key: askKey(call), value: false }), 'take away the asking')
+  return true
+}

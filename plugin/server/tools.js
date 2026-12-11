@@ -4,6 +4,7 @@ import { flipped, known, looked, validCall, viewsOf } from './timeline.js'
 import {
   LEAST_SECONDS,
   MOST_SECONDS,
+  askSet,
   pointSet,
   watchSet,
   watchStop,
@@ -118,6 +119,23 @@ async function here({ timeline: call, x, y, words: label }, { ports }) {
   )
 }
 
+/**
+ * Asks the person to show it a window.
+ *
+ * It cannot pick one: the person picks, on their own screen, and may pick nothing. So this says it asked and
+ * no more, and tells the agent to say out loud what it wants to see — a picker with no reason is a puzzle.
+ */
+async function ask({ timeline: call }, { ports }) {
+  if (!validCall(call) || !(await known(ports.storage, call))) return words(NO_TIMELINE)
+  const answer = await askSet(ports.storage, { call })
+  if (answer.set !== true) return words(answer.why)
+  return words(
+    'Asked. The person is shown their own screen to click a window on, and may click none. Say out loud what ' +
+      'you want to see and why: a picker with no reason is a puzzle. You will know they picked when a note of ' +
+      'this call names the window.',
+  )
+}
+
 /** What a call is still waiting for, for a reply that has to name them. */
 function left(watching) {
   return watching.length === 0
@@ -164,6 +182,13 @@ export function tools() {
         effect: 'read',
         modalities: ['image'],
         run: picture,
+      },
+      ask: {
+        summary:
+          'Asks the person to show you a window of their screen — for "could you show me that?". They pick, on their own screen, and may pick none.',
+        params: { type: 'object', properties: { timeline }, required: ['timeline'] },
+        effect: 'write',
+        run: ask,
       },
       here: {
         summary:

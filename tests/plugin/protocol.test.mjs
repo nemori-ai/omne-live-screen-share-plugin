@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import { fateOf, protocol } from '../../plugin/server/protocol.js'
 import { reminded } from '../../plugin/server/reminder.js'
 import { SOURCE } from '../../plugin/server/source.js'
-import { pointSet, watchSet } from '../../plugin/server/watches.js'
+import { askSet, pointSet, watchSet } from '../../plugin/server/watches.js'
 import { storage } from './store.mjs'
 
 test('done is taken', () => {
@@ -137,4 +137,13 @@ test('where to point comes back once, with the readings, and is gone the next ti
   assert.deepEqual(first.body.point, [{ x: 0.6, y: 0.4, words: '这个' }])
   const again = await handlers.watching({ call: CALL }, { ports })
   assert.deepEqual(again.body.point, [], 'the page draws each place once')
+})
+
+test('the agent asking for a window comes back once, and is gone the next time', async () => {
+  const store = storage()
+  const { handlers } = protocol()
+  const ports = { storage: store, settings: { async read() { return { outcome: 'done', value: { found: false } } } } }
+  await askSet(store, { call: CALL })
+  assert.equal((await handlers.watching({ call: CALL }, { ports })).body.asked, true)
+  assert.equal((await handlers.watching({ call: CALL }, { ports })).body.asked, false, 'the person is asked once')
 })
