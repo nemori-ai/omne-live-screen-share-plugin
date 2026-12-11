@@ -32,7 +32,11 @@ if (about.prepare !== undefined && about.prepare !== null) {
 let server
 if (about.serve !== undefined && about.serve !== null) {
   const port = String(about.serve.port)
-  server = spawn('node', [join(here, 'render', 'serve.mjs'), '--root', join(at, about.serve.root), '--port', port], {
+  // An arena whose pages are a Collabora needs its documents handed over WOPI, or its canvas never appears.
+  const wopi = (about.serve.wopi ?? []).map(name => join(work, name))
+  const args = [join(here, 'render', 'serve.mjs'), '--root', join(at, about.serve.root), '--port', port]
+  if (wopi.length > 0) args.push('--wopi', ...wopi)
+  server = spawn('node', args, {
     stdio: ['ignore', 'pipe', 'pipe'],
   })
   for (let turn = 0; turn < 60; turn += 1) {
@@ -40,7 +44,21 @@ if (about.serve !== undefined && about.serve !== null) {
     if (got !== undefined) break
     await new Promise(done => setTimeout(done, 500))
   }
-  console.log(`台子起在 ${port}`)
+  if (wopi.length > 0) {
+    let served
+    for (let turn = 0; turn < 20; turn += 1) {
+      served = await fetch(`http://127.0.0.1:${port}/wopi/files/0`)
+        .then(got => got.status)
+        .catch(() => undefined)
+      if (served === 200) break
+      await new Promise(done => setTimeout(done, 500))
+    }
+    if (served !== 200) {
+      server.kill()
+      throw new Error(`文档没有交出去：/wopi/files/0 答 ${String(served ?? '不通')}，要的是 200`)
+    }
+  }
+  console.log(`台子起在 ${port}${wopi.length > 0 ? `，交出 ${String(wopi.length)} 份文档` : ''}`)
 }
 
 // A container of this arena can die between one day's recording and the next (ours was killed with 137 overnight),
