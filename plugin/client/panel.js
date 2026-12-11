@@ -162,7 +162,17 @@ export function panel({ React, ui, ports, shell }) {
                 if (after.lost !== undefined) failed('更早的一条不知道有没有交进去，已经放掉')
                 const { fate, why } = after
                 setEntries(before =>
-                  [{ at: effect.to, pictures: contents.length, fate, why }, ...before].slice(0, 12),
+                  [
+                    {
+                      from: effect.from,
+                      at: effect.to,
+                      screens: (effect.pictures ?? []).map(one => one.screen),
+                      pictures: contents.length,
+                      fate,
+                      why,
+                    },
+                    ...before,
+                  ].slice(0, 12),
                 )
               }
             }
@@ -343,6 +353,9 @@ export function panel({ React, ui, ports, shell }) {
                     'data-pictures': String(one.pictures),
                     'data-fate': one.fate,
                     'data-why': one.why,
+                    'data-from': String(one.from),
+                    'data-at': String(one.at),
+                    'data-screens': one.screens.join(' '),
                   },
                   React.createElement(
                     ui.TraceRow,
@@ -370,7 +383,11 @@ export function panel({ React, ui, ports, shell }) {
                 React.createElement(
                   ui.FactRow,
                   { key: one.screen, term: `#${String(one.screen)}` },
-                  React.createElement('span', { 'data-kept': '' }, clock(one.since)),
+                  React.createElement(
+                    'span',
+                    { 'data-kept': '', 'data-screen-no': String(one.screen), 'data-since': String(one.since) },
+                    clock(one.since),
+                  ),
                 ),
               ),
             ),
