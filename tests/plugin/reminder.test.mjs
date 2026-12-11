@@ -5,13 +5,20 @@ import { LINE, PREFIX, SKILL, reminded } from '../../plugin/server/reminder.js'
 import { tools } from '../../plugin/server/tools.js'
 import { CALL } from './store.mjs'
 
-test('the line says, in this order: the timeline, what to fetch and with what, what it is not, and the skill', () => {
+// Two read this line: the model of the call, which never sees a screen, and the worker, which fetches them.
+test('the line says, in this order: the timeline, what the call is to do, what the worker is to do, and the skill', () => {
   assert.equal(
     LINE('0123456789abcdef0123456789abcdef'),
-    '[screen] timeline 0123456789abcdef0123456789abcdef. Fetch only screens you were not shown, through Tools: ' +
-      'sharedwindow__history lists them, sharedwindow__picture gives one. Screen is another tool: it pictures the ' +
-      "server's own machine. Skill: shared-window.",
+    '[screen] timeline 0123456789abcdef0123456789abcdef. On the call you do not see these screens; the worker does: ' +
+      'to answer anything about one, hand over a delegation. Worker, fetch only screens you were not shown, through ' +
+      'Tools: sharedwindow__history lists them, sharedwindow__picture gives one. Screen is another tool: it pictures ' +
+      "the server's own machine. Skill: shared-window.",
   )
+})
+
+test('the line tells the call what it cannot do before it tells the worker what to do', () => {
+  const line = LINE(CALL)
+  assert.ok(line.indexOf('hand over a delegation') < line.indexOf('Worker,'), line)
 })
 
 test('an entry carries its words, then the line, and nothing else', () => {
@@ -28,7 +35,7 @@ test('every tool the plugin gives is named in the line by its whole name', () =>
 })
 
 test('the line stays short: every entry carries it to the voice model too', () => {
-  assert.ok(LINE(CALL).length <= 260, String(LINE(CALL).length))
+  assert.ok(LINE(CALL).length <= 400, String(LINE(CALL).length))
 })
 
 test('the skill the line names is the one the plugin carries', () => {

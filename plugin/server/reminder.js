@@ -10,8 +10,11 @@ export const PREFIX = 'sharedwindow__'
 /** The name of the skill that says how to use the notes and the tools. */
 export const SKILL = 'shared-window'
 
-/** The line: the number of the timeline, the two tools, what they are not, and where more is said. */
+// Two read this line. The model of the call is told first, because a screen never reaches it and it would
+// otherwise answer from a picture it does not have; the worker, which does fetch screens, is told after.
+
+/** The line: the timeline, what the call is to do, what the worker is to do, and where more is said. */
 export const LINE = call =>
-  `[screen] timeline ${call}. Fetch only screens you were not shown, through Tools: ${PREFIX}history lists them, ${PREFIX}picture gives one. Screen is another tool: it pictures the server's own machine. Skill: ${SKILL}.`
+  `[screen] timeline ${call}. On the call you do not see these screens; the worker does: to answer anything about one, hand over a delegation. Worker, fetch only screens you were not shown, through Tools: ${PREFIX}history lists them, ${PREFIX}picture gives one. Screen is another tool: it pictures the server's own machine. Skill: ${SKILL}.`
 
 export const reminded = ({ text, call }) => `${text}\n${LINE(call)}`
