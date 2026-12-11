@@ -166,6 +166,7 @@ export function panel({ React, ui, ports, shell }) {
                     {
                       from: effect.from,
                       at: effect.to,
+                      taken: performance.now(),
                       screens: (effect.pictures ?? []).map(one => one.screen),
                       pictures: contents.length,
                       fate,
@@ -355,6 +356,7 @@ export function panel({ React, ui, ports, shell }) {
                     'data-why': one.why,
                     'data-from': String(one.from),
                     'data-at': String(one.at),
+                    'data-taken': String(one.taken),
                     'data-screens': one.screens.join(' '),
                   },
                   React.createElement(
