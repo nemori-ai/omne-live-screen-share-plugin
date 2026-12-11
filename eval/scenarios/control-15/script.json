@@ -4,6 +4,7 @@
     "height": 800
   },
   "window": "Browser",
+  "freeze": false,
   "data": [
     {
       "id": "grades",

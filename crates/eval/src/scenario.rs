@@ -61,6 +61,9 @@ pub struct Played {
 /// How a scenario is played, as the list of scenarios reads it.
 #[derive(Debug, Clone, Deserialize)]
 pub struct Script {
+    /// Whether a style may be injected to still what moves; false where the arena's pages forbid an inline one.
+    #[serde(default = "yes")]
+    pub freeze: bool,
     /// The pieces of data it is played over.
     pub data: Vec<Piece>,
     /// Its takes, one a question.
@@ -194,6 +197,11 @@ pub struct Manifest {
     pub recording: String,
     /// Every file and its SHA-256.
     pub files: BTreeMap<String, String>,
+}
+
+/// What a script says of freezing when it says nothing.
+fn yes() -> bool {
+    true
 }
 
 /// Reads one JSON file.

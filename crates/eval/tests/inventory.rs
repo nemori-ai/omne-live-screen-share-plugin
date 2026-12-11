@@ -62,6 +62,7 @@ fn whole(id: &str, domain: &str, tier: &str) -> Listed {
         },
         questions: Questions { questions },
         script: Script {
+            freeze: true,
             data: ["one", "two", "three"]
                 .into_iter()
                 .map(|each| Piece {
@@ -176,6 +177,20 @@ fn a_question_too_few_or_a_piece_of_data_too_few_is_a_fault() {
             "each question is asked over three pieces of data",
             "each question states its answer for every piece of data",
         ]
+    );
+}
+
+#[test]
+fn one_scenario_of_an_arena_freezing_where_its_fellows_do_not_is_a_fault() {
+    let mut listed = benchmark();
+    let one = listed
+        .iter_mut()
+        .find(|one| one.about.id == "office-middle-3")
+        .expect("one of the benchmark");
+    one.script.freeze = false;
+    assert_eq!(
+        clauses(&listed),
+        ["the scenarios of one arena agree on whether a style may be injected"]
     );
 }
 

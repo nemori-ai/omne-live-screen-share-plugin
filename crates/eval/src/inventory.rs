@@ -318,11 +318,35 @@ fn predicting(one: &Listed, faults: &mut Vec<Fault>) {
     }
 }
 
+/// Whether a style may be injected to still what moves is a property of the arena's pages, not of one scenario:
+/// the scenarios of one arena must say the same, or the odd one out fails on a page that forbids it.
+fn freezing(listed: &[Listed], faults: &mut Vec<Fault>) {
+    let mut said: BTreeMap<&str, (bool, &str)> = BTreeMap::new();
+    for one in listed {
+        let arena = one.about.arena.as_str();
+        let Some((freeze, whose)) = said.get(arena).copied() else {
+            said.insert(arena, (one.script.freeze, one.about.id.as_str()));
+            continue;
+        };
+        if one.script.freeze != freeze {
+            faults.push(fault(
+                "the scenarios of one arena agree on whether a style may be injected",
+                &one.about.id,
+                format!(
+                    "freeze {}, while {whose} of the same arena says {freeze}",
+                    one.script.freeze
+                ),
+            ));
+        }
+    }
+}
+
 /// Everything the benchmark is asked to hold, over the scenarios given.
 #[must_use]
 pub fn faults(listed: &[Listed]) -> Vec<Fault> {
     let mut faults = Vec::new();
     counts(listed, &mut faults);
+    freezing(listed, &mut faults);
     for one in listed {
         asking(one, &mut faults);
         filling(one, &mut faults);
