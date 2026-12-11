@@ -293,3 +293,11 @@ fn a_stretch_nobody_could_see_does_not_count_towards_being_still() {
         [&hit(TWO, A, 8000, Some(1))]
     );
 }
+
+#[test]
+fn the_lean_preset_sends_a_smaller_picture_than_the_full_one() {
+    // Measured, not chosen: at 640 the lean way answers within the margin of what it answers at 1280 and sends
+    // 2.6 times fewer bytes, while the full way loses five points. See docs/report/parameters.md.
+    assert_eq!(Params::LEAN.long_edge, 640);
+    assert_eq!(Params::FULL.long_edge, 1280);
+}

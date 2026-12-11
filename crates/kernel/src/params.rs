@@ -43,16 +43,17 @@ impl Params {
             min_ms: 350,
         },
         lead_ms: 300,
-        long_edge: 1280,
+        long_edge: 640,
         encoding: Encoding::Jpeg { quality: 82 },
         close_up: 512,
         max_pictures: 4,
         ladder: Ladder::LEAN,
     };
 
-    /// The full preset: the lean one, with pictures for every sentence said while a window is seen.
+    /// The full preset: the lean one, with pictures for every sentence, at the size small text reads at.
     pub const FULL: Self = Self {
         ladder: Ladder::FULL,
+        long_edge: 1280,
         ..Self::LEAN
     };
 }
