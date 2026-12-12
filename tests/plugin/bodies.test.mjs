@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { didBody, entryBody, keepBody, placeOf, showBody, waitedBody, watchingBody } from '../../plugin/client/bodies.js'
+import { didBody, entryBody, keepBody, placeOf, showBody, waitedBody, watchingBody, windowFor } from '../../plugin/client/bodies.js'
 import { protocol } from '../../plugin/server/protocol.js'
 
 const fieldsOf = name => protocol().contract.operations[name].body.fields
@@ -52,4 +52,15 @@ test('a place tells the page which window it was read off, and says nothing of a
   })
   assert.deepEqual(placeOf({ point: [{ id: 2, x: 250, y: 500, words: '' }] }), { id: 2, x: 0.25, y: 0.5, words: '' })
   assert.equal(placeOf({ point: [] }), undefined)
+})
+
+test('a place is drawn on the window whose stream it names, not on the window of that number', () => {
+  // The page holds lent windows by what the host calls them, each with the number of its stream: the two are
+  // different numbers. A real call drew nothing because one was looked up as the other.
+  const streams = new Map([['lend-a', 1], ['lend-b', 2]])
+  assert.equal(windowFor(streams, { stream: 1 }), 'lend-a')
+  assert.equal(windowFor(streams, { stream: 2 }), 'lend-b')
+  assert.equal(windowFor(streams, {}), 'lend-b', 'naming no stream, the newest window')
+  assert.equal(windowFor(streams, { stream: 3 }), undefined, 'a stream no window has is drawn nowhere')
+  assert.equal(windowFor(new Map(), {}), undefined)
 })

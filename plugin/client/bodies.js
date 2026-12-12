@@ -56,3 +56,15 @@ export const didBody = ({ call, point, asked }) => ({
   ...(point === undefined ? {} : { point }),
   ...(asked === undefined ? {} : { asked }),
 })
+
+/**
+ * Which lent window a place is drawn on: the one whose stream the place names, else the newest one.
+ *
+ * `streams` is what the page holds: each lent window by the number of its stream, in the order they were lent.
+ * A place that names a stream no window has any more answers nothing — it is not drawn on another window.
+ */
+export function windowFor(streams, at) {
+  const lent = [...streams]
+  if (at.stream === undefined) return lent.at(-1)?.[0]
+  return lent.find(([, stream]) => stream === at.stream)?.[0]
+}

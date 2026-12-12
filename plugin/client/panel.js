@@ -3,7 +3,7 @@
 // the host's media store, and hands the entries to its own server side.
 // It knows nothing of how the kernel decides. It is in the session it watches: a call in another session is
 // another session's tab.
-import { didBody, entryBody, keepBody, placeOf, showBody, waitedBody, watchingBody } from './bodies.js'
+import { didBody, entryBody, keepBody, placeOf, showBody, waitedBody, watchingBody, windowFor } from './bodies.js'
 import { FATE } from './fate.js'
 import { NOTHING, handedOver } from './handing.js'
 import { reaching } from './reaching.js'
@@ -385,8 +385,7 @@ export function panel({ React, ui, ports, shell }) {
         // because it believes the person sees a ring.
         const at = placeOf(answer.body)
         if (at !== undefined && at.id !== now.did.point) {
-          const newest = [...now.streams.keys()].at(-1)
-          const where = at.stream === undefined ? newest : now.streams.has(at.stream) ? at.stream : undefined
+          const where = windowFor(now.streams, at)
           if (where !== undefined) {
             const told = await observe.point(where, { x: at.x, y: at.y }, at.words)
             const why = told?.kind === 'pointed' ? '' : whyWatching(String(told?.kind ?? ''))
