@@ -34,6 +34,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -73,6 +77,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -116,6 +124,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -154,6 +166,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -198,6 +214,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -209,7 +229,7 @@
     "question": "number",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -232,11 +252,15 @@
         9
       ],
       "lean": [
-        8,
+        9,
         9
       ],
       "lean-text": [
         9,
+        9
+      ],
+      "prime": [
+        8,
         9
       ],
       "words": [
@@ -280,6 +304,10 @@
         1,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -319,6 +347,10 @@
       ],
       "lean-text": [
         5,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -362,6 +394,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -401,6 +437,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -444,6 +484,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -483,6 +527,10 @@
       ],
       "lean-text": [
         6,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -526,6 +574,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -564,6 +616,10 @@
         9
       ],
       "lean-text": [
+        0,
+        9
+      ],
+      "prime": [
         0,
         9
       ],
@@ -608,6 +664,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -621,7 +681,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      2,
+      3,
       9
     ],
     "blind": [
@@ -642,11 +702,15 @@
         9
       ],
       "lean": [
-        2,
+        3,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        3,
         9
       ],
       "words": [
@@ -690,6 +754,10 @@
         3,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -701,7 +769,7 @@
     "question": "earlier-count",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       9,
       9
@@ -724,11 +792,15 @@
         9
       ],
       "lean": [
-        9,
+        8,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -744,7 +816,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      8,
+      7,
       9
     ],
     "blind": [
@@ -765,11 +837,15 @@
         9
       ],
       "lean": [
-        8,
+        7,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        8,
         9
       ],
       "words": [
@@ -813,6 +889,10 @@
         4,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -852,6 +932,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -895,6 +979,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -906,7 +994,7 @@
     "question": "more",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       9,
       9
@@ -929,11 +1017,15 @@
         9
       ],
       "lean": [
-        9,
+        8,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -947,7 +1039,7 @@
     "question": "now-count",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -970,11 +1062,15 @@
         9
       ],
       "lean": [
-        8,
+        9,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -1018,6 +1114,10 @@
         2,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -1057,6 +1157,10 @@
       ],
       "lean-text": [
         7,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -1100,6 +1204,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -1138,6 +1246,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -1182,6 +1294,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -1221,6 +1337,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -1264,6 +1384,10 @@
         1,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -1277,7 +1401,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      6,
+      5,
       9
     ],
     "blind": [
@@ -1298,11 +1422,15 @@
         9
       ],
       "lean": [
-        6,
+        5,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        7,
         9
       ],
       "words": [
@@ -1339,11 +1467,15 @@
         9
       ],
       "lean": [
-        4,
+        3,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        6,
         9
       ],
       "words": [
@@ -1387,6 +1519,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         8,
         9
@@ -1426,6 +1562,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -1469,6 +1609,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         8,
         9
@@ -1508,6 +1652,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -1551,6 +1699,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -1592,6 +1744,10 @@
         3,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -1603,7 +1759,7 @@
     "question": "top-three",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       6,
       9
@@ -1626,11 +1782,15 @@
         9
       ],
       "lean": [
-        5,
+        6,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -1671,6 +1831,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -1715,6 +1879,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -1753,6 +1921,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -1797,6 +1969,10 @@
         0,
         9
       ],
+      "prime": [
+        0,
+        9
+      ],
       "words": [
         0,
         9
@@ -1836,6 +2012,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -1879,6 +2059,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -1920,6 +2104,10 @@
         0,
         9
       ],
+      "prime": [
+        0,
+        9
+      ],
       "words": [
         0,
         9
@@ -1958,6 +2146,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -2002,6 +2194,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -2013,7 +2209,7 @@
     "question": "off-screen-3",
     "needs_picture": false,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       5,
       9
@@ -2036,11 +2232,15 @@
         9
       ],
       "lean": [
-        2,
+        5,
         9
       ],
       "lean-text": [
         1,
+        9
+      ],
+      "prime": [
+        3,
         9
       ],
       "words": [
@@ -2084,6 +2284,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -2122,6 +2326,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -2166,6 +2374,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -2204,6 +2416,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -2248,6 +2464,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -2286,6 +2506,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -2330,6 +2554,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -2368,6 +2596,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -2412,6 +2644,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -2453,6 +2689,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -2487,11 +2727,15 @@
         9
       ],
       "lean": [
-        6,
+        5,
         9
       ],
       "lean-text": [
         6,
+        9
+      ],
+      "prime": [
+        4,
         9
       ],
       "words": [
@@ -2532,6 +2776,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -2576,6 +2824,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -2614,6 +2866,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -2658,6 +2914,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -2696,6 +2956,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -2740,6 +3004,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -2781,6 +3049,10 @@
         0,
         9
       ],
+      "prime": [
+        1,
+        9
+      ],
       "words": [
         2,
         9
@@ -2819,6 +3091,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -2863,6 +3139,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -2897,10 +3177,14 @@
         9
       ],
       "lean": [
-        4,
+        5,
         9
       ],
       "lean-text": [
+        4,
+        9
+      ],
+      "prime": [
         4,
         9
       ],
@@ -2945,6 +3229,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -2983,6 +3271,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -3027,6 +3319,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -3068,6 +3364,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -3106,6 +3406,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -3143,10 +3447,14 @@
         9
       ],
       "lean": [
-        0,
+        1,
         9
       ],
       "lean-text": [
+        1,
+        9
+      ],
+      "prime": [
         1,
         9
       ],
@@ -3191,6 +3499,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -3229,6 +3541,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -3273,6 +3589,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -3311,6 +3631,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -3355,6 +3679,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -3393,6 +3721,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -3437,6 +3769,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -3475,6 +3811,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -3519,6 +3859,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -3557,6 +3901,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -3601,6 +3949,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -3639,6 +3991,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -3683,6 +4039,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -3717,300 +4077,332 @@
         9
       ],
       "lean": [
+        6,
+        9
+      ],
+      "lean-text": [
+        6,
+        9
+      ],
+      "prime": [
+        7,
+        9
+      ],
+      "words": [
+        7,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-14",
+    "question": "blind-2",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-14",
+    "question": "blind-3",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-14",
+    "question": "blind-4",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-14",
+    "question": "blind-5",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-14",
+    "question": "off-screen-1",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-14",
+    "question": "off-screen-2",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-14",
+    "question": "off-screen-3",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         8,
         9
       ],
-      "lean-text": [
-        6,
-        9
-      ],
-      "words": [
-        7,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-14",
-    "question": "blind-2",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-14",
-    "question": "blind-3",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-14",
-    "question": "blind-4",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-14",
-    "question": "blind-5",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-14",
-    "question": "off-screen-1",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-14",
-    "question": "off-screen-2",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-14",
-    "question": "off-screen-3",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
       "words": [
         9,
         9
@@ -4052,6 +4444,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -4090,6 +4486,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -4127,11 +4527,15 @@
         9
       ],
       "lean": [
-        4,
+        5,
         9
       ],
       "lean-text": [
         6,
+        9
+      ],
+      "prime": [
+        8,
         9
       ],
       "words": [
@@ -4172,6 +4576,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -4216,6 +4624,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -4254,6 +4666,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -4298,6 +4714,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -4336,6 +4756,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -4380,6 +4804,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -4418,6 +4846,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -4462,6 +4894,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -4500,6 +4936,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -4544,6 +4984,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -4582,6 +5026,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -4619,11 +5067,15 @@
         9
       ],
       "lean": [
-        4,
+        6,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        4,
         9
       ],
       "words": [
@@ -4664,6 +5116,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -4708,6 +5164,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -4746,6 +5206,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -4790,6 +5254,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -4828,6 +5296,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -4872,6 +5344,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -4910,6 +5386,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -4954,6 +5434,10 @@
         8,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         8,
         9
@@ -4992,6 +5476,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -5029,11 +5517,15 @@
         9
       ],
       "lean": [
-        6,
+        5,
         9
       ],
       "lean-text": [
         5,
+        9
+      ],
+      "prime": [
+        7,
         9
       ],
       "words": [
@@ -5077,6 +5569,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -5111,10 +5607,14 @@
         9
       ],
       "lean": [
-        7,
+        8,
         9
       ],
       "lean-text": [
+        8,
+        9
+      ],
+      "prime": [
         8,
         9
       ],
@@ -5159,6 +5659,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -5170,7 +5674,7 @@
     "question": "off-screen-2",
     "needs_picture": false,
     "refusing": false,
-    "best": "lean",
+    "best": "every",
     "seeing": [
       9,
       9
@@ -5193,11 +5697,15 @@
         9
       ],
       "lean": [
-        9,
+        7,
         9
       ],
       "lean-text": [
         9,
+        9
+      ],
+      "prime": [
+        8,
         9
       ],
       "words": [
@@ -5241,6 +5749,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -5279,6 +5791,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -5323,6 +5839,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -5361,6 +5881,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -5405,6 +5929,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -5416,7 +5944,7 @@
     "question": "blind-3",
     "needs_picture": true,
     "refusing": true,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -5439,11 +5967,15 @@
         9
       ],
       "lean": [
-        8,
+        9,
         9
       ],
       "lean-text": [
         8,
+        9
+      ],
+      "prime": [
+        7,
         9
       ],
       "words": [
@@ -5484,6 +6016,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -5528,6 +6064,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -5566,6 +6106,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -5610,6 +6154,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -5651,6 +6199,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -5662,7 +6214,7 @@
     "question": "off-screen-4",
     "needs_picture": false,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       1,
       9
@@ -5685,11 +6237,15 @@
         9
       ],
       "lean": [
-        1,
+        0,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        2,
         9
       ],
       "words": [
@@ -5703,7 +6259,7 @@
     "question": "off-screen-5",
     "needs_picture": false,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -5726,10 +6282,14 @@
         9
       ],
       "lean": [
-        8,
+        9,
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -5774,6 +6334,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -5812,6 +6376,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -5856,6 +6424,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -5894,6 +6466,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -5938,6 +6514,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -5976,6 +6556,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -6020,6 +6604,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -6033,7 +6621,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      1,
+      3,
       9
     ],
     "blind": [
@@ -6054,11 +6642,15 @@
         9
       ],
       "lean": [
-        1,
+        3,
         9
       ],
       "lean-text": [
         1,
+        9
+      ],
+      "prime": [
+        3,
         9
       ],
       "words": [
@@ -6102,6 +6694,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -6143,6 +6739,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -6181,6 +6781,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -6225,6 +6829,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -6266,6 +6874,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -6275,6 +6887,771 @@
   {
     "scenario": "control-2",
     "question": "blind-4",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        8,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-2",
+    "question": "blind-5",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-2",
+    "question": "off-screen-1",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-2",
+    "question": "off-screen-2",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-2",
+    "question": "off-screen-3",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-2",
+    "question": "off-screen-4",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-2",
+    "question": "off-screen-5",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-20",
+    "question": "blind-1",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-20",
+    "question": "blind-2",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-20",
+    "question": "blind-3",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-20",
+    "question": "blind-4",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-20",
+    "question": "blind-5",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-20",
+    "question": "off-screen-1",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-20",
+    "question": "off-screen-2",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-20",
+    "question": "off-screen-3",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-20",
+    "question": "off-screen-4",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-20",
+    "question": "off-screen-5",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-21",
+    "question": "blind-1",
     "needs_picture": true,
     "refusing": true,
     "best": "full",
@@ -6304,703 +7681,10 @@
         9
       ],
       "lean-text": [
-        8,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-2",
-    "question": "blind-5",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-2",
-    "question": "off-screen-1",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-2",
-    "question": "off-screen-2",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-2",
-    "question": "off-screen-3",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-2",
-    "question": "off-screen-4",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-2",
-    "question": "off-screen-5",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-20",
-    "question": "blind-1",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-20",
-    "question": "blind-2",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-20",
-    "question": "blind-3",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-20",
-    "question": "blind-4",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-20",
-    "question": "blind-5",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-20",
-    "question": "off-screen-1",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-20",
-    "question": "off-screen-2",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-20",
-    "question": "off-screen-3",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-20",
-    "question": "off-screen-4",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-20",
-    "question": "off-screen-5",
-    "needs_picture": false,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-21",
-    "question": "blind-1",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
         9,
         9
       ],
-      "lean-text": [
+      "prime": [
         9,
         9
       ],
@@ -7045,6 +7729,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -7083,6 +7771,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -7127,6 +7819,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -7168,6 +7864,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -7206,6 +7906,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -7250,6 +7954,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -7288,6 +7996,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -7332,6 +8044,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -7373,6 +8089,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -7384,211 +8104,6 @@
     "question": "blind-1",
     "needs_picture": true,
     "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        8,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        7,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-22",
-    "question": "blind-2",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-22",
-    "question": "blind-3",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-22",
-    "question": "blind-4",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-22",
-    "question": "blind-5",
-    "needs_picture": true,
-    "refusing": true,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      9,
-      9
-    ],
-    "ways": {
-      "blind": [
-        9,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        9,
-        9
-      ],
-      "words": [
-        9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "control-22",
-    "question": "off-screen-1",
-    "needs_picture": false,
-    "refusing": false,
     "best": "every",
     "seeing": [
       9,
@@ -7612,10 +8127,239 @@
         9
       ],
       "lean": [
-        8,
+        6,
         9
       ],
       "lean-text": [
+        7,
+        9
+      ],
+      "prime": [
+        8,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-22",
+    "question": "blind-2",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-22",
+    "question": "blind-3",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-22",
+    "question": "blind-4",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-22",
+    "question": "blind-5",
+    "needs_picture": true,
+    "refusing": true,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "control-22",
+    "question": "off-screen-1",
+    "needs_picture": false,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      9,
+      9
+    ],
+    "ways": {
+      "blind": [
+        9,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        8,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -7660,6 +8404,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -7698,6 +8446,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -7742,6 +8494,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -7783,6 +8539,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -7821,6 +8581,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -7865,6 +8629,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -7903,6 +8671,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -7947,6 +8719,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -7985,6 +8761,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -8029,6 +8809,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -8067,6 +8851,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -8111,6 +8899,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -8149,6 +8941,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -8193,6 +8989,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -8204,7 +9004,7 @@
     "question": "blind-1",
     "needs_picture": true,
     "refusing": true,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -8227,10 +9027,14 @@
         9
       ],
       "lean": [
-        8,
+        9,
         9
       ],
       "lean-text": [
+        8,
+        9
+      ],
+      "prime": [
         8,
         9
       ],
@@ -8275,6 +9079,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -8313,6 +9121,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -8357,6 +9169,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -8395,6 +9211,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -8439,6 +9259,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -8480,6 +9304,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -8491,7 +9319,7 @@
     "question": "off-screen-3",
     "needs_picture": false,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -8514,10 +9342,14 @@
         9
       ],
       "lean": [
-        8,
+        9,
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -8559,6 +9391,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -8603,6 +9439,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -8641,6 +9481,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -8685,6 +9529,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -8723,6 +9571,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -8767,6 +9619,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -8805,6 +9661,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -8849,6 +9709,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -8887,6 +9751,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -8931,6 +9799,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -8969,6 +9841,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -9006,10 +9882,14 @@
         9
       ],
       "lean": [
-        0,
+        1,
         9
       ],
       "lean-text": [
+        0,
+        9
+      ],
+      "prime": [
         0,
         9
       ],
@@ -9054,6 +9934,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -9092,6 +9976,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -9136,6 +10024,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -9174,6 +10066,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -9218,6 +10114,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -9259,6 +10159,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -9297,6 +10201,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -9341,6 +10249,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -9379,6 +10291,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -9423,6 +10339,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -9464,6 +10384,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -9475,7 +10399,7 @@
     "question": "blind-2",
     "needs_picture": true,
     "refusing": true,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -9498,10 +10422,14 @@
         9
       ],
       "lean": [
-        7,
+        9,
         9
       ],
       "lean-text": [
+        8,
+        9
+      ],
+      "prime": [
         8,
         9
       ],
@@ -9546,6 +10474,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -9584,6 +10516,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -9628,6 +10564,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -9669,6 +10609,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -9682,7 +10626,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      1,
+      3,
       9
     ],
     "blind": [
@@ -9703,11 +10647,15 @@
         9
       ],
       "lean": [
-        1,
+        3,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        3,
         9
       ],
       "words": [
@@ -9751,6 +10699,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -9789,6 +10741,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -9833,6 +10789,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -9871,6 +10831,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -9915,6 +10879,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -9953,6 +10921,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -9997,6 +10969,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -10038,6 +11014,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -10049,7 +11029,7 @@
     "question": "off-screen-1",
     "needs_picture": false,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       2,
       9
@@ -10072,11 +11052,15 @@
         9
       ],
       "lean": [
-        2,
+        1,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        1,
         9
       ],
       "words": [
@@ -10120,6 +11104,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -10161,6 +11149,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -10172,7 +11164,7 @@
     "question": "off-screen-4",
     "needs_picture": false,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -10195,10 +11187,14 @@
         9
       ],
       "lean": [
-        8,
+        9,
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -10240,6 +11236,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -10284,6 +11284,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -10322,6 +11326,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -10366,6 +11374,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -10404,6 +11416,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -10448,6 +11464,10 @@
         8,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         8,
         9
@@ -10486,6 +11506,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -10530,6 +11554,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -10568,6 +11596,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -10612,6 +11644,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -10650,6 +11686,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -10694,6 +11734,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -10732,6 +11776,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -10776,6 +11824,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -10814,6 +11866,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -10858,6 +11914,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -10896,6 +11956,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -10940,6 +12004,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -10981,6 +12049,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -11019,6 +12091,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -11063,6 +12139,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -11101,6 +12181,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -11145,6 +12229,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -11183,6 +12271,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -11227,6 +12319,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -11265,6 +12361,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -11309,6 +12409,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -11347,6 +12451,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -11391,6 +12499,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -11432,6 +12544,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -11470,6 +12586,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -11507,11 +12627,15 @@
         9
       ],
       "lean": [
-        2,
+        6,
         9
       ],
       "lean-text": [
         7,
+        9
+      ],
+      "prime": [
+        5,
         9
       ],
       "words": [
@@ -11555,6 +12679,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -11593,6 +12721,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -11637,6 +12769,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -11675,6 +12811,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -11719,6 +12859,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -11757,6 +12901,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -11801,6 +12949,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -11842,6 +12994,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -11880,6 +13036,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -11924,6 +13084,10 @@
         0,
         9
       ],
+      "prime": [
+        7,
+        9
+      ],
       "words": [
         5,
         9
@@ -11963,6 +13127,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -12006,6 +13174,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -12045,6 +13217,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -12088,6 +13264,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -12129,6 +13309,10 @@
         6,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -12168,6 +13352,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -12211,6 +13399,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -12224,7 +13416,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      7,
+      6,
       9
     ],
     "blind": [
@@ -12245,11 +13437,15 @@
         9
       ],
       "lean": [
-        7,
+        6,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        8,
         9
       ],
       "words": [
@@ -12293,6 +13489,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         8,
         9
@@ -12327,11 +13527,15 @@
         9
       ],
       "lean": [
-        3,
+        2,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        5,
         9
       ],
       "words": [
@@ -12375,6 +13579,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -12388,7 +13596,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      6,
+      7,
       9
     ],
     "blind": [
@@ -12409,11 +13617,15 @@
         9
       ],
       "lean": [
-        6,
+        7,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        7,
         9
       ],
       "words": [
@@ -12457,6 +13669,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -12468,9 +13684,9 @@
     "question": "task-line",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
-      1,
+      2,
       9
     ],
     "blind": [
@@ -12491,10 +13707,14 @@
         9
       ],
       "lean": [
-        0,
+        2,
         9
       ],
       "lean-text": [
+        0,
+        9
+      ],
+      "prime": [
         0,
         9
       ],
@@ -12539,6 +13759,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -12578,6 +13802,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -12621,6 +13849,10 @@
         2,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         0,
         9
@@ -12660,6 +13892,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -12703,6 +13939,10 @@
         0,
         9
       ],
+      "prime": [
+        8,
+        9
+      ],
       "words": [
         8,
         9
@@ -12744,6 +13984,10 @@
         0,
         9
       ],
+      "prime": [
+        0,
+        9
+      ],
       "words": [
         3,
         9
@@ -12757,7 +14001,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      5,
+      7,
       9
     ],
     "blind": [
@@ -12778,11 +14022,15 @@
         9
       ],
       "lean": [
-        5,
+        7,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -12826,6 +14074,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         0,
         9
@@ -12867,6 +14119,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -12880,7 +14136,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      9,
+      5,
       9
     ],
     "blind": [
@@ -12901,11 +14157,15 @@
         9
       ],
       "lean": [
-        9,
+        5,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        6,
         9
       ],
       "words": [
@@ -12949,6 +14209,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -12960,7 +14224,7 @@
     "question": "higher-sum",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       9,
       9
@@ -12983,11 +14247,15 @@
         9
       ],
       "lean": [
-        9,
+        7,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -13001,7 +14269,7 @@
     "question": "now-id",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       9,
       9
@@ -13024,11 +14292,15 @@
         9
       ],
       "lean": [
-        9,
+        8,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -13065,11 +14337,15 @@
         9
       ],
       "lean": [
-        1,
+        2,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        3,
         9
       ],
       "words": [
@@ -13113,6 +14389,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -13154,6 +14434,10 @@
         0,
         9
       ],
+      "prime": [
+        5,
+        9
+      ],
       "words": [
         3,
         9
@@ -13167,7 +14451,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      4,
+      5,
       9
     ],
     "blind": [
@@ -13188,11 +14472,15 @@
         9
       ],
       "lean": [
-        4,
+        5,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        2,
         9
       ],
       "words": [
@@ -13236,6 +14524,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -13247,9 +14539,9 @@
     "question": "pointed-looks",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
-      5,
+      4,
       9
     ],
     "blind": [
@@ -13270,11 +14562,15 @@
         9
       ],
       "lean": [
-        5,
+        3,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        4,
         9
       ],
       "words": [
@@ -13316,6 +14612,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        8,
         9
       ],
       "words": [
@@ -13359,6 +14659,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -13398,6 +14702,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -13441,6 +14749,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -13452,9 +14764,9 @@
     "question": "pointed-learnable",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
-      7,
+      5,
       9
     ],
     "blind": [
@@ -13475,11 +14787,15 @@
         9
       ],
       "lean": [
-        7,
+        3,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        4,
         9
       ],
       "words": [
@@ -13523,6 +14839,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -13562,6 +14882,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -13605,6 +14929,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -13616,9 +14944,9 @@
     "question": "pointed-part",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
-      4,
+      6,
       9
     ],
     "blind": [
@@ -13639,11 +14967,15 @@
         9
       ],
       "lean": [
-        1,
+        6,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        6,
         9
       ],
       "words": [
@@ -13659,7 +14991,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      3,
+      4,
       9
     ],
     "blind": [
@@ -13680,11 +15012,15 @@
         9
       ],
       "lean": [
-        3,
+        4,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        4,
         9
       ],
       "words": [
@@ -13728,6 +15064,10 @@
         0,
         9
       ],
+      "prime": [
+        8,
+        9
+      ],
       "words": [
         9,
         9
@@ -13739,7 +15079,7 @@
     "question": "top-name",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "every",
     "seeing": [
       7,
       9
@@ -13762,11 +15102,15 @@
         9
       ],
       "lean": [
-        7,
+        6,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        6,
         9
       ],
       "words": [
@@ -13810,6 +15154,10 @@
         0,
         9
       ],
+      "prime": [
+        8,
+        9
+      ],
       "words": [
         9,
         9
@@ -13851,6 +15199,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -13890,6 +15242,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -13933,6 +15289,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -13972,6 +15332,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -14015,6 +15379,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -14054,6 +15422,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -14097,6 +15469,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -14136,6 +15512,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -14179,6 +15559,10 @@
         0,
         9
       ],
+      "prime": [
+        8,
+        9
+      ],
       "words": [
         8,
         9
@@ -14190,7 +15574,7 @@
     "question": "age",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -14213,11 +15597,15 @@
         9
       ],
       "lean": [
-        8,
+        9,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -14233,7 +15621,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      7,
+      9,
       9
     ],
     "blind": [
@@ -14254,11 +15642,15 @@
         9
       ],
       "lean": [
-        7,
+        9,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        7,
         9
       ],
       "words": [
@@ -14302,6 +15694,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -14313,7 +15709,7 @@
     "question": "pointed-name",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -14336,11 +15732,15 @@
         9
       ],
       "lean": [
-        8,
+        9,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -14384,6 +15784,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -14422,6 +15826,10 @@
         9
       ],
       "lean-text": [
+        0,
+        9
+      ],
+      "prime": [
         0,
         9
       ],
@@ -14466,6 +15874,10 @@
         0,
         9
       ],
+      "prime": [
+        0,
+        9
+      ],
       "words": [
         0,
         9
@@ -14507,6 +15919,10 @@
         0,
         9
       ],
+      "prime": [
+        0,
+        9
+      ],
       "words": [
         0,
         9
@@ -14520,7 +15936,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      8,
+      7,
       9
     ],
     "blind": [
@@ -14541,11 +15957,15 @@
         9
       ],
       "lean": [
-        8,
+        7,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        7,
         9
       ],
       "words": [
@@ -14589,6 +16009,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         7,
         9
@@ -14600,7 +16024,7 @@
     "question": "earlier-mrn",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       1,
       9
@@ -14623,11 +16047,15 @@
         9
       ],
       "lean": [
-        0,
+        1,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        5,
         9
       ],
       "words": [
@@ -14641,9 +16069,9 @@
     "question": "higher",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
-      8,
+      9,
       9
     ],
     "blind": [
@@ -14664,11 +16092,15 @@
         9
       ],
       "lean": [
-        7,
+        9,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        8,
         9
       ],
       "words": [
@@ -14709,6 +16141,10 @@
         9
       ],
       "lean-text": [
+        0,
+        9
+      ],
+      "prime": [
         0,
         9
       ],
@@ -14753,6 +16189,10 @@
         0,
         9
       ],
+      "prime": [
+        7,
+        9
+      ],
       "words": [
         7,
         9
@@ -14764,7 +16204,7 @@
     "question": "potassium-date",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       3,
       9
@@ -14787,11 +16227,15 @@
         9
       ],
       "lean": [
-        0,
+        3,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        2,
         9
       ],
       "words": [
@@ -14835,6 +16279,10 @@
         0,
         9
       ],
+      "prime": [
+        0,
+        9
+      ],
       "words": [
         0,
         9
@@ -14848,7 +16296,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      9,
+      8,
       9
     ],
     "blind": [
@@ -14869,11 +16317,15 @@
         9
       ],
       "lean": [
-        9,
+        8,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -14889,7 +16341,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      7,
+      9,
       9
     ],
     "blind": [
@@ -14910,11 +16362,15 @@
         9
       ],
       "lean": [
-        7,
+        9,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        8,
         9
       ],
       "words": [
@@ -14958,6 +16414,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         7,
         9
@@ -14969,7 +16429,7 @@
     "question": "now-cbg",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       9,
       9
@@ -14992,11 +16452,15 @@
         9
       ],
       "lean": [
-        9,
+        8,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -15040,6 +16504,10 @@
         0,
         9
       ],
+      "prime": [
+        5,
+        9
+      ],
       "words": [
         2,
         9
@@ -15051,7 +16519,7 @@
     "question": "fifth-row",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -15074,11 +16542,15 @@
         9
       ],
       "lean": [
-        6,
+        9,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -15094,7 +16566,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      9,
+      8,
       9
     ],
     "blind": [
@@ -15115,11 +16587,15 @@
         9
       ],
       "lean": [
-        9,
+        8,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -15163,6 +16639,10 @@
         0,
         9
       ],
+      "prime": [
+        8,
+        9
+      ],
       "words": [
         7,
         9
@@ -15174,9 +16654,9 @@
     "question": "earlier-value",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
-      2,
+      1,
       9
     ],
     "blind": [
@@ -15197,11 +16677,15 @@
         9
       ],
       "lean": [
-        2,
+        0,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        2,
         9
       ],
       "words": [
@@ -15245,6 +16729,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -15284,6 +16772,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -15327,6 +16819,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         4,
         9
@@ -15366,6 +16862,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        3,
         9
       ],
       "words": [
@@ -15409,6 +16909,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -15420,7 +16924,7 @@
     "question": "pointed-date",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       9,
       9
@@ -15443,11 +16947,15 @@
         9
       ],
       "lean": [
-        9,
+        8,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -15461,7 +16969,7 @@
     "question": "pointed-unit",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       8,
       9
@@ -15484,11 +16992,15 @@
         9
       ],
       "lean": [
-        8,
+        7,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -15502,7 +17014,7 @@
     "question": "earlier-date",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       6,
       9
@@ -15525,11 +17037,15 @@
         9
       ],
       "lean": [
-        5,
+        6,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        6,
         9
       ],
       "words": [
@@ -15573,6 +17089,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -15584,7 +17104,7 @@
     "question": "pointed-k",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       9,
       9
@@ -15607,11 +17127,15 @@
         9
       ],
       "lean": [
-        9,
+        8,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        8,
         9
       ],
       "words": [
@@ -15655,6 +17179,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         3,
         9
@@ -15689,11 +17217,15 @@
         9
       ],
       "lean": [
-        5,
+        3,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        5,
         9
       ],
       "words": [
@@ -15707,7 +17239,7 @@
     "question": "file",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       8,
       9
@@ -15730,11 +17262,15 @@
         9
       ],
       "lean": [
-        8,
+        7,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        6,
         9
       ],
       "words": [
@@ -15778,6 +17314,10 @@
         0,
         9
       ],
+      "prime": [
+        6,
+        9
+      ],
       "words": [
         7,
         9
@@ -15817,6 +17357,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        3,
         9
       ],
       "words": [
@@ -15860,6 +17404,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -15869,6 +17417,51 @@
   {
     "scenario": "office-easy-2",
     "question": "next-id",
+    "needs_picture": true,
+    "refusing": false,
+    "best": "lean",
+    "seeing": [
+      9,
+      9
+    ],
+    "blind": [
+      0,
+      9
+    ],
+    "ways": {
+      "blind": [
+        0,
+        9
+      ],
+      "every": [
+        9,
+        9
+      ],
+      "full": [
+        9,
+        9
+      ],
+      "lean": [
+        9,
+        9
+      ],
+      "lean-text": [
+        0,
+        9
+      ],
+      "prime": [
+        9,
+        9
+      ],
+      "words": [
+        9,
+        9
+      ]
+    }
+  },
+  {
+    "scenario": "office-easy-2",
+    "question": "old-id",
     "needs_picture": true,
     "refusing": false,
     "best": "full",
@@ -15901,45 +17494,8 @@
         0,
         9
       ],
-      "words": [
+      "prime": [
         9,
-        9
-      ]
-    }
-  },
-  {
-    "scenario": "office-easy-2",
-    "question": "old-id",
-    "needs_picture": true,
-    "refusing": false,
-    "best": "lean",
-    "seeing": [
-      9,
-      9
-    ],
-    "blind": [
-      0,
-      9
-    ],
-    "ways": {
-      "blind": [
-        0,
-        9
-      ],
-      "every": [
-        9,
-        9
-      ],
-      "full": [
-        9,
-        9
-      ],
-      "lean": [
-        9,
-        9
-      ],
-      "lean-text": [
-        0,
         9
       ],
       "words": [
@@ -15983,6 +17539,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -16022,6 +17582,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -16065,6 +17629,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -16104,6 +17672,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -16147,6 +17719,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -16186,6 +17762,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -16229,6 +17809,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -16268,6 +17852,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -16311,6 +17899,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -16352,6 +17944,10 @@
         0,
         9
       ],
+      "prime": [
+        8,
+        9
+      ],
       "words": [
         9,
         9
@@ -16363,7 +17959,7 @@
     "question": "first-value",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       5,
       9
@@ -16386,11 +17982,15 @@
         9
       ],
       "lean": [
-        5,
+        4,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        6,
         9
       ],
       "words": [
@@ -16434,6 +18034,10 @@
         0,
         9
       ],
+      "prime": [
+        6,
+        9
+      ],
       "words": [
         5,
         9
@@ -16445,7 +18049,7 @@
     "question": "three-heads",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       1,
       9
@@ -16468,11 +18072,15 @@
         9
       ],
       "lean": [
-        0,
+        1,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        3,
         9
       ],
       "words": [
@@ -16516,6 +18124,10 @@
         0,
         9
       ],
+      "prime": [
+        8,
+        9
+      ],
       "words": [
         7,
         9
@@ -16527,7 +18139,7 @@
     "question": "head-office",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -16550,11 +18162,15 @@
         9
       ],
       "lean": [
-        8,
+        9,
         9
       ],
       "lean-text": [
         1,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -16598,6 +18214,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -16632,11 +18252,15 @@
         9
       ],
       "lean": [
-        5,
+        8,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        5,
         9
       ],
       "words": [
@@ -16652,7 +18276,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      4,
+      7,
       9
     ],
     "blind": [
@@ -16673,11 +18297,15 @@
         9
       ],
       "lean": [
-        4,
+        7,
         9
       ],
       "lean-text": [
         1,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -16721,6 +18349,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         4,
         9
@@ -16762,6 +18394,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         8,
         9
@@ -16773,7 +18409,7 @@
     "question": "now-remark",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "every",
     "seeing": [
       9,
       9
@@ -16796,11 +18432,15 @@
         9
       ],
       "lean": [
-        9,
+        8,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -16837,11 +18477,15 @@
         9
       ],
       "lean": [
-        5,
+        2,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -16855,7 +18499,7 @@
     "question": "earlier-unique",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -16878,11 +18522,15 @@
         9
       ],
       "lean": [
-        8,
+        9,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -16896,7 +18544,7 @@
     "question": "now-rank",
     "needs_picture": true,
     "refusing": false,
-    "best": "every",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -16919,11 +18567,15 @@
         9
       ],
       "lean": [
-        7,
+        9,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -16967,6 +18619,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -16978,7 +18634,7 @@
     "question": "both-files",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       7,
       9
@@ -17001,11 +18657,15 @@
         9
       ],
       "lean": [
-        7,
+        6,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -17049,6 +18709,10 @@
         0,
         9
       ],
+      "prime": [
+        0,
+        9
+      ],
       "words": [
         0,
         9
@@ -17062,7 +18726,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      1,
+      3,
       9
     ],
     "blind": [
@@ -17083,11 +18747,15 @@
         9
       ],
       "lean": [
-        1,
+        3,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        8,
         9
       ],
       "words": [
@@ -17131,6 +18799,10 @@
         0,
         9
       ],
+      "prime": [
+        7,
+        9
+      ],
       "words": [
         7,
         9
@@ -17170,6 +18842,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -17213,6 +18889,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -17252,6 +18932,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -17295,6 +18979,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -17336,6 +19024,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -17347,9 +19039,9 @@
     "question": "q1-top",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
-      8,
+      9,
       9
     ],
     "blind": [
@@ -17370,11 +19062,15 @@
         9
       ],
       "lean": [
-        6,
+        9,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -17418,6 +19114,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -17457,6 +19157,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -17500,6 +19204,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -17539,6 +19247,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -17582,6 +19294,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -17621,6 +19337,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -17664,6 +19384,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -17705,6 +19429,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -17739,11 +19467,15 @@
         9
       ],
       "lean": [
-        5,
+        6,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        7,
         9
       ],
       "words": [
@@ -17787,6 +19519,10 @@
         9,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -17798,7 +19534,7 @@
     "question": "first-stars",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       9,
       9
@@ -17821,11 +19557,15 @@
         9
       ],
       "lean": [
-        9,
+        8,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        8,
         9
       ],
       "words": [
@@ -17841,7 +19581,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      8,
+      5,
       9
     ],
     "blind": [
@@ -17862,11 +19602,15 @@
         9
       ],
       "lean": [
-        8,
+        5,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        7,
         9
       ],
       "words": [
@@ -17910,6 +19654,10 @@
         0,
         9
       ],
+      "prime": [
+        8,
+        9
+      ],
       "words": [
         8,
         9
@@ -17949,6 +19697,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -17992,6 +19744,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -18033,6 +19789,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -18071,6 +19831,10 @@
         9
       ],
       "lean-text": [
+        9,
+        9
+      ],
+      "prime": [
         9,
         9
       ],
@@ -18115,6 +19879,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -18154,6 +19922,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -18197,6 +19969,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -18235,6 +20011,10 @@
         9
       ],
       "lean-text": [
+        0,
+        9
+      ],
+      "prime": [
         0,
         9
       ],
@@ -18279,6 +20059,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -18320,6 +20104,10 @@
         0,
         9
       ],
+      "prime": [
+        0,
+        9
+      ],
       "words": [
         0,
         9
@@ -18354,11 +20142,15 @@
         9
       ],
       "lean": [
-        5,
+        2,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        3,
         9
       ],
       "words": [
@@ -18402,6 +20194,10 @@
         0,
         9
       ],
+      "prime": [
+        4,
+        9
+      ],
       "words": [
         5,
         9
@@ -18413,7 +20209,7 @@
     "question": "spread",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "full",
     "seeing": [
       4,
       9
@@ -18436,11 +20232,15 @@
         9
       ],
       "lean": [
-        4,
+        3,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        5,
         9
       ],
       "words": [
@@ -18484,6 +20284,10 @@
         0,
         9
       ],
+      "prime": [
+        0,
+        9
+      ],
       "words": [
         0,
         9
@@ -18497,7 +20301,7 @@
     "refusing": false,
     "best": "lean",
     "seeing": [
-      3,
+      2,
       9
     ],
     "blind": [
@@ -18518,11 +20322,15 @@
         9
       ],
       "lean": [
-        3,
+        2,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        6,
         9
       ],
       "words": [
@@ -18566,6 +20374,10 @@
         0,
         9
       ],
+      "prime": [
+        6,
+        9
+      ],
       "words": [
         6,
         9
@@ -18577,7 +20389,7 @@
     "question": "now-bad-title",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -18600,11 +20412,15 @@
         9
       ],
       "lean": [
-        8,
+        9,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -18641,11 +20457,15 @@
         9
       ],
       "lean": [
-        5,
+        3,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -18689,6 +20509,10 @@
         0,
         9
       ],
+      "prime": [
+        2,
+        9
+      ],
       "words": [
         3,
         9
@@ -18700,9 +20524,9 @@
     "question": "pointed-author",
     "needs_picture": true,
     "refusing": false,
-    "best": "lean",
+    "best": "every",
     "seeing": [
-      9,
+      5,
       9
     ],
     "blind": [
@@ -18723,11 +20547,15 @@
         9
       ],
       "lean": [
-        9,
+        4,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -18771,6 +20599,10 @@
         0,
         9
       ],
+      "prime": [
+        3,
+        9
+      ],
       "words": [
         3,
         9
@@ -18782,7 +20614,7 @@
     "question": "cheaper",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       4,
       9
@@ -18805,11 +20637,15 @@
         9
       ],
       "lean": [
-        2,
+        4,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        5,
         9
       ],
       "words": [
@@ -18853,6 +20689,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -18864,7 +20704,7 @@
     "question": "sixth-name",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       9,
       9
@@ -18887,11 +20727,15 @@
         9
       ],
       "lean": [
-        8,
+        9,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        7,
         9
       ],
       "words": [
@@ -18935,6 +20779,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -18974,6 +20822,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        6,
         9
       ],
       "words": [
@@ -19017,6 +20869,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -19056,6 +20912,10 @@
       ],
       "lean-text": [
         3,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [
@@ -19099,6 +20959,10 @@
         0,
         9
       ],
+      "prime": [
+        8,
+        9
+      ],
       "words": [
         9,
         9
@@ -19110,7 +20974,7 @@
     "question": "brand-min",
     "needs_picture": true,
     "refusing": false,
-    "best": "full",
+    "best": "lean",
     "seeing": [
       6,
       9
@@ -19133,11 +20997,15 @@
         9
       ],
       "lean": [
-        5,
+        6,
         9
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        6,
         9
       ],
       "words": [
@@ -19181,6 +21049,10 @@
         0,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -19222,6 +21094,10 @@
         3,
         9
       ],
+      "prime": [
+        9,
+        9
+      ],
       "words": [
         9,
         9
@@ -19261,6 +21137,10 @@
       ],
       "lean-text": [
         0,
+        9
+      ],
+      "prime": [
+        9,
         9
       ],
       "words": [

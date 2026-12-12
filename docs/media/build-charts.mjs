@@ -27,8 +27,8 @@ const layers = Object.fromEntries(
   table('三层：全部、按档、按领域').slice(1).map(row => [row[0], row]),
 )
 
-// The marks take the first three slots of a palette checked for colour-blind separation on both surfaces;
-// "not looking" is the baseline and stays grey.
+// The marks take colours of a palette checked for colour-blind separation on both surfaces, in the order the
+// columns stand; "not looking" is the baseline and stays grey.
 const THEME = {
   light: {
     ink: '#1f2328',
@@ -38,6 +38,7 @@ const THEME = {
     every: '#eb6834',
     lean: '#2a78d6',
     full: '#1baf7a',
+    prime: '#6250d6',
     surface: '#ffffff',
   },
   dark: {
@@ -48,6 +49,7 @@ const THEME = {
     every: '#d95926',
     lean: '#3987e5',
     full: '#199e70',
+    prime: '#9085e9',
     surface: '#0d1117',
   },
 }
@@ -57,6 +59,7 @@ const WORDS = {
     every: 'A picture with every sentence',
     lean: 'Lean (default)',
     full: 'Full',
+    prime: 'Prime',
     words: 'Words only, pictures on request',
     tiers: ['Easy', 'Middle', 'Hard', 'Small talk (control)'],
     domains: ['Shopping', 'Coding', 'Office', 'Health', 'Design'],
@@ -65,7 +68,8 @@ const WORDS = {
     costTitle: 'What an answer costs, and how often it is right',
     costX: 'US dollars per 1,000 questions',
     modelTitle: 'Questions answered right, by the model behind the call',
-    modelNote: '470 questions × 3 runs each · kernel 0.1.0',
+    hardTitle: 'The hard scenes: questions answered right, by the model behind the call',
+    modelNote: 'kernel 0.1.0 · Kimi and Sonnet asked once, the others three times',
     note: '470 questions × 3 runs · claude-haiku-5.5 · kernel 0.1.0',
   },
   zh: {
@@ -73,6 +77,7 @@ const WORDS = {
     every: '每句都带图',
     lean: '省（缺省）',
     full: '准',
+    prime: '精',
     words: '只给字，要图自己取',
     tiers: ['易', '中', '难', '闲聊（对照）'],
     domains: ['购物', '编程', '办公', '健康', '设计'],
@@ -81,7 +86,8 @@ const WORDS = {
     costTitle: '一次回答花多少，答对多少',
     costX: '每 1000 道题的花费（美元）',
     modelTitle: '答对率，按后台用的型号',
-    modelNote: '每个型号 470 道题 × 3 遍 · 内核 0.1.0',
+    hardTitle: '难档的答对率，按后台用的型号',
+    modelNote: '内核 0.1.0 · Kimi 与 Sonnet 每题问一遍，其余三遍',
     note: '470 道题 × 3 遍 · claude-haiku-5.5 · 内核 0.1.0',
   },
 }
@@ -106,7 +112,8 @@ function grouped(theme, lang, { title, groups, columns, values, file, note }) {
   const plotW = W - left - right
   const plotH = H - top - bottom
   const band = plotW / groups.length
-  const [barW, gap] = [22, 2]
+  const barW = Math.min(22, Math.floor((band - 24) / columns.length) - 2)
+  const gap = 2
   const y = v => top + plotH - (v / 100) * plotH
   let out = head(W, H, t)
   out += `<text x="${left}" y="22" font-size="15" font-weight="600">${title}</text>`
@@ -126,7 +133,7 @@ function grouped(theme, lang, { title, groups, columns, values, file, note }) {
       const v = values[g][c]
       const x = x0 + c * (barW + gap)
       out += column(x, y(v), barW, Math.max(1, y(0) - y(v)), t[columns[c]])
-      out += `<text x="${x + barW / 2}" y="${y(v) - 5}" text-anchor="middle" font-size="11">${Math.round(v)}</text>`
+      out += `<text x="${x + barW / 2}" y="${y(v) - 5}" text-anchor="middle" font-size="${barW < 20 ? 10 : 11}">${Math.round(v)}</text>`
     })
     out += `<text x="${left + g * band + band / 2}" y="${H - bottom + 20}" text-anchor="middle" fill="${t.soft}">${group}</text>`
   })
@@ -242,18 +249,29 @@ function flow(theme, lang) {
   writeFileSync(join(here, `how-it-works.${lang}.${theme}.svg`), out)
 }
 
-// The same benchmark asked of other models: one directory a model, each with the readings its run wrote.
+// The same benchmark asked of other models: one directory a model, each with the readings its run wrote, in the
+// order of what a question costs.
 const MODELS = [
-  ['claude-haiku-5.5', report],
-  ...['gpt-6-luna', 'minimax-m4', 'gpt-6.2-sol'].flatMap(name => {
-    const path = join(here, `../report/models/${name}/readings.md`)
-    return existsSync(path) ? [[name, readFileSync(path, 'utf8')]] : []
-  }),
-]
+  'deepseek-v4.1-flash',
+  'gpt-6-luna',
+  'claude-haiku-5.5',
+  'minimax-m4',
+  'kimi-k3',
+  'gpt-6.2-sol',
+  'claude-sonnet-5.5',
+].flatMap(name => {
+  const path = name === 'claude-haiku-5.5' ? join(here, '../report/readings.md') : join(here, `../report/models/${name}/readings.md`)
+  return existsSync(path) ? [[name, readFileSync(path, 'utf8')]] : []
+})
 
-const COLUMNS = ['blind', 'every', 'lean', 'full']
-// The columns of the layers table are 不看, 只给字, 省, 准, 每句都带图.
-const pick = row => [percent(row[1]), percent(row[5]), percent(row[3]), percent(row[4])]
+// The layers table heads its columns with the ways' names in Chinese; a chart takes the ways it draws by name.
+const TITLES = { 不看: 'blind', 只给字: 'words', 省: 'lean', 准: 'full', 每句都带图: 'every', 精: 'prime' }
+const heads = table('三层：全部、按档、按领域')[0].map(title => TITLES[title])
+const COLUMNS = ['blind', 'every', 'lean', 'full', 'prime'].filter(way => heads.includes(way))
+const pick = row => COLUMNS.map(way => percent(row[heads.indexOf(way)]))
+const PRESETS = ['blind', 'lean', 'full', 'prime']
+// What the two charts by model draw: the baseline is the same everywhere and says nothing about a preset.
+const SHOWN = ['lean', 'full', 'prime']
 for (const theme of ['light', 'dark'])
   for (const lang of ['en', 'zh']) {
     const w = WORDS[lang]
@@ -278,13 +296,27 @@ for (const theme of ['light', 'dark'])
     if (MODELS.length > 1)
       grouped(theme, lang, {
         title: w.modelTitle,
-        groups: MODELS.map(([name]) => name),
-        columns: COLUMNS,
+        groups: MODELS.map(([name]) => name.replace('claude-', '').replace('-flash', '')),
+        columns: SHOWN.filter(way => MODELS.every(([, text]) => table('五种做法', text).some(row => row[0] === way))),
         file: 'accuracy-by-model',
         note: w.modelNote,
         values: MODELS.map(([, text]) => {
           const rows = Object.fromEntries(table('五种做法', text).slice(1).map(row => [row[0], row]))
-          return COLUMNS.map(key => percent(rows[key][1]))
+          return SHOWN.filter(key => rows[key] !== undefined).map(key => percent(rows[key][1]))
+        }),
+      })
+    if (MODELS.length > 1)
+      grouped(theme, lang, {
+        title: w.hardTitle,
+        groups: MODELS.map(([name]) => name.replace('claude-', '').replace('-flash', '')),
+        columns: SHOWN.filter(way => MODELS.every(([, text]) => table('三层：全部、按档、按领域', text)[0].map(t => TITLES[t]).includes(way))),
+        file: 'hard-by-model',
+        note: w.modelNote,
+        values: MODELS.map(([, text]) => {
+          const rows = table('三层：全部、按档、按领域', text)
+          const titles = rows[0].map(title => TITLES[title])
+          const hard = rows.find(row => row[0] === '档 hard')
+          return SHOWN.filter(key => titles.includes(key)).map(key => percent(hard[titles.indexOf(key)]))
         }),
       })
   }

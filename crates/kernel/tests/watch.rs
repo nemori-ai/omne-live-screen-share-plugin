@@ -295,9 +295,10 @@ fn a_stretch_nobody_could_see_does_not_count_towards_being_still() {
 }
 
 #[test]
-fn the_lean_preset_sends_a_smaller_picture_than_the_full_one() {
-    // Measured, not chosen: at 960 the lean way answers what it answers at 1280 and sends 1.6 times fewer
-    // bytes; at 640 it loses and malforms twice as many answers. See docs/report/parameters.md.
-    assert_eq!(Params::LEAN.long_edge, 960);
+fn the_three_presets_send_pictures_of_one_size() {
+    // Measured over seven models, not chosen: at 960 the lean way answers worse than the full one on four of
+    // them, and at 1280 it does on none. The presets differ in what they send, not in how large it is.
+    assert_eq!(Params::LEAN.long_edge, 1280);
     assert_eq!(Params::FULL.long_edge, 1280);
+    assert_eq!(Params::PRIME.long_edge, 1280);
 }

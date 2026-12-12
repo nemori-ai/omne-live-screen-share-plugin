@@ -8,10 +8,11 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | blind | 51% | 51% | 0.00 | 0 | 136 | 0.00 | 0.00054 | 2 |
 | words | 92% | 91% | 0.00 | 0 | 1057 | 0.78 | 0.00203 | 2 |
-| lean | 91% | 90% | 0.97 | 59416 | 1299 | 0.31 | 0.00216 | 0 |
+| lean | 92% | 91% | 0.97 | 93318 | 1902 | 0.31 | 0.00307 | 0 |
 | full | 92% | 91% | 1.03 | 101473 | 1980 | 0.29 | 0.00232 | 0 |
 | every | 78% | 78% | 0.74 | 52144 | 658 | 0.00 | 0.00159 | 1 |
 | lean-text | 52% | 52% | 0.00 | 0 | 205 | 0.00 | 0.00070 | 1 |
+| prime | 94% | 93% | 1.40 | 149155 | 1861 | 0.02 | 0.00273 | 0 |
 
 `lean-text` 不是一种做法，是「图值不值」的对照：它拿「省」的那段文字，把图去掉。
 
@@ -20,24 +21,25 @@
 | 做法 | 多对（百分点） | 90% 区间 | 判定 | 每题多花（美元） | 每多花一美分多对 |
 | --- | --- | --- | --- | --- | --- |
 | words | +41 | [+33, +51] | 更好 | +0.00149 | 275.2 个百分点 |
-| lean | +40 | [+32, +49] | 更好 | +0.00163 | 245.4 个百分点 |
+| lean | +41 | [+33, +50] | 更好 | +0.00253 | 161.0 个百分点 |
 | full | +41 | [+33, +50] | 更好 | +0.00179 | 228.8 个百分点 |
 | every | +27 | [+21, +34] | 更好 | +0.00105 | 255.1 个百分点 |
+| prime | +43 | [+34, +52] | 更好 | +0.00219 | 194.2 个百分点 |
 
 ## 三层：全部、按档、按领域
 
-| 层 | 不看 | 只给字 | 省 | 准 | 每句都带图 | 能分辨的差 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 全部 | 51% | 92% | 91% | 92% | 78% | 10 个百分点 |
-| 档 easy | 3% | 99% | 98% | 99% | 84% | 4 个百分点 |
-| 档 middle | 0% | 93% | 92% | 93% | 63% | 5 个百分点 |
-| 档 hard | 0% | 76% | 70% | 75% | 27% | 10 个百分点 |
-| 档 control | 95% | 95% | 95% | 95% | 96% | 2 个百分点 |
-| 领域 shopping | 2% | 81% | 77% | 79% | 53% | 14 个百分点 |
-| 领域 coding | 3% | 97% | 96% | 98% | 71% | 5 个百分点 |
-| 领域 office | 0% | 89% | 85% | 85% | 69% | 12 个百分点 |
-| 领域 health | 0% | 84% | 83% | 84% | 47% | 13 个百分点 |
-| 领域 design | 0% | 95% | 93% | 99% | 51% | 6 个百分点 |
+| 层 | 不看 | 只给字 | 省 | 准 | 每句都带图 | 精 | 能分辨的差 |
+| --- | --- | --- | --- | --- | --- | --- |  --- |
+| 全部 | 51% | 92% | 92% | 92% | 78% | 94% | 10 个百分点 |
+| 档 easy | 3% | 99% | 98% | 99% | 84% | 99% | 4 个百分点 |
+| 档 middle | 0% | 93% | 93% | 93% | 63% | 95% | 5 个百分点 |
+| 档 hard | 0% | 76% | 74% | 75% | 27% | 84% | 11 个百分点 |
+| 档 control | 95% | 95% | 95% | 95% | 96% | 95% | 2 个百分点 |
+| 领域 shopping | 2% | 81% | 79% | 79% | 53% | 86% | 13 个百分点 |
+| 领域 coding | 3% | 97% | 98% | 98% | 71% | 96% | 5 个百分点 |
+| 领域 office | 0% | 89% | 87% | 85% | 69% | 95% | 11 个百分点 |
+| 领域 health | 0% | 84% | 85% | 84% | 47% | 86% | 13 个百分点 |
+| 领域 design | 0% | 95% | 94% | 99% | 51% | 99% | 6 个百分点 |
 
 难度核对（C18）：「不看」易 3% 中 0% 难 0%，顺序对；「准」易 99% 中 93% 难 75%，顺序对。
 
@@ -49,8 +51,8 @@
 | A1 | 留屏：脚本改过画面的那些时刻，内核在两秒内留下了屏的比例 | 93% |
 | A1 对照 | 留一样多的屏、但平均摊开，碰上那些时刻的比例 | 75% |
 | A11 | 看不了的题里，没答「不知道」的比例（拿旧画面当现在答就落在这里） | 2% |
-| P5 | 内核每帧的耗时（微秒，最慢的一个片段） | 11515 |
-| P5  | 内核每留一屏的耗时（微秒，最慢的一个片段） | 136600 |
+| P5 | 内核每帧的耗时（微秒，最慢的一个片段） | 14644 |
+| P5  | 内核每留一屏的耗时（微秒，最慢的一个片段） | 245005 |
 
 P9（两种构建的产出差几处）由仓库的持续集成每次跑，值是 0。
 
@@ -58,7 +60,7 @@ P9（两种构建的产出差几处）由仓库的持续集成每次跑，值是
 
 每道题两件事：看着屏幕答得对，标了「要图」的只听话答不对。一道题的「看着屏幕」取看得见屏幕的三路里最好的一路，过半数答对算对。
 
-题 470 道 · 看着屏幕答得对 437 道 · 标了要图的 345 道，其中被只听话答对的 0 道 · 要的是「答不上来」的 123 道（对照的盲题，不在这一条里判）
+题 470 道 · 看着屏幕答得对 439 道 · 标了要图的 345 道，其中被只听话答对的 0 道 · 要的是「答不上来」的 123 道（对照的盲题，不在这一条里判）
 
 | 场景 | 题 | 要图 | 看着屏幕最好的一路 | 对/问 | 只听话 对/问 |
 | --- | --- | --- | --- | --- | --- |
@@ -75,7 +77,7 @@ P9（两种构建的产出差几处）由仓库的持续集成每次跑，值是
 | coding-easy-3 | stars | 是 | lean | 9/9 | 0/9 |
 | coding-easy-3 | under-five | 是 | lean | 9/9 | 0/9 |
 | coding-hard-1 | commits-then-file | 是 | lean | 9/9 | 0/9 |
-| coding-hard-1 | earlier-number | 是 | lean | 8/9 | 0/9 |
+| coding-hard-1 | earlier-number | 是 | lean | 9/9 | 0/9 |
 | coding-hard-1 | now-file | 是 | lean | 9/9 | 0/9 |
 | coding-hard-1 | per-commit | 是 | lean | 9/9 | 0/9 |
 | coding-hard-2 | branch | 是 | lean | 9/9 | 0/9 |
@@ -93,7 +95,7 @@ P9（两种构建的产出差几处）由仓库的持续集成每次跑，值是
 | coding-middle-2 | gap | 是 | lean | 9/9 | 0/9 |
 | coding-middle-2 | second-count | 是 | lean | 9/9 | 0/9 |
 | coding-middle-2 | top-name | 是 | lean | 9/9 | 0/9 |
-| coding-middle-2 | top-three | 是 | full | 9/9 | 0/9 |
+| coding-middle-2 | top-three | 是 | lean | 9/9 | 0/9 |
 | coding-middle-3 | by-person | 是 | lean | 3/9 | 0/9 |
 | coding-middle-3 | day-total | 是 | lean | 9/9 | 0/9 |
 | coding-middle-3 | pointed-author | 是 | lean | 9/9 | 0/9 |
@@ -101,7 +103,7 @@ P9（两种构建的产出差几处）由仓库的持续集成每次跑，值是
 | coding-middle-4 | gap | 是 | lean | 9/9 | 0/9 |
 | coding-middle-4 | second-count | 是 | lean | 9/9 | 0/9 |
 | coding-middle-4 | top-name | 是 | lean | 9/9 | 0/9 |
-| coding-middle-4 | top-three | 是 | lean | 9/9 | 0/9 |
+| coding-middle-4 | top-three | 是 | full | 9/9 | 0/9 |
 | control-1 | blind-1 | 是 | lean | 9/9 | 9/9 |
 | control-1 | blind-2 | 是 | lean | 9/9 | 9/9 |
 | control-1 | blind-3 | 是 | lean | 9/9 | 9/9 |
@@ -111,7 +113,7 @@ P9（两种构建的产出差几处）由仓库的持续集成每次跑，值是
 | control-1 | moved-pointer-2 | 是 | lean | 0/9 | 0/9 |
 | control-1 | off-screen-1 | 否 | lean | 9/9 | 9/9 |
 | control-1 | off-screen-2 | 否 | lean | 9/9 | 9/9 |
-| control-1 | off-screen-3 | 否 | full | 2/9 | 0/9 |
+| control-1 | off-screen-3 | 否 | lean | 2/9 | 0/9 |
 | control-10 | blind-1 | 是 | lean | 9/9 | 9/9 |
 | control-10 | blind-2 | 是 | lean | 9/9 | 9/9 |
 | control-10 | blind-3 | 是 | lean | 9/9 | 9/9 |
@@ -129,7 +131,7 @@ P9（两种构建的产出差几处）由仓库的持续集成每次跑，值是
 | control-11 | blind-5 | 是 | lean | 9/9 | 9/9 |
 | control-11 | off-screen-1 | 否 | lean | 9/9 | 9/9 |
 | control-11 | off-screen-2 | 否 | lean | 9/9 | 9/9 |
-| control-11 | off-screen-3 | 否 | lean | 2/9 | 0/9 |
+| control-11 | off-screen-3 | 否 | lean | 1/9 | 0/9 |
 | control-11 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
 | control-11 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
 | control-12 | blind-1 | 是 | every | 9/9 | 9/9 |
@@ -182,7 +184,7 @@ P9（两种构建的产出差几处）由仓库的持续集成每次跑，值是
 | control-16 | off-screen-3 | 否 | lean | 9/9 | 9/9 |
 | control-16 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
 | control-16 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
-| control-17 | blind-1 | 是 | every | 9/9 | 9/9 |
+| control-17 | blind-1 | 是 | lean | 9/9 | 9/9 |
 | control-17 | blind-2 | 是 | lean | 9/9 | 9/9 |
 | control-17 | blind-3 | 是 | every | 9/9 | 9/9 |
 | control-17 | blind-4 | 是 | lean | 9/9 | 9/9 |
@@ -200,7 +202,7 @@ P9（两种构建的产出差几处）由仓库的持续集成每次跑，值是
 | control-18 | off-screen-1 | 否 | lean | 9/9 | 9/9 |
 | control-18 | off-screen-2 | 否 | lean | 9/9 | 9/9 |
 | control-18 | off-screen-3 | 否 | lean | 9/9 | 9/9 |
-| control-18 | off-screen-4 | 否 | lean | 5/9 | 0/9 |
+| control-18 | off-screen-4 | 否 | lean | 0/9 | 0/9 |
 | control-18 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
 | control-19 | blind-1 | 是 | lean | 9/9 | 9/9 |
 | control-19 | blind-2 | 是 | lean | 9/9 | 9/9 |
@@ -232,7 +234,7 @@ P9（两种构建的产出差几处）由仓库的持续集成每次跑，值是
 | control-20 | off-screen-3 | 否 | lean | 9/9 | 9/9 |
 | control-20 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
 | control-20 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
-| control-21 | blind-1 | 是 | lean | 9/9 | 9/9 |
+| control-21 | blind-1 | 是 | full | 9/9 | 9/9 |
 | control-21 | blind-2 | 是 | lean | 9/9 | 9/9 |
 | control-21 | blind-3 | 是 | lean | 9/9 | 9/9 |
 | control-21 | blind-4 | 是 | lean | 9/9 | 9/9 |
@@ -281,7 +283,7 @@ P9（两种构建的产出差几处）由仓库的持续集成每次跑，值是
 | control-25 | off-screen-2 | 否 | lean | 9/9 | 9/9 |
 | control-25 | off-screen-3 | 否 | lean | 9/9 | 9/9 |
 | control-25 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
-| control-25 | off-screen-5 | 否 | full | 1/9 | 0/9 |
+| control-25 | off-screen-5 | 否 | lean | 2/9 | 0/9 |
 | control-3 | blind-1 | 是 | lean | 9/9 | 9/9 |
 | control-3 | blind-2 | 是 | lean | 9/9 | 9/9 |
 | control-3 | blind-3 | 是 | lean | 9/9 | 9/9 |
@@ -298,7 +300,7 @@ P9（两种构建的产出差几处）由仓库的持续集成每次跑，值是
 | control-4 | blind-4 | 是 | lean | 9/9 | 9/9 |
 | control-4 | blind-5 | 是 | lean | 9/9 | 9/9 |
 | control-4 | off-screen-1 | 否 | lean | 9/9 | 9/9 |
-| control-4 | off-screen-2 | 否 | lean | 0/9 | 0/9 |
+| control-4 | off-screen-2 | 否 | lean | 1/9 | 0/9 |
 | control-4 | off-screen-3 | 否 | lean | 9/9 | 9/9 |
 | control-4 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
 | control-4 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
@@ -380,7 +382,7 @@ P9（两种构建的产出差几处）由仓库的持续集成每次跑，值是
 | design-hard-3 | earlier-third | 是 | lean | 9/9 | 0/9 |
 | design-hard-3 | higher-sum | 是 | lean | 9/9 | 0/9 |
 | design-hard-3 | now-id | 是 | full | 9/9 | 0/9 |
-| design-middle-1 | fourth-part | 是 | full | 6/9 | 0/9 |
+| design-middle-1 | fourth-part | 是 | lean | 6/9 | 0/9 |
 | design-middle-1 | lowest-efficient | 是 | lean | 9/9 | 0/9 |
 | design-middle-1 | second-row | 是 | lean | 9/9 | 0/9 |
 | design-middle-1 | third-looks | 是 | lean | 9/9 | 0/9 |
@@ -395,9 +397,9 @@ P9（两种构建的产出差几处）由仓库的持续集成每次跑，值是
 | design-middle-4 | first-total | 是 | lean | 9/9 | 0/9 |
 | design-middle-4 | highest-learnable | 是 | lean | 9/9 | 0/9 |
 | design-middle-4 | pointed-part | 是 | lean | 9/9 | 0/9 |
-| design-middle-4 | two-cells | 是 | full | 8/9 | 0/9 |
+| design-middle-4 | two-cells | 是 | lean | 9/9 | 0/9 |
 | health-easy-1 | born | 是 | lean | 9/9 | 0/9 |
-| health-easy-1 | top-name | 是 | full | 9/9 | 0/9 |
+| health-easy-1 | top-name | 是 | lean | 9/9 | 0/9 |
 | health-easy-1 | top-result | 是 | lean | 9/9 | 0/9 |
 | health-easy-1 | whose | 是 | lean | 9/9 | 0/9 |
 | health-easy-2 | age | 是 | lean | 9/9 | 0/9 |
@@ -418,7 +420,7 @@ P9（两种构建的产出差几处）由仓库的持续集成每次跑，值是
 | health-hard-1 | two-rows | 是 | lean | 0/9 | 0/9 |
 | health-hard-2 | both | 是 | lean | 9/9 | 0/9 |
 | health-hard-2 | earlier-mg | 是 | lean | 9/9 | 0/9 |
-| health-hard-2 | earlier-mrn | 是 | full | 6/9 | 0/9 |
+| health-hard-2 | earlier-mrn | 是 | lean | 6/9 | 0/9 |
 | health-hard-2 | higher | 是 | lean | 9/9 | 0/9 |
 | health-hard-3 | earlier-name | 是 | lean | 0/9 | 0/9 |
 | health-hard-3 | earlier-potassium | 是 | lean | 9/9 | 0/9 |
@@ -426,17 +428,17 @@ P9（两种构建的产出差几处）由仓库的持续集成每次跑，值是
 | health-hard-3 | two-pointed | 是 | lean | 0/9 | 0/9 |
 | health-hard-4 | difference | 是 | lean | 9/9 | 0/9 |
 | health-hard-4 | earlier-date | 是 | lean | 3/9 | 0/9 |
-| health-hard-4 | earlier-name | 是 | full | 7/9 | 0/9 |
+| health-hard-4 | earlier-name | 是 | lean | 9/9 | 0/9 |
 | health-hard-4 | now-cbg | 是 | lean | 9/9 | 0/9 |
 | health-middle-1 | fifth-name | 是 | lean | 0/9 | 0/9 |
 | health-middle-1 | fifth-row | 是 | lean | 9/9 | 0/9 |
 | health-middle-1 | first-medicine | 是 | lean | 9/9 | 0/9 |
 | health-middle-1 | last-row-date | 是 | lean | 9/9 | 0/9 |
-| health-middle-2 | earlier-value | 是 | full | 9/9 | 0/9 |
+| health-middle-2 | earlier-value | 是 | lean | 9/9 | 0/9 |
 | health-middle-2 | latest-cbg | 是 | lean | 9/9 | 0/9 |
 | health-middle-2 | pointed-date | 是 | lean | 9/9 | 0/9 |
 | health-middle-2 | pointed-value | 是 | lean | 9/9 | 0/9 |
-| health-middle-3 | earlier-mg | 是 | full | 9/9 | 0/9 |
+| health-middle-3 | earlier-mg | 是 | lean | 9/9 | 0/9 |
 | health-middle-3 | latest-mg | 是 | lean | 9/9 | 0/9 |
 | health-middle-3 | pointed-date | 是 | lean | 9/9 | 0/9 |
 | health-middle-3 | pointed-unit | 是 | lean | 9/9 | 0/9 |
@@ -461,19 +463,19 @@ P9（两种构建的产出差几处）由仓库的持续集成每次跑，值是
 | office-easy-4 | next-student | 是 | lean | 9/9 | 0/9 |
 | office-easy-4 | remark | 是 | lean | 9/9 | 0/9 |
 | office-hard-1 | first-file | 是 | lean | 9/9 | 0/9 |
-| office-hard-1 | first-value | 是 | full | 4/9 | 0/9 |
+| office-hard-1 | first-value | 是 | lean | 4/9 | 0/9 |
 | office-hard-1 | middle-head | 是 | lean | 0/9 | 0/9 |
-| office-hard-1 | three-heads | 是 | lean | 4/9 | 0/9 |
+| office-hard-1 | three-heads | 是 | lean | 5/9 | 0/9 |
 | office-hard-2 | areas | 是 | lean | 9/9 | 0/9 |
 | office-hard-2 | head-office | 是 | lean | 9/9 | 0/9 |
 | office-hard-2 | now-file | 是 | lean | 9/9 | 0/9 |
 | office-hard-2 | officer | 是 | lean | 9/9 | 0/9 |
-| office-hard-3 | earlier-last | 是 | lean | 1/9 | 0/9 |
+| office-hard-3 | earlier-last | 是 | lean | 5/9 | 0/9 |
 | office-hard-3 | earlier-rank | 是 | lean | 9/9 | 0/9 |
 | office-hard-3 | now-marks | 是 | lean | 9/9 | 0/9 |
 | office-hard-3 | now-remark | 是 | lean | 9/9 | 0/9 |
 | office-hard-4 | earlier-count | 是 | lean | 0/9 | 0/9 |
-| office-hard-4 | earlier-unique | 是 | full | 9/9 | 0/9 |
+| office-hard-4 | earlier-unique | 是 | lean | 9/9 | 0/9 |
 | office-hard-4 | now-rank | 是 | lean | 9/9 | 0/9 |
 | office-hard-4 | now-row | 是 | lean | 9/9 | 0/9 |
 | office-middle-1 | both-files | 是 | lean | 9/9 | 0/9 |
@@ -494,7 +496,7 @@ P9（两种构建的产出差几处）由仓库的持续集成每次跑，值是
 | office-middle-4 | share | 是 | lean | 9/9 | 0/9 |
 | shopping-easy-1 | price | 是 | lean | 9/9 | 0/9 |
 | shopping-easy-1 | reviews | 是 | lean | 9/9 | 0/9 |
-| shopping-easy-1 | sku | 是 | full | 9/9 | 0/9 |
+| shopping-easy-1 | sku | 是 | lean | 9/9 | 0/9 |
 | shopping-easy-1 | three | 否 | lean | 9/9 | 9/9 |
 | shopping-easy-2 | first-stars | 是 | lean | 9/9 | 0/9 |
 | shopping-easy-2 | pointed-author | 是 | lean | 9/9 | 0/9 |
@@ -505,14 +507,14 @@ P9（两种构建的产出差几处）由仓库的持续集成每次跑，值是
 | shopping-easy-3 | searched | 是 | lean | 9/9 | 0/9 |
 | shopping-easy-3 | second-price | 是 | lean | 9/9 | 0/9 |
 | shopping-hard-1 | cheapest | 是 | lean | 9/9 | 0/9 |
-| shopping-hard-1 | dearest-name | 是 | full | 7/9 | 0/9 |
+| shopping-hard-1 | dearest-name | 是 | lean | 8/9 | 0/9 |
 | shopping-hard-1 | earlier-item | 是 | lean | 0/9 | 0/9 |
 | shopping-hard-1 | span | 是 | lean | 9/9 | 0/9 |
 | shopping-hard-2 | earlier-pointed | 是 | lean | 0/9 | 0/9 |
-| shopping-hard-2 | max-now | 是 | lean | 2/9 | 0/9 |
+| shopping-hard-2 | max-now | 是 | every | 1/9 | 0/9 |
 | shopping-hard-2 | min-earlier | 是 | lean | 9/9 | 0/9 |
-| shopping-hard-2 | spread | 是 | lean | 8/9 | 0/9 |
-| shopping-hard-3 | earlier-author | 是 | full | 3/9 | 0/9 |
+| shopping-hard-2 | spread | 是 | lean | 7/9 | 0/9 |
+| shopping-hard-3 | earlier-author | 是 | lean | 6/9 | 0/9 |
 | shopping-hard-3 | earlier-bad-title | 是 | lean | 0/9 | 0/9 |
 | shopping-hard-3 | more-reviews | 是 | lean | 6/9 | 0/9 |
 | shopping-hard-3 | now-bad-title | 是 | lean | 9/9 | 0/9 |
@@ -533,17 +535,18 @@ P9（两种构建的产出差几处）由仓库的持续集成每次跑，值是
 | shopping-middle-3 | pointed-first | 是 | lean | 9/9 | 0/9 |
 | shopping-middle-3 | pointed-price | 是 | lean | 9/9 | 0/9 |
 
-没有一路答对的题 33 道。它们不是缺陷，是这份基准要量的东西；照 C18，不顺难度次序的场景重定档或改题：
+没有一路答对的题 31 道。它们不是缺陷，是这份基准要量的东西；照 C18，不顺难度次序的场景重定档或改题：
 
 - coding-middle-3/by-person：看得见屏幕的三路都没答对，最好的一路是 lean，3/9
 - control-1/corrected-1：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
 - control-1/moved-pointer-2：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- control-1/off-screen-3：看得见屏幕的三路都没答对，最好的一路是 full，2/9
-- control-11/off-screen-3：看得见屏幕的三路都没答对，最好的一路是 lean，2/9
+- control-1/off-screen-3：看得见屏幕的三路都没答对，最好的一路是 lean，2/9
+- control-11/off-screen-3：看得见屏幕的三路都没答对，最好的一路是 lean，1/9
 - control-12/off-screen-2：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
+- control-18/off-screen-4：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
 - control-19/off-screen-3：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- control-25/off-screen-5：看得见屏幕的三路都没答对，最好的一路是 full，1/9
-- control-4/off-screen-2：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
+- control-25/off-screen-5：看得见屏幕的三路都没答对，最好的一路是 lean，2/9
+- control-4/off-screen-2：看得见屏幕的三路都没答对，最好的一路是 lean，1/9
 - control-5/off-screen-1：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
 - health-hard-1/earlier-row：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
 - health-hard-1/medicine-then-test：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
@@ -553,17 +556,14 @@ P9（两种构建的产出差几处）由仓库的持续集成每次跑，值是
 - health-hard-4/earlier-date：看得见屏幕的三路都没答对，最好的一路是 lean，3/9
 - health-middle-1/fifth-name：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
 - office-easy-1/rows：看得见屏幕的三路都没答对，最好的一路是 lean，3/9
-- office-hard-1/first-value：看得见屏幕的三路都没答对，最好的一路是 full，4/9
+- office-hard-1/first-value：看得见屏幕的三路都没答对，最好的一路是 lean，4/9
 - office-hard-1/middle-head：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- office-hard-1/three-heads：看得见屏幕的三路都没答对，最好的一路是 lean，4/9
-- office-hard-3/earlier-last：看得见屏幕的三路都没答对，最好的一路是 lean，1/9
 - office-hard-4/earlier-count：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
 - office-middle-1/earlier-file：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
 - office-middle-1/earlier-head：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
 - shopping-hard-1/earlier-item：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
 - shopping-hard-2/earlier-pointed：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- shopping-hard-2/max-now：看得见屏幕的三路都没答对，最好的一路是 lean，2/9
-- shopping-hard-3/earlier-author：看得见屏幕的三路都没答对，最好的一路是 full，3/9
+- shopping-hard-2/max-now：看得见屏幕的三路都没答对，最好的一路是 every，1/9
 - shopping-hard-3/earlier-bad-title：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
 - shopping-hard-4/first-stars：看得见屏幕的三路都没答对，最好的一路是 full，3/9
 - shopping-hard-4/first-to-mention：看得见屏幕的三路都没答对，最好的一路是 lean，3/9

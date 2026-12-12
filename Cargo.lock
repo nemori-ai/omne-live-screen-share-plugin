@@ -258,6 +258,7 @@ name = "screen-eval"
 version = "0.1.0"
 dependencies = [
  "base64",
+ "png",
  "screen-kernel",
  "serde",
  "serde_json",

@@ -18,6 +18,8 @@ pub fn turned_by(params: Params, said: &str) -> Result<Params, String> {
     said.split(',')
         .map(str::trim)
         .filter(|one| !one.is_empty())
+        // How many entries a hand-over carries is a setting of the run, not of the kernel: `way::carried` reads it.
+        .filter(|one| !one.starts_with("carry="))
         .try_fold(params, |params, one| {
             let (name, value) = one
                 .split_once('=')

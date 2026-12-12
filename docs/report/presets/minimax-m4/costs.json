@@ -1,0 +1,206 @@
+{
+ "first": {
+  "scenes": 80,
+  "runs": 3,
+  "ways": {
+   "blind": {
+    "right": 51,
+    "pictures": 0.0,
+    "bytes": 0,
+    "tokens": 318,
+    "tools": 0.0,
+    "usd": 0.00032,
+    "malformed": 18
+   },
+   "words": {
+    "right": 87,
+    "pictures": 0.0,
+    "bytes": 0,
+    "tokens": 2102,
+    "tools": 1.22,
+    "usd": 0.00131,
+    "malformed": 277
+   },
+   "lean": {
+    "right": 88,
+    "pictures": 0.97,
+    "bytes": 59416,
+    "tokens": 2356,
+    "tools": 0.57,
+    "usd": 0.0012,
+    "malformed": 189
+   },
+   "full": {
+    "right": 89,
+    "pictures": 1.03,
+    "bytes": 101473,
+    "tokens": 3173,
+    "tools": 0.51,
+    "usd": 0.00149,
+    "malformed": 205
+   },
+   "every": {
+    "right": 76,
+    "pictures": 0.74,
+    "bytes": 52144,
+    "tokens": 905,
+    "tools": 0.0,
+    "usd": 0.00066,
+    "malformed": 491
+   },
+   "lean-text": {
+    "right": 52,
+    "pictures": 0.0,
+    "bytes": 0,
+    "tokens": 388,
+    "tools": 0.0,
+    "usd": 0.00067,
+    "malformed": 516
+   }
+  }
+ },
+ "lean-1280": {
+  "scenes": 55,
+  "runs": 3,
+  "ways": {
+   "lean": {
+    "right": 80,
+    "pictures": 1.55,
+    "bytes": 144052,
+    "tokens": 5304,
+    "tools": 1.13,
+    "usd": 0.00308,
+    "malformed": 191
+   }
+  }
+ },
+ "prime-earlier-2": {
+  "scenes": 18,
+  "runs": 3,
+  "ways": {
+   "prime": {
+    "right": 74,
+    "pictures": 3.1,
+    "bytes": 331614,
+    "tokens": 8258,
+    "tools": 0.84,
+    "usd": 0.00449,
+    "malformed": 94
+   }
+  }
+ },
+ "lean-640-subset": {
+  "scenes": 15,
+  "runs": 3,
+  "ways": {
+   "lean": {
+    "right": 71,
+    "pictures": 1.62,
+    "bytes": 64174,
+    "tokens": 3196,
+    "tools": 1.52,
+    "usd": 0.00188,
+    "malformed": 57
+   }
+  }
+ },
+ "lean-960-subset": {
+  "scenes": 15,
+  "runs": 3,
+  "ways": {
+   "lean": {
+    "right": 70,
+    "pictures": 1.62,
+    "bytes": 106710,
+    "tokens": 4405,
+    "tools": 1.38,
+    "usd": 0.00234,
+    "malformed": 53
+   }
+  }
+ },
+ "lean-1280-subset": {
+  "scenes": 15,
+  "runs": 3,
+  "ways": {
+   "lean": {
+    "right": 71,
+    "pictures": 1.62,
+    "bytes": 167415,
+    "tokens": 6167,
+    "tools": 1.36,
+    "usd": 0.00331,
+    "malformed": 61
+   }
+  }
+ },
+ "final": {
+  "scenes": 80,
+  "runs": 3,
+  "ways": {
+   "blind": {
+    "right": 51,
+    "pictures": 0.0,
+    "bytes": 0,
+    "tokens": 318,
+    "tools": 0.0,
+    "usd": 0.00032,
+    "malformed": 18
+   },
+   "words": {
+    "right": 87,
+    "pictures": 0.0,
+    "bytes": 0,
+    "tokens": 2102,
+    "tools": 1.22,
+    "usd": 0.00131,
+    "malformed": 277
+   },
+   "lean": {
+    "right": 88,
+    "pictures": 0.97,
+    "bytes": 93318,
+    "tokens": 3115,
+    "tools": 0.54,
+    "usd": 0.00179,
+    "malformed": 195
+   },
+   "full": {
+    "right": 89,
+    "pictures": 1.03,
+    "bytes": 101473,
+    "tokens": 3173,
+    "tools": 0.51,
+    "usd": 0.00149,
+    "malformed": 205
+   },
+   "every": {
+    "right": 76,
+    "pictures": 0.74,
+    "bytes": 52144,
+    "tokens": 905,
+    "tools": 0.0,
+    "usd": 0.00066,
+    "malformed": 491
+   },
+   "lean-text": {
+    "right": 52,
+    "pictures": 0.0,
+    "bytes": 0,
+    "tokens": 388,
+    "tools": 0.0,
+    "usd": 0.00067,
+    "malformed": 516
+   },
+   "prime": {
+    "right": 90,
+    "pictures": 1.4,
+    "bytes": 149155,
+    "tokens": 3243,
+    "tools": 0.24,
+    "usd": 0.00179,
+    "malformed": 164
+   }
+  }
+ }
+}

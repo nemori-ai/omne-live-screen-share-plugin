@@ -131,7 +131,8 @@ fn prepared(
 fn described(shown: &Shown) -> Value {
     json!({
         "text": shown.text,
-        "pictures": shown.pictures.iter().map(|jpeg| json!({ "bytes": jpeg.len(), "sha256": sha256(jpeg) })).collect::<Vec<_>>(),
+        "pictures": shown.before.iter().flat_map(|(_, pictures)| pictures).chain(&shown.pictures).map(|jpeg| json!({ "bytes": jpeg.len(), "sha256": sha256(jpeg) })).collect::<Vec<_>>(),
+        "before": shown.before.iter().map(|(words, _)| words).collect::<Vec<_>>(),
         "timeline": shown.timeline.iter().map(|screen| json!({
             "number": screen.number, "line": screen.line, "sha256": sha256(&screen.picture),
         })).collect::<Vec<_>>(),

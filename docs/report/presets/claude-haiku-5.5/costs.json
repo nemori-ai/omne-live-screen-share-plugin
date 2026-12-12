@@ -1,0 +1,284 @@
+{
+ "first": {
+  "scenes": 80,
+  "runs": 3,
+  "ways": {
+   "blind": {
+    "right": 50,
+    "pictures": 0.0,
+    "bytes": 0,
+    "tokens": 178,
+    "tools": 0.0,
+    "usd": 8e-05,
+    "malformed": 117
+   },
+   "words": {
+    "right": 88,
+    "pictures": 0.0,
+    "bytes": 0,
+    "tokens": 1798,
+    "tools": 0.93,
+    "usd": 0.00032,
+    "malformed": 124
+   },
+   "lean": {
+    "right": 88,
+    "pictures": 0.97,
+    "bytes": 59416,
+    "tokens": 1809,
+    "tools": 0.25,
+    "usd": 0.00029,
+    "malformed": 162
+   },
+   "full": {
+    "right": 89,
+    "pictures": 1.03,
+    "bytes": 101473,
+    "tokens": 2469,
+    "tools": 0.23,
+    "usd": 0.00035,
+    "malformed": 126
+   },
+   "every": {
+    "right": 77,
+    "pictures": 0.74,
+    "bytes": 52144,
+    "tokens": 770,
+    "tools": 0.0,
+    "usd": 0.00015,
+    "malformed": 124
+   },
+   "lean-text": {
+    "right": 53,
+    "pictures": 0.0,
+    "bytes": 0,
+    "tokens": 272,
+    "tools": 0.0,
+    "usd": 0.00011,
+    "malformed": 157
+   }
+  }
+ },
+ "lean-1280": {
+  "scenes": 55,
+  "runs": 3,
+  "ways": {
+   "lean": {
+    "right": 78,
+    "pictures": 1.55,
+    "bytes": 144052,
+    "tokens": 3836,
+    "tools": 0.52,
+    "usd": 0.00054,
+    "malformed": 116
+   }
+  }
+ },
+ "prime-earlier-1": {
+  "scenes": 37,
+  "runs": 3,
+  "ways": {
+   "prime": {
+    "right": 74,
+    "pictures": 2.36,
+    "bytes": 238293,
+    "tokens": 5144,
+    "tools": 0.4,
+    "usd": 0.00071,
+    "malformed": 136
+   }
+  }
+ },
+ "prime-earlier-2": {
+  "scenes": 37,
+  "runs": 3,
+  "ways": {
+   "prime": {
+    "right": 76,
+    "pictures": 2.68,
+    "bytes": 277802,
+    "tokens": 4681,
+    "tools": 0.17,
+    "usd": 0.00066,
+    "malformed": 150
+   }
+  }
+ },
+ "prime-earlier-3": {
+  "scenes": 37,
+  "runs": 3,
+  "ways": {
+   "prime": {
+    "right": 77,
+    "pictures": 2.77,
+    "bytes": 288397,
+    "tokens": 4506,
+    "tools": 0.1,
+    "usd": 0.00064,
+    "malformed": 143
+   }
+  }
+ },
+ "prime-earlier-2-close-up-1024": {
+  "scenes": 37,
+  "runs": 3,
+  "ways": {
+   "prime": {
+    "right": 75,
+    "pictures": 2.68,
+    "bytes": 319106,
+    "tokens": 5131,
+    "tools": 0.16,
+    "usd": 0.00071,
+    "malformed": 172
+   }
+  }
+ },
+ "lean-640-subset": {
+  "scenes": 15,
+  "runs": 3,
+  "ways": {
+   "lean": {
+    "right": 69,
+    "pictures": 1.62,
+    "bytes": 64174,
+    "tokens": 2389,
+    "tools": 0.68,
+    "usd": 0.00042,
+    "malformed": 54
+   }
+  }
+ },
+ "lean-960-subset": {
+  "scenes": 15,
+  "runs": 3,
+  "ways": {
+   "lean": {
+    "right": 73,
+    "pictures": 1.62,
+    "bytes": 106710,
+    "tokens": 3261,
+    "tools": 0.68,
+    "usd": 0.0005,
+    "malformed": 31
+   }
+  }
+ },
+ "lean-1280-subset": {
+  "scenes": 15,
+  "runs": 3,
+  "ways": {
+   "lean": {
+    "right": 73,
+    "pictures": 1.62,
+    "bytes": 167415,
+    "tokens": 4324,
+    "tools": 0.62,
+    "usd": 0.0006,
+    "malformed": 26
+   }
+  }
+ },
+ "final": {
+  "scenes": 80,
+  "runs": 3,
+  "ways": {
+   "blind": {
+    "right": 50,
+    "pictures": 0.0,
+    "bytes": 0,
+    "tokens": 178,
+    "tools": 0.0,
+    "usd": 8e-05,
+    "malformed": 117
+   },
+   "words": {
+    "right": 88,
+    "pictures": 0.0,
+    "bytes": 0,
+    "tokens": 1798,
+    "tools": 0.93,
+    "usd": 0.00032,
+    "malformed": 124
+   },
+   "lean": {
+    "right": 89,
+    "pictures": 0.97,
+    "bytes": 93318,
+    "tokens": 2393,
+    "tools": 0.24,
+    "usd": 0.00035,
+    "malformed": 140
+   },
+   "full": {
+    "right": 89,
+    "pictures": 1.03,
+    "bytes": 101473,
+    "tokens": 2469,
+    "tools": 0.23,
+    "usd": 0.00035,
+    "malformed": 126
+   },
+   "every": {
+    "right": 77,
+    "pictures": 0.74,
+    "bytes": 52144,
+    "tokens": 770,
+    "tools": 0.0,
+    "usd": 0.00015,
+    "malformed": 124
+   },
+   "lean-text": {
+    "right": 53,
+    "pictures": 0.0,
+    "bytes": 0,
+    "tokens": 272,
+    "tools": 0.0,
+    "usd": 0.00011,
+    "malformed": 157
+   },
+   "prime": {
+    "right": 90,
+    "pictures": 1.4,
+    "bytes": 149155,
+    "tokens": 2566,
+    "tools": 0.05,
+    "usd": 0.00036,
+    "malformed": 182
+   }
+  }
+ },
+ "carry": {
+  "scenes": 80,
+  "runs": 3,
+  "ways": {
+   "lean": {
+    "right": 89,
+    "pictures": 0.97,
+    "bytes": 93318,
+    "tokens": 2390,
+    "tools": 0.24,
+    "usd": 0.00035,
+    "malformed": 132
+   },
+   "full": {
+    "right": 89,
+    "pictures": 1.03,
+    "bytes": 101473,
+    "tokens": 2486,
+    "tools": 0.24,
+    "usd": 0.00036,
+    "malformed": 136
+   },
+   "prime": {
+    "right": 90,
+    "pictures": 1.4,
+    "bytes": 149155,
+    "tokens": 2539,
+    "tools": 0.05,
+    "usd": 0.00036,
+    "malformed": 213
+   }
+  }
+ }
+}

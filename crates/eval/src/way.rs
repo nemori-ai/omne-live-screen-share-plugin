@@ -3,7 +3,7 @@
 use screen_kernel::{
     compose,
     image::Image,
-    kernel::Effect,
+    kernel::{Effect, Entry},
     ladder::Ladder,
     params::Params,
     replay,
@@ -125,6 +125,7 @@ impl Way {
         let base = match self {
             Self::Words => Params {
                 ladder: Ladder::WORDS_ONLY,
+                long_edge: COMPARED_AT,
                 ..Params::LEAN
             },
             Self::Lean | Self::LeanText => Params::LEAN,
@@ -143,6 +144,28 @@ impl Way {
 #[must_use]
 pub fn knobs() -> String {
     std::env::var("SCREEN_EVAL_KNOBS").unwrap_or_default()
+}
+
+/// How many entries a hand-over carries, the asking one among them: `carry=2` among the knobs says two, as the
+/// plugin's source declares; without it one, which is what a way showed before the carry was replayed.
+///
+/// # Panics
+///
+/// When the number is no number or is zero.
+#[must_use]
+pub fn carried() -> usize {
+    knobs()
+        .split(',')
+        .filter_map(|one| one.trim().strip_prefix("carry="))
+        .next_back()
+        .map_or(1, |value| {
+            let many: usize = value
+                .trim()
+                .parse()
+                .unwrap_or_else(|_| panic!("SCREEN_EVAL_KNOBS: carry is not a number: {value}"));
+            assert!(many > 0, "SCREEN_EVAL_KNOBS: carry is at least 1");
+            many
+        })
 }
 
 /// The parameters with the environment's knobs turned.
@@ -188,7 +211,15 @@ pub struct Shown {
     pub pictures: Vec<Vec<u8>>,
     /// The screens it may ask for; empty when this way has no timeline.
     pub timeline: Vec<Screen>,
+    /// The entries of the sentences just before, oldest first, that go with this one when it is handed over: the
+    /// words of each and its pictures. Empty unless the run carries more than the asking entry.
+    pub before: Vec<(String, Vec<Vec<u8>>)>,
 }
+
+/// The longer side of the pictures of the two ways that are only compared against, never shipped: words alone
+/// with pictures on request, and a picture with every sentence. It is the size they were asked at, kept so the
+/// answers on record stay answers to what these ways show; the presets have moved to a larger picture since.
+const COMPARED_AT: u32 = 960;
 
 const EVERY_TEXT: &str = "[screen] The watched window as it was when this was said.";
 const BLIND_TEXT: &str = "[screen] The watched window could not be seen while this was said. Do not answer from what it showed before.";
@@ -215,6 +246,22 @@ pub fn shown(
     frame: &dyn Fn(&str) -> Option<Vec<u8>>,
     asked: Span,
 ) -> Result<Shown, String> {
+    shown_carrying(way, clip, frame, asked, carried())
+}
+
+/// What a way shows for the sentence that asks when a hand-over carries `carry` entries, the asking one among
+/// them.
+///
+/// # Errors
+///
+/// When the clip cannot be replayed, or a frame it names is not held or is no PNG.
+pub fn shown_carrying(
+    way: Way,
+    clip: &str,
+    frame: &dyn Fn(&str) -> Option<Vec<u8>>,
+    asked: Span,
+    carry: usize,
+) -> Result<Shown, String> {
     let Some(params) = way.params() else {
         return match way {
             Way::Every => {
@@ -228,12 +275,12 @@ pub fn shown(
                 let png = frame(name).ok_or_else(|| format!("the frame {name} is not held"))?;
                 let image = Image::from_png(&png).map_err(|error| error.to_string())?;
                 let lean = Params::LEAN;
-                let picture = compose::whole(&image, lean.long_edge, lean.encoding)
+                let picture = compose::whole(&image, COMPARED_AT, lean.encoding)
                     .map_err(|error| error.to_string())?;
                 Ok(Shown {
                     text: EVERY_TEXT.to_owned(),
                     pictures: vec![picture],
-                    timeline: Vec::new(),
+                    ..Shown::default()
                 })
             }
             _ => Ok(Shown::default()),
@@ -242,7 +289,7 @@ pub fn shown(
     let effects = replay::run(clip, params, frame).map_err(|error| error.to_string())?;
     let keep_pictures = way != Way::LeanText;
     let mut out = Shown::default();
-    let mut entry = None;
+    let mut entries = Vec::new();
     for effect in effects {
         match effect {
             Effect::Keep(kept) if kept.shot.kept_at <= asked.to => out.timeline.push(Screen {
@@ -250,29 +297,43 @@ pub fn shown(
                 line: kept.line,
                 picture: kept.picture,
             }),
-            Effect::Entry(made) if made.sentence.to == asked.to => entry = Some(made),
+            Effect::Entry(made) if made.sentence.to <= asked.to => entries.push(made),
             _ => {}
         }
     }
-    if let Some(entry) = entry {
-        out.text = entry.text;
-        if !keep_pictures {
-            out.timeline.clear();
-            return Ok(out);
-        }
-        for picture in entry.pictures {
-            let bytes = match picture.bytes {
-                Some(bytes) => bytes,
-                None => out
-                    .timeline
+    let Some(entry) = entries.pop_if(|made| made.sentence.to == asked.to) else {
+        return Ok(out);
+    };
+    let pictures_of = |entry: Entry, timeline: &[Screen]| -> Result<Vec<Vec<u8>>, String> {
+        entry
+            .pictures
+            .into_iter()
+            .map(|picture| match picture.bytes {
+                Some(bytes) => Ok(bytes),
+                None => timeline
                     .iter()
                     .find(|screen| screen.number == picture.shot.0)
                     .map(|screen| screen.picture.clone())
-                    .ok_or_else(|| format!("screen #{} was never kept", picture.shot.0))?,
-            };
-            out.pictures.push(bytes);
-        }
+                    .ok_or_else(|| format!("screen #{} was never kept", picture.shot.0)),
+            })
+            .collect()
+    };
+    let earlier = entries.split_off(entries.len().saturating_sub(carry.saturating_sub(1)));
+    for made in earlier {
+        let text = made.text.clone();
+        let pictures = if keep_pictures {
+            pictures_of(made, &out.timeline)?
+        } else {
+            Vec::new()
+        };
+        out.before.push((text, pictures));
     }
+    out.text.clone_from(&entry.text);
+    if !keep_pictures {
+        out.timeline.clear();
+        return Ok(out);
+    }
+    out.pictures = pictures_of(entry, &out.timeline)?;
     Ok(out)
 }
 

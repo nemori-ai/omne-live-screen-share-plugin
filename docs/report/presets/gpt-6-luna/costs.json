@@ -1,0 +1,284 @@
+{
+ "first": {
+  "scenes": 80,
+  "runs": 3,
+  "ways": {
+   "blind": {
+    "right": 51,
+    "pictures": 0.0,
+    "bytes": 0,
+    "tokens": 136,
+    "tools": 0.0,
+    "usd": 4e-05,
+    "malformed": 1
+   },
+   "words": {
+    "right": 86,
+    "pictures": 0.0,
+    "bytes": 0,
+    "tokens": 1142,
+    "tools": 1.02,
+    "usd": 0.00018,
+    "malformed": 46
+   },
+   "lean": {
+    "right": 87,
+    "pictures": 0.97,
+    "bytes": 59416,
+    "tokens": 1151,
+    "tools": 0.19,
+    "usd": 0.00014,
+    "malformed": 39
+   },
+   "full": {
+    "right": 88,
+    "pictures": 1.03,
+    "bytes": 101473,
+    "tokens": 1723,
+    "tools": 0.18,
+    "usd": 0.00014,
+    "malformed": 33
+   },
+   "every": {
+    "right": 77,
+    "pictures": 0.74,
+    "bytes": 52144,
+    "tokens": 658,
+    "tools": 0.0,
+    "usd": 0.00011,
+    "malformed": 8
+   },
+   "lean-text": {
+    "right": 53,
+    "pictures": 0.0,
+    "bytes": 0,
+    "tokens": 205,
+    "tools": 0.0,
+    "usd": 6e-05,
+    "malformed": 1
+   }
+  }
+ },
+ "lean-1280": {
+  "scenes": 55,
+  "runs": 3,
+  "ways": {
+   "lean": {
+    "right": 78,
+    "pictures": 1.55,
+    "bytes": 144052,
+    "tokens": 2644,
+    "tools": 0.41,
+    "usd": 0.00024,
+    "malformed": 29
+   }
+  }
+ },
+ "prime-earlier-1": {
+  "scenes": 37,
+  "runs": 3,
+  "ways": {
+   "prime": {
+    "right": 80,
+    "pictures": 2.36,
+    "bytes": 238293,
+    "tokens": 3681,
+    "tools": 0.27,
+    "usd": 0.00034,
+    "malformed": 37
+   }
+  }
+ },
+ "prime-earlier-2": {
+  "scenes": 37,
+  "runs": 3,
+  "ways": {
+   "prime": {
+    "right": 83,
+    "pictures": 2.68,
+    "bytes": 277802,
+    "tokens": 3569,
+    "tools": 0.12,
+    "usd": 0.00022,
+    "malformed": 38
+   }
+  }
+ },
+ "prime-earlier-3": {
+  "scenes": 37,
+  "runs": 3,
+  "ways": {
+   "prime": {
+    "right": 82,
+    "pictures": 2.77,
+    "bytes": 288397,
+    "tokens": 3568,
+    "tools": 0.09,
+    "usd": 0.00015,
+    "malformed": 37
+   }
+  }
+ },
+ "prime-earlier-2-close-up-1024": {
+  "scenes": 37,
+  "runs": 3,
+  "ways": {
+   "prime": {
+    "right": 83,
+    "pictures": 2.68,
+    "bytes": 319106,
+    "tokens": 3965,
+    "tools": 0.11,
+    "usd": 0.0003,
+    "malformed": 31
+   }
+  }
+ },
+ "lean-640-subset": {
+  "scenes": 15,
+  "runs": 3,
+  "ways": {
+   "lean": {
+    "right": 68,
+    "pictures": 1.62,
+    "bytes": 64174,
+    "tokens": 1330,
+    "tools": 0.48,
+    "usd": 0.00021,
+    "malformed": 28
+   }
+  }
+ },
+ "lean-960-subset": {
+  "scenes": 15,
+  "runs": 3,
+  "ways": {
+   "lean": {
+    "right": 69,
+    "pictures": 1.62,
+    "bytes": 106710,
+    "tokens": 1950,
+    "tools": 0.43,
+    "usd": 0.00021,
+    "malformed": 16
+   }
+  }
+ },
+ "lean-1280-subset": {
+  "scenes": 15,
+  "runs": 3,
+  "ways": {
+   "lean": {
+    "right": 72,
+    "pictures": 1.62,
+    "bytes": 167415,
+    "tokens": 2912,
+    "tools": 0.44,
+    "usd": 0.00026,
+    "malformed": 14
+   }
+  }
+ },
+ "final": {
+  "scenes": 80,
+  "runs": 3,
+  "ways": {
+   "blind": {
+    "right": 51,
+    "pictures": 0.0,
+    "bytes": 0,
+    "tokens": 136,
+    "tools": 0.0,
+    "usd": 4e-05,
+    "malformed": 1
+   },
+   "words": {
+    "right": 86,
+    "pictures": 0.0,
+    "bytes": 0,
+    "tokens": 1142,
+    "tools": 1.02,
+    "usd": 0.00018,
+    "malformed": 46
+   },
+   "lean": {
+    "right": 88,
+    "pictures": 0.97,
+    "bytes": 93318,
+    "tokens": 1658,
+    "tools": 0.19,
+    "usd": 0.00016,
+    "malformed": 29
+   },
+   "full": {
+    "right": 88,
+    "pictures": 1.03,
+    "bytes": 101473,
+    "tokens": 1723,
+    "tools": 0.18,
+    "usd": 0.00014,
+    "malformed": 33
+   },
+   "every": {
+    "right": 77,
+    "pictures": 0.74,
+    "bytes": 52144,
+    "tokens": 658,
+    "tools": 0.0,
+    "usd": 0.00011,
+    "malformed": 8
+   },
+   "lean-text": {
+    "right": 53,
+    "pictures": 0.0,
+    "bytes": 0,
+    "tokens": 205,
+    "tools": 0.0,
+    "usd": 6e-05,
+    "malformed": 1
+   },
+   "prime": {
+    "right": 92,
+    "pictures": 1.4,
+    "bytes": 149155,
+    "tokens": 1928,
+    "tools": 0.04,
+    "usd": 0.00013,
+    "malformed": 39
+   }
+  }
+ },
+ "carry": {
+  "scenes": 80,
+  "runs": 3,
+  "ways": {
+   "lean": {
+    "right": 88,
+    "pictures": 0.97,
+    "bytes": 93318,
+    "tokens": 1648,
+    "tools": 0.19,
+    "usd": 0.00012,
+    "malformed": 31
+   },
+   "full": {
+    "right": 88,
+    "pictures": 1.03,
+    "bytes": 101473,
+    "tokens": 1689,
+    "tools": 0.16,
+    "usd": 0.0001,
+    "malformed": 27
+   },
+   "prime": {
+    "right": 92,
+    "pictures": 1.4,
+    "bytes": 149155,
+    "tokens": 1934,
+    "tools": 0.04,
+    "usd": 0.00013,
+    "malformed": 37
+   }
+  }
+ }
+}

@@ -61,6 +61,11 @@ fn tools() -> Value {
 pub fn first(model: &str, shown: &Shown, said: &[Sentence]) -> Value {
     let mut content = Vec::new();
     let with_tools = !shown.timeline.is_empty();
+    // What a hand-over carries from the sentences before comes first, as it was written then.
+    for (words, pictures) in &shown.before {
+        content.push(text(words.clone()));
+        content.extend(pictures.iter().map(|jpeg| picture(jpeg)));
+    }
     if !shown.text.is_empty() {
         let words = if with_tools {
             format!("{}\n{TOOLS_NOTE}", shown.text)

@@ -93,52 +93,63 @@ Design: [docs/spec.md](docs/spec.md). Method, every round of changes, ablations 
 
 ## How well it works
 
-The benchmark has 80 scenes and 470 questions, built on five community environments: a shop and a GitLab from WebArena, spreadsheets from OSWorld, patient records from MedAgentBench, and design reviews from UICrit. Each question is asked three times in each of five ways. The numbers below are for `claude-haiku-5.5` behind the call.
+The benchmark has 80 scenes and 470 questions, built on five community environments: a shop and a GitLab from WebArena, spreadsheets from OSWorld, patient records from MedAgentBench, and design reviews from UICrit. Every question is asked of seven models behind the call, and the plugin is set over all of them together. The charts are drawn from the readings in [`docs/report/`](docs/report/).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/accuracy-by-tier.en.dark.svg">
-  <img alt="Share of questions answered right in easy, middle and hard scenes and in small talk, for four ways of giving the agent the screen" src="docs/media/accuracy-by-tier.en.light.svg">
+  <img alt="Share of questions answered right in easy, middle and hard scenes and in small talk, for the ways of giving the agent the screen" src="docs/media/accuracy-by-tier.en.light.svg">
 </picture>
 
-| Way | Answered right | Picture bytes per question | Input tokens | Tool calls | US$ per 1,000 questions |
-| --- | --- | --- | --- | --- | --- |
-| Not looking | 50% | 0 | 178 | 0 | 0.08 |
-| Words only, pictures on request | 88% | 0 | 1,798 | 0.93 | 0.32 |
-| **Lean** (default) | **88%** | 59,416 | 1,809 | 0.25 | 0.29 |
-| **Full** | **89%** | 101,473 | 2,469 | 0.23 | 0.35 |
-| A picture with every sentence | 77% | 52,144 | 770 | 0 | 0.15 |
+How to read it, on `claude-haiku-5.5`:
 
-How to read it:
+- **Seeing the screen takes the agent from 3% to 94% on the easy scenes, and from 0% to 55–64% on the hard ones.** The benchmark can tell differences of 5 to 10 points apart.
+- **Picking the right frame matters.** A whole-window picture with every sentence, with no picking and no ring, is far worse: 77% against 89% over the whole set.
+- **Small talk stays cheap.** In the control scenes, which ask nothing about the screen, the agent answers 94% to 99% whatever the setting.
+- **Hard scenes separate the presets.** Lean and Full agree; Prime, which also carries the two screens before each sentence, is 8 points ahead of Full on the hard scenes and level with it in small talk.
 
-- **Seeing the screen takes the agent from 50% to 88%.** The benchmark can tell differences of 9 points apart. This one is 38.
-- **Picking the right frame matters.** A whole-window picture with every sentence, with no picking and no ring, is 11 points worse than Lean.
-- **Small talk stays cheap.** On questions that have nothing to do with the screen, Lean sends no picture and answers as well as not looking.
-- **Looking back is the weak spot.** When the answer is on an earlier screen, the agent is right 55% to 65% of the time. When it is on the screen in front of you, 84% to 96%.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/hard-by-model.en.dark.svg">
+  <img alt="The hard scenes: share answered right under each preset, for each of the seven models" src="docs/media/hard-by-model.en.light.svg">
+</picture>
 
-<!--MODELS-->
+How to read the second chart: on the hard scenes every model goes up from Lean and Full to Prime, by 4 to 20 points. Across all seven models, Prime is better than Full on the questions about the screen by 4.1 points (90% interval +3.2 to +5.0) and worse on none of them; in small talk the two are level.
 
-More: [the report](docs/report/README.md) for every table, [the raw readings](docs/report/readings.md), and [how the benchmark is built](docs/benchmark.md) (Chinese).
+| Preset | What a sentence gets | Pictures per question | Left behind |
+| --- | --- | --- | --- |
+| **Lean** (default) | pictures when the screen changed, when the window changed screen, or when the pointer rested; one line of words otherwise | 0.97 | screens from before this sentence are fetched with a tool |
+| **Full** | a picture with every sentence | 1.03 | the same |
+| **Prime** | a picture with every sentence, and the two screens shown before it | 1.40 | — |
 
-## Lean and Full
+| Preset | Answered right, whole set | Hard scenes | What it suits |
+| --- | --- | --- | --- |
+| Lean | 88% – 92% | 55% – 74% | every model: it is chosen so that no model does worse than Full |
+| Full | 88% – 93% | 56% – 75% | — |
+| Prime | 90% – 94% | 64% – 84% | where looking back at the screen before matters, and the saving of a cheaper setting is secondary |
 
-The plugin has one switch: “give it more pictures”.
+How to read the cost: a question costs between 0.0002 and 0.01 US dollars depending on the model. Prime is not dearer than Full on most models, because the screens it carries are ones the agent would otherwise fetch with a tool call, and a tool call in a call is a pause the person hears.
 
-| | Lean (default) | Full |
-| --- | --- | --- |
-| A screen that did not change, pointer not resting | One line of words | A picture |
-| Longest side of a picture | 960 px | 1280 px |
-| Answered right | 88% | 89% |
-| Picture bytes per question | 59,416 | 101,473 |
-| Cost | — | 17% more |
+Every model on every question, and the failures sorted: [the report](docs/report/README.md). Why the presets are set as they are, comparison by comparison: [docs/report/presets.md](docs/report/presets.md). The raw readings: [docs/report/readings.md](docs/report/readings.md). How the benchmark is built: [docs/benchmark.md](docs/benchmark.md).
 
-The two answer equally well: one point apart is inside the noise. Lean is the default. Choose Full when you need small print read across several screens.
+## Lean, Full and Prime
+
+The plugin has one switch, **画面给多少**, a choice of three.
+
+| | Lean (default) | Full | Prime |
+| --- | --- | --- | --- |
+| A screen that did not change, pointer not resting | One line of words | A picture | A picture |
+| The two screens before this sentence | no | no | **yes** |
+| Longest side of a picture | 1280 px | 1280 px | 1280 px |
+| Answered right, seven models | 88–92% | 88–93% | 90–94% |
+| Cost, against Full | about the same | — | about the same, often a little less |
+
+Lean and Full answer equally well on every model: they differ in what they send, not in how large it is. That was not true of the first version, which sent a smaller picture for Lean; it answered worse than Full on four of the seven models, so the size went back to the larger one.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/cost-vs-accuracy.en.dark.svg">
-  <img alt="Cost and share answered right for the five ways" src="docs/media/cost-vs-accuracy.en.light.svg">
+  <img alt="Cost and share answered right for the ways of giving the agent the screen" src="docs/media/cost-vs-accuracy.en.light.svg">
 </picture>
 
-Every parameter was swept before it was fixed, and each sweep had a written prediction first. Two of five predictions were wrong. The record: [docs/report/parameters.md](docs/report/parameters.md) (Chinese).
+Every parameter was swept before it was fixed, and each sweep had a written prediction first. Two of five predictions were wrong. The record: [docs/report/parameters.md](docs/report/parameters.md). The three presets, decided over seven models against rules written before the runs: [docs/report/presets.md](docs/report/presets.md).
 
 ## When to turn it on
 
