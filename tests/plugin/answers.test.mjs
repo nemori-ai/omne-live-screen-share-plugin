@@ -54,4 +54,6 @@ test('watching answers what it declares with nothing waiting, and with everythin
   await pointSet(ports.storage, { call: CALL, x: 0.537, y: 0.4, words: '这个' })
   await askSet(ports.storage, { call: CALL })
   assert.deepEqual(await asked('watching', { call: CALL }), [])
+  assert.deepEqual(await asked('did', { call: CALL, point: 1 }), [])
+  assert.deepEqual(await asked('did', { call: CALL, asked: 1 }), [])
 })

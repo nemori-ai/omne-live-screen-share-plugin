@@ -3,7 +3,7 @@
 // the host's media store, and hands the entries to its own server side.
 // It knows nothing of how the kernel decides. It is in the session it watches: a call in another session is
 // another session's tab.
-import { entryBody, keepBody, placeOf, showBody, waitedBody, watchingBody } from './bodies.js'
+import { didBody, entryBody, keepBody, placeOf, showBody, waitedBody, watchingBody } from './bodies.js'
 import { FATE } from './fate.js'
 import { NOTHING, handedOver } from './handing.js'
 import { reaching } from './reaching.js'
@@ -175,6 +175,9 @@ function callOf(session, preset) {
     // What the agent asked to be told about, as this page has told the device, and the beats since it last asked.
     waits: NO_WAITS,
     beats: 0,
+    // The numbers of the place this page last drew and the asking it last put the picker up for: each is done once
+    // even when saying so to the server did not get through.
+    did: { point: 0, asked: 0 },
     windows: new Map(),
   }
 }
@@ -371,13 +374,23 @@ export function panel({ React, ui, ports, shell }) {
         if (answer?.outcome !== 'succeeded') return
         // The agent asked the person for a window: the same step as the person pressing the button themselves,
         // so they see the one picker they know, with the reason this plugin always gives.
-        if (answer.body.asked === true) held.start?.()
+        const [asking] = answer.body.asked ?? []
+        if (asking !== undefined && asking !== now.did.asked) {
+          now.did.asked = asking
+          held.start?.()
+          await reached('did', didBody({ call: now.number, asked: asking }))
+        }
         // Where the agent pointed, if anywhere: the host draws it on the window the person is watching.
         const at = placeOf(answer.body)
-        const where = [...now.streams.keys()].at(-1)
-        if (at !== undefined && where !== undefined) {
-          const told = await observe.point(where, { x: at.x, y: at.y }, at.words)
+        if (at !== undefined && at.id !== now.did.point) {
+          now.did.point = at.id
+          const where = [...now.streams.keys()].at(-1)
+          const told =
+            where === undefined
+              ? { kind: 'ended' }
+              : await observe.point(where, { x: at.x, y: at.y }, at.words)
           if (told?.kind !== 'pointed') failed(`没能在你的屏上标出它说的那一处：${whyWatching(String(told?.kind ?? ''))}`)
+          await reached('did', didBody({ call: now.number, point: at.id }))
         }
         const wanted = answer.body.watches ?? []
         const change = difference(now.waits, wanted)

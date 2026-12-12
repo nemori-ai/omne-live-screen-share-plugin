@@ -129,24 +129,36 @@ test('a watch the device answered stops the call waiting for it', async () => {
   assert.deepEqual((await handlers.waited({ call: CALL, id: 1 }, { ports })).body, { stopped: false })
 })
 
-test('where to point comes back once, with the readings, and is gone the next time', async () => {
+test('where to point comes back with every reading until the page says it drew it', async () => {
   const store = storage()
   const { handlers } = protocol()
   const ports = { storage: store, settings: { async read() { return { outcome: 'done', value: { found: false } } } } }
   await pointSet(store, { call: CALL, x: 0.6, y: 0.4, words: '这个' })
+  // The line above the composer reads the same operation and draws nothing: it must not use the place up.
+  await handlers.watching({ call: CALL }, { ports })
   const first = await handlers.watching({ call: CALL }, { ports })
-  assert.deepEqual(first.body.point, [{ x: 600, y: 400, words: '这个' }])
-  assert.deepEqual(placeOf(first.body), { x: 0.6, y: 0.4, words: '这个' }, 'the page gives the device the place the agent gave')
+  assert.deepEqual(first.body.point, [{ id: 1, x: 600, y: 400, words: '这个' }])
+  assert.deepEqual(placeOf(first.body), { id: 1, x: 0.6, y: 0.4, words: '这个' }, 'the page gives the device the place the agent gave')
+  assert.deepEqual((await handlers.did({ call: CALL, point: 1 }, { ports })).body, { taken: true })
   const again = await handlers.watching({ call: CALL }, { ports })
   assert.deepEqual(again.body.point, [], 'the page draws each place once')
   assert.equal(placeOf(again.body), undefined)
 })
 
-test('the agent asking for a window comes back once, and is gone the next time', async () => {
+test('the agent asking for a window comes back with every reading until the page says it put the picker up', async () => {
   const store = storage()
   const { handlers } = protocol()
   const ports = { storage: store, settings: { async read() { return { outcome: 'done', value: { found: false } } } } }
   await askSet(store, { call: CALL })
-  assert.equal((await handlers.watching({ call: CALL }, { ports })).body.asked, true)
-  assert.equal((await handlers.watching({ call: CALL }, { ports })).body.asked, false, 'the person is asked once')
+  await handlers.watching({ call: CALL }, { ports })
+  assert.deepEqual((await handlers.watching({ call: CALL }, { ports })).body.asked, [1])
+  assert.deepEqual((await handlers.did({ call: CALL, asked: 1 }, { ports })).body, { taken: true })
+  assert.deepEqual((await handlers.watching({ call: CALL }, { ports })).body.asked, [], 'the person is asked once')
+})
+
+test('saying something was done that was not waiting takes nothing', async () => {
+  const { handlers } = protocol()
+  const ports = { storage: storage() }
+  assert.deepEqual((await handlers.did({ call: CALL, point: 4 }, { ports })).body, { taken: false })
+  assert.deepEqual((await handlers.did({ call: CALL }, { ports })).body, { taken: false })
 })

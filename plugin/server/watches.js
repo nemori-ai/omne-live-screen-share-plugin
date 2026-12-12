@@ -58,8 +58,43 @@ export async function watchStop(storage, { call, id }) {
   return { stopped: true, watching: now.watching }
 }
 
+/**
+ * Something the agent asked the page to do, kept until the page says it did it.
+ *
+ * Reading does not take it away. Two parts of the page read what a call is waiting for (the tab, and the line
+ * above the composer) and only one of them acts on it; an answer can also be lost on its way. So each thing
+ * asked has a number, the part that did it says which, and only that one is taken away.
+ */
+function asked(kind) {
+  const key = call => `calls/${call}/${kind}`
+  const held = async (storage, call) => {
+    const answer = done(await storage.get({ key: key(call) }), `read the ${kind} of a call`)
+    return answer.found === true && typeof answer.value?.next === 'number' ? answer.value : { next: 1, waiting: null }
+  }
+  return {
+    /** Keeps `value` as the one thing waiting, in place of any before it; answers its number. */
+    async set(storage, call, value) {
+      const was = await held(storage, call)
+      const waiting = { id: was.next, value }
+      done(await storage.put({ key: key(call), value: { next: was.next + 1, waiting } }), `keep the ${kind} of a call`)
+      return waiting.id
+    },
+    /** What is waiting, with its number; nothing when nothing is. */
+    async of(storage, call) {
+      return (await held(storage, call)).waiting ?? undefined
+    },
+    /** Takes away the one of this number. Another number, or nothing waiting, takes nothing. */
+    async done(storage, call, id) {
+      const was = await held(storage, call)
+      if (was.waiting?.id !== id) return false
+      done(await storage.put({ key: key(call), value: { next: was.next, waiting: null } }), `take away the ${kind} of a call`)
+      return true
+    },
+  }
+}
+
 /** Where the agent pointed, waiting for the page to draw it. One at a time: a second one replaces the first. */
-const pointKey = call => `calls/${call}/point`
+const points = asked('point')
 
 const fraction = value => Number.isFinite(value) && value >= 0 && value <= 1
 
@@ -73,9 +108,9 @@ export async function pointSet(storage, { call, x, y, words }) {
   if (!validCall(call)) return { set: false, why: 'invalid: call is the number of this call' }
   if (!fraction(x) || !fraction(y))
     return { set: false, why: 'invalid: x and y are fractions of the window, from 0 to 1' }
-  const at = { x, y, words: String(words ?? '').slice(0, POINT_WORDS) }
-  done(await storage.put({ key: pointKey(call), value: at }), 'point at a place in the window')
-  return { set: true, at }
+  const place = { x, y, words: String(words ?? '').slice(0, POINT_WORDS) }
+  const id = await points.set(storage, call, place)
+  return { set: true, at: { id, ...place } }
 }
 
 /** The most of the agent's own words a mark carries: a label, not a sentence the person must read. */
@@ -85,39 +120,44 @@ export const POINT_WORDS = 40
  * A place as the page is told it: thousandths of the window, whole numbers.
  *
  * The rule the answer goes through lets only whole numbers through, and an answer that breaks its rule never
- * leaves the host: the page would get nothing, and the place, taken away as it was read, would be gone.
+ * leaves the host: the page would get nothing.
  */
 export const PLACE_PARTS = 1000
 export const placeTold = at => ({
+  id: at.id,
   x: Math.round(at.x * PLACE_PARTS),
   y: Math.round(at.y * PLACE_PARTS),
   words: at.words,
 })
 
-/** What is waiting to be drawn, taken away as it is read: the page draws each place once. */
-export async function pointTaken(storage, call) {
+/** The place waiting to be drawn, with its number; nothing when none is. */
+export async function pointOf(storage, call) {
   if (!validCall(call)) return undefined
-  const answer = done(await storage.get({ key: pointKey(call) }), 'read where to point')
-  if (answer.found !== true) return undefined
-  done(await storage.put({ key: pointKey(call), value: null }), 'take away where to point')
-  return answer.value ?? undefined
+  const waiting = await points.of(storage, call)
+  return waiting === undefined ? undefined : { id: waiting.id, ...waiting.value }
 }
 
-/** Whether the agent has asked the person to show it a window, waiting for the page to put the picker up. */
-const askKey = call => `calls/${call}/asked`
+/** The page drew the place of this number: it is taken away, so it is drawn once. */
+export async function pointDrawn(storage, { call, id }) {
+  return validCall(call) && points.done(storage, call, id)
+}
 
-/** Asks the person to pick a window for it to watch. Asking twice before the page reads it asks once. */
+/** The agent asking the person to show it a window, waiting for the page to put the picker up. */
+const askings = asked('asked')
+
+/** Asks the person to pick a window for it to watch. Asking twice before the page acts asks once. */
 export async function askSet(storage, { call }) {
   if (!validCall(call)) return { set: false, why: 'invalid: call is the number of this call' }
-  done(await storage.put({ key: askKey(call), value: true }), 'ask the person for a window')
+  await askings.set(storage, call, true)
   return { set: true }
 }
 
-/** Whether to put the picker up, taken away as it is read: the person is asked once for each asking. */
-export async function askTaken(storage, call) {
-  if (!validCall(call)) return false
-  const answer = done(await storage.get({ key: askKey(call) }), 'read whether to ask')
-  if (answer.found !== true || answer.value !== true) return false
-  done(await storage.put({ key: askKey(call), value: false }), 'take away the asking')
-  return true
+/** The number of the asking that is waiting; nothing when none is. */
+export async function askOf(storage, call) {
+  return validCall(call) ? (await askings.of(storage, call))?.id : undefined
+}
+
+/** The page put the picker up for the asking of this number: the person is asked once for each asking. */
+export async function askShown(storage, { call, id }) {
+  return validCall(call) && askings.done(storage, call, id)
 }

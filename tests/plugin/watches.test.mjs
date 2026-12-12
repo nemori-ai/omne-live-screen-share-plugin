@@ -3,8 +3,9 @@ import { test } from 'node:test'
 import {
   LEAST_SECONDS,
   MOST_SECONDS,
+  pointDrawn,
+  pointOf,
   pointSet,
-  pointTaken,
   watchSet,
   watchStop,
   watchesOf,
@@ -97,21 +98,34 @@ test('stopping what was never waited for says so rather than pretending', async 
   assert.deepEqual(await watchStop(store, { call: CALL, id: 1 }), { stopped: false, why: 'not waiting for that' })
 })
 
-test('pointing keeps one place, and the page takes it away as it reads it', async () => {
+test('pointing keeps one place until the page says it drew that one: reading does not take it away', async () => {
   const store = storage()
   assert.deepEqual(await pointSet(store, { call: CALL, x: 0.6, y: 0.4, words: '这个' }), {
     set: true,
-    at: { x: 0.6, y: 0.4, words: '这个' },
+    at: { id: 1, x: 0.6, y: 0.4, words: '这个' },
   })
-  assert.deepEqual(await pointTaken(store, CALL), { x: 0.6, y: 0.4, words: '这个' })
-  assert.equal(await pointTaken(store, CALL), undefined, 'each place is drawn once')
+  // Two parts of the page read this, and only one of them draws: a reading must leave it for the other.
+  assert.deepEqual(await pointOf(store, CALL), { id: 1, x: 0.6, y: 0.4, words: '这个' })
+  assert.deepEqual(await pointOf(store, CALL), { id: 1, x: 0.6, y: 0.4, words: '这个' })
+  assert.equal(await pointDrawn(store, { call: CALL, id: 1 }), true)
+  assert.equal(await pointOf(store, CALL), undefined, 'each place is drawn once')
+  assert.equal(await pointDrawn(store, { call: CALL, id: 1 }), false, 'saying so twice takes nothing the second time')
 })
 
-test('a second place replaces the first: the window has one mark, not a trail', async () => {
+test('a second place replaces the first, and drawing the first does not take the second away', async () => {
   const store = storage()
   await pointSet(store, { call: CALL, x: 0.6, y: 0.4, words: '这个' })
   await pointSet(store, { call: CALL, x: 0.1, y: 0.2, words: '那个' })
-  assert.deepEqual(await pointTaken(store, CALL), { x: 0.1, y: 0.2, words: '那个' })
+  assert.deepEqual(await pointOf(store, CALL), { id: 2, x: 0.1, y: 0.2, words: '那个' })
+  assert.equal(await pointDrawn(store, { call: CALL, id: 1 }), false)
+  assert.deepEqual(await pointOf(store, CALL), { id: 2, x: 0.1, y: 0.2, words: '那个' })
+})
+
+test('a place set after one was drawn has a number of its own', async () => {
+  const store = storage()
+  await pointSet(store, { call: CALL, x: 0.6, y: 0.4, words: '' })
+  await pointDrawn(store, { call: CALL, id: 1 })
+  assert.equal((await pointSet(store, { call: CALL, x: 0.6, y: 0.4, words: '' })).at.id, 2)
 })
 
 test('a place outside the window is refused, and nothing is left to draw', async () => {
@@ -121,17 +135,17 @@ test('a place outside the window is refused, and nothing is left to draw', async
     assert.equal(answer.set, false)
     assert.match(answer.why, /fractions of the window/u)
   }
-  assert.equal(await pointTaken(store, CALL), undefined)
+  assert.equal(await pointOf(store, CALL), undefined)
 })
 
 test('the words are a label: longer ones are cut, not refused', async () => {
   const store = storage()
   await pointSet(store, { call: CALL, x: 0.5, y: 0.5, words: '很'.repeat(80) })
-  assert.equal((await pointTaken(store, CALL)).words.length, 40)
+  assert.equal((await pointOf(store, CALL)).words.length, 40)
 })
 
 test('one call does not point in another', async () => {
   const store = storage()
   await pointSet(store, { call: CALL, x: 0.5, y: 0.5, words: '这个' })
-  assert.equal(await pointTaken(store, OTHER), undefined)
+  assert.equal(await pointOf(store, OTHER), undefined)
 })

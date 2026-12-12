@@ -5,7 +5,7 @@ import { presetOf } from './settings.js'
 import { counted, tallyOf } from './tally.js'
 import { SOURCE } from './source.js'
 import { flipped, kept, looked, shown, validCall } from './timeline.js'
-import { askTaken, placeTold, pointTaken, watchStop, watchesOf } from './watches.js'
+import { askOf, askShown, placeTold, pointDrawn, pointOf, watchStop, watchesOf } from './watches.js'
 
 const text = { kind: 'text' }
 // A text that may be empty: `text` is refused when empty, and a result the host refuses is answered as unknown.
@@ -25,8 +25,9 @@ const reference = object({
   digest: rule(text),
 })
 // Where the agent pointed, for the page to draw once: the host draws it, the page only passes it on.
-// x and y are thousandths of the window from its top left: a count is a whole number.
-const pointing = object({ x: rule(count), y: rule(count), words: rule(words) })
+// x and y are thousandths of the window from its top left: a count is a whole number. id is its number: the
+// part of the page that drew it says which with `did`, and until then every reading gives it again.
+const pointing = object({ id: rule(count), x: rule(count), y: rule(count), words: rule(words) })
 // One thing this call is waiting for: the page gives it to the device and tells the server what came of it.
 const waiting = object({
   id: rule(count),
@@ -98,11 +99,19 @@ export function protocol() {
             bytes: rule(count),
             // What the agent asked to be told about: the page gives these to the device as it reads them.
             watches: rule(list(waiting)),
-            // Where to point, if anywhere; it comes once, with whichever reading of the line reads it first.
+            // Where to point, if anywhere: none or one, given with every reading until `did` names it.
             point: rule(list(pointing)),
-            // True once when the agent has asked the person to show it a window.
-            asked: rule({ kind: 'boolean' }),
+            // The number of the agent's asking the person to show it a window: none or one, the same way.
+            asked: rule(list(count)),
           }),
+        },
+        // The page did what a reading of `watching` gave it: drew the place, or put the picker up. Reading takes
+        // nothing away, because two parts of the page read and one acts; this is what takes it away.
+        did: {
+          effect: 'commit',
+          limit: 'small',
+          body: object({ call: rule(text), point: maybe(count), asked: maybe(count) }),
+          result: object({ taken: rule({ kind: 'boolean' }) }),
         },
         // One the device answered: it happened, or its window closed. Either way the call stops waiting for it.
         waited: {
@@ -160,13 +169,18 @@ export function protocol() {
           presetOf(ports),
           tallyOf(ports.storage, body.call),
           watchesOf(ports.storage, body.call),
-          pointTaken(ports.storage, body.call),
-          askTaken(ports.storage, body.call),
+          pointOf(ports.storage, body.call),
+          askOf(ports.storage, body.call),
         ])
         const watches = watching.map(one => ({ id: one.id, stillSeconds: one.stillSeconds }))
         // A list of none or one: the contract has no field that may be missing, and none is the usual answer.
         const point = at === undefined ? [] : [placeTold(at)]
-        return { outcome: 'succeeded', body: { preset, ...tally, watches, point, asked } }
+        return { outcome: 'succeeded', body: { preset, ...tally, watches, point, asked: asked === undefined ? [] : [asked] } }
+      },
+      async did(body, { ports }) {
+        const drawn = body.point !== undefined && (await pointDrawn(ports.storage, { call: body.call, id: body.point }))
+        const shown = body.asked !== undefined && (await askShown(ports.storage, { call: body.call, id: body.asked }))
+        return { outcome: 'succeeded', body: { taken: drawn || shown } }
       },
       async waited(body, { ports }) {
         const answer = await watchStop(ports.storage, { call: body.call, id: body.id })

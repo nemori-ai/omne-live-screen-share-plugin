@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { entryBody, keepBody, showBody, waitedBody, watchingBody } from '../../plugin/client/bodies.js'
+import { didBody, entryBody, keepBody, showBody, waitedBody, watchingBody } from '../../plugin/client/bodies.js'
 import { protocol } from '../../plugin/server/protocol.js'
 
 const fieldsOf = name => protocol().contract.operations[name].body.fields
@@ -9,8 +9,8 @@ const requiredOf = name =>
     .filter(([, field]) => field.optional !== true)
     .map(([key]) => key)
 
-const anything = { call: 'c', session: 's', request: 'r', text: 't', contents: [], screen: 1, stream: 1, since: 1, keptAt: 1, line: 'l', ref: {}, shows: 'marked', id: 1 }
-const SENT = { keep: keepBody, show: showBody, waited: waitedBody, watching: watchingBody, entry: entryBody }
+const anything = { call: 'c', session: 's', request: 'r', text: 't', contents: [], screen: 1, stream: 1, since: 1, keptAt: 1, line: 'l', ref: {}, shows: 'marked', id: 1, point: 1, asked: 1 }
+const SENT = { keep: keepBody, show: showBody, waited: waitedBody, watching: watchingBody, entry: entryBody, did: didBody }
 
 for (const [name, body] of Object.entries(SENT)) {
   test(`the ${name} body carries every field the ${name} operation requires`, () => {
@@ -27,4 +27,17 @@ for (const [name, body] of Object.entries(SENT)) {
 test('wake is sent only when it is true', () => {
   assert.equal(Object.hasOwn(entryBody({ wake: false }), 'wake'), false)
   assert.equal(entryBody({ wake: true }).wake, true)
+})
+
+test('every operation of the contract has a body the page builds, so none is sent by hand', () => {
+  assert.deepEqual(
+    Object.keys(protocol().contract.operations).filter(name => !Object.hasOwn(SENT, name)),
+    ['flip', 'look'],
+    'flip and look are asked by the tools on the server side, not by the page',
+  )
+})
+
+test('did names only what was done', () => {
+  assert.deepEqual(didBody({ call: 'c', point: 3 }), { call: 'c', point: 3 })
+  assert.deepEqual(didBody({ call: 'c', asked: 2 }), { call: 'c', asked: 2 })
 })
