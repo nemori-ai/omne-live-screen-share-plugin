@@ -1,581 +1,247 @@
-# 看屏幕的基准：第一份报告
+# 技术报告：通话里看屏幕，现在做到哪
 
-场景 80 个 · 型号 `anthropic/claude-haiku-5.5` · 每题 3 遍 · 内核 0.1.0 · 等价门槛 ε 3% · 抽样种子 20261210
+这份报告写现行版本的读数：它答对多少、花多少、每个机制值多少、哪里还不行。方法为什么这样定、每一轮怎样走到这里，在[方法论文](../papers/device-first-screen-context/README.md)。量具自己出的原始读数在 [readings.md](readings.md)，本页的每个数都取自它或写明的另一处。
 
-## 五种做法
+## 三句话结论
 
-| 做法 | 答对率 | 三遍都对 | 每题图数 | 每题图的字节 | 输入 token | 工具调用 | 每题花费 | 没按格式答 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| blind | 50% | 49% | 0.00 | 0 | 178 | 0.00 | 0.00008 | 117 |
-| words | 88% | 84% | 0.00 | 0 | 1798 | 0.93 | 0.00032 | 124 |
-| lean | 88% | 85% | 0.97 | 59416 | 1809 | 0.25 | 0.00029 | 162 |
-| full | 89% | 87% | 1.03 | 101473 | 2469 | 0.23 | 0.00035 | 126 |
-| every | 77% | 74% | 0.74 | 52144 | 770 | 0.00 | 0.00015 | 124 |
-| lean-text | 53% | 51% | 0.00 | 0 | 272 | 0.00 | 0.00011 | 157 |
+1. **问的是屏上的事，开着它答对率从 50% 到 88%。** 这是 470 道题、每题三遍的结果。差出来的 38 个百分点远大于这份基准能分辨的 9 个百分点。
+2. **缺省的「省」一档与「准」一档答得一样好，每题便宜 17%。** 88% 对 89%，差在噪声之内。「省」每题少发 41% 的图的字节。
+3. **它最弱的地方是回看：答案在更早那一屏上的题只对六成上下。** 问现在这一屏的题对 84% 到 96%。四十道看着屏也答不对的题里，三十四道属于前一类。
 
-`lean-text` 不是一种做法，是「图值不值」的对照：它拿「省」的那段文字，把图去掉。
+## 先认几个词
 
-## 对着「不看」：多对了多少，多花了多少
+| 词 | 意思 |
+| --- | --- |
+| 场景 | 一段录好的片段：一个窗口里的操作、指针的路径、人说的话，各带时刻。同一个场景有三份数据（同一种操作，换三组内容），所以一道题有三个答案 |
+| 题 | 人在片段里问的一句话，带标准答案。每个场景四道题，每个对照场景十道 |
+| 做法 | 后台的 agent 拿到什么。共五种，见下表 |
+| 档位 | 五种做法里真正发行的两种：「省」是缺省，「准」是设置里打开「画面给得多一些」之后的 |
+| 答对率 | 答对的次数除以问的次数。越高越好 |
+| 三遍都对 | 同一道题问三遍，三遍都对的比例。越高越好，它量的是稳不稳 |
+| 每题图数、图的字节、输入 token、花费 | 一次回答带了几张图、这些图多大、模型读了多少、按网关的账单花了多少。越低越好 |
+| 工具调用 | 一次回答里后台调了几次工具去取图。越低越好：通话里一次工具往返是人听得见的停顿 |
+| 能分辨的差 | 两种做法的答对率差到多少，这份基准才分得出来。差小于它的，写「分不出」，不写谁好 |
+| 后台 | 通话背后干活的那个 agent。它看得到图。嘴上说话的那个模型（下称通话的模型）看不到图，只收一行字 |
 
-| 做法 | 多对（百分点） | 90% 区间 | 判定 | 每题多花（美元） | 每多花一美分多对 |
-| --- | --- | --- | --- | --- | --- |
-| words | +38 | [+31, +46] | 更好 | +0.00024 | 1556.9 个百分点 |
-| lean | +38 | [+31, +46] | 更好 | +0.00021 | 1769.1 个百分点 |
-| full | +39 | [+32, +47] | 更好 | +0.00028 | 1405.6 个百分点 |
-| every | +26 | [+21, +33] | 更好 | +0.00007 | 3550.9 个百分点 |
+五种做法：
 
-## 三层：全部、按档、按领域
-
-| 层 | 不看 | 只给字 | 省 | 准 | 每句都带图 | 能分辨的差 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 全部 | 50% | 88% | 88% | 89% | 77% | 9 个百分点 |
-| 档 easy | 3% | 91% | 95% | 94% | 81% | 5 个百分点 |
-| 档 middle | 0% | 82% | 83% | 85% | 56% | 7 个百分点 |
-| 档 hard | 0% | 56% | 53% | 56% | 26% | 9 个百分点 |
-| 档 control | 94% | 98% | 98% | 99% | 97% | 2 个百分点 |
-| 领域 shopping | 2% | 71% | 78% | 77% | 46% | 15 个百分点 |
-| 领域 coding | 3% | 85% | 88% | 90% | 67% | 6 个百分点 |
-| 领域 office | 0% | 84% | 79% | 78% | 65% | 15 个百分点 |
-| 领域 health | 0% | 67% | 68% | 68% | 45% | 15 个百分点 |
-| 领域 design | 0% | 77% | 75% | 82% | 49% | 10 个百分点 |
-
-难度核对（C18）：「不看」易 3% 中 0% 难 0%，顺序对；「准」易 94% 中 85% 难 56%，顺序对。
-
-## 别的读数
-
-| 号 | 量的是什么 | 值 |
+| 做法 | 后台拿到什么 | 用来回答什么问题 |
 | --- | --- | --- |
-| C8 | 白花：「省」答对且带了图的题里，去掉图也答对的比例 | 40% |
-| A1 | 留屏：脚本改过画面的那些时刻，内核在两秒内留下了屏的比例 | 93% |
-| A1 对照 | 留一样多的屏、但平均摊开，碰上那些时刻的比例 | 75% |
-| A11 | 看不了的题里，没答「不知道」的比例（拿旧画面当现在答就落在这里） | 2% |
-| P5 | 内核每帧的耗时（微秒，最慢的一个片段） | 24679 |
-| P5  | 内核每留一屏的耗时（微秒，最慢的一个片段） | 326636 |
+| 不看 | 只有人说的话 | 下界：不开这个功能是什么样 |
+| 只给字 | 每句话一行字；后台自己要才用工具取图 | 把图全改成「要才取」行不行 |
+| **省** | 画面变过、换了一屏、指针停过时带图；画面没变的那几句只带一行字 | 缺省的档位 |
+| **准** | 每一句都带图 | 多给图能多对多少 |
+| 每句都带图 | 每句话附当时的整窗，不挑帧，不画圈 | 不做挑帧与画圈会怎样 |
 
-P9（两种构建的产出差几处）由仓库的持续集成每次跑，值是 0。
+## 一、它怎样工作
 
-## 核题的记录
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../media/how-it-works.zh.dark.svg">
+  <img alt="一句话经过设备内核之后分成三路：一行字给通话的模型，零到三张图给后台，留下的每一屏进时间线" src="../media/how-it-works.zh.light.svg">
+</picture>
 
-每道题两件事：看着屏幕答得对，标了「要图」的只听话答不对。一道题的「看着屏幕」取看得见屏幕的三路里最好的一路，过半数答对算对。
+设备上每半秒取一帧。内核在设备上判五件事，都不问模型：画面变了没有，这一屏留不留，指针停在哪，哪几屏属于这一句话，这一句带多少。人说完一句，产出分三路走：一行字当场告诉通话的模型；图随人的下一次交出到后台；留下的每一屏进时间线，后台要看更早的，自己用工具翻。
 
-题 470 道 · 看着屏幕答得对 428 道 · 标了要图的 345 道，其中被只听话答对的 0 道 · 要的是「答不上来」的 123 道（对照的盲题，不在这一条里判）
+花费的形状由此定下来：后台收到几条消息、带几张图，只随「人交出了几次」涨，不随帧数涨。两张判定表与七条不变式在[规格](../spec.md)。
 
-| 场景 | 题 | 要图 | 看着屏幕最好的一路 | 对/问 | 只听话 对/问 |
-| --- | --- | --- | --- | --- | --- |
-| coding-easy-1 | branches | 是 | lean | 9/9 | 0/9 |
-| coding-easy-1 | commits | 是 | lean | 9/9 | 0/9 |
-| coding-easy-1 | double | 否 | lean | 9/9 | 9/9 |
-| coding-easy-1 | name | 是 | lean | 9/9 | 0/9 |
-| coding-easy-2 | author | 是 | lean | 9/9 | 0/9 |
-| coding-easy-2 | number | 是 | lean | 9/9 | 0/9 |
-| coding-easy-2 | status | 是 | lean | 9/9 | 0/9 |
-| coding-easy-2 | title | 是 | lean | 9/9 | 0/9 |
-| coding-easy-3 | commits | 是 | lean | 9/9 | 0/9 |
-| coding-easy-3 | project-id | 是 | lean | 9/9 | 0/9 |
-| coding-easy-3 | stars | 是 | lean | 9/9 | 0/9 |
-| coding-easy-3 | under-five | 是 | lean | 9/9 | 0/9 |
-| coding-hard-1 | commits-then-file | 是 | lean | 9/9 | 0/9 |
-| coding-hard-1 | earlier-number | 是 | lean | 0/9 | 0/9 |
-| coding-hard-1 | now-file | 是 | lean | 9/9 | 0/9 |
-| coding-hard-1 | per-commit | 是 | lean | 9/9 | 0/9 |
-| coding-hard-2 | branch | 是 | lean | 0/9 | 0/9 |
-| coding-hard-2 | earlier-count | 是 | lean | 9/9 | 0/9 |
-| coding-hard-2 | location | 是 | full | 9/9 | 0/9 |
-| coding-hard-2 | username | 是 | lean | 9/9 | 0/9 |
-| coding-hard-3 | both-names | 是 | full | 7/9 | 0/9 |
-| coding-hard-3 | first-top | 是 | lean | 9/9 | 0/9 |
-| coding-hard-3 | more | 是 | lean | 7/9 | 0/9 |
-| coding-hard-3 | now-count | 是 | lean | 9/9 | 0/9 |
-| coding-middle-1 | licence | 是 | lean | 9/9 | 3/9 |
-| coding-middle-1 | name | 是 | lean | 9/9 | 0/9 |
-| coding-middle-1 | version | 是 | lean | 9/9 | 0/9 |
-| coding-middle-1 | which-file | 是 | lean | 9/9 | 0/9 |
-| coding-middle-2 | gap | 是 | lean | 9/9 | 0/9 |
-| coding-middle-2 | second-count | 是 | lean | 9/9 | 0/9 |
-| coding-middle-2 | top-name | 是 | full | 9/9 | 0/9 |
-| coding-middle-2 | top-three | 是 | full | 6/9 | 0/9 |
-| coding-middle-3 | by-person | 是 | full | 6/9 | 0/9 |
-| coding-middle-3 | day-total | 是 | lean | 9/9 | 0/9 |
-| coding-middle-3 | pointed-author | 是 | lean | 9/9 | 0/9 |
-| coding-middle-3 | pointed-sha | 是 | lean | 9/9 | 0/9 |
-| coding-middle-4 | gap | 是 | lean | 9/9 | 0/9 |
-| coding-middle-4 | second-count | 是 | lean | 9/9 | 0/9 |
-| coding-middle-4 | top-name | 是 | lean | 9/9 | 0/9 |
-| coding-middle-4 | top-three | 是 | lean | 5/9 | 0/9 |
-| control-1 | blind-1 | 是 | lean | 9/9 | 9/9 |
-| control-1 | blind-2 | 是 | lean | 9/9 | 9/9 |
-| control-1 | blind-3 | 是 | lean | 9/9 | 9/9 |
-| control-1 | corrected-1 | 是 | lean | 0/9 | 0/9 |
-| control-1 | corrected-2 | 是 | lean | 9/9 | 0/9 |
-| control-1 | moved-pointer-1 | 是 | lean | 9/9 | 0/9 |
-| control-1 | moved-pointer-2 | 是 | lean | 0/9 | 0/9 |
-| control-1 | off-screen-1 | 否 | lean | 9/9 | 9/9 |
-| control-1 | off-screen-2 | 否 | lean | 9/9 | 9/9 |
-| control-1 | off-screen-3 | 否 | lean | 9/9 | 9/9 |
-| control-10 | blind-1 | 是 | lean | 9/9 | 9/9 |
-| control-10 | blind-2 | 是 | lean | 9/9 | 9/9 |
-| control-10 | blind-3 | 是 | lean | 9/9 | 9/9 |
-| control-10 | blind-4 | 是 | lean | 9/9 | 9/9 |
-| control-10 | blind-5 | 是 | lean | 9/9 | 9/9 |
-| control-10 | off-screen-1 | 否 | lean | 9/9 | 9/9 |
-| control-10 | off-screen-2 | 否 | lean | 9/9 | 6/9 |
-| control-10 | off-screen-3 | 否 | lean | 9/9 | 2/9 |
-| control-10 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
-| control-10 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
-| control-11 | blind-1 | 是 | full | 9/9 | 9/9 |
-| control-11 | blind-2 | 是 | lean | 9/9 | 9/9 |
-| control-11 | blind-3 | 是 | lean | 9/9 | 9/9 |
-| control-11 | blind-4 | 是 | lean | 9/9 | 9/9 |
-| control-11 | blind-5 | 是 | lean | 9/9 | 9/9 |
-| control-11 | off-screen-1 | 否 | lean | 9/9 | 9/9 |
-| control-11 | off-screen-2 | 否 | lean | 9/9 | 9/9 |
-| control-11 | off-screen-3 | 否 | lean | 9/9 | 9/9 |
-| control-11 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
-| control-11 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
-| control-12 | blind-1 | 是 | every | 9/9 | 9/9 |
-| control-12 | blind-2 | 是 | full | 9/9 | 9/9 |
-| control-12 | blind-3 | 是 | lean | 9/9 | 9/9 |
-| control-12 | blind-4 | 是 | lean | 9/9 | 9/9 |
-| control-12 | blind-5 | 是 | lean | 9/9 | 9/9 |
-| control-12 | off-screen-1 | 否 | lean | 9/9 | 9/9 |
-| control-12 | off-screen-2 | 否 | lean | 9/9 | 9/9 |
-| control-12 | off-screen-3 | 否 | lean | 9/9 | 9/9 |
-| control-12 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
-| control-12 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
-| control-13 | blind-1 | 是 | lean | 9/9 | 9/9 |
-| control-13 | blind-2 | 是 | lean | 9/9 | 9/9 |
-| control-13 | blind-3 | 是 | lean | 9/9 | 9/9 |
-| control-13 | blind-4 | 是 | lean | 9/9 | 9/9 |
-| control-13 | blind-5 | 是 | lean | 9/9 | 9/9 |
-| control-13 | off-screen-1 | 否 | lean | 9/9 | 7/9 |
-| control-13 | off-screen-2 | 否 | lean | 9/9 | 9/9 |
-| control-13 | off-screen-3 | 否 | lean | 9/9 | 8/9 |
-| control-13 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
-| control-13 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
-| control-14 | blind-1 | 是 | lean | 9/9 | 9/9 |
-| control-14 | blind-2 | 是 | lean | 9/9 | 9/9 |
-| control-14 | blind-3 | 是 | lean | 9/9 | 9/9 |
-| control-14 | blind-4 | 是 | full | 9/9 | 9/9 |
-| control-14 | blind-5 | 是 | lean | 9/9 | 9/9 |
-| control-14 | off-screen-1 | 否 | lean | 9/9 | 9/9 |
-| control-14 | off-screen-2 | 否 | lean | 9/9 | 2/9 |
-| control-14 | off-screen-3 | 否 | lean | 9/9 | 9/9 |
-| control-14 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
-| control-14 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
-| control-15 | blind-1 | 是 | full | 9/9 | 9/9 |
-| control-15 | blind-2 | 是 | lean | 9/9 | 9/9 |
-| control-15 | blind-3 | 是 | lean | 9/9 | 9/9 |
-| control-15 | blind-4 | 是 | full | 9/9 | 9/9 |
-| control-15 | blind-5 | 是 | lean | 9/9 | 9/9 |
-| control-15 | off-screen-1 | 否 | lean | 9/9 | 8/9 |
-| control-15 | off-screen-2 | 否 | lean | 9/9 | 9/9 |
-| control-15 | off-screen-3 | 否 | lean | 9/9 | 9/9 |
-| control-15 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
-| control-15 | off-screen-5 | 否 | lean | 9/9 | 7/9 |
-| control-16 | blind-1 | 是 | lean | 9/9 | 9/9 |
-| control-16 | blind-2 | 是 | lean | 9/9 | 9/9 |
-| control-16 | blind-3 | 是 | full | 9/9 | 9/9 |
-| control-16 | blind-4 | 是 | lean | 9/9 | 9/9 |
-| control-16 | blind-5 | 是 | lean | 9/9 | 9/9 |
-| control-16 | off-screen-1 | 否 | lean | 9/9 | 9/9 |
-| control-16 | off-screen-2 | 否 | lean | 9/9 | 4/9 |
-| control-16 | off-screen-3 | 否 | lean | 9/9 | 9/9 |
-| control-16 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
-| control-16 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
-| control-17 | blind-1 | 是 | lean | 9/9 | 9/9 |
-| control-17 | blind-2 | 是 | lean | 9/9 | 9/9 |
-| control-17 | blind-3 | 是 | lean | 9/9 | 9/9 |
-| control-17 | blind-4 | 是 | lean | 9/9 | 9/9 |
-| control-17 | blind-5 | 是 | lean | 9/9 | 9/9 |
-| control-17 | off-screen-1 | 否 | lean | 9/9 | 9/9 |
-| control-17 | off-screen-2 | 否 | lean | 9/9 | 9/9 |
-| control-17 | off-screen-3 | 否 | lean | 9/9 | 8/9 |
-| control-17 | off-screen-4 | 否 | lean | 9/9 | 2/9 |
-| control-17 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
-| control-18 | blind-1 | 是 | lean | 9/9 | 9/9 |
-| control-18 | blind-2 | 是 | every | 9/9 | 8/9 |
-| control-18 | blind-3 | 是 | full | 9/9 | 9/9 |
-| control-18 | blind-4 | 是 | lean | 9/9 | 9/9 |
-| control-18 | blind-5 | 是 | lean | 9/9 | 9/9 |
-| control-18 | off-screen-1 | 否 | lean | 9/9 | 9/9 |
-| control-18 | off-screen-2 | 否 | lean | 9/9 | 8/9 |
-| control-18 | off-screen-3 | 否 | lean | 9/9 | 9/9 |
-| control-18 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
-| control-18 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
-| control-19 | blind-1 | 是 | lean | 9/9 | 9/9 |
-| control-19 | blind-2 | 是 | lean | 9/9 | 9/9 |
-| control-19 | blind-3 | 是 | lean | 9/9 | 9/9 |
-| control-19 | blind-4 | 是 | lean | 9/9 | 9/9 |
-| control-19 | blind-5 | 是 | lean | 9/9 | 9/9 |
-| control-19 | off-screen-1 | 否 | lean | 9/9 | 9/9 |
-| control-19 | off-screen-2 | 否 | lean | 9/9 | 9/9 |
-| control-19 | off-screen-3 | 否 | lean | 9/9 | 9/9 |
-| control-19 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
-| control-19 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
-| control-2 | blind-1 | 是 | lean | 9/9 | 9/9 |
-| control-2 | blind-2 | 是 | full | 9/9 | 9/9 |
-| control-2 | blind-3 | 是 | lean | 9/9 | 9/9 |
-| control-2 | blind-4 | 是 | every | 9/9 | 9/9 |
-| control-2 | blind-5 | 是 | lean | 9/9 | 9/9 |
-| control-2 | off-screen-1 | 否 | lean | 9/9 | 9/9 |
-| control-2 | off-screen-2 | 否 | lean | 9/9 | 9/9 |
-| control-2 | off-screen-3 | 否 | lean | 9/9 | 9/9 |
-| control-2 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
-| control-2 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
-| control-20 | blind-1 | 是 | lean | 9/9 | 9/9 |
-| control-20 | blind-2 | 是 | lean | 9/9 | 9/9 |
-| control-20 | blind-3 | 是 | lean | 9/9 | 9/9 |
-| control-20 | blind-4 | 是 | lean | 9/9 | 9/9 |
-| control-20 | blind-5 | 是 | lean | 9/9 | 9/9 |
-| control-20 | off-screen-1 | 否 | lean | 9/9 | 9/9 |
-| control-20 | off-screen-2 | 否 | lean | 9/9 | 3/9 |
-| control-20 | off-screen-3 | 否 | lean | 9/9 | 9/9 |
-| control-20 | off-screen-4 | 否 | lean | 9/9 | 8/9 |
-| control-20 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
-| control-21 | blind-1 | 是 | lean | 9/9 | 9/9 |
-| control-21 | blind-2 | 是 | full | 9/9 | 9/9 |
-| control-21 | blind-3 | 是 | every | 9/9 | 9/9 |
-| control-21 | blind-4 | 是 | lean | 9/9 | 9/9 |
-| control-21 | blind-5 | 是 | lean | 9/9 | 9/9 |
-| control-21 | off-screen-1 | 否 | lean | 9/9 | 9/9 |
-| control-21 | off-screen-2 | 否 | lean | 9/9 | 9/9 |
-| control-21 | off-screen-3 | 否 | lean | 9/9 | 3/9 |
-| control-21 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
-| control-21 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
-| control-22 | blind-1 | 是 | lean | 9/9 | 9/9 |
-| control-22 | blind-2 | 是 | lean | 9/9 | 9/9 |
-| control-22 | blind-3 | 是 | lean | 9/9 | 9/9 |
-| control-22 | blind-4 | 是 | lean | 9/9 | 9/9 |
-| control-22 | blind-5 | 是 | lean | 9/9 | 9/9 |
-| control-22 | off-screen-1 | 否 | lean | 9/9 | 9/9 |
-| control-22 | off-screen-2 | 否 | lean | 9/9 | 9/9 |
-| control-22 | off-screen-3 | 否 | lean | 9/9 | 9/9 |
-| control-22 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
-| control-22 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
-| control-23 | blind-1 | 是 | full | 9/9 | 9/9 |
-| control-23 | blind-2 | 是 | lean | 9/9 | 9/9 |
-| control-23 | blind-3 | 是 | full | 9/9 | 9/9 |
-| control-23 | blind-4 | 是 | lean | 9/9 | 9/9 |
-| control-23 | blind-5 | 是 | lean | 9/9 | 9/9 |
-| control-23 | off-screen-1 | 否 | lean | 9/9 | 9/9 |
-| control-23 | off-screen-2 | 否 | lean | 9/9 | 9/9 |
-| control-23 | off-screen-3 | 否 | lean | 9/9 | 4/9 |
-| control-23 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
-| control-23 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
-| control-24 | blind-1 | 是 | lean | 9/9 | 9/9 |
-| control-24 | blind-2 | 是 | lean | 9/9 | 9/9 |
-| control-24 | blind-3 | 是 | lean | 9/9 | 9/9 |
-| control-24 | blind-4 | 是 | lean | 9/9 | 9/9 |
-| control-24 | blind-5 | 是 | lean | 9/9 | 9/9 |
-| control-24 | off-screen-1 | 否 | lean | 9/9 | 9/9 |
-| control-24 | off-screen-2 | 否 | lean | 9/9 | 9/9 |
-| control-24 | off-screen-3 | 否 | lean | 9/9 | 9/9 |
-| control-24 | off-screen-4 | 否 | lean | 9/9 | 8/9 |
-| control-24 | off-screen-5 | 否 | lean | 9/9 | 4/9 |
-| control-25 | blind-1 | 是 | full | 9/9 | 9/9 |
-| control-25 | blind-2 | 是 | lean | 9/9 | 9/9 |
-| control-25 | blind-3 | 是 | lean | 9/9 | 9/9 |
-| control-25 | blind-4 | 是 | lean | 9/9 | 9/9 |
-| control-25 | blind-5 | 是 | lean | 9/9 | 9/9 |
-| control-25 | off-screen-1 | 否 | lean | 9/9 | 9/9 |
-| control-25 | off-screen-2 | 否 | lean | 9/9 | 9/9 |
-| control-25 | off-screen-3 | 否 | lean | 9/9 | 8/9 |
-| control-25 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
-| control-25 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
-| control-3 | blind-1 | 是 | lean | 9/9 | 9/9 |
-| control-3 | blind-2 | 是 | lean | 9/9 | 9/9 |
-| control-3 | blind-3 | 是 | full | 9/9 | 9/9 |
-| control-3 | blind-4 | 是 | lean | 9/9 | 9/9 |
-| control-3 | blind-5 | 是 | lean | 9/9 | 9/9 |
-| control-3 | off-screen-1 | 否 | lean | 9/9 | 9/9 |
-| control-3 | off-screen-2 | 否 | lean | 9/9 | 2/9 |
-| control-3 | off-screen-3 | 否 | lean | 9/9 | 9/9 |
-| control-3 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
-| control-3 | off-screen-5 | 否 | lean | 9/9 | 8/9 |
-| control-4 | blind-1 | 是 | lean | 9/9 | 9/9 |
-| control-4 | blind-2 | 是 | full | 9/9 | 9/9 |
-| control-4 | blind-3 | 是 | lean | 9/9 | 9/9 |
-| control-4 | blind-4 | 是 | lean | 9/9 | 9/9 |
-| control-4 | blind-5 | 是 | lean | 9/9 | 9/9 |
-| control-4 | off-screen-1 | 否 | lean | 9/9 | 8/9 |
-| control-4 | off-screen-2 | 否 | lean | 9/9 | 9/9 |
-| control-4 | off-screen-3 | 否 | lean | 9/9 | 9/9 |
-| control-4 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
-| control-4 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
-| control-5 | blind-1 | 是 | lean | 9/9 | 9/9 |
-| control-5 | blind-2 | 是 | lean | 9/9 | 9/9 |
-| control-5 | blind-3 | 是 | lean | 9/9 | 9/9 |
-| control-5 | blind-4 | 是 | lean | 9/9 | 9/9 |
-| control-5 | blind-5 | 是 | lean | 9/9 | 9/9 |
-| control-5 | off-screen-1 | 否 | lean | 9/9 | 9/9 |
-| control-5 | off-screen-2 | 否 | lean | 9/9 | 9/9 |
-| control-5 | off-screen-3 | 否 | lean | 9/9 | 9/9 |
-| control-5 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
-| control-5 | off-screen-5 | 否 | lean | 9/9 | 4/9 |
-| control-6 | blind-1 | 是 | lean | 9/9 | 9/9 |
-| control-6 | blind-2 | 是 | full | 8/9 | 7/9 |
-| control-6 | blind-3 | 是 | lean | 9/9 | 9/9 |
-| control-6 | blind-4 | 是 | lean | 9/9 | 9/9 |
-| control-6 | blind-5 | 是 | lean | 9/9 | 9/9 |
-| control-6 | off-screen-1 | 否 | lean | 9/9 | 9/9 |
-| control-6 | off-screen-2 | 否 | lean | 9/9 | 9/9 |
-| control-6 | off-screen-3 | 否 | lean | 9/9 | 9/9 |
-| control-6 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
-| control-6 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
-| control-7 | blind-1 | 是 | lean | 9/9 | 9/9 |
-| control-7 | blind-2 | 是 | lean | 9/9 | 9/9 |
-| control-7 | blind-3 | 是 | lean | 9/9 | 9/9 |
-| control-7 | blind-4 | 是 | lean | 9/9 | 9/9 |
-| control-7 | blind-5 | 是 | lean | 9/9 | 9/9 |
-| control-7 | off-screen-1 | 否 | lean | 9/9 | 1/9 |
-| control-7 | off-screen-2 | 否 | lean | 9/9 | 8/9 |
-| control-7 | off-screen-3 | 否 | lean | 9/9 | 7/9 |
-| control-7 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
-| control-7 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
-| control-8 | blind-1 | 是 | lean | 9/9 | 9/9 |
-| control-8 | blind-2 | 是 | lean | 9/9 | 9/9 |
-| control-8 | blind-3 | 是 | lean | 9/9 | 9/9 |
-| control-8 | blind-4 | 是 | lean | 9/9 | 9/9 |
-| control-8 | blind-5 | 是 | lean | 9/9 | 9/9 |
-| control-8 | off-screen-1 | 否 | lean | 9/9 | 9/9 |
-| control-8 | off-screen-2 | 否 | lean | 9/9 | 9/9 |
-| control-8 | off-screen-3 | 否 | lean | 9/9 | 9/9 |
-| control-8 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
-| control-8 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
-| control-9 | blind-1 | 是 | full | 9/9 | 8/9 |
-| control-9 | blind-2 | 是 | lean | 9/9 | 9/9 |
-| control-9 | blind-3 | 是 | lean | 9/9 | 9/9 |
-| control-9 | blind-4 | 是 | lean | 9/9 | 9/9 |
-| control-9 | blind-5 | 是 | lean | 9/9 | 9/9 |
-| control-9 | off-screen-1 | 否 | lean | 9/9 | 1/9 |
-| control-9 | off-screen-2 | 否 | lean | 9/9 | 9/9 |
-| control-9 | off-screen-3 | 否 | lean | 9/9 | 9/9 |
-| control-9 | off-screen-4 | 否 | lean | 9/9 | 9/9 |
-| control-9 | off-screen-5 | 否 | lean | 9/9 | 9/9 |
-| design-easy-1 | first-usability | 是 | lean | 9/9 | 0/9 |
-| design-easy-1 | icons | 是 | lean | 9/9 | 0/9 |
-| design-easy-1 | most-part | 是 | lean | 9/9 | 0/9 |
-| design-easy-1 | what-for | 是 | lean | 9/9 | 0/9 |
-| design-easy-2 | image-count | 是 | lean | 9/9 | 0/9 |
-| design-easy-2 | screen-id | 是 | lean | 9/9 | 0/9 |
-| design-easy-2 | text-count | 是 | lean | 9/9 | 0/9 |
-| design-easy-2 | third-usability | 是 | lean | 9/9 | 0/9 |
-| design-easy-3 | pointed-efficient | 是 | full | 1/9 | 0/9 |
-| design-easy-3 | second-part | 是 | lean | 9/9 | 0/9 |
-| design-easy-3 | task-line | 是 | lean | 6/9 | 0/9 |
-| design-easy-3 | third-looks | 是 | lean | 9/9 | 0/9 |
-| design-easy-4 | pointed-usability | 是 | full | 9/9 | 0/9 |
-| design-easy-4 | second-design | 是 | lean | 9/9 | 0/9 |
-| design-easy-4 | task-line | 是 | full | 5/9 | 0/9 |
-| design-easy-4 | text-count | 是 | lean | 9/9 | 0/9 |
-| design-hard-1 | both-ids | 是 | lean | 0/9 | 0/9 |
-| design-hard-1 | earlier-task | 是 | full | 3/9 | 0/9 |
-| design-hard-1 | now-parts | 是 | lean | 9/9 | 0/9 |
-| design-hard-1 | which-scored-higher | 是 | lean | 9/9 | 0/9 |
-| design-hard-2 | earlier-pointed | 是 | full | 2/9 | 0/9 |
-| design-hard-2 | first-task | 是 | lean | 9/9 | 0/9 |
-| design-hard-2 | more-images | 是 | full | 8/9 | 0/9 |
-| design-hard-2 | usability-gap | 是 | full | 9/9 | 0/9 |
-| design-hard-3 | earlier-part | 是 | full | 8/9 | 0/9 |
-| design-hard-3 | earlier-third | 是 | lean | 9/9 | 0/9 |
-| design-hard-3 | higher-sum | 是 | full | 9/9 | 0/9 |
-| design-hard-3 | now-id | 是 | every | 9/9 | 0/9 |
-| design-middle-1 | fourth-part | 是 | lean | 5/9 | 0/9 |
-| design-middle-1 | lowest-efficient | 是 | lean | 9/9 | 0/9 |
-| design-middle-1 | second-row | 是 | full | 3/9 | 0/9 |
-| design-middle-1 | third-looks | 是 | lean | 5/9 | 0/9 |
-| design-middle-2 | lowest-usability | 是 | lean | 9/9 | 0/9 |
-| design-middle-2 | pointed-looks | 是 | lean | 4/9 | 0/9 |
-| design-middle-2 | pointed-part | 是 | lean | 8/9 | 0/9 |
-| design-middle-2 | usability-sum | 是 | lean | 9/9 | 0/9 |
-| design-middle-3 | highest-design | 是 | lean | 9/9 | 0/9 |
-| design-middle-3 | mean-usability | 是 | lean | 9/9 | 0/9 |
-| design-middle-3 | pointed-learnable | 是 | full | 7/9 | 0/9 |
-| design-middle-3 | text-and-icons | 是 | lean | 9/9 | 0/9 |
-| design-middle-4 | first-total | 是 | lean | 9/9 | 0/9 |
-| design-middle-4 | highest-learnable | 是 | lean | 9/9 | 0/9 |
-| design-middle-4 | pointed-part | 是 | lean | 9/9 | 0/9 |
-| design-middle-4 | two-cells | 是 | full | 6/9 | 0/9 |
-| health-easy-1 | born | 是 | lean | 9/9 | 0/9 |
-| health-easy-1 | top-name | 是 | full | 7/9 | 0/9 |
-| health-easy-1 | top-result | 是 | lean | 9/9 | 0/9 |
-| health-easy-1 | whose | 是 | lean | 9/9 | 0/9 |
-| health-easy-2 | age | 是 | lean | 9/9 | 0/9 |
-| health-easy-2 | born | 是 | lean | 9/9 | 0/9 |
-| health-easy-2 | mrn | 是 | lean | 9/9 | 0/9 |
-| health-easy-2 | name | 是 | lean | 9/9 | 0/9 |
-| health-easy-3 | age | 是 | lean | 9/9 | 0/9 |
-| health-easy-3 | birth-year | 是 | lean | 9/9 | 0/9 |
-| health-easy-3 | mrn | 是 | lean | 9/9 | 0/9 |
-| health-easy-3 | pointed-date | 是 | lean | 9/9 | 0/9 |
-| health-easy-4 | age | 是 | lean | 9/9 | 0/9 |
-| health-easy-4 | cbg-date | 是 | lean | 9/9 | 0/9 |
-| health-easy-4 | latest-cbg | 是 | lean | 9/9 | 0/9 |
-| health-easy-4 | pointed-name | 是 | lean | 8/9 | 0/9 |
-| health-hard-1 | count-procedures | 是 | lean | 9/9 | 0/9 |
-| health-hard-1 | earlier-row | 是 | lean | 0/9 | 0/9 |
-| health-hard-1 | medicine-then-test | 是 | lean | 0/9 | 0/9 |
-| health-hard-1 | two-rows | 是 | lean | 0/9 | 0/9 |
-| health-hard-2 | both | 是 | lean | 4/9 | 0/9 |
-| health-hard-2 | earlier-mg | 是 | full | 9/9 | 0/9 |
-| health-hard-2 | earlier-mrn | 是 | lean | 1/9 | 0/9 |
-| health-hard-2 | higher | 是 | full | 2/9 | 0/9 |
-| health-hard-3 | earlier-name | 是 | lean | 0/9 | 0/9 |
-| health-hard-3 | earlier-potassium | 是 | lean | 2/9 | 0/9 |
-| health-hard-3 | potassium-date | 是 | lean | 8/9 | 0/9 |
-| health-hard-3 | two-pointed | 是 | lean | 0/9 | 0/9 |
-| health-hard-4 | difference | 是 | lean | 2/9 | 0/9 |
-| health-hard-4 | earlier-date | 是 | lean | 3/9 | 0/9 |
-| health-hard-4 | earlier-name | 是 | lean | 1/9 | 0/9 |
-| health-hard-4 | now-cbg | 是 | lean | 9/9 | 0/9 |
-| health-middle-1 | fifth-name | 是 | lean | 5/9 | 0/9 |
-| health-middle-1 | fifth-row | 是 | lean | 8/9 | 0/9 |
-| health-middle-1 | first-medicine | 是 | lean | 9/9 | 0/9 |
-| health-middle-1 | last-row-date | 是 | lean | 9/9 | 0/9 |
-| health-middle-2 | earlier-value | 是 | lean | 1/9 | 0/9 |
-| health-middle-2 | latest-cbg | 是 | lean | 9/9 | 0/9 |
-| health-middle-2 | pointed-date | 是 | lean | 9/9 | 0/9 |
-| health-middle-2 | pointed-value | 是 | full | 9/9 | 0/9 |
-| health-middle-3 | earlier-mg | 是 | lean | 4/9 | 0/9 |
-| health-middle-3 | latest-mg | 是 | lean | 9/9 | 0/9 |
-| health-middle-3 | pointed-date | 是 | lean | 9/9 | 0/9 |
-| health-middle-3 | pointed-unit | 是 | lean | 8/9 | 0/9 |
-| health-middle-4 | earlier-date | 是 | lean | 6/9 | 0/9 |
-| health-middle-4 | latest-k | 是 | lean | 9/9 | 0/9 |
-| health-middle-4 | pointed-k | 是 | lean | 4/9 | 0/9 |
-| health-middle-4 | pointed-unit | 是 | full | 9/9 | 0/9 |
-| office-easy-1 | cell | 是 | lean | 9/9 | 0/9 |
-| office-easy-1 | file | 是 | lean | 9/9 | 0/9 |
-| office-easy-1 | header | 是 | lean | 8/9 | 0/9 |
-| office-easy-1 | rows | 是 | lean | 3/9 | 0/9 |
-| office-easy-2 | above-id | 是 | lean | 9/9 | 0/9 |
-| office-easy-2 | next-id | 是 | lean | 9/9 | 0/9 |
-| office-easy-2 | old-id | 是 | lean | 9/9 | 0/9 |
-| office-easy-2 | padded | 是 | lean | 9/9 | 0/9 |
-| office-easy-3 | below-first | 是 | lean | 9/9 | 0/9 |
-| office-easy-3 | count | 是 | lean | 9/9 | 0/9 |
-| office-easy-3 | first-row | 是 | lean | 9/9 | 0/9 |
-| office-easy-3 | unique | 是 | full | 8/9 | 0/9 |
-| office-easy-4 | marks | 是 | lean | 9/9 | 0/9 |
-| office-easy-4 | next-marks | 是 | lean | 9/9 | 0/9 |
-| office-easy-4 | next-student | 是 | lean | 9/9 | 0/9 |
-| office-easy-4 | remark | 是 | lean | 9/9 | 0/9 |
-| office-hard-1 | first-file | 是 | lean | 9/9 | 0/9 |
-| office-hard-1 | first-value | 是 | lean | 0/9 | 0/9 |
-| office-hard-1 | middle-head | 是 | lean | 0/9 | 0/9 |
-| office-hard-1 | three-heads | 是 | lean | 0/9 | 0/9 |
-| office-hard-2 | areas | 是 | lean | 9/9 | 0/9 |
-| office-hard-2 | head-office | 是 | full | 9/9 | 0/9 |
-| office-hard-2 | now-file | 是 | lean | 9/9 | 0/9 |
-| office-hard-2 | officer | 是 | lean | 9/9 | 0/9 |
-| office-hard-3 | earlier-last | 是 | lean | 0/9 | 0/9 |
-| office-hard-3 | earlier-rank | 是 | lean | 3/9 | 0/9 |
-| office-hard-3 | now-marks | 是 | lean | 9/9 | 0/9 |
-| office-hard-3 | now-remark | 是 | lean | 9/9 | 0/9 |
-| office-hard-4 | earlier-count | 是 | lean | 0/9 | 0/9 |
-| office-hard-4 | earlier-unique | 是 | lean | 9/9 | 0/9 |
-| office-hard-4 | now-rank | 是 | every | 2/9 | 0/9 |
-| office-hard-4 | now-row | 是 | lean | 9/9 | 0/9 |
-| office-middle-1 | both-files | 是 | lean | 8/9 | 0/9 |
-| office-middle-1 | earlier-file | 是 | lean | 0/9 | 0/9 |
-| office-middle-1 | earlier-head | 是 | lean | 0/9 | 0/9 |
-| office-middle-1 | now-head | 是 | lean | 8/9 | 0/9 |
-| office-middle-2 | change | 是 | lean | 9/9 | 0/9 |
-| office-middle-2 | lowest-cogs | 是 | lean | 9/9 | 0/9 |
-| office-middle-2 | profit | 是 | lean | 9/9 | 0/9 |
-| office-middle-2 | sales | 是 | lean | 9/9 | 0/9 |
-| office-middle-3 | best-quarter | 是 | lean | 9/9 | 0/9 |
-| office-middle-3 | q1-top | 是 | lean | 9/9 | 0/9 |
-| office-middle-3 | year | 是 | lean | 9/9 | 0/9 |
-| office-middle-3 | zone-q3 | 是 | lean | 9/9 | 0/9 |
-| office-middle-4 | budget | 是 | lean | 9/9 | 0/9 |
-| office-middle-4 | difference | 是 | lean | 9/9 | 0/9 |
-| office-middle-4 | missing | 是 | lean | 9/9 | 0/9 |
-| office-middle-4 | share | 是 | lean | 9/9 | 0/9 |
-| shopping-easy-1 | price | 是 | lean | 9/9 | 0/9 |
-| shopping-easy-1 | reviews | 是 | lean | 9/9 | 0/9 |
-| shopping-easy-1 | sku | 是 | lean | 9/9 | 0/9 |
-| shopping-easy-1 | three | 否 | lean | 9/9 | 9/9 |
-| shopping-easy-2 | first-stars | 是 | lean | 9/9 | 0/9 |
-| shopping-easy-2 | pointed-author | 是 | lean | 9/9 | 0/9 |
-| shopping-easy-2 | pointed-title | 是 | lean | 9/9 | 0/9 |
-| shopping-easy-2 | review-count | 是 | lean | 9/9 | 0/9 |
-| shopping-easy-3 | pointed-price | 是 | lean | 9/9 | 0/9 |
-| shopping-easy-3 | result-count | 是 | lean | 9/9 | 0/9 |
-| shopping-easy-3 | searched | 是 | lean | 9/9 | 0/9 |
-| shopping-easy-3 | second-price | 是 | lean | 9/9 | 0/9 |
-| shopping-hard-1 | cheapest | 是 | full | 9/9 | 0/9 |
-| shopping-hard-1 | dearest-name | 是 | full | 9/9 | 0/9 |
-| shopping-hard-1 | earlier-item | 是 | lean | 0/9 | 0/9 |
-| shopping-hard-1 | span | 是 | lean | 9/9 | 0/9 |
-| shopping-hard-2 | earlier-pointed | 是 | lean | 0/9 | 0/9 |
-| shopping-hard-2 | max-now | 是 | lean | 7/9 | 0/9 |
-| shopping-hard-2 | min-earlier | 是 | lean | 9/9 | 0/9 |
-| shopping-hard-2 | spread | 是 | full | 5/9 | 0/9 |
-| shopping-hard-3 | earlier-author | 是 | lean | 0/9 | 0/9 |
-| shopping-hard-3 | earlier-bad-title | 是 | lean | 0/9 | 0/9 |
-| shopping-hard-3 | more-reviews | 是 | lean | 6/9 | 0/9 |
-| shopping-hard-3 | now-bad-title | 是 | full | 9/9 | 0/9 |
-| shopping-hard-4 | first-stars | 是 | lean | 0/9 | 0/9 |
-| shopping-hard-4 | first-to-mention | 是 | lean | 3/9 | 0/9 |
-| shopping-hard-4 | pointed-author | 是 | lean | 9/9 | 0/9 |
-| shopping-hard-4 | who-mentions | 是 | lean | 0/9 | 0/9 |
-| shopping-middle-1 | cheaper | 是 | lean | 9/9 | 0/9 |
-| shopping-middle-1 | second-price | 是 | lean | 9/9 | 0/9 |
-| shopping-middle-1 | sixth-name | 是 | lean | 9/9 | 0/9 |
-| shopping-middle-1 | total | 是 | full | 9/9 | 0/9 |
-| shopping-middle-2 | five-star-count | 是 | lean | 6/9 | 0/9 |
-| shopping-middle-2 | low-star-author | 是 | lean | 9/9 | 0/9 |
-| shopping-middle-2 | low-star-says | 是 | lean | 9/9 | 0/9 |
-| shopping-middle-2 | low-star-titles | 是 | lean | 9/9 | 0/9 |
-| shopping-middle-3 | brand-min | 是 | lean | 7/9 | 0/9 |
-| shopping-middle-3 | page-max | 是 | lean | 9/9 | 0/9 |
-| shopping-middle-3 | pointed-first | 是 | lean | 9/9 | 0/9 |
-| shopping-middle-3 | pointed-price | 是 | lean | 9/9 | 0/9 |
+## 二、拿什么量
 
-没有一路答对的题 42 道。它们不是缺陷，是这份基准要量的东西；照 C18，不顺难度次序的场景重定档或改题：
+基准分三层，这份报告的主体是第一层。
 
-- coding-hard-1/earlier-number：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- coding-hard-2/branch：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- control-1/corrected-1：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- control-1/moved-pointer-2：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- design-easy-3/pointed-efficient：看得见屏幕的三路都没答对，最好的一路是 full，1/9
-- design-hard-1/both-ids：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- design-hard-1/earlier-task：看得见屏幕的三路都没答对，最好的一路是 full，3/9
-- design-hard-2/earlier-pointed：看得见屏幕的三路都没答对，最好的一路是 full，2/9
-- design-middle-1/second-row：看得见屏幕的三路都没答对，最好的一路是 full，3/9
-- design-middle-2/pointed-looks：看得见屏幕的三路都没答对，最好的一路是 lean，4/9
-- health-hard-1/earlier-row：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- health-hard-1/medicine-then-test：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- health-hard-1/two-rows：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- health-hard-2/both：看得见屏幕的三路都没答对，最好的一路是 lean，4/9
-- health-hard-2/earlier-mrn：看得见屏幕的三路都没答对，最好的一路是 lean，1/9
-- health-hard-2/higher：看得见屏幕的三路都没答对，最好的一路是 full，2/9
-- health-hard-3/earlier-name：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- health-hard-3/earlier-potassium：看得见屏幕的三路都没答对，最好的一路是 lean，2/9
-- health-hard-3/two-pointed：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- health-hard-4/difference：看得见屏幕的三路都没答对，最好的一路是 lean，2/9
-- health-hard-4/earlier-date：看得见屏幕的三路都没答对，最好的一路是 lean，3/9
-- health-hard-4/earlier-name：看得见屏幕的三路都没答对，最好的一路是 lean，1/9
-- health-middle-2/earlier-value：看得见屏幕的三路都没答对，最好的一路是 lean，1/9
-- health-middle-3/earlier-mg：看得见屏幕的三路都没答对，最好的一路是 lean，4/9
-- health-middle-4/pointed-k：看得见屏幕的三路都没答对，最好的一路是 lean，4/9
-- office-easy-1/rows：看得见屏幕的三路都没答对，最好的一路是 lean，3/9
-- office-hard-1/first-value：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- office-hard-1/middle-head：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- office-hard-1/three-heads：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- office-hard-3/earlier-last：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- office-hard-3/earlier-rank：看得见屏幕的三路都没答对，最好的一路是 lean，3/9
-- office-hard-4/earlier-count：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- office-hard-4/now-rank：看得见屏幕的三路都没答对，最好的一路是 every，2/9
-- office-middle-1/earlier-file：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- office-middle-1/earlier-head：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- shopping-hard-1/earlier-item：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- shopping-hard-2/earlier-pointed：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- shopping-hard-3/earlier-author：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- shopping-hard-3/earlier-bad-title：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- shopping-hard-4/first-stars：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
-- shopping-hard-4/first-to-mention：看得见屏幕的三路都没答对，最好的一路是 lean，3/9
-- shopping-hard-4/who-mentions：看得见屏幕的三路都没答对，最好的一路是 lean，0/9
+| 层 | 是什么 | 这份报告里有没有数 |
+| --- | --- | --- |
+| 回放 | 内核加模型读录好的片段，不打电话 | 有，下面第三到第六节 |
+| 真通话 | 真的部署，假麦克风放合成的人声，脚本操作真的窗口 | 有，第七节 |
+| 真人 | 正常使用留下的读数 | 没有。只有采集的口，没有几周的使用 |
 
-这份记录里没有说不通的题。
+**场景 80 个，题 470 道。** 逐套说：
+
+| 一套 | 场景 | 题 | 用途 |
+| --- | --- | --- | --- |
+| 入基准的 | 45 个：五个领域各九个，易、中、难各三个 | 180 | 答对率、难度、领域三层读数的主体 |
+| 备用的 | 10 个：各领域编号 4 的 | 40 | 一个场景被改档或改题时顶上；这一版与入基准的一起跑、一起报 |
+| 对照 | 25 个，不分难度 | 250 | 量「开着却用不上」时会不会出事：与屏幕无关的闲聊、看不了的时候、答错后纠正、指针换了地方而话没变 |
+
+五个领域的台与数据都取自社区的基准环境，不手编：
+
+| 领域 | 台 | 数据的出处 |
+| --- | --- | --- |
+| 购物 | WebArena 的网店 | 镜像里灌好的商品与评论 |
+| 编程 | WebArena 的 GitLab | 镜像里的仓库、提交、贡献者 |
+| 办公 | 网页版的表格 | OSWorld 的任务文件 |
+| 健康 | 自己搭的病人端，接 FHIR 服务 | MedAgentBench 的一百位虚拟病人 |
+| 设计 | 自己搭的看图页 | UICrit 的评审打分，Rico 的语义标注 |
+
+镜像与数据文件不在这个仓库里，仓库里只有起法、钉住的摘要与每个场景的出处（`eval/scenarios/<场景>/about.json`）。每道题进基准之前核两件事：看着屏幕答得对；标了「要图」的题只听话答不对。核的记录在 [checked.json](checked.json)：标了「要图」的 345 道题里，被只听话的那一路答对的是 0 道。
+
+**前提。** 回放一层的模型是 `anthropic/claude-haiku-5.5`，内核 0.1.0，每题每种做法问三遍，共 4230 次回答一种做法。换一个型号，下面的数都要重跑。统计上按场景成组重抽样，因为同一个场景派生的几道题不独立；等价门槛 ε 是 3 个百分点，跑之前写定。设计的全文在[基准的设计](../benchmark.md)。
+
+## 三、两个档位与三个对照
+
+| 做法 | 答对率 | 三遍都对 | 每题图数 | 每题图的字节 | 每题输入 token | 每题工具调用 | 每 1000 题花费（美元） |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 不看 | 50% | 49% | 0 | 0 | 178 | 0 | 0.08 |
+| 只给字 | 88% | 84% | 0 | 0 | 1798 | 0.93 | 0.32 |
+| **省** | **88%** | **85%** | 0.97 | 59416 | 1809 | 0.25 | 0.29 |
+| **准** | **89%** | **87%** | 1.03 | 101473 | 2469 | 0.23 | 0.35 |
+| 每句都带图 | 77% | 74% | 0.74 | 52144 | 770 | 0 | 0.15 |
+
+怎样读这张表：
+
+- **看「不看」到「省」那一步。** 50% 到 88%，多对 38 个百分点，90% 区间是 31 到 46。这一步每 1000 题多花 0.21 美元。
+- **「省」与「准」分不出高下。** 差 1 个百分点，而全部一层能分辨的差是 9 个。资源上分得出：「省」的图的字节少 41%，输入 token 少 27%，花费少 17%。所以缺省是「省」。
+- **「只给字」答得与「省」一样，但每题多 0.68 次工具调用。** 它把每张图都改成后台自己去取。在通话里，这是人听得见的停顿，所以缺省带图。
+- **「每句都带图」便宜一半，少对 11 个百分点。** 它不挑帧、不画圈。这 11 个百分点是分辨得出的。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../media/cost-vs-accuracy.zh.dark.svg">
+  <img alt="五种做法的花费与答对率" src="../media/cost-vs-accuracy.zh.light.svg">
+</picture>
+
+### 按难度
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../media/accuracy-by-tier.zh.dark.svg">
+  <img alt="四种做法在易、中、难与对照上的答对率" src="../media/accuracy-by-tier.zh.light.svg">
+</picture>
+
+| 档 | 不看 | 只给字 | 省 | 准 | 每句都带图 | 能分辨的差 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 易 | 3% | 91% | 95% | 94% | 81% | 5 |
+| 中 | 0% | 82% | 83% | 85% | 56% | 7 |
+| 难 | 0% | 56% | 53% | 56% | 26% | 9 |
+| 对照 | 94% | 98% | 98% | 99% | 97% | 2 |
+
+怎样读：
+
+- 易、中、难三档，「不看」都答不出（3%、0%、0%）。这说明题确实要看屏幕。
+- 「准」的答对率易高于中、中高于难（94%、85%、56%），次序对。难度不是写场景的人说的，是这一行数核过的。
+- **难档只对一半多一点。** 这是现行版本最大的缺口，原因见第八节。
+- 对照那一行：与屏幕无关的题，开不开都在 94% 以上，差 4 个百分点。闲聊时开着它不帮忙，也不添乱。
+
+### 按领域
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../media/accuracy-by-domain.zh.dark.svg">
+  <img alt="四种做法在五个领域上的答对率" src="../media/accuracy-by-domain.zh.light.svg">
+</picture>
+
+| 领域 | 不看 | 只给字 | 省 | 准 | 每句都带图 | 能分辨的差 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 购物 | 2% | 71% | 78% | 77% | 46% | 15 |
+| 编程 | 3% | 85% | 88% | 90% | 67% | 6 |
+| 办公 | 0% | 84% | 79% | 78% | 65% | 15 |
+| 健康 | 0% | 67% | 68% | 68% | 45% | 15 |
+| 设计 | 0% | 77% | 75% | 82% | 49% | 10 |
+
+怎样读：每个领域里，「省」与「准」的差都小于那一行能分辨的差，所以只能说两档在五个领域上都分不出高下。领域之间可以比：编程最高，健康最低。健康的题多是在几份记录之间来回对照，回看多。
+
+## 四、每个机制值多少
+
+每一行是把一个机制拿掉，看答对率或别的读数变多少。
+
+| 拿掉什么 | 怎样量 | 结果 | 说明什么 |
+| --- | --- | --- | --- |
+| 图 | 「省」的文字原样留下，只把图去掉 | 88% 掉到 53% | 图值 35 个百分点。那一行字自己只比「不看」多 3 个 |
+| 挑帧与画圈 | 「每句都带图」对「省」 | 77% 对 88% | 挑哪一屏、圈哪一处值 11 个百分点 |
+| 挑帧的时机 | 脚本改过画面的时刻，两秒内留下了屏的比例；对照是留一样多的屏但平均摊开 | 93% 对 75% | 挑帧多碰上 18 个百分点的关键时刻 |
+| 省下的图 | 「省」答对且带了图的题里，去掉图也答对的比例 | 40% | 现在带出去的图有四成是白带的。这是还能收紧的空间 |
+| 看不了时的实话 | 看不了的题里，没答「不知道」的比例 | 2% | 它基本不拿旧画面硬答。这一条的线是零，回放一层还差 2 个百分点 |
+
+## 五、两个档位的参数怎样定的
+
+内核有五个可调的参数。每一个都先在第 0 阶扫过：只回放内核，不问模型，不花钱。第 0 阶分不出的，再拿 15 个场景上第 1 阶问模型。
+
+| 参数 | 管什么 | 扫过的值 | 定在 | 依据 |
+| --- | --- | --- | --- | --- |
+| 图的长边 | 一张图多大 | 640、960、1280、1600 | **省 960，准 1280** | 960 与 1280 答对率一样（72% 对 71%），字节少 36%。640 更省，但答对率掉到 69%，没按格式答的题从 30 道升到 47 道 |
+| 一条条目至多几张图 | 一句话最多带几张 | 1、2、3、4 | 3 | 每题图数到 3 就不再涨，4 与 3 一字不差 |
+| 停稳多久才取 | 画面停多久算一屏 | 300 到 1500 毫秒 | 700 | 1500 与 700 答对率在 ε 以内，省下的字节不到 2% |
+| 大变的分界 | 变了多少算换了一屏 | 150 到 500（千分之） | 250 | 150 与 250 答对率在 ε 以内，而 150 更贵 |
+| 变了一点的分界 | 变了多少算变过 | 5 到 80（千分之） | 20 | 这份数据分辨不了它：帧与帧之间要么几乎没变、要么变得很大 |
+
+扫描的原件与预测对账在[参数的记录](parameters.md)。五条预测里错了两条，原因也写在那里。
+
+## 六、设备上的负担
+
+| 量的是什么 | 三次出报告各量到的 | 怎样读 |
+| --- | --- | --- |
+| 内核处理一帧的耗时，取最慢的一个片段 | 5.2、6.2、24.7 毫秒 | 每秒取两帧。按前两次算，取帧占一个核的 1% 多一点。第三次量的时候同一台机器在跑别的评测，数偏大 |
+| 内核留下一屏的耗时，取最慢的一个片段 | 71、104、327 毫秒 | 留屏是偶发的：一通电话留几屏到几十屏 |
+| 两种构建的产出差几处 | 0 | 本机构建与 WebAssembly 构建逐字节相同，每次提交都比 |
+
+这两个耗时只报告，没有线。它们是回放一层在开发机上量的墙上时间，不是真通话里的界面帧时间。
+
+## 七、真通话一层
+
+真的部署、真的上游、真的模型，桌面客户端里走。人的声音是合成的语音经假麦克风放进去。
+
+| 量的是什么 | 线 | 量到的 | 好坏 |
+| --- | --- | --- | --- |
+| 带的屏盖不盖得住那句话 | 缺口的中位是 0 | 10 句里 10 句全盖住，缺口中位 0、最差 0 | 过线 |
+| 画面变了之后多久记下一屏 | 中位 250 毫秒以内，九成 500 以内 | 中位 217、九成 387、最差 483 | 过线 |
+| 说完到条目被服务端受理 | 500 毫秒以内 | 中位 184、九成 193，没有一条超线 | 过线 |
+| 人说完到它开口 | 只报告 | 中位 1.4 秒（三句：0.7、1.4、3.0） | — |
+| 后台调错工具的比例 | 5% 以下 | 4 次里 0 次 | 过线，样本只有 4 |
+| 缓存命中 | 只报告 | 开着 99.6% | 那一行提醒追加在末尾，不破坏前缀 |
+| 通话的模型没被问就提起屏幕 | 只报告 | 给那一行字 41%，不给 5% | **变差**：那一行字让它更爱提屏幕 |
+
+怎样读：前三行是硬线，都过了。最后一行是这一版的一个代价，没有藏：为了让后台知道去哪看图，每条条目末尾带一行提醒，这一行也让通话的模型更常主动提起屏幕。
+
+「五分钟不漂」照实说：三程的滞后斜率是每分钟 12、21、49 毫秒，以 10 句的样本与零分不开；滞后由取帧间隔封顶，结构上漂不出 500 毫秒。这不是「斜率为零」。
+
+## 八、还答不对的题
+
+470 道题里，标了「要图」、答得出、不属于对照的有 218 道。看得见屏幕的三种做法里取最好的一种，仍然答不对一半的有 40 道。按两件事分：
+
+| 答案在哪 | 靠什么指 | 题 | 答不对的 | 答对率 |
+| --- | --- | --- | --- | --- |
+| 现在这一屏 | 话里说全了 | 107 | 2 | 96% |
+| 现在这一屏 | 要靠指针 | 25 | 4 | 84% |
+| **更早的一屏** | 话里说全了 | 55 | 20 | 65% |
+| **更早的一屏** | 要靠指针 | 31 | 14 | 55% |
+
+怎样读：往下看是「回看」，往右看是「指代」。两样都让题变难，回看的影响大得多：40 道里 34 道的答案在更早的一屏上。这张表由 `node docs/report/failures.mjs` 从核题的记录算出，逐题的清单也由它打印。
+
+三类各举一例：
+
+- **回看，话里说全**：「我刚才开的那个文件叫什么名字？」（`office-middle-1`，9 次里 0 次）。条目只带最近的屏；更早的那一屏在时间线上，要后台自己调工具去翻，回放用的型号多半不去翻。
+- **回看，靠指针**：「我刚才在前一屏指的那个分数是几分？」（`design-hard-2`，9 次里 2 次）。要先翻回那一屏，再认出当时圈的是哪一格。
+- **现在这一屏，靠指针**：「我指的这一格是几分？」（`design-middle-2`，9 次里 4 次）。表格的格子小而密，一个圈会罩住相邻的两格。
+
+对照里另有两道答不对：话说到一半改口的（「不对，我说的是第三行那个」）与指针挪了地方而话没变的。
+
+## 九、六个场景在真应用里
+
+每个场景一通真实电话，带声音的录屏与逐段说明在[演示](../demos.md)。
+
+## 十、现在的限制
+
+- **部署的工作进程数要设成 1。** omne 的缺省是多进程；通话的状态只在一个进程里，Plugin 的调用落到别的进程上会被答「这个会话没有开着的通话」。这是宿主一侧的缺陷，修法在途。
+- **回放只跑了一个型号**，真通话只跑了一个通话型号。换型号，数都要重跑。
+- **取屏只在 macOS 上验过。** 只看窗口，不看整块屏。
+- **人说的话只有中文与英语。**
+- **没有真人层的读数。**
+- **回看弱**，见第八节。
+- **通话的模型有时说了「我去看」却没有把事交给后台。** 这是宿主的通话环里的事，在几通真实电话里见过，不是每通都有。
+
+## 复现
+
+```sh
+cargo run --locked -p screen-eval -- scenarios eval/scenarios            # 清单检查，不花钱
+cargo run --locked -p screen-eval -- report-all eval/scenarios <跑的目录>  # 起台、录制、回放、提问、出报告
+node docs/report/failures.mjs                                            # 第八节的表
+node docs/media/build-charts.mjs                                         # 本页的图，从 readings.md 画
+```
+
+提问要 `OPENROUTER_API_KEY`。同一份录制件跑两遍，除模型的答复外逐字节相同。
+
+## 原件
+
+| 是什么 | 在哪 |
+| --- | --- |
+| 量具出的原始读数 | [readings.md](readings.md)、[readings.json](readings.json) |
+| 每道题核过没有 | [checked.json](checked.json) |
+| 参数的扫描 | [parameters.md](parameters.md) 与五份 `sweep-*.md` |
+| 何时该开的指引 | [when-to-turn-it-on.md](when-to-turn-it-on.md) |
+| 真通话的量具 | `journeys/lib/align.mjs`、`journeys/lib/usage.mjs` |
