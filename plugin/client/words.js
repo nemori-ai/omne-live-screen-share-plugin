@@ -37,6 +37,10 @@ export const wentStill = ({ window, seconds, id }) =>
   `[screen] 「${window}」已经 ${String(seconds)} 秒没有变化了（你等的第 ${String(id)} 件）。` +
   '这只是说画面停了；是不是你等的那件事完了，看过屏幕再说。'
 
+/** What a note says when a place the agent marked could not be drawn: it must say where in words instead. */
+export const couldNotDraw = why =>
+  `[screen] 你刚标的那一处没能画在对方的屏幕上（${why}）。改用说的，把位置说清楚。`
+
 /** What a note says when a window the agent was waiting on is no longer shared, so it can never be told. */
 export const noLongerShared = ({ window, id }) =>
   `[screen] 「${window}」不再共享了，你等的第 ${String(id)} 件不会有结果了。`

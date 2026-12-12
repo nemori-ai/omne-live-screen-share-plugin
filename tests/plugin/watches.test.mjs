@@ -10,7 +10,8 @@ import {
   watchStop,
   watchesOf,
 } from '../../plugin/server/watches.js'
-import { CALL, OTHER, storage } from './store.mjs'
+import { kept } from '../../plugin/server/timeline.js'
+import { CALL, OTHER, screen, storage } from './store.mjs'
 
 test('a call nobody waited in waits for nothing', async () => {
   assert.deepEqual(await watchesOf(storage(), CALL), [])
@@ -148,4 +149,28 @@ test('one call does not point in another', async () => {
   const store = storage()
   await pointSet(store, { call: CALL, x: 0.5, y: 0.5, words: '这个' })
   assert.equal(await pointOf(store, OTHER), undefined)
+})
+
+test('a place carries the window it was read off: the page draws on that window, not on a guess', async () => {
+  const store = storage()
+  await kept(store, screen(1, 1000))
+  await kept(store, { ...screen(2, 2000), stream: 2 })
+  // The agent read screen #1 and points at it, while the page has gone on to show screen #2.
+  assert.deepEqual(await pointSet(store, { call: CALL, screen: 1, x: 0.6, y: 0.4, words: '这个' }), {
+    set: true,
+    at: { id: 1, stream: 1, x: 0.6, y: 0.4, words: '这个' },
+  })
+  assert.deepEqual(await pointOf(store, CALL), { id: 1, stream: 1, x: 0.6, y: 0.4, words: '这个' })
+  // Naming no screen, the place is read off the newest one of the call.
+  assert.equal((await pointSet(store, { call: CALL, x: 0.1, y: 0.2, words: '' })).at.stream, 2)
+})
+
+test('a call that kept no screen yet carries no window: the page falls back to what it is showing', async () => {
+  const store = storage()
+  const answer = await pointSet(store, { call: CALL, x: 0.1, y: 0.2, words: '' })
+  assert.equal(answer.set, true)
+  assert.equal('stream' in answer.at, false)
+  // Naming a screen the timeline does not have is the same as naming none, not a refusal to point.
+  await kept(store, { ...screen(1, 1000), stream: 7 })
+  assert.equal((await pointSet(store, { call: CALL, screen: 4, x: 0.1, y: 0.2, words: '' })).at.stream, 7)
 })

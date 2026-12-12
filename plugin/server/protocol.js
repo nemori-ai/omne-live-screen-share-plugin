@@ -27,7 +27,14 @@ const reference = object({
 // Where the agent pointed, for the page to draw once: the host draws it, the page only passes it on.
 // x and y are thousandths of the window from its top left: a count is a whole number. id is its number: the
 // part of the page that drew it says which with `did`, and until then every reading gives it again.
-const pointing = object({ id: rule(count), x: rule(count), y: rule(count), words: rule(words) })
+const pointing = object({
+  id: rule(count),
+  // The window the place was read off; left out when the call had kept no screen yet.
+  stream: maybe(count),
+  x: rule(count),
+  y: rule(count),
+  words: rule(words),
+})
 // One thing this call is waiting for: the page gives it to the device and tells the server what came of it.
 const waiting = object({
   id: rule(count),

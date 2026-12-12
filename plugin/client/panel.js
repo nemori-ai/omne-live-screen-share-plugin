@@ -10,7 +10,7 @@ import { reaching } from './reaching.js'
 import { uploaded } from './upload.js'
 import { shown } from './monitor.js'
 import { meaning, watching as watchingIs } from './watched.js'
-import { noLongerShared, wentStill, whyNotHanded, whyWatching } from './words.js'
+import { couldNotDraw, noLongerShared, wentStill, whyNotHanded, whyWatching } from './words.js'
 import { NONE, stepping, telling, watched } from './watchers.js'
 import { NONE as NO_WAITS, after, difference, over, owed } from './waits.js'
 
@@ -380,17 +380,38 @@ export function panel({ React, ui, ports, shell }) {
           held.start?.()
           await reached('did', didBody({ call: now.number, asked: asking }))
         }
-        // Where the agent pointed, if anywhere: the host draws it on the window the person is watching.
+        // Where the agent pointed: drawn on the window it was read off, or the newest one when it named none.
+        // Each place is handled once, drawn or not; a place that could not be drawn is told back to the agent,
+        // because it believes the person sees a ring.
         const at = placeOf(answer.body)
         if (at !== undefined && at.id !== now.did.point) {
-          now.did.point = at.id
-          const where = [...now.streams.keys()].at(-1)
-          const told =
-            where === undefined
-              ? { kind: 'ended' }
-              : await observe.point(where, { x: at.x, y: at.y }, at.words)
-          if (told?.kind !== 'pointed') failed(`没能在你的屏上标出它说的那一处：${whyWatching(String(told?.kind ?? ''))}`)
-          await reached('did', didBody({ call: now.number, point: at.id }))
+          const newest = [...now.streams.keys()].at(-1)
+          const where = at.stream === undefined ? newest : now.streams.has(at.stream) ? at.stream : undefined
+          if (where !== undefined) {
+            const told = await observe.point(where, { x: at.x, y: at.y }, at.words)
+            const why = told?.kind === 'pointed' ? '' : whyWatching(String(told?.kind ?? ''))
+            if (why !== '') failed(`没能在你的屏上标出它说的那一处：${why}`)
+            now.did.point = at.id
+            await reached('did', didBody({ call: now.number, point: at.id }))
+            if (why !== '')
+              await give(now)({
+                request: `${now.number}-point-${String(at.id)}`,
+                text: couldNotDraw(why),
+                contents: [],
+                wake: true,
+              })
+          } else if (at.stream !== undefined) {
+            // The window it pointed at is not the one on screen any more: that is a fact it needs to know.
+            now.did.point = at.id
+            await give(now)({
+              request: `${now.number}-point-${String(at.id)}`,
+              text: couldNotDraw('那扇窗已经不在共享里了'),
+              contents: [],
+              wake: true,
+            })
+            await reached('did', didBody({ call: now.number, point: at.id }))
+          }
+          // With no window named and nothing shared yet, the place stays until a window is shown.
         }
         const wanted = answer.body.watches ?? []
         const change = difference(now.waits, wanted)

@@ -109,13 +109,13 @@ async function wait({ timeline: call, seconds, stop }, { ports }) {
  * The place is a fraction of the window, read off a picture of it: the pictures are the whole window, so half
  * across is 0.5. Nothing is looked at to do this; it only draws.
  */
-async function here({ timeline: call, x, y, words: label }, { ports }) {
+async function here({ timeline: call, screen, x, y, words: label }, { ports }) {
   if (!validCall(call) || !(await known(ports.storage, call))) return words(NO_TIMELINE)
-  const answer = await pointSet(ports.storage, { call, x, y, words: label })
+  const answer = await pointSet(ports.storage, { call, screen: whole(screen) ? screen : undefined, x, y, words: label })
   if (answer.set !== true) return words(answer.why)
   return words(
     `Marked. The person sees a ring there for a few seconds${answer.at.words === '' ? '' : `, labelled ${answer.at.words}`}. ` +
-      'Say what you mean as well: they may be looking elsewhere.',
+      'If it could not be drawn, a note of this call will say so. Say what you mean as well: they may be looking elsewhere.',
   )
 }
 
@@ -197,6 +197,10 @@ export function tools() {
           type: 'object',
           properties: {
             timeline,
+            screen: {
+              type: 'number',
+              description: 'The screen number the place was read off, from the [screen] line of the note. Left out, the newest screen of this call.',
+            },
             x: { type: 'number', description: 'How far across the window, from 0 at its left edge to 1 at its right, as the pictures show it.' },
             y: { type: 'number', description: 'How far down the window, from 0 at its top to 1 at its bottom.' },
             words: { type: 'string', description: 'A short label for the place, a few words at most. Omit for a ring with no words.' },

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { didBody, entryBody, keepBody, showBody, waitedBody, watchingBody } from '../../plugin/client/bodies.js'
+import { didBody, entryBody, keepBody, placeOf, showBody, waitedBody, watchingBody } from '../../plugin/client/bodies.js'
 import { protocol } from '../../plugin/server/protocol.js'
 
 const fieldsOf = name => protocol().contract.operations[name].body.fields
@@ -40,4 +40,16 @@ test('every operation of the contract has a body the page builds, so none is sen
 test('did names only what was done', () => {
   assert.deepEqual(didBody({ call: 'c', point: 3 }), { call: 'c', point: 3 })
   assert.deepEqual(didBody({ call: 'c', asked: 2 }), { call: 'c', asked: 2 })
+})
+
+test('a place tells the page which window it was read off, and says nothing of a window when there was none', () => {
+  assert.deepEqual(placeOf({ point: [{ id: 2, stream: 3, x: 250, y: 500, words: '这个' }] }), {
+    id: 2,
+    stream: 3,
+    x: 0.25,
+    y: 0.5,
+    words: '这个',
+  })
+  assert.deepEqual(placeOf({ point: [{ id: 2, x: 250, y: 500, words: '' }] }), { id: 2, x: 0.25, y: 0.5, words: '' })
+  assert.equal(placeOf({ point: [] }), undefined)
 })

@@ -41,7 +41,13 @@ export function placeOf(body) {
   const [at] = body?.point ?? []
   return at === undefined
     ? undefined
-    : { id: at.id, x: at.x / PLACE_PARTS, y: at.y / PLACE_PARTS, words: at.words }
+    : {
+        id: at.id,
+        ...(at.stream === undefined ? {} : { stream: at.stream }),
+        x: at.x / PLACE_PARTS,
+        y: at.y / PLACE_PARTS,
+        words: at.words,
+      }
 }
 
 /** What this page did of what a reading gave it: the place it drew, or the asking it put the picker up for. */

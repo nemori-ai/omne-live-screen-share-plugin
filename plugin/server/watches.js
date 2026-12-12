@@ -1,7 +1,7 @@
 // What a call is waiting for: the agent asks to be told when a window stops changing, and this is where that
 // sits until the page picks it up. The device judges the cheap signal; whether the stillness means the thing the
 // person asked about is finished is for whoever reads the entry to say.
-import { done, validCall } from './timeline.js'
+import { done, flipped, validCall } from './timeline.js'
 
 /** The shortest and longest stillness worth waiting for: under a second is noise, over an hour is not a call. */
 export const LEAST_SECONDS = 1
@@ -98,17 +98,32 @@ const points = asked('point')
 
 const fraction = value => Number.isFinite(value) && value >= 0 && value <= 1
 
+/** The window this place was read off: the screen it names, else the newest one kept; none when none was. */
+async function windowOf(storage, call, screen) {
+  const { screens } = await flipped(storage, { call })
+  const seen = screens.find(one => one.screen === screen) ?? screens.at(-1)
+  return typeof seen?.stream === 'number' ? seen.stream : undefined
+}
+
 /**
  * Points at a place in the shared window.
  *
  * The place is a fraction of the window from its top left, as the pictures show it. A place outside the window
  * is refused rather than moved to the edge: a mark in the wrong place points the person at the wrong thing.
+ * It carries the window it was read off, so the page draws it on that window rather than on whichever one it
+ * happens to show last.
  */
-export async function pointSet(storage, { call, x, y, words }) {
+export async function pointSet(storage, { call, screen, x, y, words }) {
   if (!validCall(call)) return { set: false, why: 'invalid: call is the number of this call' }
   if (!fraction(x) || !fraction(y))
     return { set: false, why: 'invalid: x and y are fractions of the window, from 0 to 1' }
-  const place = { x, y, words: String(words ?? '').slice(0, POINT_WORDS) }
+  const stream = await windowOf(storage, call, screen)
+  const place = {
+    ...(stream === undefined ? {} : { stream }),
+    x,
+    y,
+    words: String(words ?? '').slice(0, POINT_WORDS),
+  }
   const id = await points.set(storage, call, place)
   return { set: true, at: { id, ...place } }
 }
@@ -125,6 +140,7 @@ export const POINT_WORDS = 40
 export const PLACE_PARTS = 1000
 export const placeTold = at => ({
   id: at.id,
+  ...(at.stream === undefined ? {} : { stream: at.stream }),
   x: Math.round(at.x * PLACE_PARTS),
   y: Math.round(at.y * PLACE_PARTS),
   words: at.words,
