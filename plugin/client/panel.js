@@ -3,7 +3,7 @@
 // the host's media store, and hands the entries to its own server side.
 // It knows nothing of how the kernel decides. It is in the session it watches: a call in another session is
 // another session's tab.
-import { entryBody, keepBody, showBody, waitedBody, watchingBody } from './bodies.js'
+import { entryBody, keepBody, placeOf, showBody, waitedBody, watchingBody } from './bodies.js'
 import { FATE } from './fate.js'
 import { NOTHING, handedOver } from './handing.js'
 import { reaching } from './reaching.js'
@@ -373,7 +373,7 @@ export function panel({ React, ui, ports, shell }) {
         // so they see the one picker they know, with the reason this plugin always gives.
         if (answer.body.asked === true) held.start?.()
         // Where the agent pointed, if anywhere: the host draws it on the window the person is watching.
-        const [at] = answer.body.point ?? []
+        const at = placeOf(answer.body)
         const where = [...now.streams.keys()].at(-1)
         if (at !== undefined && where !== undefined) {
           const told = await observe.point(where, { x: at.x, y: at.y }, at.words)

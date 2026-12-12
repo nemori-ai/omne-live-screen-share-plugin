@@ -5,7 +5,7 @@ import { presetOf } from './settings.js'
 import { counted, tallyOf } from './tally.js'
 import { SOURCE } from './source.js'
 import { flipped, kept, looked, shown, validCall } from './timeline.js'
-import { askTaken, pointTaken, watchStop, watchesOf } from './watches.js'
+import { askTaken, placeTold, pointTaken, watchStop, watchesOf } from './watches.js'
 
 const text = { kind: 'text' }
 // A text that may be empty: `text` is refused when empty, and a result the host refuses is answered as unknown.
@@ -25,6 +25,7 @@ const reference = object({
   digest: rule(text),
 })
 // Where the agent pointed, for the page to draw once: the host draws it, the page only passes it on.
+// x and y are thousandths of the window from its top left: a count is a whole number.
 const pointing = object({ x: rule(count), y: rule(count), words: rule(words) })
 // One thing this call is waiting for: the page gives it to the device and tells the server what came of it.
 const waiting = object({
@@ -164,7 +165,7 @@ export function protocol() {
         ])
         const watches = watching.map(one => ({ id: one.id, stillSeconds: one.stillSeconds }))
         // A list of none or one: the contract has no field that may be missing, and none is the usual answer.
-        const point = at === undefined ? [] : [at]
+        const point = at === undefined ? [] : [placeTold(at)]
         return { outcome: 'succeeded', body: { preset, ...tally, watches, point, asked } }
       },
       async waited(body, { ports }) {

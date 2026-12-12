@@ -32,3 +32,14 @@ export const entryBody = ({ call, session, request, text, contents, wake }) => (
   contents,
   ...(wake === true ? { wake: true } : {}),
 })
+
+/** How many parts of the window the server counts a place in: it tells whole numbers, the device takes fractions. */
+const PLACE_PARTS = 1000
+
+/** Where the agent pointed, as the device takes it: fractions of the window; nothing when it pointed nowhere. */
+export function placeOf(body) {
+  const [at] = body?.point ?? []
+  return at === undefined
+    ? undefined
+    : { x: at.x / PLACE_PARTS, y: at.y / PLACE_PARTS, words: at.words }
+}

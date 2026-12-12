@@ -1,6 +1,7 @@
 // What the server side says of one entry, for each answer the port `intake` gives, and what it hands that port.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { placeOf } from '../../plugin/client/bodies.js'
 import { fateOf, protocol } from '../../plugin/server/protocol.js'
 import { reminded } from '../../plugin/server/reminder.js'
 import { SOURCE } from '../../plugin/server/source.js'
@@ -134,9 +135,11 @@ test('where to point comes back once, with the readings, and is gone the next ti
   const ports = { storage: store, settings: { async read() { return { outcome: 'done', value: { found: false } } } } }
   await pointSet(store, { call: CALL, x: 0.6, y: 0.4, words: '这个' })
   const first = await handlers.watching({ call: CALL }, { ports })
-  assert.deepEqual(first.body.point, [{ x: 0.6, y: 0.4, words: '这个' }])
+  assert.deepEqual(first.body.point, [{ x: 600, y: 400, words: '这个' }])
+  assert.deepEqual(placeOf(first.body), { x: 0.6, y: 0.4, words: '这个' }, 'the page gives the device the place the agent gave')
   const again = await handlers.watching({ call: CALL }, { ports })
   assert.deepEqual(again.body.point, [], 'the page draws each place once')
+  assert.equal(placeOf(again.body), undefined)
 })
 
 test('the agent asking for a window comes back once, and is gone the next time', async () => {

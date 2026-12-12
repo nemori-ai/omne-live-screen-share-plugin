@@ -10,7 +10,8 @@ export const MOST_SECONDS = 3600
 const key = call => `calls/${call}/watches`
 const empty = { next: 1, watching: [] }
 
-const seconds = value => Number.isFinite(value) && value >= LEAST_SECONDS && value <= MOST_SECONDS
+// Whole seconds: the page is told this number through a rule that lets only whole numbers through.
+const seconds = value => Number.isInteger(value) && value >= LEAST_SECONDS && value <= MOST_SECONDS
 
 /** Everything this call is waiting for, oldest first. A call nobody waited in waits for nothing. */
 export async function watchesOf(storage, call) {
@@ -35,7 +36,7 @@ export async function watchSet(storage, { call, stillSeconds }) {
   if (!seconds(stillSeconds))
     return {
       set: false,
-      why: `invalid: hold still for ${LEAST_SECONDS} to ${MOST_SECONDS} seconds, not ${String(stillSeconds)}`,
+      why: `invalid: hold still for a whole number of seconds from ${LEAST_SECONDS} to ${MOST_SECONDS}, not ${String(stillSeconds)}`,
     }
   const was = await held(storage, call)
   const id = was.next
@@ -79,6 +80,19 @@ export async function pointSet(storage, { call, x, y, words }) {
 
 /** The most of the agent's own words a mark carries: a label, not a sentence the person must read. */
 export const POINT_WORDS = 40
+
+/**
+ * A place as the page is told it: thousandths of the window, whole numbers.
+ *
+ * The rule the answer goes through lets only whole numbers through, and an answer that breaks its rule never
+ * leaves the host: the page would get nothing, and the place, taken away as it was read, would be gone.
+ */
+export const PLACE_PARTS = 1000
+export const placeTold = at => ({
+  x: Math.round(at.x * PLACE_PARTS),
+  y: Math.round(at.y * PLACE_PARTS),
+  words: at.words,
+})
 
 /** What is waiting to be drawn, taken away as it is read: the page draws each place once. */
 export async function pointTaken(storage, call) {

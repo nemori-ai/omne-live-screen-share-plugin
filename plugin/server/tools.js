@@ -214,8 +214,8 @@ export function tools() {
           properties: {
             timeline,
             seconds: {
-              type: 'number',
-              description: `How long the window must hold still, from ${String(LEAST_SECONDS)} to ${String(MOST_SECONDS)} seconds. A build that prints as it goes needs more than one that is quiet.`,
+              type: 'integer',
+              description: `How long the window must hold still, a whole number of seconds from ${String(LEAST_SECONDS)} to ${String(MOST_SECONDS)}. A build that prints as it goes needs more than one that is quiet.`,
             },
             stop: { type: 'number', description: 'Stop waiting for this one, by the number this tool gave. Omit to start waiting.' },
           },
