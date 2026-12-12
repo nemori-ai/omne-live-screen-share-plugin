@@ -89,12 +89,16 @@ pub fn picture_digests(png: &[u8]) -> String {
     out
 }
 
-/// Runs a trace through a kernel with the lean and the full preset and answers what each wrote down.
+/// Runs a trace through a kernel with each of the three presets and answers what each wrote down.
 ///
 /// A trace that cannot be run answers one line saying why.
 pub fn replay_digests(trace: &str, frame: &dyn Fn(&str) -> Option<Vec<u8>>) -> String {
     let mut out = String::new();
-    for (name, params) in [("lean", Params::LEAN), ("full", Params::FULL)] {
+    for (name, params) in [
+        ("lean", Params::LEAN),
+        ("full", Params::FULL),
+        ("prime", Params::PRIME),
+    ] {
         match replay::run(trace, params, frame) {
             Ok(effects) => {
                 let _ = writeln!(

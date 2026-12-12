@@ -69,7 +69,7 @@
         "data": {
           "providerId": "plugin:screen-share",
           "definitionId": "watching",
-          "version": "1",
+          "version": "2",
           "groups": [
             {
               "id": "watching",
@@ -85,18 +85,40 @@
               "groupId": "watching",
               "category": "preference",
               "presentation": {
-                "title": "画面给得多一些",
-                "description": "开着：你说的每一句都带上这个窗口的画面。关着：画面没变的那几句只带一行字。",
+                "title": "画面给多少",
+                "description": "通话里，你说的每一句话带多少这个窗口的画面给它。给得越多答得越准，也越费。",
                 "impact": "下一通通话起照新值。这一通不变。",
-                "clear": "回到默认：关着。",
-                "adoption": "next-read"
+                "clear": "回到默认：省。",
+                "adoption": "next-read",
+                "enumLabels": [
+                  {
+                    "value": "lean",
+                    "title": "省",
+                    "description": "画面变过、换了一屏、或你用指针指着时才带图；画面没变的那几句只带一行字。"
+                  },
+                  {
+                    "value": "full",
+                    "title": "准",
+                    "description": "每一句都带当时的画面，图也大一些，小字读得清。"
+                  },
+                  {
+                    "value": "prime",
+                    "title": "精",
+                    "description": "每一句都带当时的画面，再带上这之前的两屏。问刚才那一屏上的事时答得最准，也最费。"
+                  }
+                ]
               },
               "valueSchema": {
-                "type": "boolean"
+                "type": "string",
+                "enum": [
+                  "lean",
+                  "full",
+                  "prime"
+                ]
               },
               "default": {
                 "kind": "value",
-                "value": false
+                "value": "lean"
               },
               "merge": "override",
               "sensitivity": "ordinary"

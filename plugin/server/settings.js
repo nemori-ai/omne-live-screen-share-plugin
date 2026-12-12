@@ -8,10 +8,12 @@ export const DEFINITION = 'watching'
 /** The item the code reads back. */
 export const PRESET = 'preset'
 
-/** The preset a call runs under, from what the person set: anything that is not true is the lean one. */
+/** The presets a person can pick, cheapest first; the names the kernel knows them by. */
+export const PRESETS = ['lean', 'full', 'prime']
+
+/** The preset a call runs under, from what the person set: anything that is none of them is the lean one. */
 export async function presetOf(ports) {
   const answer = await ports.settings.read({ name: PRESET })
-  return answer?.outcome === 'done' && answer.value?.found === true && answer.value.value === true
-    ? 'full'
-    : 'lean'
+  const set = answer?.outcome === 'done' && answer.value?.found === true ? answer.value.value : undefined
+  return PRESETS.includes(set) ? set : 'lean'
 }

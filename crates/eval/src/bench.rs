@@ -679,5 +679,9 @@ pub fn report_all(
 /// knobs when one is turned, so a report of a candidate never takes the place of the report of the presets.
 #[must_use]
 pub fn report_into(bench: &Path) -> PathBuf {
-    crate::run::under(bench, "report")
+    // A report of some of the scenes is given a name of its own with `SCREEN_EVAL_REPORT_AS`, for the same reason.
+    match std::env::var("SCREEN_EVAL_REPORT_AS") {
+        Ok(name) if !name.trim().is_empty() => bench.join(name.trim()),
+        _ => crate::run::under(bench, "report"),
+    }
 }

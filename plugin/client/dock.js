@@ -15,13 +15,16 @@ function size(bytes) {
 const used = ({ screens, entries, bytes }) =>
   `${String(screens)} 屏，交出 ${String(entries)} 次，共 ${size(bytes)}`
 
-/** What the line says, or nothing. `state` is shut, in-call, watching or blind; `preset` is lean or full. */
+/** The presets that cost more than the default are named beside the line, so the person sees which is on. */
+const NAMED = { full: '（准）', prime: '（精）' }
+
+/** What the line says, or nothing. `state` is shut, in-call, watching or blind; `preset` is lean, full or prime. */
 export function lineOf({ state, tally, preset }) {
   const nothing = tally.screens === 0 && tally.pictures === 0 && tally.entries === 0
   if (state === 'watching')
     return nothing
       ? '看着这个窗口，还没留下画面'
-      : `看着这个窗口${preset === 'full' ? '（准）' : ''}：${used(tally)}`
+      : `看着这个窗口${NAMED[preset] ?? ''}：${used(tally)}`
   if (state === 'blind') return nothing ? '看不了这个窗口' : `看不了这个窗口：${used(tally)}`
   if (state === 'idle') return nothing ? '' : `这一通看了 ${used(tally)}`
   return ''

@@ -98,7 +98,7 @@ function throughNative(preset) {
 }
 
 let differing = 0
-for (const preset of ['lean', 'full']) {
+for (const preset of ['lean', 'full', 'prime']) {
   const wasm = throughDevice(preset)
   const native = throughNative(preset)
   for (let at = 0; at < Math.max(wasm.length, native.length); at += 1) {

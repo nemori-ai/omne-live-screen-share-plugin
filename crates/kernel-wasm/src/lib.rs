@@ -56,10 +56,10 @@ impl Replay {
 
 /// Which preset a device runs under: the page says its name, and an unknown name is the lean one.
 fn params(preset: &str) -> Params {
-    if preset == "full" {
-        Params::FULL
-    } else {
-        Params::LEAN
+    match preset {
+        "full" => Params::FULL,
+        "prime" => Params::PRIME,
+        _ => Params::LEAN,
     }
 }
 
@@ -83,7 +83,7 @@ pub struct Device {
 
 #[wasm_bindgen]
 impl Device {
-    /// A kernel with no stream yet, under the preset of that name: `lean` or `full`.
+    /// A kernel with no stream yet, under the preset of that name: `lean`, `full` or `prime`.
     #[wasm_bindgen(constructor)]
     #[must_use]
     pub fn new(preset: &str) -> Self {
