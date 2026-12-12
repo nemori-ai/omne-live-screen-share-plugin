@@ -56,8 +56,8 @@ test('entry hands the port this plugin’s source, the session, the request and 
   const { handed, ports } = given({ outcome: 'refused', reason: 'source-off: the person turned it off' })
   const answer = await protocol().handlers.entry(said('c-9', 'one'), { ports })
   assert.deepEqual(
-    handed.map(({ entry, ...rest }) => ({ ...rest, contents: entry.contents })),
-    [{ source: SOURCE, session: 'ses_1', request: 'c-9', contents: [{ key: 'k' }] }],
+    handed.map(({ entry, ...rest }) => ({ ...rest, contents: entry.contents, quiet: entry.quiet })),
+    [{ source: SOURCE, session: 'ses_1', request: 'c-9', contents: [{ key: 'k' }], quiet: true }],
   )
   assert.deepEqual(answer, {
     outcome: 'succeeded',

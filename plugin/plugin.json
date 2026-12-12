@@ -63,6 +63,18 @@
         "directory": "skills/shared-window"
       },
       {
+        "point": "loop-extension.builtins",
+        "key": "screen-share-open",
+        "module": "server/opener.js",
+        "export": "opener"
+      },
+      {
+        "point": "loop-extension.extensions",
+        "key": "screen-share-open",
+        "title": "通话开场告知共享屏幕能力",
+        "directory": "extensions/before-open"
+      },
+      {
         "point": "settings.independent",
         "key": "[\"plugin:screen-share\",\"watching\"]",
         "title": "看屏幕的设置",

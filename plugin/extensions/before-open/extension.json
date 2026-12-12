@@ -1,0 +1,9 @@
+{
+  "name": "screen-share-open",
+  "position": "live.before_open",
+  "power": "rewrite",
+  "implementation": {
+    "kind": "builtin",
+    "builtinName": "screen-share-open"
+  }
+}

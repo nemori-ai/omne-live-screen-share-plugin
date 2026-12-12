@@ -173,6 +173,10 @@ export function protocol() {
             text: reminded({ text: body.text, call: body.call, sizes: await sizesOf(ports.storage, body) }),
             contents: body.contents,
             ...(body.wake === true ? { wake: true } : {}),
+            // Keep screen notes for the worker alone: pushing them into the open voice call via
+            // session.thinking.append right at the end of a spoken turn makes the voice model speak from
+            // that text instead of emitting a delegation.
+            quiet: true,
           },
           request: body.request,
         })
