@@ -1,0 +1,164 @@
+{"page":"export","target":"reset","said":"重置","way":"marks","text":"{\"mark\":4}","cost":0.0001723}
+{"page":"export","target":"reset","said":"重置","way":"coords","text":"{\"x\":0.043,\"y\":0.189}","cost":0.000194425}
+{"page":"export","target":"go","said":"开始导出的那个按钮","way":"coords","text":"{\"x\":0.103,\"y\":0.197}","cost":0.000191925}
+{"page":"export","target":"go","said":"开始导出的那个按钮","way":"marks","text":"{\"mark\":5}","cost":0.0001948}
+{"page":"export","target":"preview","said":"预览按钮","way":"grid","text":"{\"cell\":\"C2\"}","cost":0.000285675}
+{"page":"export","target":"preview","said":"预览按钮","way":"coords","text":"{\"x\":0.125,\"y\":0.142}","cost":0.000211675}
+{"page":"export","target":"reset","said":"重置","way":"grid","text":"{\"cell\":\"A2\"}","cost":0.000201425}
+{"page":"export","target":"go","said":"开始导出的那个按钮","way":"grid","text":"{\"cell\":\"B2\"}","cost":0.000193925}
+{"page":"export","target":"help","said":"底下那个「导出遇到问题」的链接","way":"marks","text":"{\"mark\":9}","cost":0.000172675}
+{"page":"export","target":"preview","said":"预览按钮","way":"marks","text":"{\"mark\":2}","cost":0.00018605}
+{"page":"export","target":"fmt","said":"选格式的下拉框","way":"marks","text":"{\"mark\":7}","cost":0.000175425}
+{"page":"export","target":"help","said":"底下那个「导出遇到问题」的链接","way":"grid","text":"{\"cell\":\"E3\"}","cost":0.0002128}
+{"page":"export","target":"help","said":"底下那个「导出遇到问题」的链接","way":"coords","text":"{\"x\":0.255,\"y\":0.28}","cost":0.0001918}
+{"page":"export","target":"fmt","said":"选格式的下拉框","way":"coords","text":"{\"x\":0.046,\"y\":0.281}","cost":0.00019105}
+{"page":"export","target":"page","said":"只导出本页","way":"marks","text":"{\"mark\":3}","cost":0.0001748}
+{"page":"export","target":"page","said":"只导出本页","way":"grid","text":"{\"cell\":\"D2\"}","cost":0.000213925}
+{"page":"export","target":"fmt","said":"选格式的下拉框","way":"grid","text":"{\"cell\":\"A3\"}","cost":0.00021255}
+{"page":"export","target":"page","said":"只导出本页","way":"coords","text":"{\"x\":0.191,\"y\":0.137}","cost":0.000209925}
+{"page":"export","target":"close","said":"关闭","way":"marks","text":"{\"mark\":6}","cost":0.0001723}
+{"page":"export","target":"close","said":"关闭","way":"coords","text":"{\"x\":0.163,\"y\":0.189}","cost":0.000192425}
+{"page":"orders","target":"refund1","said":"周原那一单的退款按钮","way":"coords","text":"{\"x\":0.652,\"y\":0.208}","cost":0.000206175}
+{"page":"orders","target":"del3","said":"何苗那一行的删除","way":"marks","text":"{\"mark\":12}","cost":0.00017805}
+{"page":"export","target":"close","said":"关闭","way":"grid","text":"{\"cell\":\"C2\"}","cost":0.000207925}
+{"page":"orders","target":"del3","said":"何苗那一行的删除","way":"coords","text":"{\"x\":0.698,\"y\":0.322}","cost":0.000208175}
+{"page":"orders","target":"del3","said":"何苗那一行的删除","way":"grid","text":"{\"cell\":\"L4\"}","cost":0.000229675}
+{"page":"orders","target":"view5","said":"最后一行的查看","way":"grid","text":"{\"cell\":\"J5\"}","cost":0.0002198}
+{"page":"orders","target":"view5","said":"最后一行的查看","way":"coords","text":"{\"x\":0.605,\"y\":0.443}","cost":0.0002038}
+{"page":"orders","target":"view5","said":"最后一行的查看","way":"marks","text":"{\"mark\":16}","cost":0.000186675}
+{"page":"orders","target":"next","said":"下一页","way":"coords","text":"{\"x\":0.951,\"y\":0.526}","cost":0.000191925}
+{"page":"orders","target":"next","said":"下一页","way":"marks","text":"{\"mark\":20}","cost":0.0001733}
+{"page":"orders","target":"next","said":"下一页","way":"grid","text":"{\"cell\":\"P6\"}","cost":0.000199925}
+{"page":"orders","target":"refund4","said":"A-1045 的退款","way":"coords","text":"{\"x\":0.652,\"y\":0.381}","cost":0.000193425}
+{"page":"orders","target":"view0","said":"第一单的查看","way":"marks","text":"{\"mark\":1}","cost":0.00017405}
+{"page":"orders","target":"refund4","said":"A-1045 的退款","way":"marks","text":"{\"mark\":14}","cost":0.0001803}
+{"page":"orders","target":"refund1","said":"周原那一单的退款按钮","way":"grid","text":"{\"cell\":\"K2\"}","cost":0.000467175}
+{"page":"orders","target":"refund1","said":"周原那一单的退款按钮","way":"marks","text":"{\"mark\":5}","cost":0.00018055}
+{"page":"orders","target":"view0","said":"第一单的查看","way":"coords","text":"{\"x\":0.605,\"y\":0.139}","cost":0.000195675}
+{"page":"orders","target":"view0","said":"第一单的查看","way":"grid","text":"{\"cell\":\"J2\"}","cost":0.000197675}
+{"page":"orders","target":"refund4","said":"A-1045 的退款","way":"grid","text":"{\"cell\":\"K4\"}","cost":0.000220925}
+{"page":"orders","target":"del2","said":"Chen Yu 那单的删除","way":"coords","text":"{\"x\":0.698,\"y\":0.26}","cost":0.000191425}
+{"page":"orders","target":"del2","said":"Chen Yu 那单的删除","way":"marks","text":"{\"mark\":9}","cost":0.0001783}
+{"page":"editor","target":"k2","said":"加粗","way":"marks","text":"{\"mark\":10}","cost":0.0001868}
+{"page":"orders","target":"del2","said":"Chen Yu 那单的删除","way":"grid","text":"{\"cell\":\"L3\"}","cost":0.000256425}
+{"page":"editor","target":"k2","said":"加粗","way":"grid","text":"{\"cell\":\"B1\"}","cost":0.000204925}
+{"page":"editor","target":"k7","said":"插入表格的那个","way":"marks","text":"{\"mark\":15}","cost":0.0001793}
+{"page":"editor","target":"k2","said":"加粗","way":"coords","text":"{\"x\":0.097,\"y\":0.078}","cost":0.000208425}
+{"page":"editor","target":"k7","said":"插入表格的那个","way":"coords","text":"{\"x\":0.287,\"y\":0.07}","cost":0.000191925}
+{"page":"editor","target":"share","said":"分享按钮","way":"marks","text":"{\"mark\":19}","cost":0.0001718}
+{"page":"editor","target":"k7","said":"插入表格的那个","way":"grid","text":"{\"cell\":\"E1\"}","cost":0.000204425}
+{"page":"editor","target":"share","said":"分享按钮","way":"coords","text":"{\"x\":0.949,\"y\":0.071}","cost":0.000200425}
+{"page":"editor","target":"m4","said":"菜单里的「格式」","way":"marks","text":"{\"mark\":5}","cost":0.000185925}
+{"page":"editor","target":"share","said":"分享按钮","way":"grid","text":"{\"cell\":\"P1\"}","cost":0.000201425}
+{"page":"editor","target":"k10","said":"清除格式","way":"marks","text":"{\"mark\":18}","cost":0.000180425}
+{"page":"editor","target":"m4","said":"菜单里的「格式」","way":"grid","text":"{\"cell\":\"C1\"}","cost":0.00022155}
+{"page":"editor","target":"risk","said":"正文里风险清单的链接","way":"coords","text":"{\"x\":0.198,\"y\":0.221}","cost":0.000208675}
+{"page":"editor","target":"m4","said":"菜单里的「格式」","way":"coords","text":"{\"x\":0.17,\"y\":0.02}","cost":0.00020105}
+{"page":"editor","target":"risk","said":"正文里风险清单的链接","way":"marks","text":"{\"mark\":22}","cost":0.00019405}
+{"page":"editor","target":"k10","said":"清除格式","way":"coords","text":"{\"x\":0.406,\"y\":0.07}","cost":0.00019505}
+{"page":"editor","target":"k10","said":"清除格式","way":"grid","text":"{\"cell\":\"G1\"}","cost":0.00022555}
+{"page":"editor","target":"k5","said":"工具栏上的链接按钮","way":"marks","text":"{\"mark\":13}","cost":0.0001928}
+{"page":"editor","target":"risk","said":"正文里风险清单的链接","way":"grid","text":"{\"cell\":\"D3\"}","cost":0.000236675}
+{"page":"settings","target":"s3","said":"左边的隐私","way":"marks","text":"{\"mark\":4}","cost":0.000177675}
+{"page":"editor","target":"k5","said":"工具栏上的链接按钮","way":"coords","text":"{\"x\":0.215,\"y\":0.07}","cost":0.000193425}
+{"page":"editor","target":"k5","said":"工具栏上的链接按钮","way":"grid","text":"{\"cell\":\"D1\"}","cost":0.000211425}
+{"page":"settings","target":"s3","said":"左边的隐私","way":"coords","text":"{\"x\":0.031,\"y\":0.175}","cost":0.0001938}
+{"page":"settings","target":"s3","said":"左边的隐私","way":"grid","text":"{\"cell\":\"A2\"}","cost":0.0001983}
+{"page":"settings","target":"on3","said":"免打扰的开","way":"coords","text":"{\"x\":0.917,\"y\":0.381}","cost":0.000212925}
+{"page":"settings","target":"on3","said":"免打扰的开","way":"grid","text":"{\"cell\":\"O4\"}","cost":0.000254425}
+{"page":"settings","target":"off2","said":"声音那一项的「关」","way":"coords","text":"{\"x\":0.952,\"y\":0.29}","cost":0.000208925}
+{"page":"settings","target":"off2","said":"声音那一项的「关」","way":"grid","text":"{\"cell\":\"P3\"}","cost":0.000221925}
+{"page":"settings","target":"save","said":"保存","way":"marks","text":"{\"mark\":16}","cost":0.000172175}
+{"page":"settings","target":"on3","said":"免打扰的开","way":"marks","text":"{\"mark\":14}","cost":0.0001873}
+{"page":"settings","target":"off2","said":"声音那一项的「关」","way":"marks","text":"{\"mark\":13}","cost":0.0001783}
+{"page":"settings","target":"defaults","said":"恢复默认","way":"marks","text":"{\"mark\":18}","cost":0.00017355}
+{"page":"settings","target":"save","said":"保存","way":"coords","text":"{\"x\":0.2,\"y\":0.475}","cost":0.0001943}
+{"page":"settings","target":"s5","said":"侧栏里的快捷键","way":"marks","text":"{\"mark\":6}","cost":0.0001748}
+{"page":"settings","target":"save","said":"保存","way":"grid","text":"{\"cell\":\"D5\"}","cost":0.0002088}
+{"page":"settings","target":"defaults","said":"恢复默认","way":"grid","text":"{\"cell\":\"E5\"}","cost":0.000219675}
+{"page":"settings","target":"defaults","said":"恢复默认","way":"coords","text":"{\"x\":0.308,\"y\":0.474}","cost":0.000191675}
+{"page":"settings","target":"s5","said":"侧栏里的快捷键","way":"grid","text":"{\"cell\":\"A3\"}","cost":0.000209425}
+{"page":"settings","target":"s5","said":"侧栏里的快捷键","way":"coords","text":"{\"x\":0.037,\"y\":0.264}","cost":0.000204925}
+{"page":"settings","target":"off0","said":"邮件通知的关","way":"grid","text":"{\"cell\":\"P2\"}","cost":0.0002378}
+{"page":"dashboard","target":"d2","said":"the Details link under Refunds","way":"grid","text":"{\"cell\":\"I2\"}","cost":0.000192425}
+{"page":"dashboard","target":"d2","said":"the Details link under Refunds","way":"coords","text":"{\"x\":0.534,\"y\":0.176}","cost":0.000192925}
+{"page":"dashboard","target":"d2","said":"the Details link under Refunds","way":"marks","text":"{\"mark\":6}","cost":0.0001728}
+{"page":"settings","target":"off0","said":"邮件通知的关","way":"marks","text":"{\"mark\":9}","cost":0.000181675}
+{"page":"settings","target":"off0","said":"邮件通知的关","way":"coords","text":"{\"x\":0.952,\"y\":0.108}","cost":0.0002148}
+{"page":"dashboard","target":"exportcsv","said":"Export CSV","way":"grid","text":"{\"cell\":\"N1\"}","cost":0.000209925}
+{"page":"dashboard","target":"exportcsv","said":"Export CSV","way":"marks","text":"{\"mark\":2}","cost":0.0001723}
+{"page":"dashboard","target":"exportcsv","said":"Export CSV","way":"coords","text":"{\"x\":0.854,\"y\":0.056}","cost":0.000197925}
+{"page":"dashboard","target":"d6","said":"Details on the Churn card","way":"coords","text":"{\"x\":0.534,\"y\":0.314}","cost":0.000199425}
+{"page":"dashboard","target":"d6","said":"Details on the Churn card","way":"marks","text":"{\"mark\":10}","cost":0.0001773}
+{"page":"dashboard","target":"mute","said":"Mute for 1 hour","way":"marks","text":"{\"mark\":13}","cost":0.0001813}
+{"page":"dashboard","target":"mute","said":"Mute for 1 hour","way":"grid","text":"{\"cell\":\"D4\"}","cost":0.000200925}
+{"page":"dashboard","target":"mute","said":"Mute for 1 hour","way":"coords","text":"{\"x\":0.202,\"y\":0.383}","cost":0.000195425}
+{"page":"dashboard","target":"d6","said":"Details on the Churn card","way":"grid","text":"{\"cell\":\"I4\"}","cost":0.000210425}
+{"page":"dashboard","target":"newr","said":"the New report button","way":"marks","text":"{\"mark\":3}","cost":0.00017205}
+{"page":"dashboard","target":"newr","said":"the New report button","way":"coords","text":"{\"x\":0.939,\"y\":0.056}","cost":0.000194175}
+{"page":"dashboard","target":"d5","said":"the details of average order","way":"coords","text":"{\"x\":0.289,\"y\":0.314}","cost":0.0002033}
+{"page":"dashboard","target":"range","said":"the date range picker","way":"marks","text":"{\"mark\":1}","cost":0.00017305}
+{"page":"dashboard","target":"d5","said":"the details of average order","way":"marks","text":"{\"mark\":9}","cost":0.000180175}
+{"page":"dashboard","target":"range","said":"the date range picker","way":"coords","text":"{\"x\":0.769,\"y\":0.056}","cost":0.000198675}
+{"page":"dashboard","target":"d5","said":"the details of average order","way":"grid","text":"{\"cell\":\"E4\"}","cost":0.0002068}
+{"page":"dashboard","target":"range","said":"the date range picker","way":"grid","text":"{\"cell\":\"M1\"}","cost":0.000197175}
+{"page":"dialog","target":"forever","said":"永久删除","way":"marks","text":"{\"mark\":13}","cost":0.000175425}
+{"page":"dialog","target":"forever","said":"永久删除","way":"coords","text":"{\"x\":0.645,\"y\":0.451}","cost":0.00019455}
+{"page":"dashboard","target":"newr","said":"the New report button","way":"grid","text":"{\"cell\":\"P1\"}","cost":0.000205675}
+{"page":"dialog","target":"forever","said":"永久删除","way":"grid","text":"{\"cell\":\"K5\"}","cost":0.00019755}
+{"page":"dialog","target":"dcancel","said":"对话框里的取消","way":"coords","text":"{\"x\":0.502,\"y\":0.501}","cost":0.0001928}
+{"page":"dialog","target":"dcancel","said":"对话框里的取消","way":"marks","text":"{\"mark\":11}","cost":0.000177175}
+{"page":"dialog","target":"trash","said":"移到回收站","way":"grid","text":"{\"cell\":\"I5\"}","cost":0.000213925}
+{"page":"dialog","target":"trash","said":"移到回收站","way":"coords","text":"{\"x\":0.568,\"y\":0.45}","cost":0.000196925}
+{"page":"dialog","target":"trash","said":"移到回收站","way":"marks","text":"{\"mark\":12}","cost":0.0001753}
+{"page":"dialog","target":"dont","said":"「不再提醒」那个勾选框","way":"coords","text":"{\"x\":0.33,\"y\":0.395}","cost":0.000189425}
+{"page":"dialog","target":"dcancel","said":"对话框里的取消","way":"grid","text":"{\"cell\":\"I5\"}","cost":0.0002198}
+{"page":"dialog","target":"x","said":"右上角关掉对话框的叉","way":"marks","text":"{\"mark\":14}","cost":0.000173425}
+{"page":"dialog","target":"x","said":"右上角关掉对话框的叉","way":"coords","text":"{\"x\":0.673,\"y\":0.301}","cost":0.00019555}
+{"page":"dialog","target":"dont","said":"「不再提醒」那个勾选框","way":"marks","text":"{\"mark\":10}","cost":0.0001733}
+{"page":"dialog","target":"dont","said":"「不再提醒」那个勾选框","way":"grid","text":"{\"cell\":\"F4\"}","cost":0.000211425}
+{"page":"dialog","target":"x","said":"右上角关掉对话框的叉","way":"grid","text":"{\"cell\":\"K4\"}","cost":0.00023755}
+{"page":"dialog","target":"open4","said":"后面第五个文件的打开","way":"coords","text":"{\"x\":0.137,\"y\":0.328}","cost":0.00023105}
+{"page":"dialog","target":"open4","said":"后面第五个文件的打开","way":"marks","text":"{\"mark\":5}","cost":0.000225925}
+{"page":"dialog","target":"open4","said":"后面第五个文件的打开","way":"grid","text":"{\"cell\":\"C3\"}","cost":0.00026405}
+{"page":"orders","target":"refund1","said":"周原那一单的退款按钮","way":"pixels","text":"{\"x\":834,\"y\":160}","cost":0.0001883}
+{"page":"export","target":"close","said":"关闭","way":"pixels","text":"{\"x\":209,\"y\":151}","cost":0.00018555}
+{"page":"export","target":"fmt","said":"选格式的下拉框","way":"pixels","text":"{\"x\":59,\"y\":225}","cost":0.000182175}
+{"page":"export","target":"go","said":"开始导出的那个按钮","way":"pixels","text":"{\"x\":132,\"y\":151}","cost":0.00018905}
+{"page":"export","target":"help","said":"底下那个「导出遇到问题」的链接","way":"pixels","text":"{\"x\":326,\"y\":224}","cost":0.000188425}
+{"page":"export","target":"reset","said":"重置","way":"pixels","text":"{\"x\":55,\"y\":151}","cost":0.00018605}
+{"page":"export","target":"preview","said":"预览按钮","way":"pixels","text":"{\"x\":160,\"y\":109}","cost":0.0001993}
+{"page":"orders","target":"del3","said":"何苗那一行的删除","way":"pixels","text":"{\"x\":893,\"y\":258}","cost":0.0001918}
+{"page":"orders","target":"next","said":"下一页","way":"pixels","text":"{\"x\":1217,\"y\":404}","cost":0.00019355}
+{"page":"orders","target":"refund4","said":"A-1045 的退款","way":"pixels","text":"{\"x\":834,\"y\":305}","cost":0.00020105}
+{"page":"orders","target":"view5","said":"最后一行的查看","way":"pixels","text":"{\"x\":774,\"y\":355}","cost":0.000196425}
+{"page":"orders","target":"view0","said":"第一单的查看","way":"pixels","text":"{\"x\":775,\"y\":111}","cost":0.0001888}
+{"page":"orders","target":"del2","said":"Chen Yu 那单的删除","way":"pixels","text":"{\"x\":894,\"y\":209}","cost":0.00019805}
+{"page":"export","target":"page","said":"只导出本页","way":"pixels","text":"{\"x\":260,\"y\":110}","cost":0.00019105}
+{"page":"editor","target":"k2","said":"加粗","way":"pixels","text":"{\"x\":124,\"y\":56}","cost":0.00018855}
+{"page":"editor","target":"k7","said":"插入表格的那个","way":"pixels","text":"{\"x\":369,\"y\":56}","cost":0.00019155}
+{"page":"editor","target":"share","said":"分享按钮","way":"pixels","text":"{\"x\":1214,\"y\":56}","cost":0.00017905}
+{"page":"settings","target":"s3","said":"左边的隐私","way":"pixels","text":"{\"x\":40,\"y\":140}","cost":0.000181925}
+{"page":"settings","target":"on3","said":"免打扰的开","way":"pixels","text":"{\"x\":1174,\"y\":306}","cost":0.00020005}
+{"page":"editor","target":"k5","said":"工具栏上的链接按钮","way":"pixels","text":"{\"x\":276,\"y\":57}","cost":0.00019155}
+{"page":"editor","target":"k10","said":"清除格式","way":"pixels","text":"{\"x\":520,\"y\":56}","cost":0.000228175}
+{"page":"editor","target":"m4","said":"菜单里的「格式」","way":"pixels","text":"{\"x\":217,\"y\":18}","cost":0.000197675}
+{"page":"editor","target":"risk","said":"正文里风险清单的链接","way":"pixels","text":"{\"x\":252,\"y\":176}","cost":0.0002058}
+{"page":"settings","target":"off2","said":"声音那一项的「关」","way":"pixels","text":"{\"x\":1219,\"y\":232}","cost":0.00019755}
+{"page":"settings","target":"s5","said":"侧栏里的快捷键","way":"pixels","text":"{\"x\":47,\"y\":211}","cost":0.00018305}
+{"page":"settings","target":"defaults","said":"恢复默认","way":"pixels","text":"{\"x\":394,\"y\":379}","cost":0.0001873}
+{"page":"settings","target":"save","said":"保存","way":"pixels","text":"{\"x\":255,\"y\":379}","cost":0.000175925}
+{"page":"dashboard","target":"d2","said":"the Details link under Refunds","way":"pixels","text":"{\"x\":682,\"y\":142}","cost":0.00019005}
+{"page":"settings","target":"off0","said":"邮件通知的关","way":"pixels","text":"{\"x\":1219,\"y\":86}","cost":0.000197925}
+{"page":"dashboard","target":"exportcsv","said":"Export CSV","way":"pixels","text":"{\"x\":1094,\"y\":45}","cost":0.00019405}
+{"page":"dashboard","target":"newr","said":"the New report button","way":"pixels","text":"{\"x\":1201,\"y\":45}","cost":0.0001898}
+{"page":"dashboard","target":"range","said":"the date range picker","way":"pixels","text":"{\"x\":984,\"y\":45}","cost":0.0001773}
+{"page":"dashboard","target":"d6","said":"Details on the Churn card","way":"pixels","text":"{\"x\":683,\"y\":251}","cost":0.00019555}
+{"page":"dashboard","target":"mute","said":"Mute for 1 hour","way":"pixels","text":"{\"x\":259,\"y\":307}","cost":0.00018805}
+{"page":"dashboard","target":"d5","said":"the details of average order","way":"pixels","text":"{\"x\":370,\"y\":251}","cost":0.000198925}
+{"page":"dialog","target":"forever","said":"永久删除","way":"pixels","text":"{\"x\":826,\"y\":360}","cost":0.000188175}
+{"page":"dialog","target":"trash","said":"移到回收站","way":"pixels","text":"{\"x\":727,\"y\":360}","cost":0.00019155}
+{"page":"dialog","target":"dcancel","said":"对话框里的取消","way":"pixels","text":"{\"x\":643,\"y\":360}","cost":0.000191925}
+{"page":"dialog","target":"x","said":"右上角关掉对话框的叉","way":"pixels","text":"{\"x\":862,\"y\":241}","cost":0.000178675}
+{"page":"dialog","target":"dont","said":"「不再提醒」那个勾选框","way":"pixels","text":"{\"x\":423,\"y\":316}","cost":0.00019005}
+{"page":"dialog","target":"open4","said":"后面第五个文件的打开","way":"pixels","text":"{\"x\":175,\"y\":237}","cost":0.000220175}

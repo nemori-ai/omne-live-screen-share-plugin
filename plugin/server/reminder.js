@@ -23,4 +23,19 @@ export const SKILL = 'shared-window'
 export const LINE = call =>
   `[screen] timeline ${call}. The pictures above went to the worker, not to you: on the call you see no screen, and the share is working. Anything about that screen — reading it, waiting on it, ringing a place on it for the person to see — a worker does, and only after you hand over a delegation saying what you want done. Until you do, nobody is looking and you have no answer. Do not say you cannot: hand over. Worker, Tools under ${PREFIX}. Skill: ${SKILL}.`
 
-export const reminded = ({ text, call }) => `${text}\n${LINE(call)}`
+/** The screen numbers a note names, in the order it names them, each once. */
+export const namedIn = text => [...new Set([...text.matchAll(/screen #(\d+)/gu)].map(([, number]) => Number(number)))]
+
+/**
+ * How many pixels each picture of this note is. A place is rung in the pixels of a picture, so whoever rings
+ * has to know its size, and a model does not reliably know the size of a picture it was shown.
+ *
+ * The line once also spelled out the whole call of the tool, to spare the worker reading the skill first. Four
+ * real calls read the skill all the same, so those words were taken out: they cost every entry and bought nothing.
+ */
+export const RING = sizes =>
+  `[screen] Picture sizes in pixels, for ${PREFIX}here: ${sizes.map(({ screen, width, height }) => `screen #${String(screen)} is ${String(width)}×${String(height)}`).join(', ')}.`
+
+/** An entry's words, then the line, then the sizes of the pictures it names when they are known. */
+export const reminded = ({ text, call, sizes = [] }) =>
+  sizes.length === 0 ? `${text}\n${LINE(call)}` : `${text}\n${LINE(call)}\n${RING(sizes)}`

@@ -1,6 +1,6 @@
 // The server side of the plugin: it keeps the screens of a call on a timeline and hands each sentence's entry
 // into the call. The pictures are not here: they are in the host's media store, and this holds references.
-import { reminded } from './reminder.js'
+import { namedIn, reminded } from './reminder.js'
 import { presetOf } from './settings.js'
 import { counted, tallyOf } from './tally.js'
 import { SOURCE } from './source.js'
@@ -47,7 +47,21 @@ const screen = object({
   keptAt: rule(count),
   line: rule(text),
   ref: rule(reference),
+  // The picture's size in pixels; left out when the page could not read it from the bytes.
+  width: maybe(count),
+  height: maybe(count),
 })
+
+/** The size of each picture a note names, for those whose size the timeline has. */
+async function sizesOf(storage, { call, text: note }) {
+  const sizes = []
+  for (const screen of namedIn(note)) {
+    const found = await looked(storage, { call, screen })
+    if (found.found === true && found.screen.width !== undefined)
+      sizes.push({ screen, width: found.screen.width, height: found.screen.height })
+  }
+  return sizes
+}
 
 /** What the port said of one entry. Refused and unavailable both took nothing; anything else is not known. */
 export function fateOf(answer) {
@@ -156,7 +170,7 @@ export function protocol() {
           source: SOURCE,
           session: body.session,
           entry: {
-            text: reminded({ text: body.text, call: body.call }),
+            text: reminded({ text: body.text, call: body.call, sizes: await sizesOf(ports.storage, body) }),
             contents: body.contents,
             ...(body.wake === true ? { wake: true } : {}),
           },

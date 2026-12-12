@@ -3,8 +3,10 @@
 // carries one it does not know, is refused by the host before any handler runs, and that refusal reaches no
 // log on either side. One such field cost four real calls to find.
 
+import { sizeOf } from './size.js'
+
 /** A screen the kernel kept, to be put on the timeline. */
-export const keepBody = ({ call, screen, stream, since, keptAt, line, ref }) => ({
+export const keepBody = ({ call, screen, stream, since, keptAt, line, ref, picture }) => ({
   call,
   screen,
   stream,
@@ -12,6 +14,8 @@ export const keepBody = ({ call, screen, stream, since, keptAt, line, ref }) => 
   keptAt,
   line,
   ref,
+  // The size is read off the picture's own bytes; a picture it cannot be read off is kept without one.
+  ...sizeOf(picture),
 })
 
 /** A picture of a kept screen that shows more than the screen as kept. */

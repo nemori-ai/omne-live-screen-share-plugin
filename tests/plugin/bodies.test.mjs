@@ -64,3 +64,13 @@ test('a place is drawn on the window whose stream it names, not on the window of
   assert.equal(windowFor(streams, { stream: 3 }), undefined, 'a stream no window has is drawn nowhere')
   assert.equal(windowFor(new Map(), {}), undefined)
 })
+
+test('a kept screen carries the size read off its picture, and none when the bytes say none', () => {
+  // A JPEG of 1280 by 800, down to its frame header: start, a frame of eight bits, 800 high, 1280 wide.
+  const picture = Uint8Array.from([0xff, 0xd8, 0xff, 0xc0, 0x00, 0x11, 0x08, 0x03, 0x20, 0x05, 0x00, 3, 1, 0x22, 0, 2, 0x11, 1, 3, 0x11, 1])
+  const sent = keepBody({ ...anything, picture })
+  assert.deepEqual([sent.width, sent.height], [1280, 800])
+  assert.equal(Object.hasOwn(sent, 'picture'), false, 'the bytes went to the media store, not into this body')
+  assert.equal(Object.hasOwn(keepBody({ ...anything, picture: Uint8Array.from([1, 2, 3, 4]) }), 'width'), false)
+  assert.equal(Object.hasOwn(keepBody(anything), 'width'), false)
+})

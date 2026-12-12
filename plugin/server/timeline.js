@@ -23,10 +23,21 @@ export function done(answer, what) {
 }
 
 /** Keeps one screen. The same screen sent again is the same record. */
-export async function kept(storage, { call, screen, stream, since, keptAt, line, ref }) {
+export async function kept(storage, { call, screen, stream, since, keptAt, line, ref, width, height }) {
   if (!validCall(call) || !validScreen(screen)) return { kept: false }
-  done(await storage.put({ key: keyOf(call, screen), value: { screen, stream, since, keptAt, line, ref } }), 'keep a screen')
+  // The size of the picture in pixels, when the page could read it: a place is pointed at in those pixels.
+  const size = pixels(width) && pixels(height) ? { width, height } : {}
+  const value = { screen, stream, since, keptAt, line, ref, ...size }
+  done(await storage.put({ key: keyOf(call, screen), value }), 'keep a screen')
   return { kept: true }
+}
+
+const pixels = value => Number.isSafeInteger(value) && value >= 1
+
+/** The screen a place is read off: the one of this number, else the newest one kept; nothing when none was. */
+export async function seen(storage, { call, screen }) {
+  const { screens } = await flipped(storage, { call })
+  return screens.find(one => one.screen === screen) ?? screens.at(-1)
 }
 
 /** One screen of a call by its number. */

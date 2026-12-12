@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { LINE, PREFIX, SKILL, reminded } from '../../plugin/server/reminder.js'
+import { LINE, PREFIX, RING, SKILL, namedIn, reminded } from '../../plugin/server/reminder.js'
 import { tools } from '../../plugin/server/tools.js'
 import { CALL } from './store.mjs'
 
@@ -56,4 +56,26 @@ test('the line stays short: every entry carries it to the voice model too', () =
 test('the skill the line names is the one the plugin carries', () => {
   assert.equal(SKILL, 'shared-window')
   assert.ok(LINE(CALL).endsWith(`Skill: ${SKILL}.`))
+})
+
+test('a note that names pictures of a known size also says how many pixels each is', () => {
+  const sizes = [{ screen: 1, width: 1280, height: 800 }, { screen: 4, width: 960, height: 707 }]
+  assert.equal(RING(sizes), '[screen] Picture sizes in pixels, for sharedwindow__here: screen #1 is 1280×800, screen #4 is 960×707.')
+  assert.equal(reminded({ text: 'the note', call: CALL, sizes }), `the note\n${LINE(CALL)}\n${RING(sizes)}`)
+  assert.equal(reminded({ text: 'the note', call: CALL, sizes: [] }), `the note\n${LINE(CALL)}`)
+})
+
+test('the size line names the tool that takes pixels, by its real name', () => {
+  assert.ok(Object.hasOwn(tools().tools, 'here'))
+  assert.ok(RING([{ screen: 1, width: 2, height: 3 }]).includes(`${PREFIX}here`))
+})
+
+test('the size line stays short: every entry with a picture carries it to the voice model too', () => {
+  assert.ok(RING([{ screen: 12, width: 1280, height: 800 }, { screen: 13, width: 1280, height: 800 }]).length <= 120)
+})
+
+test('the screens a note names are read off its words, each once, in order', () => {
+  const note = 'Window "A":\n  picture 1: screen #3 (changed)\n  picture 2: screen #1\n  screen #3 again'
+  assert.deepEqual(namedIn(note), [3, 1])
+  assert.deepEqual(namedIn('no picture came with this'), [])
 })

@@ -1,7 +1,7 @@
 // What a call is waiting for: the agent asks to be told when a window stops changing, and this is where that
 // sits until the page picks it up. The device judges the cheap signal; whether the stillness means the thing the
 // person asked about is finished is for whoever reads the entry to say.
-import { done, flipped, validCall } from './timeline.js'
+import { done, seen, validCall } from './timeline.js'
 
 /** The shortest and longest stillness worth waiting for: under a second is noise, over an hour is not a call. */
 export const LEAST_SECONDS = 1
@@ -100,9 +100,8 @@ const fraction = value => Number.isFinite(value) && value >= 0 && value <= 1
 
 /** The window this place was read off: the screen it names, else the newest one kept; none when none was. */
 async function windowOf(storage, call, screen) {
-  const { screens } = await flipped(storage, { call })
-  const seen = screens.find(one => one.screen === screen) ?? screens.at(-1)
-  return typeof seen?.stream === 'number' ? seen.stream : undefined
+  const stream = (await seen(storage, { call, screen }))?.stream
+  return typeof stream === 'number' ? stream : undefined
 }
 
 /**

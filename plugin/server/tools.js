@@ -1,6 +1,6 @@
 // The tools the agent behind the call uses on the timeline: two that read it, and one that waits on it. The
 // reading ones give words and references to pictures the host's media store keeps, never bytes.
-import { flipped, known, looked, validCall, viewsOf } from './timeline.js'
+import { flipped, known, looked, seen, validCall, viewsOf } from './timeline.js'
 import {
   LEAST_SECONDS,
   MOST_SECONDS,
@@ -32,6 +32,10 @@ export function chosen(record, views, { view, pointer }) {
   if (pointer !== true) return { ref: record.ref, says: '' }
   return views.marked === undefined ? { ref: record.ref, says: NO_RING } : { ref: views.marked, says: '' }
 }
+
+/** The size of a screen's picture, as a note says it after the screen; nothing when it was not recorded. */
+export const sized = ({ width, height }) =>
+  width === undefined || height === undefined ? '' : ` (${String(width)}×${String(height)} pixels)`
 
 const also = views =>
   [views.marked === undefined ? '' : 'ring', views.closeUp === undefined ? '' : 'close-up'].filter(Boolean).join(', ')
@@ -70,7 +74,9 @@ async function picture(input, { ports }) {
       continue
     }
     const { ref, says } = chosen(found.screen, await viewsOf(ports.storage, timeline, number), { view, pointer })
-    content.push({ kind: 'text', text: says === '' ? found.screen.line : `${found.screen.line}\n${says}` })
+    // The whole window in its own pixels is what a place is pointed at in; a close-up is another picture.
+    const line = view === 'close-up' ? found.screen.line : `${found.screen.line}${sized(found.screen)}`
+    content.push({ kind: 'text', text: says === '' ? line : `${line}\n${says}` })
     content.push({ kind: 'image', ref })
   }
   return { content }
@@ -106,15 +112,25 @@ async function wait({ timeline: call, seconds, stop }, { ports }) {
 /**
  * Points at a place in the window the person is sharing, so they see which thing is meant.
  *
- * The place is a fraction of the window, read off a picture of it: the pictures are the whole window, so half
- * across is 0.5. Nothing is looked at to do this; it only draws.
+ * The place is in pixels of the picture of a screen, from its top left: models read pixels off a picture well
+ * and fractions of it badly — one of seven put every place a quarter of the window to the right. Nothing is
+ * looked at to do this; it only draws.
  */
 async function here({ timeline: call, screen, x, y, words: label }, { ports }) {
   if (!validCall(call) || !(await known(ports.storage, call))) return words(NO_TIMELINE)
-  const answer = await pointSet(ports.storage, { call, screen: whole(screen) ? screen : undefined, x, y, words: label })
+  const on = await seen(ports.storage, { call, screen: whole(screen) ? screen : undefined })
+  const { width, height } = on
+  if (width === undefined || height === undefined)
+    return words(`The size of the picture of screen #${String(on.screen)} was not recorded, so no place on it can be marked. Say where it is in words.`)
+  const inside = (value, most) => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= most
+  if (!inside(x, width) || !inside(y, height))
+    return words(
+      `x is from 0 to ${String(width)} and y from 0 to ${String(height)}: the picture of screen #${String(on.screen)} is ${String(width)}×${String(height)} pixels, counted from its top left.`,
+    )
+  const answer = await pointSet(ports.storage, { call, screen: on.screen, x: x / width, y: y / height, words: label })
   if (answer.set !== true) return words(answer.why)
   return words(
-    `Marked. The person sees a ring there for a few seconds${answer.at.words === '' ? '' : `, labelled ${answer.at.words}`}. ` +
+    `Marked on screen #${String(on.screen)}. The person sees a ring there for a few seconds${answer.at.words === '' ? '' : `, labelled ${answer.at.words}`}. ` +
       'If it could not be drawn, a note of this call will say so. Say what you mean as well: they may be looking elsewhere.',
   )
 }
@@ -199,10 +215,10 @@ export function tools() {
             timeline,
             screen: {
               type: 'number',
-              description: 'The screen number the place was read off, from the [screen] line of the note. Left out, the newest screen of this call.',
+              description: 'The screen number whose picture the place is read off, from a note of this call. Left out, the newest screen.',
             },
-            x: { type: 'number', description: 'How far across the window, from 0 at its left edge to 1 at its right, as the pictures show it.' },
-            y: { type: 'number', description: 'How far down the window, from 0 at its top to 1 at its bottom.' },
+            x: { type: 'number', description: 'Pixels from the left edge of that picture. A note and the picture tool say how many pixels wide it is.' },
+            y: { type: 'number', description: 'Pixels from the top edge of that picture.' },
             words: { type: 'string', description: 'A short label for the place, a few words at most. Omit for a ring with no words.' },
           },
           required: ['timeline', 'x', 'y'],

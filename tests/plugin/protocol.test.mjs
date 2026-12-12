@@ -6,7 +6,7 @@ import { fateOf, protocol } from '../../plugin/server/protocol.js'
 import { reminded } from '../../plugin/server/reminder.js'
 import { SOURCE } from '../../plugin/server/source.js'
 import { askSet, pointSet, watchSet } from '../../plugin/server/watches.js'
-import { storage } from './store.mjs'
+import { screen, storage } from './store.mjs'
 
 test('done is taken', () => {
   assert.deepEqual(fateOf({ outcome: 'done', value: null }), { fate: 'taken', why: '' })
@@ -161,4 +161,16 @@ test('saying something was done that was not waiting takes nothing', async () =>
   const ports = { storage: storage() }
   assert.deepEqual((await handlers.did({ call: CALL, point: 4 }, { ports })).body, { taken: false })
   assert.deepEqual((await handlers.did({ call: CALL }, { ports })).body, { taken: false })
+})
+
+test('an entry naming a screen whose size the timeline has goes in with that size', async () => {
+  const { handed, ports } = given({ outcome: 'done' }, { outcome: 'done' })
+  const { entry, keep } = protocol().handlers
+  await keep({ ...screen(1, 1000), width: 1280, height: 800 }, { ports })
+  await keep(screen(2, 2000), { ports })
+  await entry(said('c-1', 'picture 1: screen #1 (first screen)'), { ports })
+  await entry(said('c-2', 'picture 1: screen #2 (changed)'), { ports })
+  assert.match(handed[0].entry.text, /\n\[screen\] Picture sizes in pixels.*screen #1 is 1280×800\.$/u)
+  // The second screen came with no size: nothing is said of ringing rather than a size made up.
+  assert.equal(handed[1].entry.text.includes('Picture sizes'), false)
 })
