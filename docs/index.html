@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Screen share for omne calls: recorded calls</title>
+    <meta
+      name="description"
+      content="Real calls, with sound: an agent on a voice call sees the window you point at."
+    />
+    <style>
+      :root {
+        --page: #fbfaf7;
+        --panel: #ffffff;
+        --ink: #1d1c1a;
+        --soft: #5f5d57;
+        --line: #e2dfd6;
+        --mark: #2a78d6;
+        --said: #f3f1ea;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --page: #16161a;
+          --panel: #1e1e23;
+          --ink: #f0efec;
+          --soft: #a9a79f;
+          --line: #33333a;
+          --mark: #5c9eea;
+          --said: #26262c;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--ink);
+        font: 16px/1.55 -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 48px 16px 72px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 30px;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+      }
+      .lead {
+        max-width: 62ch;
+        margin: 0 0 8px;
+        color: var(--soft);
+      }
+      .links {
+        margin: 0 0 36px;
+        font-size: 15px;
+      }
+      a {
+        color: var(--mark);
+      }
+      .calls {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+        gap: 28px 24px;
+      }
+      article {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1280 / 860;
+        background: #000;
+      }
+      .about {
+        padding: 16px 18px 18px;
+      }
+      h2 {
+        margin: 0 0 4px;
+        font-size: 18px;
+      }
+      h2 span {
+        color: var(--soft);
+        font-weight: 500;
+        margin-right: 6px;
+      }
+      .about p {
+        margin: 0 0 10px;
+        color: var(--soft);
+        font-size: 15px;
+      }
+      dl {
+        margin: 0;
+        padding: 10px 12px;
+        background: var(--said);
+        border-radius: 8px;
+        font-size: 14px;
+      }
+      dt {
+        float: left;
+        clear: left;
+        width: 5.2em;
+        color: var(--soft);
+      }
+      dd {
+        margin: 0 0 4px 5.6em;
+      }
+      dd:last-child {
+        margin-bottom: 0;
+      }
+      .reading {
+        margin: 10px 0 0;
+        font-size: 13px;
+        color: var(--soft);
+      }
+      footer {
+        margin-top: 40px;
+        color: var(--soft);
+        font-size: 14px;
+        max-width: 70ch;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>An agent on a call that sees the window you point at</h1>
+      <p class="lead">
+        Each recording below is one real call, from the press of the call button to the hang-up: a real
+        deployment, a real voice model, a real working agent. The calls are in Chinese; what was said is given
+        in English under each one. Turn the sound on.
+      </p>
+      <p class="links">
+        <a href="https://github.com/nemori-ai/omne-live-screen-share-plugin">The repository</a> ·
+        <a href="https://github.com/nemori-ai/omne-live-screen-share-plugin/blob/main/docs/demos.md"
+          >What each call uses</a
+        >
+        ·
+        <a href="https://github.com/nemori-ai/omne-live-screen-share-plugin/blob/main/docs/report/README.md"
+          >The report</a
+        >
+      </p>
+
+      <div class="calls">
+        <article id="demo-1">
+          <video controls preload="none" poster="media/demo-1-ask.jpg" src="media/demo-1-ask.mp4"></video>
+          <div class="about">
+            <h2><span>1</span>Ask about a window</h2>
+            <p>You share a window and ask about a table on it. You read nothing aloud.</p>
+            <dl>
+              <dt>You</dt>
+              <dd>“I'm sharing a window. Of the three reviewers, what is the lowest score in the Efficient column?”</dd>
+              <dt>Agent</dt>
+              <dd>“I've asked someone to look at what you shared. One moment.”</dd>
+              <dt>Agent</dt>
+              <dd>“The lowest in Efficient is 3. The first and second reviewers both gave 3.”</dd>
+            </dl>
+            <p class="reading">1 screen kept · 1 hand-over · 80 KB of pictures</p>
+          </div>
+        </article>
+
+        <article id="demo-2">
+          <video controls preload="none" poster="media/demo-2-stop.jpg" src="media/demo-2-stop.mp4"></video>
+          <div class="about">
+            <h2><span>2</span>Stop it looking</h2>
+            <p>The window closes. The tab says which window and why. The agent does not answer from the old picture.</p>
+            <dl>
+              <dt>You</dt>
+              <dd>“Keep an eye on this window. I'll ask you in a moment.”</dd>
+              <dt>You</dt>
+              <dd>(close the window) “I closed that window. Can you still see it?”</dd>
+              <dt>Agent</dt>
+              <dd>“Let me check whether I can still see it.”</dd>
+              <dt>The tab</dt>
+              <dd>“Design review — screen 15: cannot be seen any more.”</dd>
+            </dl>
+            <p class="reading">1 screen kept · 1 hand-over · 80 KB of pictures</p>
+          </div>
+        </article>
+
+        <article id="demo-3">
+          <video controls preload="none" poster="media/demo-3-earlier.jpg" src="media/demo-3-earlier.mp4"></video>
+          <div class="about">
+            <h2><span>3</span>Ask about an earlier screen</h2>
+            <p>You show one screen, move to the next, then ask about the first.</p>
+            <dl>
+              <dt>You</dt>
+              <dd>“I'll show you the first screen, then move on to the next.”</dd>
+              <dt>You</dt>
+              <dd>“Back to the screen before: on the first one, what is the lowest score in Efficient? Just the number.”</dd>
+              <dt>Agent</dt>
+              <dd>“On the first screen the lowest in Efficient is 3. Two reviewers gave 3.”</dd>
+            </dl>
+            <p class="reading">2 screens kept · 2 hand-overs · 153 KB of pictures</p>
+          </div>
+        </article>
+
+        <article id="demo-4">
+          <video controls preload="none" poster="media/demo-4-two.jpg" src="media/demo-4-two.mp4"></video>
+          <div class="about">
+            <h2><span>4</span>Two windows at once</h2>
+            <p>You point at a second window. It is one more, not instead of. You ask about the first.</p>
+            <dl>
+              <dt>You</dt>
+              <dd>“Let me show you a second window.”</dd>
+              <dt>You</dt>
+              <dd>“In the window on the left, what is the lowest score in Efficient?”</dd>
+              <dt>Agent</dt>
+              <dd>“The lowest is 3. The first and second reviewers both gave 3.”</dd>
+            </dl>
+            <p class="reading">3 screens kept · 2 entries</p>
+          </div>
+        </article>
+
+        <article id="demo-5">
+          <video controls preload="none" poster="media/demo-5-watch.jpg" src="media/demo-5-watch.mp4"></video>
+          <div class="about">
+            <h2><span>5</span>“Tell me when it finishes”</h2>
+            <p>You say it and stop talking. The build ends. Nobody asks. The agent speaks.</p>
+            <dl>
+              <dt>You</dt>
+              <dd>“I'm running a build in this window. Tell me when it is done. Nothing else.”</dd>
+              <dt>Agent</dt>
+              <dd>“All right, I'll watch it for you.”</dd>
+              <dt>Agent</dt>
+              <dd>(seven seconds later, unprompted) “The build has finished. It succeeded, in 16.2 seconds.”</dd>
+            </dl>
+            <p class="reading">5 screens kept · 1 entry</p>
+          </div>
+        </article>
+        <!--DEMO6-->
+      </div>
+
+      <footer>
+        The window being shared is not in the picture: the recording is of the client's own window, and the
+        shared one shows as a thumbnail in the tab at the right. The scores in the design-review window are
+        from UICrit (CC BY 4.0); its thumbnail is a semantic annotation from Rico.
+      </footer>
+    </main>
+  </body>
+</html>

@@ -10,7 +10,7 @@
 你在和 agent 通电话。你点选一个窗口，照常说话、用鼠标指，它答的是你指的那个东西。它能回头看更早的一屏，能同时看两个窗口，能在构建跑完时叫你，能在你的屏上圈出一个按钮。你只是闲聊时，一张图都不送，开着它不多花钱。
 
 <p align="center">
-  <a href="docs/media/demo-1-ask.mp4"><img src="docs/media/demo-1-ask.gif" width="720" alt="一通真实电话：人共享一个窗口，问窗口里一张表上的事，agent 照屏幕作答"></a>
+  <a href="https://nemori-ai.github.io/omne-live-screen-share-plugin/#demo-1"><img src="docs/media/demo-1-ask.gif" width="720" alt="一通真实电话：人共享一个窗口，问窗口里一张表上的事，agent 照屏幕作答"></a>
   <br><sub>一通真实电话，两倍速。点开是带声音的原片。</sub>
 </p>
 
@@ -28,36 +28,36 @@
 
 ## 看一看：六通真实电话
 
-每一段是一通真实电话：真的部署、真的通话模型、真的后台 agent，在桌面客户端里走。没有摆拍：每段是一通完整的电话，从按下通话录到挂断。预览静音、两倍速，点开是原速、带人声与它的声音的那一份。
+每一段是一通真实电话：真的部署、真的通话模型、真的后台 agent，在桌面客户端里走。没有摆拍：每段是一通完整的电话，从按下通话录到挂断。预览静音、两倍速，点开就能播原速、带人声与它的声音的那一份。全部在[这一页](https://nemori-ai.github.io/omne-live-screen-share-plugin/)。
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="docs/media/demo-1-ask.mp4"><img src="docs/media/demo-1-ask.gif" alt="指着一个窗口问"></a>
+      <a href="https://nemori-ai.github.io/omne-live-screen-share-plugin/#demo-1"><img src="docs/media/demo-1-ask.gif" alt="指着一个窗口问"></a>
       <br><b>1 · 指着一个窗口问</b>
       <br>共享一个窗口，问里面一张表上的事。屏上的字一个都不用念。
     </td>
     <td width="50%" valign="top">
-      <a href="docs/media/demo-2-stop.mp4"><img src="docs/media/demo-2-stop.gif" alt="让它先别看了"></a>
+      <a href="https://nemori-ai.github.io/omne-live-screen-share-plugin/#demo-2"><img src="docs/media/demo-2-stop.gif" alt="让它先别看了"></a>
       <br><b>2 · 让它先别看了</b>
       <br>窗口一关，页签当场写明是哪个窗口、为什么看不了。它不拿旧画面硬答。
     </td>
   </tr>
   <tr>
     <td valign="top">
-      <a href="docs/media/demo-3-earlier.mp4"><img src="docs/media/demo-3-earlier.gif" alt="演示几步再问"></a>
+      <a href="https://nemori-ai.github.io/omne-live-screen-share-plugin/#demo-3"><img src="docs/media/demo-3-earlier.gif" alt="演示几步再问"></a>
       <br><b>3 · 演示几步再问</b>
       <br>先看一屏，翻到下一屏，再回头问第一屏上的事。
     </td>
     <td valign="top">
-      <a href="docs/media/demo-4-two.mp4"><img src="docs/media/demo-4-two.gif" alt="同时看两个窗口"></a>
+      <a href="https://nemori-ai.github.io/omne-live-screen-share-plugin/#demo-4"><img src="docs/media/demo-4-two.gif" alt="同时看两个窗口"></a>
       <br><b>4 · 同时看两个窗口</b>
       <br>再点一个窗口，是「多一个」不是「换一个」。问的是第一个窗口上的事。
     </td>
   </tr>
   <tr>
     <td valign="top">
-      <a href="docs/media/demo-5-watch.mp4"><img src="docs/media/demo-5-watch.gif" alt="跑完了叫我"></a>
+      <a href="https://nemori-ai.github.io/omne-live-screen-share-plugin/#demo-5"><img src="docs/media/demo-5-watch.gif" alt="跑完了叫我"></a>
       <br><b>5 · 「跑完了叫我」</b>
       <br>说完就不说话了。构建自己跑完，没有人问，它自己开口。
     </td>

@@ -10,8 +10,8 @@ A plugin for [omne](https://github.com/nemori-ai) that lets the agent you are ta
 You are on a voice call with your agent. You pick a window. You go on talking and pointing with the mouse, and the agent answers about the thing you point at. It can look back at an earlier screen, watch two windows at once, tell you when a build finishes, and ring a button on your screen. When you only chat, no picture is sent, so leaving it on costs little.
 
 <p align="center">
-  <a href="docs/media/demo-1-ask.mp4"><img src="docs/media/demo-1-ask.gif" width="720" alt="A real call: the person shares a window and asks about a table on it; the agent answers from the screen"></a>
-  <br><sub>A real call, sped up twice. Click for the recording with sound.</sub>
+  <a href="https://nemori-ai.github.io/omne-live-screen-share-plugin/#demo-1"><img src="docs/media/demo-1-ask.gif" width="720" alt="A real call: the person shares a window and asks about a table on it; the agent answers from the screen"></a>
+  <br><sub>A real call, sped up twice. Click to play it with sound.</sub>
 </p>
 
 ## Contents
@@ -28,36 +28,36 @@ You are on a voice call with your agent. You pick a window. You go on talking an
 
 ## See it: six real calls
 
-Each one is a real call: a real deployment, a real voice model, a real working agent, driven in the desktop client. Nothing is staged: each is one call, recorded from the moment the call starts until it ends. The previews are silent and play at twice the speed. Each links to the recording at its own speed, with the person's voice and the agent's.
+Each one is a real call: a real deployment, a real voice model, a real working agent, driven in the desktop client. Nothing is staged: each is one call, recorded from the moment the call starts until it ends. The previews are silent and play at twice the speed. Click one to play the recording at its own speed, with the person's voice and the agent's. All of them are on [one page](https://nemori-ai.github.io/omne-live-screen-share-plugin/).
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="docs/media/demo-1-ask.mp4"><img src="docs/media/demo-1-ask.gif" alt="Ask about a window"></a>
+      <a href="https://nemori-ai.github.io/omne-live-screen-share-plugin/#demo-1"><img src="docs/media/demo-1-ask.gif" alt="Ask about a window"></a>
       <br><b>1 · Ask about a window</b>
       <br>You share a window and ask about a table on it. You read nothing aloud.
     </td>
     <td width="50%" valign="top">
-      <a href="docs/media/demo-2-stop.mp4"><img src="docs/media/demo-2-stop.gif" alt="Stop it looking"></a>
+      <a href="https://nemori-ai.github.io/omne-live-screen-share-plugin/#demo-2"><img src="docs/media/demo-2-stop.gif" alt="Stop it looking"></a>
       <br><b>2 · Stop it looking</b>
       <br>The window closes. The tab says which window and why. The agent does not answer from the old picture.
     </td>
   </tr>
   <tr>
     <td valign="top">
-      <a href="docs/media/demo-3-earlier.mp4"><img src="docs/media/demo-3-earlier.gif" alt="Ask about an earlier screen"></a>
+      <a href="https://nemori-ai.github.io/omne-live-screen-share-plugin/#demo-3"><img src="docs/media/demo-3-earlier.gif" alt="Ask about an earlier screen"></a>
       <br><b>3 · Ask about an earlier screen</b>
       <br>You show one screen, move to the next, then ask about the first.
     </td>
     <td valign="top">
-      <a href="docs/media/demo-4-two.mp4"><img src="docs/media/demo-4-two.gif" alt="Two windows at once"></a>
+      <a href="https://nemori-ai.github.io/omne-live-screen-share-plugin/#demo-4"><img src="docs/media/demo-4-two.gif" alt="Two windows at once"></a>
       <br><b>4 · Two windows at once</b>
       <br>You point at a second window. It is one more, not instead of. You ask about the first.
     </td>
   </tr>
   <tr>
     <td valign="top">
-      <a href="docs/media/demo-5-watch.mp4"><img src="docs/media/demo-5-watch.gif" alt="Tell me when it finishes"></a>
+      <a href="https://nemori-ai.github.io/omne-live-screen-share-plugin/#demo-5"><img src="docs/media/demo-5-watch.gif" alt="Tell me when it finishes"></a>
       <br><b>5 · “Tell me when it finishes”</b>
       <br>You say it and stop talking. The build ends. Nobody asks. The agent speaks.
     </td>

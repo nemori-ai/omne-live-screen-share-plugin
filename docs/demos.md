@@ -2,7 +2,7 @@
 
 每一段是一通真实电话的录屏，带声音：真的部署、真的上游、真的模型，在桌面客户端里走，没有替身。画面是客户端的那一个窗口（1280×860）。声音有两路：人的声音与它的声音。
 
-预览是静音的，两倍速。点预览看原速、带声音的那一份。
+预览是静音的，两倍速。点预览就能播原速、带声音的那一份；全部在[这一页](https://nemori-ai.github.io/omne-live-screen-share-plugin/)，文件在 `docs/media/`。
 
 | 这一通用的 | |
 | --- | --- |
@@ -16,7 +16,7 @@
 
 ## 1 · 指着一个窗口问
 
-<a href="media/demo-1-ask.mp4"><img src="media/demo-1-ask.gif" width="720" alt="指着一个窗口问"></a>
+<a href="https://nemori-ai.github.io/omne-live-screen-share-plugin/#demo-1"><img src="media/demo-1-ask.gif" width="720" alt="指着一个窗口问"></a>
 
 人把另一个应用的一个窗口共享出去，直接问窗口上的事。屏上的字人一个都不用念。
 
@@ -31,7 +31,7 @@
 
 ## 2 · 让它先别看了
 
-<a href="media/demo-2-stop.mp4"><img src="media/demo-2-stop.gif" width="720" alt="让它先别看了"></a>
+<a href="https://nemori-ai.github.io/omne-live-screen-share-plugin/#demo-2"><img src="media/demo-2-stop.gif" width="720" alt="让它先别看了"></a>
 
 人把被看的那个窗口关了，再问它还看不看得见。
 
@@ -48,7 +48,7 @@
 
 ## 3 · 演示几步再问
 
-<a href="media/demo-3-earlier.mp4"><img src="media/demo-3-earlier.gif" width="720" alt="演示几步再问"></a>
+<a href="https://nemori-ai.github.io/omne-live-screen-share-plugin/#demo-3"><img src="media/demo-3-earlier.gif" width="720" alt="演示几步再问"></a>
 
 人先给它看一屏，翻到下一屏，再回头问第一屏上的事。
 
@@ -64,7 +64,7 @@
 
 ## 4 · 同时看两个窗口
 
-<a href="media/demo-4-two.mp4"><img src="media/demo-4-two.gif" width="720" alt="同时看两个窗口"></a>
+<a href="https://nemori-ai.github.io/omne-live-screen-share-plugin/#demo-4"><img src="media/demo-4-two.gif" width="720" alt="同时看两个窗口"></a>
 
 人再点一个窗口。第二个是「多一个」，不是「换一个」。问的是第一个窗口上的事。
 
@@ -79,7 +79,7 @@
 
 ## 5 · 「跑完了叫我」
 
-<a href="media/demo-5-watch.mp4"><img src="media/demo-5-watch.gif" width="720" alt="跑完了叫我"></a>
+<a href="https://nemori-ai.github.io/omne-live-screen-share-plugin/#demo-5"><img src="media/demo-5-watch.gif" width="720" alt="跑完了叫我"></a>
 
 人说完就不说话了。构建自己跑完，没有人问，它自己开口。
 
