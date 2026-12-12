@@ -64,7 +64,7 @@ Each one is a real call: a real deployment, a real voice model, a real working a
     <td valign="top">
       <a href="https://nemori-ai.github.io/omne-live-screen-share-plugin/#demo-6"><img src="docs/media/demo-6-point.gif" alt="Ring it on my screen"></a>
       <br><b>6 · “Ring it on my screen”</b>
-      <br>You ask which button to press. A ring with its name appears over your own window. The dark inset is what was drawn there.
+      <br>You ask which button to press. A ring with its name appears over your own window. The inset is that window with what was drawn over it.
     </td>
   </tr>
 </table>
@@ -209,7 +209,7 @@ Running the benchmark itself needs the community environments and a model key; s
 - The benchmark has been run with the models listed above, in Chinese and English only.
 - There are no readings from real use yet.
 - It does not read the text of the screen on the device. It cannot know what you said, only when.
-- Ringing a place on your screen, and watching for a build to end, need the request handed to the working agent. On an omne build from before 12 December 2026 that depended on what the voice model said: it sometimes said it would do it and handed nothing over, and with several worker processes a call of this plugin's tools could wait for ever. The host has fixed both; in four real calls after the fixes the ring was drawn on the middle of the button each time. From the end of your sentence to the answer still takes about ten seconds: the working agent has to look at the picture, call the tool and answer.
+- Ringing a place on your screen, and watching for a build to end, need the request handed to the working agent. On an omne build from before 12 December 2026 that depended on what the voice model said: it sometimes said it would do it and handed nothing over, and with several worker processes a call of this plugin's tools could wait for ever. The host has fixed the second. The first has a fix that was measured in real calls and then taken back out, because it showed a fault of the host's own in how the conversation is drawn; it waits on that. As the host is now, the ring was drawn in six real calls of six, on the middle of the button, and from the end of your sentence to the answer takes fifteen to twenty-five seconds.
 
 ## Contributing
 
