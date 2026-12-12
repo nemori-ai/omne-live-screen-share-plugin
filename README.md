@@ -209,7 +209,7 @@ Running the benchmark itself needs the community environments and a model key; s
 - The benchmark has been run with the models listed above, in Chinese and English only.
 - There are no readings from real use yet.
 - It does not read the text of the screen on the device. It cannot know what you said, only when.
-- Ringing a place on your screen, and watching for a build to end, need the voice model to hand the request to the working agent. In real calls it sometimes says it will do it and hands nothing over; then nothing happens. This is in the host's call loop.
+- Ringing a place on your screen, and watching for a build to end, need the request handed to the working agent. On an omne build from before 12 December 2026 that depended on what the voice model said: it sometimes said it would do it and handed nothing over, and with several worker processes a call of this plugin's tools could wait for ever. The host has fixed both; in four real calls after the fixes the ring was drawn on the middle of the button each time. From the end of your sentence to the answer still takes about ten seconds: the working agent has to look at the picture, call the tool and answer.
 
 ## Contributing
 
