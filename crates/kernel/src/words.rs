@@ -56,8 +56,10 @@ pub(crate) struct Part {
     pub(crate) label: String,
     /// Why it cannot be seen now; none when it can.
     pub(crate) unseen: Option<&'static str>,
-    /// The screens it showed during the sentence, oldest first.
+    /// The screens it showed before the sentence that go with it, then those it showed during it; oldest first.
     pub(crate) shots: Vec<Shot>,
+    /// How many of them it showed before the sentence.
+    pub(crate) earlier: usize,
     /// How many of the last of those screens go as pictures.
     pub(crate) pictured: usize,
     /// Where the pointer rested on the newest screen, oldest first; at most what a picture marks.
@@ -136,19 +138,28 @@ fn part_lines(out: &mut String, part: &Part, sentence: Span, first_picture: usiz
     }
     write(out, format!("Window \"{}\":", part.label));
     let from = part.shots.len() - part.pictured;
-    for (number, shot) in (first_picture..).zip(&part.shots[from..]) {
+    for (at, (number, shot)) in (from..).zip((first_picture..).zip(&part.shots[from..])) {
         let newest_too = if shot.id == newest.id && part.marked {
             ", rings drawn on it"
         } else {
             ""
         };
+        // A screen from before the sentence is said to be one, with when it was replaced: it is not what the
+        // window shows now.
+        let shown = match part.shots.get(at + 1) {
+            Some(next) if at < part.earlier => format!(
+                "an earlier screen, shown from {} to {}",
+                offset(shot.since, sentence),
+                offset(next.since, sentence)
+            ),
+            _ => format!("shown since {}", offset(shot.since, sentence)),
+        };
         write(
             out,
             format!(
-                "  picture {number}: screen #{} ({}), shown since {}{newest_too}",
+                "  picture {number}: screen #{} ({}), {shown}{newest_too}",
                 shot.id.0,
-                kept_as(shot.why),
-                offset(shot.since, sentence)
+                kept_as(shot.why)
             ),
         );
     }

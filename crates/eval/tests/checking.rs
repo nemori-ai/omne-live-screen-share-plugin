@@ -90,6 +90,13 @@ fn the_way_that_sees_best_is_the_one_the_record_names() {
             best: "full",
             seeing: (9, 9),
             blind: (0, 9),
+            ways: [
+                ("blind", (0, 9)),
+                ("every", (5, 9)),
+                ("full", (9, 9)),
+                ("lean", (3, 9))
+            ]
+            .into(),
         }]
     );
 }

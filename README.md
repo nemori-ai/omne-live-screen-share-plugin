@@ -164,7 +164,7 @@ omne asset show plugin:screen-share               # wait for "In use: yes"
 Then, in the desktop client: open a session, press the call button, open the **看屏幕** tab at the side, press **让它看一个窗口** and click a window.
 
 > [!NOTE]
-> Until the host fixes how call state is found across worker processes, set `workers` to `1` in the server's distribution config. With several workers, an entry can reach a process that does not hold the call and is refused with `no-call`.
+> On an omne build from before 12 December 2026, set `workers` to `1` in the server's distribution config. Older builds refuse an entry with `no-call` when it reaches a worker process that does not hold the call. Newer builds pass it to the one that does.
 
 ## Build and check
 

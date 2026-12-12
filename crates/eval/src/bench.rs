@@ -102,7 +102,7 @@ fn one_scenario(at: &Path, out: &Path, runs: u64, found: &mut Found) -> Result<(
             .answer
             .get(&data)
             .ok_or_else(|| format!("{}: {name} states no answer for {data}", about.id))?;
-        for way in Way::WITH_CONTROL {
+        for way in Way::asked() {
             let shown: Value =
                 scenario::read(&replay_of(out, &data, &name, way).join("shown.json"))?;
             let pictures = shown["pictures"].as_array().map_or(0, Vec::len);
@@ -462,7 +462,7 @@ pub fn report_all(
         page.push('\n');
     }
     page.push_str("## 五种做法\n\n| 做法 | 答对率 | 三遍都对 | 每题图数 | 每题图的字节 | 输入 token | 工具调用 | 每题花费 | 没按格式答 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n");
-    for way in Way::WITH_CONTROL {
+    for way in Way::asked() {
         let (many, right, none, pictures, prompt, cost, tools, bytes) = tally(&found, way, &all);
         let (all_three, cells) = always_right(&found, way, &all);
         for (metric, value) in [
@@ -495,7 +495,7 @@ pub fn report_all(
 
     page.push_str("## 对着「不看」：多对了多少，多花了多少\n\n| 做法 | 多对（百分点） | 90% 区间 | 判定 | 每题多花（美元） | 每多花一美分多对 |\n| --- | --- | --- | --- | --- | --- |\n");
     let (blind_many, blind_right, _, _, _, blind_cost, _, _) = tally(&found, Way::Blind, &all);
-    for way in Way::ALL.into_iter().filter(|way| *way != Way::Blind) {
+    for way in Way::listed().into_iter().filter(|way| *way != Way::Blind) {
         let clusters = against(&found, way, Way::Blind, &all);
         let narrow = interval(&clusters, 0.90, SEED);
         let wide = interval(&clusters, 0.95, SEED);
@@ -533,7 +533,17 @@ pub fn report_all(
         );
     }
 
-    page.push_str("\n## 三层：全部、按档、按领域\n\n| 层 | 不看 | 只给字 | 省 | 准 | 每句都带图 | 能分辨的差 |\n| --- | --- | --- | --- | --- | --- | --- |\n");
+    let listed = Way::listed();
+    let _ = writeln!(
+        page,
+        "\n## 三层：全部、按档、按领域\n\n| 层 | {} | 能分辨的差 |\n| --- | {} --- |",
+        listed
+            .iter()
+            .map(|way| way.title())
+            .collect::<Vec<_>>()
+            .join(" | "),
+        "--- | ".repeat(listed.len()),
+    );
     let mut slices: Vec<(String, Only)> = vec![("全部".to_owned(), Box::new(all))];
     for tier in ["easy", "middle", "hard", "control"] {
         slices.push((
@@ -549,7 +559,7 @@ pub fn report_all(
     }
     for (name, only) in &slices {
         let mut cells = Vec::new();
-        for way in Way::ALL {
+        for way in listed.iter().copied() {
             let (many, right, ..) = tally(&found, way, only.as_ref());
             cells.push(say(share(right, many)));
             readings.push(Reading {
@@ -665,8 +675,9 @@ pub fn report_all(
     Ok(page)
 }
 
-/// Where a report of a benchmark run is written.
+/// Where a report of a benchmark run is written: beside the runs, and under the name of the setting of the
+/// knobs when one is turned, so a report of a candidate never takes the place of the report of the presets.
 #[must_use]
 pub fn report_into(bench: &Path) -> PathBuf {
-    bench.join("report")
+    crate::run::under(bench, "report")
 }

@@ -27,6 +27,9 @@ pub struct Params {
     pub close_up: u32,
     /// How many pictures one entry carries at most.
     pub max_pictures: usize,
+    /// How many of the screens a window showed before a sentence its entry carries, besides those it showed
+    /// during it. They answer a question about what was on the screen a moment ago without a tool being called.
+    pub earlier: usize,
     /// Which level each row of the table gives.
     pub ladder: Ladder,
 }
@@ -47,6 +50,7 @@ impl Params {
         encoding: Encoding::Jpeg { quality: 82 },
         close_up: 512,
         max_pictures: 4,
+        earlier: 0,
         ladder: Ladder::LEAN,
     };
 
@@ -55,6 +59,13 @@ impl Params {
         ladder: Ladder::FULL,
         long_edge: 1280,
         ..Self::LEAN
+    };
+
+    /// The prime preset: the full one, and with every sentence the two screens shown before it.
+    pub const PRIME: Self = Self {
+        earlier: 2,
+        max_pictures: 6,
+        ..Self::FULL
     };
 }
 

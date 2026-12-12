@@ -27,6 +27,8 @@ pub struct Checked {
     pub seeing: (u64, u64),
     /// How often the way that only listens answered it right, of how often it was asked.
     pub blind: (u64, u64),
+    /// The same for every way that was asked, by its name: what tells where one way fails and another does not.
+    pub ways: BTreeMap<&'static str, (u64, u64)>,
 }
 
 impl Checked {
@@ -133,6 +135,10 @@ pub fn checked(each: &BTreeMap<Way, Vec<One>>) -> Vec<Checked> {
                     best: best.0.name(),
                     seeing: best.1,
                     blind: counts.get(&Way::Blind).copied().unwrap_or((0, 0)),
+                    ways: counts
+                        .iter()
+                        .map(|(way, count)| (way.name(), *count))
+                        .collect(),
                 }
             },
         )

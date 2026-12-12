@@ -24,6 +24,8 @@ pub enum Way {
     Full,
     /// The whole window with every sentence, nothing picked.
     Every,
+    /// The prime preset: the full column, and with every sentence the screens shown before it.
+    Prime,
     /// The lean way with its pictures taken away: not a way anyone would work, but the control for what a picture
     /// was worth. A question the lean way got right and this one gets right too was carried by the words alone.
     LeanText,
@@ -49,6 +51,62 @@ impl Way {
         Self::LeanText,
     ];
 
+    /// The ways a run asks and a report lists: the five, the control and the prime preset, unless
+    /// `SCREEN_EVAL_WAYS` names fewer, as `blind,lean,full,prime`. A model that is dear to ask is asked only the
+    /// ways a decision needs, and its report lists only those.
+    ///
+    /// # Panics
+    ///
+    /// When `SCREEN_EVAL_WAYS` names something that is no way: a run that silently asked the others would be
+    /// read as a run of the ways it was meant to be.
+    #[must_use]
+    pub fn asked() -> Vec<Self> {
+        let every = [Self::WITH_CONTROL.as_slice(), &[Self::Prime]].concat();
+        match std::env::var("SCREEN_EVAL_WAYS") {
+            Ok(said) if !said.trim().is_empty() => {
+                let named: Vec<Self> = said
+                    .split(',')
+                    .map(|name| {
+                        let name = name.trim();
+                        every
+                            .iter()
+                            .copied()
+                            .find(|way| way.name() == name)
+                            .unwrap_or_else(|| panic!("SCREEN_EVAL_WAYS: no such way: {name}"))
+                    })
+                    .collect();
+                every
+                    .into_iter()
+                    .filter(|way| named.contains(way))
+                    .collect()
+            }
+            _ => every,
+        }
+    }
+
+    /// The asked ways a report sets side by side: all of them but the control.
+    #[must_use]
+    pub fn listed() -> Vec<Self> {
+        Self::asked()
+            .into_iter()
+            .filter(|way| *way != Self::LeanText)
+            .collect()
+    }
+
+    /// Its name as a report's tables head their columns.
+    #[must_use]
+    pub fn title(self) -> &'static str {
+        match self {
+            Self::Blind => "不看",
+            Self::Words => "只给字",
+            Self::Lean => "省",
+            Self::Full => "准",
+            Self::Every => "每句都带图",
+            Self::Prime => "精",
+            Self::LeanText => "省去掉图",
+        }
+    }
+
     /// Its name in files and predictions.
     #[must_use]
     pub fn name(self) -> &'static str {
@@ -58,6 +116,7 @@ impl Way {
             Self::Lean => "lean",
             Self::Full => "full",
             Self::Every => "every",
+            Self::Prime => "prime",
             Self::LeanText => "lean-text",
         }
     }
@@ -70,6 +129,7 @@ impl Way {
             },
             Self::Lean | Self::LeanText => Params::LEAN,
             Self::Full => Params::FULL,
+            Self::Prime => Params::PRIME,
             Self::Blind | Self::Every => return None,
         };
         Some(turned(base))

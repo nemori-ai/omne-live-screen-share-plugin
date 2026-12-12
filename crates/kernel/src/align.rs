@@ -46,3 +46,19 @@ pub fn shots_in(shots: &[Shot], window: Span) -> Vec<Shot> {
         .map(|(_, shot)| *shot)
         .collect()
 }
+
+/// The screens kept just before those a sentence was said about, at most `many`, oldest first.
+///
+/// `during` are the screens of the sentence, as `shots_in` gives them. A sentence with no screen has none before
+/// it either: there is nothing to say they come before.
+#[must_use]
+pub fn shots_before(shots: &[Shot], during: &[Shot], many: usize) -> Vec<Shot> {
+    let Some(first) = during.first() else {
+        return Vec::new();
+    };
+    let at = shots
+        .iter()
+        .position(|shot| shot.id == first.id)
+        .unwrap_or(0);
+    shots[at.saturating_sub(many)..at].to_vec()
+}

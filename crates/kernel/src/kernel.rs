@@ -528,7 +528,12 @@ impl Kernel {
             .collect();
         let found: Vec<(StreamId, Found)> = open
             .iter()
-            .map(|id| (*id, Found::of(&self.streams[id], window)))
+            .map(|id| {
+                (
+                    *id,
+                    Found::of(&self.streams[id], window, self.params.earlier),
+                )
+            })
             .collect();
         let alone: Vec<Facts> = found.iter().map(|(_, each)| each.facts()).collect();
         let Merged {
@@ -615,16 +620,20 @@ impl Kernel {
 /// What a sentence finds of one stream.
 struct Found {
     unseen: Option<&'static str>,
+    /// The screens shown before the sentence that go with it, then those shown during it; oldest first.
     shots: Vec<Shot>,
+    /// How many of them were shown before the sentence.
+    earlier: usize,
     rings: Vec<Dwell>,
     new_screen: bool,
     changed: bool,
 }
 
 impl Found {
-    fn of(held: &Stream, window: Span) -> Self {
+    fn of(held: &Stream, window: Span, earlier: usize) -> Self {
         let unseen = held.unseen();
         let shots = align::shots_in(&held.kept, window);
+        let before = align::shots_before(&held.kept, &shots, earlier);
         let newest_since = shots.last().map_or(window.from, |shot| shot.since);
         let rested = held.dwells.within(window);
         let on_newest: Vec<Dwell> = rested
@@ -647,7 +656,8 @@ impl Found {
                         .iter()
                         .any(|shot| shot.since > window.from && shot.why != Keep::Refreshed)),
             rings: if seen { rings } else { Vec::new() },
-            shots,
+            earlier: before.len(),
+            shots: before.into_iter().chain(shots).collect(),
         }
     }
 
@@ -674,6 +684,7 @@ impl Found {
             unseen: self.unseen,
             marked: pictured > 0 && !self.rings.is_empty() && held.kept_frame.is_some(),
             pictured,
+            earlier: self.earlier,
             shots: self.shots,
             rings: self.rings,
             changed: self.changed,

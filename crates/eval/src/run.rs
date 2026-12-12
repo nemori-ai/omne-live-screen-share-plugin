@@ -152,7 +152,7 @@ pub fn replay_of(out: &Path, data: &str, question: &str, way: Way) -> PathBuf {
 /// A run with a knob turned answers different pictures and different words, so it cannot share what a run on
 /// the presets wrote: nothing on disk says which setting made it, and a reading taken from the wrong one would
 /// carry the right name. One directory a setting keeps them apart.
-fn under(out: &Path, what: &str) -> PathBuf {
+pub(crate) fn under(out: &Path, what: &str) -> PathBuf {
     let knobs = crate::way::knobs();
     if knobs.is_empty() {
         return out.join(what);
@@ -180,7 +180,7 @@ pub fn replay(out: &Path, model: &str) -> Result<String, String> {
     let takes = recording.takes();
     for (data, question) in &takes {
         let (take, clip) = recording.take(data, question)?;
-        for way in Way::WITH_CONTROL {
+        for way in Way::asked() {
             let (shown, request) = prepared(&recording, &take, &clip, way, model)?;
             let into = replay_of(out, data, question, way);
             let pretty = |value: &Value| format!("{value:#}\n");
@@ -194,7 +194,7 @@ pub fn replay(out: &Path, model: &str) -> Result<String, String> {
     Ok(format!(
         "replayed {} takes under {} ways\n",
         takes.len(),
-        Way::WITH_CONTROL.len()
+        Way::asked().len()
     ))
 }
 
@@ -222,7 +222,7 @@ pub fn ask(out: &Path, model: &str, runs: u64, key: &str) -> Result<String, Stri
     let recording = Recording::open(&recording_of(out))?;
     let mut jobs = VecDeque::new();
     for (data, question) in recording.takes() {
-        for way in Way::WITH_CONTROL {
+        for way in Way::asked() {
             for run in 1..=runs {
                 if !answer_of(out, &data, &question, way, run)
                     .join("answer.json")

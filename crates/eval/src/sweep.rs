@@ -72,6 +72,8 @@ pub enum Knob {
     Quality,
     /// The side of the square cut around a rest of the pointer, in pixels of the frame.
     CloseUp,
+    /// How many of the screens shown before a sentence its entry carries.
+    Earlier,
 }
 
 impl Knob {
@@ -86,6 +88,7 @@ impl Knob {
             "max-pictures" => Some(Self::MaxPictures),
             "quality" => Some(Self::Quality),
             "close-up" => Some(Self::CloseUp),
+            "earlier" => Some(Self::Earlier),
             _ => None,
         }
     }
@@ -101,11 +104,12 @@ impl Knob {
             Self::MaxPictures => "max-pictures",
             Self::Quality => "quality",
             Self::CloseUp => "close-up",
+            Self::Earlier => "earlier",
         }
     }
 
     /// The names a sweep takes.
-    pub const NAMES: [&'static str; 7] = [
+    pub const NAMES: [&'static str; 8] = [
         "small-per-mille",
         "big-per-mille",
         "settle-ms",
@@ -113,6 +117,7 @@ impl Knob {
         "max-pictures",
         "quality",
         "close-up",
+        "earlier",
     ];
 
     /// The same parameters with this knob at this value.
@@ -150,6 +155,15 @@ impl Knob {
                 close_up: small.max(1),
                 ..params
             },
+            // An entry that carries earlier screens needs room for them beside the screens of its sentence.
+            Self::Earlier => {
+                let earlier = usize::try_from(to).unwrap_or(usize::MAX);
+                Params {
+                    earlier,
+                    max_pictures: params.max_pictures.max(earlier.saturating_add(4)),
+                    ..params
+                }
+            }
         }
     }
 }

@@ -18,7 +18,7 @@ fn every_name_it_offers_is_a_knob_it_knows() {
             "{name} is offered but not known"
         );
     }
-    assert_eq!(Knob::NAMES.len(), 7);
+    assert_eq!(Knob::NAMES.len(), 8);
 }
 
 #[test]
@@ -129,5 +129,20 @@ fn work_done_under_one_setting_of_the_knobs_is_not_read_as_another() {
         turned.to_string_lossy().contains("long-edge-640"),
         "{}",
         turned.display()
+    );
+}
+
+#[test]
+fn the_knob_for_earlier_screens_makes_room_for_them() {
+    let turned = Knob::named("earlier")
+        .expect("a knob")
+        .turned(Params::FULL, 3);
+    assert_eq!((turned.earlier, turned.max_pictures), (3, 7));
+    let none = Knob::named("earlier")
+        .expect("a knob")
+        .turned(Params::PRIME, 0);
+    assert_eq!(
+        (none.earlier, none.max_pictures),
+        (0, Params::PRIME.max_pictures)
     );
 }
