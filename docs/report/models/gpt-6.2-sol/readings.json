@@ -1,0 +1,674 @@
+[
+  {
+    "metric": "U1",
+    "way": "blind",
+    "slice": "all",
+    "value": 0.5108747044917258,
+    "questions": 4230
+  },
+  {
+    "metric": "U10",
+    "way": "blind",
+    "slice": "all",
+    "value": 0.5106382978723404,
+    "questions": 4230
+  },
+  {
+    "metric": "C2",
+    "way": "blind",
+    "slice": "all",
+    "value": 0.0,
+    "questions": 4230
+  },
+  {
+    "metric": "C1",
+    "way": "blind",
+    "slice": "all",
+    "value": 135.62765957446808,
+    "questions": 4230
+  },
+  {
+    "metric": "C4",
+    "way": "blind",
+    "slice": "all",
+    "value": 0.0,
+    "questions": 4230
+  },
+  {
+    "metric": "C3",
+    "way": "blind",
+    "slice": "all",
+    "value": 0.000535399527186761,
+    "questions": 4230
+  },
+  {
+    "metric": "U1",
+    "way": "words",
+    "slice": "all",
+    "value": 0.9215130023640662,
+    "questions": 4230
+  },
+  {
+    "metric": "U10",
+    "way": "words",
+    "slice": "all",
+    "value": 0.9099290780141844,
+    "questions": 4230
+  },
+  {
+    "metric": "C2",
+    "way": "words",
+    "slice": "all",
+    "value": 0.0,
+    "questions": 4230
+  },
+  {
+    "metric": "C1",
+    "way": "words",
+    "slice": "all",
+    "value": 1056.5354609929077,
+    "questions": 4230
+  },
+  {
+    "metric": "C4",
+    "way": "words",
+    "slice": "all",
+    "value": 0.7770685579196217,
+    "questions": 4230
+  },
+  {
+    "metric": "C3",
+    "way": "words",
+    "slice": "all",
+    "value": 0.0020276515839243426,
+    "questions": 4230
+  },
+  {
+    "metric": "U1",
+    "way": "lean",
+    "slice": "all",
+    "value": 0.9099290780141844,
+    "questions": 4230
+  },
+  {
+    "metric": "U10",
+    "way": "lean",
+    "slice": "all",
+    "value": 0.8971631205673759,
+    "questions": 4230
+  },
+  {
+    "metric": "C2",
+    "way": "lean",
+    "slice": "all",
+    "value": 0.9687943262411347,
+    "questions": 4230
+  },
+  {
+    "metric": "C1",
+    "way": "lean",
+    "slice": "all",
+    "value": 1298.5579196217493,
+    "questions": 4230
+  },
+  {
+    "metric": "C4",
+    "way": "lean",
+    "slice": "all",
+    "value": 0.30803782505910166,
+    "questions": 4230
+  },
+  {
+    "metric": "C3",
+    "way": "lean",
+    "slice": "all",
+    "value": 0.002161746170212762,
+    "questions": 4230
+  },
+  {
+    "metric": "U1",
+    "way": "full",
+    "slice": "all",
+    "value": 0.9198581560283688,
+    "questions": 4230
+  },
+  {
+    "metric": "U10",
+    "way": "full",
+    "slice": "all",
+    "value": 0.9134751773049645,
+    "questions": 4230
+  },
+  {
+    "metric": "C2",
+    "way": "full",
+    "slice": "all",
+    "value": 1.025531914893617,
+    "questions": 4230
+  },
+  {
+    "metric": "C1",
+    "way": "full",
+    "slice": "all",
+    "value": 1979.9810874704492,
+    "questions": 4230
+  },
+  {
+    "metric": "C4",
+    "way": "full",
+    "slice": "all",
+    "value": 0.29314420803782504,
+    "questions": 4230
+  },
+  {
+    "metric": "C3",
+    "way": "full",
+    "slice": "all",
+    "value": 0.002322986997635937,
+    "questions": 4230
+  },
+  {
+    "metric": "U1",
+    "way": "every",
+    "slice": "all",
+    "value": 0.7796690307328605,
+    "questions": 4230
+  },
+  {
+    "metric": "U10",
+    "way": "every",
+    "slice": "all",
+    "value": 0.775886524822695,
+    "questions": 4230
+  },
+  {
+    "metric": "C2",
+    "way": "every",
+    "slice": "all",
+    "value": 0.7382978723404255,
+    "questions": 4230
+  },
+  {
+    "metric": "C1",
+    "way": "every",
+    "slice": "all",
+    "value": 657.7170212765958,
+    "questions": 4230
+  },
+  {
+    "metric": "C4",
+    "way": "every",
+    "slice": "all",
+    "value": 0.0,
+    "questions": 4230
+  },
+  {
+    "metric": "C3",
+    "way": "every",
+    "slice": "all",
+    "value": 0.001589001418439719,
+    "questions": 4230
+  },
+  {
+    "metric": "U1",
+    "way": "lean-text",
+    "slice": "all",
+    "value": 0.5238770685579196,
+    "questions": 4230
+  },
+  {
+    "metric": "U10",
+    "way": "lean-text",
+    "slice": "all",
+    "value": 0.5184397163120568,
+    "questions": 4230
+  },
+  {
+    "metric": "C2",
+    "way": "lean-text",
+    "slice": "all",
+    "value": 0.0,
+    "questions": 4230
+  },
+  {
+    "metric": "C1",
+    "way": "lean-text",
+    "slice": "all",
+    "value": 204.93829787234043,
+    "questions": 4230
+  },
+  {
+    "metric": "C4",
+    "way": "lean-text",
+    "slice": "all",
+    "value": 0.0,
+    "questions": 4230
+  },
+  {
+    "metric": "C3",
+    "way": "lean-text",
+    "slice": "all",
+    "value": 0.0007006969267139435,
+    "questions": 4230
+  },
+  {
+    "metric": "U5",
+    "way": "words",
+    "slice": "all",
+    "value": 275.18025257079796,
+    "questions": 4230
+  },
+  {
+    "metric": "U5",
+    "way": "lean",
+    "slice": "all",
+    "value": 245.36858438738074,
+    "questions": 4230
+  },
+  {
+    "metric": "U5",
+    "way": "full",
+    "slice": "all",
+    "value": 228.79073516546623,
+    "questions": 4230
+  },
+  {
+    "metric": "U5",
+    "way": "every",
+    "slice": "all",
+    "value": 255.11944167211095,
+    "questions": 4230
+  },
+  {
+    "metric": "U1",
+    "way": "blind",
+    "slice": "全部",
+    "value": 0.5108747044917258,
+    "questions": 4230
+  },
+  {
+    "metric": "U1",
+    "way": "words",
+    "slice": "全部",
+    "value": 0.9215130023640662,
+    "questions": 4230
+  },
+  {
+    "metric": "U1",
+    "way": "lean",
+    "slice": "全部",
+    "value": 0.9099290780141844,
+    "questions": 4230
+  },
+  {
+    "metric": "U1",
+    "way": "full",
+    "slice": "全部",
+    "value": 0.9198581560283688,
+    "questions": 4230
+  },
+  {
+    "metric": "U1",
+    "way": "every",
+    "slice": "全部",
+    "value": 0.7796690307328605,
+    "questions": 4230
+  },
+  {
+    "metric": "U1",
+    "way": "blind",
+    "slice": "档 easy",
+    "value": 0.027777777777777776,
+    "questions": 648
+  },
+  {
+    "metric": "U1",
+    "way": "words",
+    "slice": "档 easy",
+    "value": 0.9907407407407407,
+    "questions": 648
+  },
+  {
+    "metric": "U1",
+    "way": "lean",
+    "slice": "档 easy",
+    "value": 0.9783950617283951,
+    "questions": 648
+  },
+  {
+    "metric": "U1",
+    "way": "full",
+    "slice": "档 easy",
+    "value": 0.9891975308641975,
+    "questions": 648
+  },
+  {
+    "metric": "U1",
+    "way": "every",
+    "slice": "档 easy",
+    "value": 0.8364197530864198,
+    "questions": 648
+  },
+  {
+    "metric": "U1",
+    "way": "blind",
+    "slice": "档 middle",
+    "value": 0.0043859649122807015,
+    "questions": 684
+  },
+  {
+    "metric": "U1",
+    "way": "words",
+    "slice": "档 middle",
+    "value": 0.9269005847953217,
+    "questions": 684
+  },
+  {
+    "metric": "U1",
+    "way": "lean",
+    "slice": "档 middle",
+    "value": 0.9152046783625731,
+    "questions": 684
+  },
+  {
+    "metric": "U1",
+    "way": "full",
+    "slice": "档 middle",
+    "value": 0.9254385964912281,
+    "questions": 684
+  },
+  {
+    "metric": "U1",
+    "way": "every",
+    "slice": "档 middle",
+    "value": 0.631578947368421,
+    "questions": 684
+  },
+  {
+    "metric": "U1",
+    "way": "blind",
+    "slice": "档 hard",
+    "value": 0.0,
+    "questions": 648
+  },
+  {
+    "metric": "U1",
+    "way": "words",
+    "slice": "档 hard",
+    "value": 0.7592592592592593,
+    "questions": 648
+  },
+  {
+    "metric": "U1",
+    "way": "lean",
+    "slice": "档 hard",
+    "value": 0.7021604938271605,
+    "questions": 648
+  },
+  {
+    "metric": "U1",
+    "way": "full",
+    "slice": "档 hard",
+    "value": 0.7469135802469136,
+    "questions": 648
+  },
+  {
+    "metric": "U1",
+    "way": "every",
+    "slice": "档 hard",
+    "value": 0.26851851851851855,
+    "questions": 648
+  },
+  {
+    "metric": "U1",
+    "way": "blind",
+    "slice": "档 control",
+    "value": 0.9511111111111111,
+    "questions": 2250
+  },
+  {
+    "metric": "U1",
+    "way": "words",
+    "slice": "档 control",
+    "value": 0.9466666666666667,
+    "questions": 2250
+  },
+  {
+    "metric": "U1",
+    "way": "lean",
+    "slice": "档 control",
+    "value": 0.9484444444444444,
+    "questions": 2250
+  },
+  {
+    "metric": "U1",
+    "way": "full",
+    "slice": "档 control",
+    "value": 0.948,
+    "questions": 2250
+  },
+  {
+    "metric": "U1",
+    "way": "every",
+    "slice": "档 control",
+    "value": 0.9555555555555556,
+    "questions": 2250
+  },
+  {
+    "metric": "U1",
+    "way": "blind",
+    "slice": "领域 shopping",
+    "value": 0.025,
+    "questions": 360
+  },
+  {
+    "metric": "U1",
+    "way": "words",
+    "slice": "领域 shopping",
+    "value": 0.8138888888888889,
+    "questions": 360
+  },
+  {
+    "metric": "U1",
+    "way": "lean",
+    "slice": "领域 shopping",
+    "value": 0.7722222222222223,
+    "questions": 360
+  },
+  {
+    "metric": "U1",
+    "way": "full",
+    "slice": "领域 shopping",
+    "value": 0.7861111111111111,
+    "questions": 360
+  },
+  {
+    "metric": "U1",
+    "way": "every",
+    "slice": "领域 shopping",
+    "value": 0.5305555555555556,
+    "questions": 360
+  },
+  {
+    "metric": "U1",
+    "way": "blind",
+    "slice": "领域 coding",
+    "value": 0.03333333333333333,
+    "questions": 360
+  },
+  {
+    "metric": "U1",
+    "way": "words",
+    "slice": "领域 coding",
+    "value": 0.9666666666666667,
+    "questions": 360
+  },
+  {
+    "metric": "U1",
+    "way": "lean",
+    "slice": "领域 coding",
+    "value": 0.9611111111111111,
+    "questions": 360
+  },
+  {
+    "metric": "U1",
+    "way": "full",
+    "slice": "领域 coding",
+    "value": 0.9777777777777777,
+    "questions": 360
+  },
+  {
+    "metric": "U1",
+    "way": "every",
+    "slice": "领域 coding",
+    "value": 0.7083333333333334,
+    "questions": 360
+  },
+  {
+    "metric": "U1",
+    "way": "blind",
+    "slice": "领域 office",
+    "value": 0.0,
+    "questions": 432
+  },
+  {
+    "metric": "U1",
+    "way": "words",
+    "slice": "领域 office",
+    "value": 0.8912037037037037,
+    "questions": 432
+  },
+  {
+    "metric": "U1",
+    "way": "lean",
+    "slice": "领域 office",
+    "value": 0.8495370370370371,
+    "questions": 432
+  },
+  {
+    "metric": "U1",
+    "way": "full",
+    "slice": "领域 office",
+    "value": 0.8518518518518519,
+    "questions": 432
+  },
+  {
+    "metric": "U1",
+    "way": "every",
+    "slice": "领域 office",
+    "value": 0.6944444444444444,
+    "questions": 432
+  },
+  {
+    "metric": "U1",
+    "way": "blind",
+    "slice": "领域 health",
+    "value": 0.0,
+    "questions": 432
+  },
+  {
+    "metric": "U1",
+    "way": "words",
+    "slice": "领域 health",
+    "value": 0.8425925925925926,
+    "questions": 432
+  },
+  {
+    "metric": "U1",
+    "way": "lean",
+    "slice": "领域 health",
+    "value": 0.8263888888888888,
+    "questions": 432
+  },
+  {
+    "metric": "U1",
+    "way": "full",
+    "slice": "领域 health",
+    "value": 0.8425925925925926,
+    "questions": 432
+  },
+  {
+    "metric": "U1",
+    "way": "every",
+    "slice": "领域 health",
+    "value": 0.4652777777777778,
+    "questions": 432
+  },
+  {
+    "metric": "U1",
+    "way": "blind",
+    "slice": "领域 design",
+    "value": 0.0,
+    "questions": 396
+  },
+  {
+    "metric": "U1",
+    "way": "words",
+    "slice": "领域 design",
+    "value": 0.9545454545454546,
+    "questions": 396
+  },
+  {
+    "metric": "U1",
+    "way": "lean",
+    "slice": "领域 design",
+    "value": 0.9267676767676768,
+    "questions": 396
+  },
+  {
+    "metric": "U1",
+    "way": "full",
+    "slice": "领域 design",
+    "value": 0.9873737373737373,
+    "questions": 396
+  },
+  {
+    "metric": "U1",
+    "way": "every",
+    "slice": "领域 design",
+    "value": 0.5075757575757576,
+    "questions": 396
+  },
+  {
+    "metric": "C8",
+    "way": "all",
+    "slice": "all",
+    "value": null,
+    "questions": 0
+  },
+  {
+    "metric": "A1",
+    "way": "all",
+    "slice": "all",
+    "value": null,
+    "questions": 0
+  },
+  {
+    "metric": "A1 对照",
+    "way": "all",
+    "slice": "all",
+    "value": null,
+    "questions": 0
+  },
+  {
+    "metric": "A11",
+    "way": "all",
+    "slice": "all",
+    "value": null,
+    "questions": 0
+  },
+  {
+    "metric": "P5",
+    "way": "all",
+    "slice": "all",
+    "value": null,
+    "questions": 0
+  },
+  {
+    "metric": "P5 ",
+    "way": "all",
+    "slice": "all",
+    "value": null,
+    "questions": 0
+  }
+]

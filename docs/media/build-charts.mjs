@@ -1,17 +1,17 @@
 // Draws the charts of the front page and the report from the tables of docs/report/readings.md, so a number on
 // a chart is a number of the report. usage: node docs/media/build-charts.mjs
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const report = readFileSync(join(here, '../report/readings.md'), 'utf8')
 
-/** The rows of the table under a heading of the report: each a list of cells. */
-function table(heading) {
-  const from = report.indexOf(`## ${heading}`)
+/** The rows of the table under a heading of a report: each a list of cells. */
+function table(heading, text = report) {
+  const from = text.indexOf(`## ${heading}`)
   if (from < 0) throw new Error(`no heading ${heading}`)
-  const lines = report.slice(from).split('\n').slice(1)
+  const lines = text.slice(from).split('\n').slice(1)
   const start = lines.findIndex(line => line.startsWith('|'))
   const rows = []
   for (const line of lines.slice(start)) {
@@ -64,6 +64,8 @@ const WORDS = {
     domainTitle: 'Questions answered right, by domain',
     costTitle: 'What an answer costs, and how often it is right',
     costX: 'US dollars per 1,000 questions',
+    modelTitle: 'Questions answered right, by the model behind the call',
+    modelNote: '470 questions × 3 runs each · kernel 0.1.0',
     note: '470 questions × 3 runs · claude-haiku-5.5 · kernel 0.1.0',
   },
   zh: {
@@ -78,6 +80,8 @@ const WORDS = {
     domainTitle: '答对率，按领域',
     costTitle: '一次回答花多少，答对多少',
     costX: '每 1000 道题的花费（美元）',
+    modelTitle: '答对率，按后台用的型号',
+    modelNote: '每个型号 470 道题 × 3 遍 · 内核 0.1.0',
     note: '470 道题 × 3 遍 · claude-haiku-5.5 · 内核 0.1.0',
   },
 }
@@ -95,7 +99,7 @@ function column(x, y, w, h, fill) {
 }
 
 /** Grouped columns: one group a slice of the benchmark, one column a way. */
-function grouped(theme, lang, { title, groups, columns, values, file }) {
+function grouped(theme, lang, { title, groups, columns, values, file, note }) {
   const t = THEME[theme]
   const w = WORDS[lang]
   const [W, H, left, right, top, bottom] = [860, 360, 48, 16, 78, 44]
@@ -126,7 +130,7 @@ function grouped(theme, lang, { title, groups, columns, values, file }) {
     })
     out += `<text x="${left + g * band + band / 2}" y="${H - bottom + 20}" text-anchor="middle" fill="${t.soft}">${group}</text>`
   })
-  out += `<text x="${W - right}" y="${H - 6}" text-anchor="end" font-size="11" fill="${t.soft}">${w.note}</text></svg>`
+  out += `<text x="${W - right}" y="${H - 6}" text-anchor="end" font-size="11" fill="${t.soft}">${note ?? w.note}</text></svg>`
   writeFileSync(join(here, `${file}.${lang}.${theme}.svg`), out)
 }
 
@@ -238,6 +242,15 @@ function flow(theme, lang) {
   writeFileSync(join(here, `how-it-works.${lang}.${theme}.svg`), out)
 }
 
+// The same benchmark asked of other models: one directory a model, each with the readings its run wrote.
+const MODELS = [
+  ['claude-haiku-5.5', report],
+  ...['gpt-6-luna', 'minimax-m4', 'gpt-6.2-sol'].flatMap(name => {
+    const path = join(here, `../report/models/${name}/readings.md`)
+    return existsSync(path) ? [[name, readFileSync(path, 'utf8')]] : []
+  }),
+]
+
 const COLUMNS = ['blind', 'every', 'lean', 'full']
 // The columns of the layers table are 不看, 只给字, 省, 准, 每句都带图.
 const pick = row => [percent(row[1]), percent(row[5]), percent(row[3]), percent(row[4])]
@@ -262,5 +275,17 @@ for (const theme of ['light', 'dark'])
     })
     frontier(theme, lang)
     flow(theme, lang)
+    if (MODELS.length > 1)
+      grouped(theme, lang, {
+        title: w.modelTitle,
+        groups: MODELS.map(([name]) => name),
+        columns: COLUMNS,
+        file: 'accuracy-by-model',
+        note: w.modelNote,
+        values: MODELS.map(([, text]) => {
+          const rows = Object.fromEntries(table('五种做法', text).slice(1).map(row => [row[0], row]))
+          return COLUMNS.map(key => percent(rows[key][1]))
+        }),
+      })
   }
 console.log('charts written')

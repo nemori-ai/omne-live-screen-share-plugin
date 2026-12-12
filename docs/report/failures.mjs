@@ -1,5 +1,5 @@
 // Sorts the questions that were answered wrong with the screen in view, from docs/report/checked.json and the
-// scenes themselves. usage: node docs/report/failures.mjs
+// scenes themselves. usage: node docs/report/failures.mjs [directory of another model's readings]
 //
 // A question counts as failed when the best of the ways that see the screen got it right in half its tries or
 // fewer. Two things are read off each question: whether its answer is on a screen before the last one of its
@@ -16,7 +16,8 @@ const POINTED = /point/u
 
 const cells = new Map()
 const failed = []
-for (const row of read('docs/report/checked.json')) {
+const checked = process.argv[2] === undefined ? 'docs/report/checked.json' : `${process.argv[2]}/checked.json`
+for (const row of read(checked)) {
   if (row.refusing || !row.needs_picture || row.scenario.startsWith('control')) continue
   const file = read(`eval/scenarios/${row.scenario}/questions.json`)
   const questions = Array.isArray(file) ? file : file.questions

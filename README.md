@@ -62,7 +62,9 @@ Each one is a real call: a real deployment, a real voice model, a real working a
       <br>You say it and stop talking. The build ends. Nobody asks. The agent speaks.
     </td>
     <td valign="top">
-      <!--DEMO6-->
+      <a href="https://nemori-ai.github.io/omne-live-screen-share-plugin/#demo-6"><img src="docs/media/demo-6-point.gif" alt="Ring it on my screen"></a>
+      <br><b>6 · “Ring it on my screen”</b>
+      <br>You ask which button to press. A ring with its name appears over your own window. The dark inset is what was drawn there.
     </td>
   </tr>
 </table>
@@ -196,7 +198,7 @@ Running the benchmark itself needs the community environments and a model key; s
 - The benchmark has been run with the models listed above, in Chinese and English only.
 - There are no readings from real use yet.
 - It does not read the text of the screen on the device. It cannot know what you said, only when.
-- Ringing a place on your screen works end to end in tests. In real calls it depends on the voice model handing the request over, which it does not always do.
+- Ringing a place on your screen, and watching for a build to end, need the voice model to hand the request to the working agent. In real calls it sometimes says it will do it and hands nothing over; then nothing happens. This is in the host's call loop.
 
 ## Contributing
 
