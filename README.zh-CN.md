@@ -93,26 +93,52 @@
 
 ## 它做得怎样
 
-基准有 80 个场景、470 道题，建在五个社区环境上：WebArena 的网店与 GitLab，OSWorld 的表格，MedAgentBench 的病人记录，UICrit 的设计评审。每道题都问过七个后台型号，三档是在这七个型号上一起定的。图从 [`docs/report/`](docs/report/) 的读数画出。
+基准有 80 个场景、470 道题，建在五个社区环境上：WebArena 的网店与 GitLab，OSWorld 的表格，MedAgentBench 的病人记录，UICrit 的设计评审。每道题在 11 个后台型号上跑过（共 24 组「型号 × 推理档位」完整读数），统一以 **pass@1** 汇报。所有图均从 [`docs/report/`](docs/report/) 的原始读数生成。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/accuracy-by-tier.zh.dark.svg">
-  <img alt="几种做法在易、中、难场景与闲聊对照上的答对率" src="docs/media/accuracy-by-tier.zh.light.svg">
+  <img alt="几种做法在易、中、难场景与闲聊对照上的 pass@1" src="docs/media/accuracy-by-tier.zh.light.svg">
 </picture>
 
 怎样读，以 `claude-haiku-5.5` 为例：
 
-- **看得见屏幕，易档从 3% 到 94%，难档从 0% 到 55%–64%。** 这份基准分得出 5 到 10 个百分点的差。
+- **看得见屏幕，易档 pass@1 从 3% 到 94%，难档从 0% 到 55%–64%**（放开旧 600 token 输出上限并拉到 `high` / `max` 后，难档可到 73%–75%）。这份基准分得出 5 到 10 个百分点的差。
 - **挑对那一帧是有用的。** 每句话附一张整窗、不挑帧不画圈，整套上是 77% 对 89%。
 - **闲聊照样便宜。** 与屏幕无关的对照题，三档都答 94% 到 99%。
-- **难档才分得出三档。** 省与准一样；精每句再带上这之前的两屏，难档比准高 8 个百分点，闲聊上一样。
+- **难档才分得出三档。** 省与准一样；精每句再带上这之前的两屏，难档显著领先，闲聊上保持一致。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/accuracy-by-model.zh.dark.svg">
+  <img alt="三档在 11 个后台型号上的 pass@1" src="docs/media/accuracy-by-model.zh.light.svg">
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/hard-by-model.zh.dark.svg">
-  <img alt="难档的答对率：每个型号在三档下" src="docs/media/hard-by-model.zh.light.svg">
+  <img alt="难档上三档在 11 个后台型号上的 pass@1" src="docs/media/hard-by-model.zh.light.svg">
 </picture>
 
-怎样读第二张图：难档上每个型号都是从省、准到精往上走，高 4 到 20 个百分点。七个型号合起来，看屏幕的题上精比准好 4.1 个百分点（90% 区间 +3.2 到 +5.0），没有一个型号更差；闲聊上两档一样。
+怎样读这两张型号对比图：11 个型号合起来（`high` 档，`minimax-m4` 取 `max`，`sonnet-5.5` 缺省实测等效 `high`），**省**与**准**在每个型号上均统计等价（整套差 −0.6 个百分点，90% 区间 −0.9 到 −0.4，远在 ±3 个百分点门槛内）。在要看屏幕的题上，**精**比准高 **+3.4 个百分点**（90% 区间 +2.7 到 +4.1），在**难档**上高 **+8.0 个百分点**（90% 区间 +6.4 到 +9.6），11 个型号里没有一个更差，闲聊上两档持平（+0.2 个百分点）。顶尖模型（`opus-5.5`、`fable-5.2`、`gpt-6.3-astra`）整套 pass@1 达 **94%–97%**，难档达 **85%–90%**。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/effort-by-model.zh.dark.svg">
+  <img alt="各型号在不同推理档位下的 pass@1（省这一档）" src="docs/media/effort-by-model.zh.light.svg">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/cost-by-model.zh.dark.svg">
+  <img alt="每 1000 道题花费与 pass@1 的性价比前沿（全部型号与推理档位，省这一档）" src="docs/media/cost-by-model.zh.light.svg">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/cost-per-1k.zh.dark.svg">
+  <img alt="每 1000 道题花费对比（省 vs 精），覆盖全部型号与推理档位" src="docs/media/cost-per-1k.zh.light.svg">
+</picture>
+
+怎样读推理档位与成本对比图：
+
+- **每 1,000 道题花费跨度超过两个数量级（$0.16 到 $29.4）。** 性价比前沿依次落在：`deepseek-v4.1-flash (high)`（$0.38/千题，省 90% / 精 94%）、`claude-haiku-5.5 (max)`（$1.11/千题，省 92% / 精 94%）、`gpt-6.2-sol (high)`（$3.95/千题，省 93% / 精 94%）、`claude-opus-5.5 (high / xhigh)`（$14.5–$15.8/千题，省 95–96% / 精 97%）和 `claude-fable-5.2 (high)`（$29.0/千题，97%）。
+- **拉高推理档位对小模型和难档收益最大。** `claude-haiku-5.5` 从 `high` 拉到 `max`，难档 pass@1 暴涨 **+12 个百分点**（省 56% → 68%、精 73% → 75%），每千题只要 $1.11；`claude-opus-5.5` 从 `high` 到 `xhigh` 难档再涨 +3.2 个百分点（81% → 84%）；而 `deepseek-v4.1-flash` 最佳点在 `high`（到 `max` 反而过度思考、花费涨近 5 倍且答对率微降）。
+- **「精」在多数型号上不比「省」更贵。** 提前带上两屏省去了后台调工具查历史屏的往返，既压低了输入/输出开销，也消除了通话里人耳可察的等待停顿。
 
 | 档 | 一句话带什么 | 每题几张图 | 留下的 |
 | --- | --- | --- | --- |
@@ -120,15 +146,13 @@
 | **准** | 每一句都带图 | 1.03 | 同上 |
 | **精** | 每一句都带图，再带上这之前的两屏 | 1.40 | — |
 
-| 档 | 整套答对率 | 难档 | 适合谁 |
+| 档 | 整套 pass@1（11 个型号） | 难档 | 适合谁 |
 | --- | --- | --- | --- |
-| 省 | 88% – 92% | 55% – 74% | 每个型号：它是按「没有一个型号比准差」定的 |
-| 准 | 88% – 93% | 56% – 75% | — |
-| 精 | 90% – 94% | 64% – 84% | 常问「刚才那一屏」的时候；多花的那点钱不重要的时候 |
+| 省 | 87% – 97% | 54% – 89% | 每个型号：在全部 11 个型号上与「准」统计等价 |
+| 准 | 88% – 97% | 59% – 89% | — |
+| 精 | 92% – 97% | 73% – 90% | 常问「刚才那一屏」、更在意减少通话停顿与难档准确率的时候 |
 
-怎样读花费：一道题 0.0002 到 0.01 美元，看型号。精在多数型号上不比准贵：它带的前两屏，本来后台也要调一次工具去取，而通话里一次工具往返是人听得见的停顿。
-
-每个型号、每道题与错题的归类：[技术报告](docs/report/README.md)。三档为什么这样定、每一组比较：[档位的定法](docs/report/presets.md)。原始读数：[readings.md](docs/report/readings.md)。基准怎样建的：[docs/benchmark.md](docs/benchmark.md)。
+每个型号与推理档位、每道题与错题的归类：[技术报告](docs/report/README.md)。三档为什么这样定、每一组配对比较：[档位的定法](docs/report/presets.md)。原始读数：[readings.md](docs/report/readings.md)。基准怎样建的：[docs/benchmark.md](docs/benchmark.md)。
 
 ## 省、准、精
 
@@ -139,17 +163,17 @@
 | 画面没变、指针没停的那一句 | 一行字 | 一张图 | 一张图 |
 | 这之前的两屏 | 不带 | 不带 | **带** |
 | 图的长边 | 1280 像素 | 1280 像素 | 1280 像素 |
-| 七个型号的答对率 | 88–92% | 88–93% | 90–94% |
+| 11 个型号的 pass@1 | 87–97% | 88–97% | 92–97% |
 | 与准比的花费 | 差不多 | — | 差不多，多数型号上略低 |
 
-省与准在每个型号上答得一样好：它们差在带什么，不差在带多大。第一版不是这样：省发的是小一号的图，七个型号里有四个比准差，所以把图改回了一样的尺寸。
+省与准在每个型号上答得一样好：它们差在带什么，不差在带多大。第一版不是这样：省发的是小一号的图，最初七个型号里有四个比准差，所以把图改回了一样的尺寸。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/cost-vs-accuracy.zh.dark.svg">
-  <img alt="各种做法的花费与答对率" src="docs/media/cost-vs-accuracy.zh.light.svg">
+  <img alt="各种做法的花费与 pass@1" src="docs/media/cost-vs-accuracy.zh.light.svg">
 </picture>
 
-每个参数定下来之前都扫过，每次扫之前先写预测。五条预测错了两条。记录在[参数的记录](docs/report/parameters.md)。三档的定法，是跑之前先写定规则、再放到七个型号上验的：[档位的定法](docs/report/presets.md)。
+每个参数定下来之前都扫过，每次扫之前先写预测。五条预测错了两条。记录在[参数的记录](docs/report/parameters.md)。三档的定法，是跑之前先写定规则、再放到型号组上验的：[档位的定法](docs/report/presets.md)。
 
 ## 何时该开
 

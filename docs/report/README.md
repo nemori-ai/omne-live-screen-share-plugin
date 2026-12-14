@@ -4,9 +4,9 @@
 
 ## 三句话结论
 
-1. **问的是屏上的事，开着它答对率从 50% 到 88%–94%。** 七个型号、470 道题、每题三遍（两个贵的型号一遍）。差出来的几十个百分点远大于这份基准能分辨的 5 到 10 个百分点。
-2. **三个档位：省（缺省）、准、精。** 省与准在七个型号上答得一样好；精每句再带上这之前的两屏，看屏幕的题上比准高 4.1 个百分点，没有一个型号更差，闲聊上一样，而且多数型号上不比准贵。
-3. **最弱的地方仍是回看：答案在更早那一屏上的题，准只对 55%–75%。** 精就是为这一处加的，它把这一类从 64% 抬到 74%（七个型号合起来，难档）。
+1. **问的是屏上的事，开着它 pass@1 从 ~50% 升至 87%–97%。** 11 个型号（共 24 组「型号 × 推理档位」完整跑测，80 场景 / 470 题 / 1,410 题目实例）。差出来的几十个百分点远大于这份基准能分辨的 5 到 10 个百分点。
+2. **三个档位：省（缺省）、准、精。** 省与准在 11 个型号上统计等价（−0.6 个百分点）；精每句再带上这之前的两屏，看屏幕的题上比准高 **+3.4 个百分点**（难档 **+8.0 个百分点**），11 个型号里没有一个更差，闲聊上持平，而且多数型号上不比省或准更贵。
+3. **跨型号与推理档位：顶尖模型难档达 85%–90%，小模型开高推理档性价比突出。** `claude-fable-5.2 (high)` 与 `claude-opus-5.5 (high/xhigh)` 整套达 95%–97%（难档 81%–90%）；`claude-haiku-5.5` 拉到 `max` 后难档飙升 +12 个百分点（省 68% / 精 75%，整套 92% / 94%），每 1,000 题仅 $1.11–$1.27。
 
 ## 先认几个词
 
@@ -15,9 +15,8 @@
 | 场景 | 一段录好的片段：一个窗口里的操作、指针的路径、人说的话，各带时刻。同一个场景有三份数据（同一种操作，换三组内容），所以一道题有三个答案 |
 | 题 | 人在片段里问的一句话，带标准答案。每个场景四道题，每个对照场景十道 |
 | 做法 | 后台的 agent 拿到什么。共五种，见下表 |
-| 档位 | 五种做法里真正发行的两种：「省」是缺省，「准」是设置里打开「画面给得多一些」之后的 |
-| 答对率 | 答对的次数除以问的次数。越高越好 |
-| 三遍都对 | 同一道题问三遍，三遍都对的比例。越高越好，它量的是稳不稳 |
+| 档位 | 真正发行的三档：「省」（缺省）、「准」、「精」 |
+| pass@1 | 单次回答答对的比例（答对数除以提问数）。越高越好；早期 3 遍跑测取 3 遍均值，与单遍 pass@1 同口径 |
 | 每题图数、图的字节、输入 token、花费 | 一次回答带了几张图、这些图多大、模型读了多少、按网关的账单花了多少。越低越好 |
 | 工具调用 | 一次回答里后台调了几次工具去取图。越低越好：通话里一次工具往返是人听得见的停顿 |
 | 能分辨的差 | 两种做法的答对率差到多少，这份基准才分得出来。差小于它的，写「分不出」，不写谁好 |
@@ -74,7 +73,7 @@
 
 镜像与数据文件不在这个仓库里，仓库里只有起法、钉住的摘要与每个场景的出处（`eval/scenarios/<场景>/about.json`）。每道题进基准之前核两件事：看着屏幕答得对；标了「要图」的题只听话答不对。核的记录在 [checked.json](checked.json)：标了「要图」的 345 道题里，被只听话的那一路答对的是 0 道。
 
-**型号组。** 回放一层问七个型号，按价钱分三层：便宜的 DeepSeek V4.1 Flash、GPT-6 Luna、Claude Haiku 5.5；中间的 MiniMax M4、Kimi K3；强的 GPT-6.2 Sol、Claude Sonnet 5.5。前五个每题每种做法问三遍，Kimi 与 Sonnet 问一遍（整套六种做法各三遍要一百多美元，一遍量不出「三遍都对」，但答对率的精度主要由场景数定）。内核 0.1.0。
+**型号组。** 回放一层覆盖 11 个型号、24 组「型号 × 推理档位」完整跑测（每组全部 80 场景 / 470 题 / 1,410 题目实例）：便宜档的 DeepSeek V4.1 Flash、GPT-6 Luna、Claude Haiku 5.5；中档的 MiniMax M4、Kimi K3、GPT-6.2 Sol、Claude Sonnet 5.5；旗舰档的 GPT-6.2 Astra、GPT-6.3 Astra、Claude Opus 5.5、Claude Fable 5.2。新跑的推理档位（`high` / `xhigh` / `max`）统一每题问 1 遍、取消旧 600 token 输出上限（安全上限 32,000 token），全部以 **pass@1** 汇报；早期 7 个型号的缺省档跑测（曾受 600 token 上限约束）原样保留并在下表标明实测等效推理档位。内核 0.1.0。
 
 **统计上**按场景成组重抽样，因为同一个场景派生的几道题不独立；等价门槛 ε 是 3 个百分点，跑之前写定。设计的全文在[基准的设计](../benchmark.md)，三档的定法与每一组逐型号的比较在[档位的定法](presets.md)。
 
@@ -125,29 +124,67 @@
 - **难档是三档唯一分得开的地方**：省 55%、准 56%、精 64%。七个型号上都是这个样子，见[档位的定法](presets.md)。
 - 对照那一行：与屏幕无关的题，开不开都在 94% 以上。闲聊时开着它不帮忙，也不添乱。
 
-### 按型号
+### 按型号与推理档位
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../media/accuracy-by-model.zh.dark.svg">
-  <img alt="三档在七个型号上的答对率" src="../media/accuracy-by-model.zh.light.svg">
+  <img alt="三档在 11 个型号上的 pass@1" src="../media/accuracy-by-model.zh.light.svg">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../media/hard-by-model.zh.dark.svg">
-  <img alt="难档上三档在七个型号上的答对率" src="../media/hard-by-model.zh.light.svg">
+  <img alt="难档上三档在 11 个型号上的 pass@1" src="../media/hard-by-model.zh.light.svg">
 </picture>
 
-| 型号 | 每题几遍 | 不看 | 省 | 准 | 精 | 难档：省 / 准 / 精 |
-| --- | --- | --- | --- | --- | --- | --- |
-| DeepSeek V4.1 Flash | 3 | 52% | 88% | 89% | 91% | 58% / 60% / 68% |
-| GPT-6 Luna | 3 | 51% | 88% | 88% | 92% | 54% / 56% / 76% |
-| Claude Haiku 5.5 | 3 | 50% | 89% | 89% | 90% | 55% / 56% / 64% |
-| MiniMax M4 | 3 | 51% | 88% | 89% | 90% | 64% / 67% / 74% |
-| Kimi K3 | 1 | 51% | 88% | 88% | 90% | 59% / 65% / 75% |
-| GPT-6.2 Sol | 3 | 51% | 92% | 92% | 94% | 74% / 75% / 84% |
-| Claude Sonnet 5.5 | 1 | 51% | 92% | 93% | 94% | 70% / 75% / 79% |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../media/effort-by-model.zh.dark.svg">
+  <img alt="各推理档位的 pass@1（省这一档）" src="../media/effort-by-model.zh.light.svg">
+</picture>
 
-怎样读：整套上七个型号都在 88% 到 94% 之间，彼此差得不多；分得开的是难档，从 54% 到 84%。每一个型号上，精都不比准差。逐型号的配对比较与判定在[档位的定法](presets.md)。
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../media/cost-by-model.zh.dark.svg">
+  <img alt="每 1000 道题花费与 pass@1 的性价比前沿（全部型号与推理档位）" src="../media/cost-by-model.zh.light.svg">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../media/cost-per-1k.zh.dark.svg">
+  <img alt="每 1000 道题花费对比（省 vs 精，全部型号与推理档位）" src="../media/cost-per-1k.zh.light.svg">
+</picture>
+
+全部 24 组「型号 × 推理档位」完整读数（统一 **pass@1**；`$/千题` 为每 1,000 道题的网关实付花费）：
+
+| 型号 | 推理档位 | 不看 | 省 | 准 | 精 | 难档：省 / 准 / 精 | 每 1,000 题花费（省 / 精） | 原始读数 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| GPT-6 Luna | 缺省（≈ med，旧 600） | 51% | 88% | 88% | 92% | 54% / 56% / 76% | $0.16 / $0.13 | [readings](models/gpt-6-luna/readings.md) |
+| GPT-6 Luna | `high` | 51% | 87% | 89% | 92% | 54% / 59% / 77% | $0.22 / $0.24 | [readings](models/gpt-6-luna-high/readings.md) |
+| GPT-6 Luna | `max` | 51% | 88% | 89% | 92% | 55% / 59% / 77% | $0.29 / $0.31 | [readings](models/gpt-6-luna-max/readings.md) |
+| DeepSeek V4.1 Flash | 缺省（≈ high，旧 600） | 52% | 88% | 89% | 91% | 58% / 60% / 68% | $0.19 / $0.20 | [readings](models/deepseek-v4.1-flash/readings.md) |
+| DeepSeek V4.1 Flash | `high` | 53% | 90% | 91% | 94% | 63% / 65% / 77% | $0.38 / $0.56 | [readings](models/deepseek-v4.1-flash-high/readings.md) |
+| DeepSeek V4.1 Flash | `max` | 53% | 90% | 90% | 91% | 60% / 62% / 70% | $1.86 / $2.50 | [readings](models/deepseek-v4.1-flash-max/readings.md) |
+| Claude Haiku 5.5 | 缺省（≈ high，旧 600） | 50% | 89% | 89% | 90% | 55% / 56% / 64% | $0.35 / $0.36 | [readings](readings.md) |
+| Claude Haiku 5.5 | `high` | 49% | 89% | 90% | 93% | 56% / 60% / 73% | $0.37 / $0.40 | [readings](models/claude-haiku-5.5-high/readings.md) |
+| Claude Haiku 5.5 | `max` | 53% | 92% | 93% | 94% | 68% / 70% / 75% | $1.11 / $1.27 | [readings](models/claude-haiku-5.5-max/readings.md) |
+| MiniMax M4 | 缺省（≈ high，旧 600） | 51% | 88% | 89% | 90% | 64% / 67% / 74% | $1.79 / $1.79 | [readings](models/minimax-m4/readings.md) |
+| MiniMax M4 | `max` | 51% | 91% | 92% | 92% | 71% / 75% / 78% | $2.49 / $2.38 | [readings](models/minimax-m4-max/readings.md) |
+| GPT-6.2 Sol | 缺省（≈ low–med） | 51% | 92% | 92% | 94% | 74% / 75% / 84% | $3.07 / $2.73 | [readings](models/gpt-6.2-sol/readings.md) |
+| GPT-6.2 Sol | `high` | 51% | 93% | 93% | 94% | 76% / 80% / 87% | $3.95 / $4.06 | [readings](models/gpt-6.2-sol-high/readings.md) |
+| Kimi K3 | 缺省（≈ med，旧 600） | 51% | 88% | 88% | 90% | 59% / 65% / 75% | $3.64 / $3.66 | [readings](models/kimi-k3/readings.md) |
+| Kimi K3 | `high` | 51% | 87% | 88% | 92% | 56% / 62% / 79% | $3.85 / $4.14 | [readings](models/kimi-k3-high/readings.md) |
+| Kimi K3 | `max` | 51% | 89% | 90% | 92% | 63% / 66% / 78% | $7.86 / $5.83 | [readings](models/kimi-k3-max/readings.md) |
+| Claude Sonnet 5.5 | 缺省（≈ high） | 51% | 92% | 93% | 94% | 70% / 75% / 79% | $6.38 / $6.07 | [readings](models/claude-sonnet-5.5/readings.md) |
+| Claude Opus 5.5 | `high` | 53% | 95% | 96% | 97% | 81% / 84% / 90% | $14.49 / $14.24 | [readings](models/claude-opus-5.5-high/readings.md) |
+| Claude Opus 5.5 | `xhigh` | 53% | 96% | 96% | 97% | 84% / 85% / 89% | $15.85 / $16.41 | [readings](models/claude-opus-5.5-xhigh/readings.md) |
+| GPT-6.3 Astra | `high` | 52% | 94% | 94% | 94% | 85% / 85% / 88% | $15.20 / $13.75 | [readings](models/gpt-6.3-astra-high/readings.md) |
+| GPT-6.3 Astra | `xhigh` | 52% | 94% | 94% | 95% | 86% / 84% / 89% | $16.29 / $14.28 | [readings](models/gpt-6.3-astra-xhigh/readings.md) |
+| GPT-6.2 Astra | `high` | 39% | 93% | 93% | 94% | 81% / 82% / 86% | $15.30 / $14.02 | [readings](models/gpt-6.2-astra-high/readings.md) |
+| GPT-6.2 Astra | `xhigh` | 37% | 93% | 93% | 94% | 82% / 82% / 88% | $17.70 / $15.45 | [readings](models/gpt-6.2-astra-xhigh/readings.md) |
+| Claude Fable 5.2 | `high` | 53% | 97% | 97% | 97% | 89% / 89% / 89% | $29.02 / $29.44 | [readings](models/claude-fable-5.2-high/readings.md) |
+
+怎样读：
+
+- **三档的结论在全部 11 个型号上仍稳固成立**：11 型号合起来，省与准统计等价（−0.6 个百分点，90% 区间 −0.9 到 −0.4）；看屏幕的题上精比准高 +3.4 个百分点（难档 +8.0 个百分点），11 个型号无一变差。
+- **取消旧 600 token 输出上限的影响**：早期跑测中 `max_tokens=600` 在难档上截断了约 17%–26% 的 `deepseek` / `haiku` / `kimi` / `m4` 回答；放开后（安全上限 32,000 token）格错骤降，`deepseek (high)` 难档精从 68% 升至 77%，`m4 (max)` 省从 88% 升至 91%（难档 +7.7 个百分点）。
+- **推理档位与成本前沿**：从 `high` 升至 `xhigh`/`max`，`haiku-5.5` 收益最大（难档省 56% → 68%，每千题 $1.11）；`opus-5.5` 难档省 81% → 84%；`gpt-6.2-astra`、`gpt-6.3-astra`、`gpt-6-luna` 涨幅在 1 个百分点内；`deepseek-v4.1-flash` 在 `max` 上过度思考（均思考 2,716 token），反而不如 `high`。另外 OpenAI 模型（`luna` / `sol` / `astra`）的 `full` 组因紧跟同题 `lean` 跑测命中自动前缀缓存，实测单价更低；成本图按未命中跨做法缓存的 `lean` 与 `prime` 比较，保持同口径。逐型号的配对比较与判定在[档位的定法](presets.md)。
 
 ### 按领域
 

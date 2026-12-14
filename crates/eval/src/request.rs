@@ -16,6 +16,9 @@ exact text asked for, or a comma-separated list. If you cannot know the answer, 
 const TOOLS_NOTE: &str = "The screens kept during this call are on its timeline: `screen_timeline` lists them, \
 `screen_look` shows one.";
 
+/// Output token ceiling: roomy enough for extended reasoning on any model, while bounding runaway loops.
+const MAX_TOKENS: u64 = 32_000;
+
 /// The name of the tool that lists the timeline.
 pub const TIMELINE: &str = "screen_timeline";
 /// The name of the tool that shows one screen.
@@ -89,7 +92,7 @@ pub fn first(model: &str, shown: &Shown, said: &[Sentence]) -> Value {
     content.push(text(format!("The person said:\n{}", heard.join("\n"))));
     let mut request = json!({
         "model": model,
-        "max_tokens": 600,
+        "max_tokens": MAX_TOKENS,
         "usage": { "include": true },
         "messages": [
             { "role": "system", "content": SYSTEM },
@@ -98,6 +101,10 @@ pub fn first(model: &str, shown: &Shown, said: &[Sentence]) -> Value {
     });
     if with_tools {
         request["tools"] = tools();
+    }
+    let effort = crate::way::effort();
+    if !effort.is_empty() {
+        request["reasoning"] = json!({ "effort": effort });
     }
     request
 }

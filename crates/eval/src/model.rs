@@ -25,6 +25,9 @@ pub struct Usage {
     pub cached: u64,
     /// Tokens written.
     pub completion: u64,
+    /// Of those, tokens of thinking.
+    #[serde(default)]
+    pub reasoning: u64,
     /// What it cost, in dollars, as the gateway states it.
     pub cost: f64,
 }
@@ -43,11 +46,17 @@ pub struct Answer {
 }
 
 fn post(key: &str, body: &Path) -> Result<Value, String> {
+    // A model asked to think may take minutes before its first word.
+    let seconds = if crate::way::effort().is_empty() {
+        "180"
+    } else {
+        "900"
+    };
     let mut child = Command::new("curl")
         .args([
             "-sS",
             "-m",
-            "180",
+            seconds,
             "--retry",
             "2",
             "--retry-all-errors",
@@ -90,6 +99,7 @@ fn add(total: &mut Usage, answer: &Value) {
     total.prompt += number(&usage["prompt_tokens"]);
     total.completion += number(&usage["completion_tokens"]);
     total.cached += number(&usage["prompt_tokens_details"]["cached_tokens"]);
+    total.reasoning += number(&usage["completion_tokens_details"]["reasoning_tokens"]);
     total.cost += usage["cost"].as_f64().unwrap_or(0.0);
 }
 

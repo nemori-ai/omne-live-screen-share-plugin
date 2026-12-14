@@ -154,11 +154,17 @@ pub fn replay_of(out: &Path, data: &str, question: &str, way: Way) -> PathBuf {
 /// the presets wrote: nothing on disk says which setting made it, and a reading taken from the wrong one would
 /// carry the right name. One directory a setting keeps them apart.
 pub(crate) fn under(out: &Path, what: &str) -> PathBuf {
-    let knobs = crate::way::knobs();
-    if knobs.is_empty() {
+    // An effort asks the same pictures and words of a model that thinks longer: kept apart for the same reason.
+    let setting = [crate::way::knobs(), crate::way::effort()];
+    let setting = match setting {
+        [knobs, effort] if effort.is_empty() => knobs,
+        [knobs, effort] if knobs.is_empty() => format!("effort={effort}"),
+        [knobs, effort] => format!("{knobs},effort={effort}"),
+    };
+    if setting.is_empty() {
         return out.join(what);
     }
-    let named: String = knobs
+    let named: String = setting
         .chars()
         .map(|each| {
             if each.is_ascii_alphanumeric() {

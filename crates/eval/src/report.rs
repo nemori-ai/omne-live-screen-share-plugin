@@ -30,6 +30,9 @@ pub struct Stamp {
     /// The knobs this run turned, if any; empty when it ran on the presets as they stand.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub knobs: String,
+    /// The reasoning effort the model was asked with; empty when it was left at its own default.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub effort: String,
 }
 
 /// One number of a report.
@@ -105,11 +108,18 @@ fn whole(count: u64) -> f64 {
 /// How a report says which knobs a run turned: nothing at all when it ran on the presets as they stand.
 #[must_use]
 pub fn said_knobs(knobs: &str) -> String {
-    if knobs.is_empty() {
+    let effort = crate::way::effort();
+    let knobs = if knobs.is_empty() {
         String::new()
     } else {
         format!(" · 旋钮 `{knobs}`")
-    }
+    };
+    let effort = if effort.is_empty() {
+        String::new()
+    } else {
+        format!(" · 推理 `{effort}`")
+    };
+    format!("{knobs}{effort}")
 }
 
 fn percent(value: f64) -> String {
@@ -139,6 +149,7 @@ pub fn report(scenario_at: &Path, out: &Path, model: &str, runs: u64) -> Result<
         model: model.to_owned(),
         runs,
         knobs: crate::way::knobs(),
+        effort: crate::way::effort(),
     };
     let mut tallies: BTreeMap<Way, Tally> = BTreeMap::new();
     let mut by_question: BTreeMap<(Way, String), (u64, u64)> = BTreeMap::new();
@@ -200,7 +211,7 @@ pub fn report(scenario_at: &Path, out: &Path, model: &str, runs: u64) -> Result<
         blind.instances,
         said_knobs(&stamp.knobs),
     );
-    page.push_str("| 做法 | 答对率 | 每遍都对 | 要图的题 | 不要图的题 | 每题图数 | 输入 token | 输出 token | 工具调用 | 每题花费（美元） | 没按格式答 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n");
+    page.push_str("| 做法 | pass@1 | 每遍都对（pass^k） | 要图的题 | 不要图的题 | 每题图数 | 输入 token | 输出 token | 工具调用 | 每题花费（美元） | 没按格式答 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n");
     for way in Way::ALL {
         let tally = tallies.get(&way).copied().unwrap_or_default();
         let values = [

@@ -54,6 +54,8 @@ pub struct One {
     pub prompt: u64,
     /// Tokens written.
     pub completion: u64,
+    /// Of those, tokens of thinking.
+    pub reasoning: u64,
     /// What it cost.
     pub cost: f64,
     /// How many requests it took.
@@ -127,6 +129,7 @@ fn one_scenario(at: &Path, out: &Path, runs: u64, found: &mut Found) -> Result<(
                     bytes: usize::try_from(bytes).unwrap_or(usize::MAX),
                     prompt: answer.usage.prompt,
                     completion: answer.usage.completion,
+                    reasoning: answer.usage.reasoning,
                     cost: answer.usage.cost,
                     steps: answer.steps,
                     tools: answer.tools.len(),
@@ -375,6 +378,19 @@ fn tally(
     )
 }
 
+/// How many tokens of thinking a question of a way took, on average.
+fn thought(found: &Found, way: Way) -> f64 {
+    let mine = found.each.get(&way).map_or(&[][..], Vec::as_slice);
+    let sum: u64 = mine.iter().map(|one| one.reasoning).sum();
+    #[expect(
+        clippy::cast_precision_loss,
+        clippy::as_conversions,
+        reason = "counts far below 2^52"
+    )]
+    let mean = sum as f64 / mine.len().max(1) as f64;
+    mean
+}
+
 /// Every question of a way, grouped by what was asked, to say whether all three runs agreed.
 fn always_right(found: &Found, way: Way, only: &dyn Fn(&One) -> bool) -> (usize, usize) {
     let mut by: BTreeMap<(String, String), (usize, usize)> = BTreeMap::new();
@@ -461,7 +477,7 @@ pub fn report_all(
         }
         page.push('\n');
     }
-    page.push_str("## 五种做法\n\n| 做法 | 答对率 | 三遍都对 | 每题图数 | 每题图的字节 | 输入 token | 工具调用 | 每题花费 | 没按格式答 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n");
+    page.push_str("## 五种做法\n\n| 做法 | pass@1 | 每遍都对（pass^k） | 每题图数 | 每题图的字节 | 输入 token | 工具调用 | 每题花费 | 没按格式答 | 每题思考 token |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n");
     for way in Way::asked() {
         let (many, right, none, pictures, prompt, cost, tools, bytes) = tally(&found, way, &all);
         let (all_three, cells) = always_right(&found, way, &all);
@@ -483,10 +499,11 @@ pub fn report_all(
         }
         let _ = writeln!(
             page,
-            "| {} | {} | {} | {pictures:.2} | {bytes:.0} | {prompt:.0} | {tools:.2} | {cost:.5} | {none} |",
+            "| {} | {} | {} | {pictures:.2} | {bytes:.0} | {prompt:.0} | {tools:.2} | {cost:.5} | {none} | {:.0} |",
             way.name(),
             say(share(right, many)),
             say(share(all_three, cells)),
+            thought(&found, way),
         );
     }
     page.push_str(

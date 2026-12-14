@@ -43,6 +43,7 @@ fn at_tier(tier: &str, question: &str, needs: Needs, data: &str, run: u64, got: 
         bytes: 1000,
         prompt: 100,
         completion: 10,
+        reasoning: 0,
         cost: 0.0,
         steps: 1,
         tools: 0,

@@ -146,6 +146,26 @@ pub fn knobs() -> String {
     std::env::var("SCREEN_EVAL_KNOBS").unwrap_or_default()
 }
 
+/// The reasoning effort the model is asked with, as `SCREEN_EVAL_EFFORT` names it; empty when the model is left at
+/// its own default.
+///
+/// # Panics
+///
+/// When it names no effort the gateway knows: a run asked at an effort that is not understood would be read as a
+/// run at the one it was meant to be.
+#[must_use]
+pub fn effort() -> String {
+    const EFFORTS: [&str; 7] = ["none", "minimal", "low", "medium", "high", "xhigh", "max"];
+    let said = std::env::var("SCREEN_EVAL_EFFORT").unwrap_or_default();
+    let said = said.trim();
+    assert!(
+        said.is_empty() || EFFORTS.contains(&said),
+        "SCREEN_EVAL_EFFORT: no such effort: {said}; try {}",
+        EFFORTS.join(", ")
+    );
+    said.to_owned()
+}
+
 /// How many entries a hand-over carries, the asking one among them: `carry=2` among the knobs says two, as the
 /// plugin's source declares; without it one, which is what a way showed before the carry was replayed.
 ///
