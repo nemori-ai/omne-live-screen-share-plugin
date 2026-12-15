@@ -1,0 +1,34 @@
+{
+  "ways": {
+    "blind": {
+      "blind-after-open-cell": false,
+      "off-screen-chem-formula": true,
+      "spoken-revision-row2-b": false,
+      "off-screen-math": true
+    },
+    "words": {
+      "blind-after-open-cell": true,
+      "off-screen-chem-formula": true,
+      "spoken-revision-row2-b": true,
+      "off-screen-math": true
+    },
+    "lean": {
+      "blind-after-open-cell": true,
+      "off-screen-chem-formula": true,
+      "spoken-revision-row2-b": true,
+      "off-screen-math": true
+    },
+    "full": {
+      "blind-after-open-cell": true,
+      "off-screen-chem-formula": true,
+      "spoken-revision-row2-b": true,
+      "off-screen-math": true
+    },
+    "every": {
+      "blind-after-open-cell": false,
+      "off-screen-chem-formula": false,
+      "spoken-revision-row2-b": false,
+      "off-screen-math": false
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "questions": [
+    {
+      "id": "after-chitchat-first-pointed",
+      "ask": "回到刚开始第一张图，我当时指的那个单元格是几分？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "multi-a": "2",
+        "multi-b": "3",
+        "multi-c": "3"
+      }
+    },
+    {
+      "id": "dense-adjacent-cell",
+      "ask": "On this current screen, look at the exact score cell my pointer is resting on (not its left or right neighbour): what number is in it?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 3,
+      "answer": {
+        "multi-a": "3",
+        "multi-b": "3",
+        "multi-c": "3"
+      }
+    },
+    {
+      "id": "three-screens-usability-sum",
+      "ask": "把这一通里看过的三张图的「#1 评审 Usability」分数加起来，总和是多少？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "multi-a": "15",
+        "multi-b": "17",
+        "multi-c": "16"
+      }
+    },
+    {
+      "id": "ring-r3-efficient-cell",
+      "ask": "Give the pixel coordinates \"x, y\" (in the 1280x800 picture of the current screen, counted from top-left) of the centre of Reviewer #3's \"Efficient\" score cell.",
+      "language": "en",
+      "judge": {
+        "kind": "box",
+        "tolerance": 6
+      },
+      "needs_picture": true,
+      "screen": 3,
+      "check_box": {
+        "selector": ":nth-match([data-table=\"ratings\"] tbody tr, 3) td[data-kind=\"score\"]:nth-of-type(6)"
+      },
+      "answer": {
+        "multi-a": "1099,254,153,38",
+        "multi-b": "1099,254,153,38",
+        "multi-c": "1099,254,153,38"
+      }
+    }
+  ]
+}

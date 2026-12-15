@@ -125,6 +125,92 @@
         font-size: 14px;
         max-width: 70ch;
       }
+      .results {
+        margin-top: 56px;
+        padding-top: 36px;
+        border-top: 1px solid var(--line);
+      }
+      .results h2 {
+        margin: 0 0 8px;
+        font-size: 24px;
+        letter-spacing: -0.01em;
+      }
+      .results h3 {
+        margin: 34px 0 8px;
+        font-size: 18px;
+      }
+      .results .lead {
+        margin-bottom: 18px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 14px;
+        margin: 18px 0 24px;
+      }
+      .stat {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px 16px;
+      }
+      .stat .num {
+        display: block;
+        font-size: 22px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        margin-bottom: 4px;
+      }
+      .stat .cap {
+        font-size: 13.5px;
+        color: var(--soft);
+      }
+      .chart {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px;
+        margin: 16px 0;
+        overflow-x: auto;
+      }
+      .chart img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
+        gap: 16px;
+        margin: 16px 0;
+      }
+      .grid2 .chart {
+        margin: 0;
+      }
+      table.summary {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+        margin: 16px 0;
+      }
+      table.summary th,
+      table.summary td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      table.summary th {
+        background: var(--said);
+        font-weight: 600;
+      }
+      table.summary tr:last-child td {
+        border-bottom: none;
+      }
     </style>
   </head>
   <body>
@@ -136,14 +222,14 @@
         in English under each one. Turn the sound on.
       </p>
       <p class="links">
-        <a href="https://github.com/nemori-ai/omne-live-screen-share-plugin">The repository</a> ·
-        <a href="https://github.com/nemori-ai/omne-live-screen-share-plugin/blob/main/docs/demos.md"
-          >What each call uses</a
-        >
-        ·
-        <a href="https://github.com/nemori-ai/omne-live-screen-share-plugin/blob/main/docs/report/README.md"
-          >The report</a
-        >
+        <a href="#demo-1">6 recorded calls</a> ·
+        <a href="#how-it-works">How it works</a> ·
+        <a href="#benchmark-v1">11-model benchmark</a> ·
+        <a href="#benchmark-v2">Benchmark v2 &amp; Pareto shift</a> ·
+        <a href="https://github.com/nemori-ai/omne-live-screen-share-plugin">GitHub</a> ·
+        <a href="https://github.com/nemori-ai/omne-live-screen-share-plugin/blob/main/README.zh-CN.md">简体中文</a> ·
+        <a href="https://github.com/nemori-ai/omne-live-screen-share-plugin/blob/main/docs/report/README.md">Technical report</a> ·
+        <a href="https://github.com/nemori-ai/omne-live-screen-share-plugin/blob/main/docs/papers/device-first-screen-context/README.md">Method paper</a>
       </p>
 
       <div class="calls">
@@ -256,10 +342,165 @@
         </article>
       </div>
 
+      <section class="results" id="how-it-works">
+        <h2>How it works: device-first, words before pictures</h2>
+        <p class="lead">
+          Twice a second the client samples the shared window. A pure deterministic Rust kernel compiled to
+          WebAssembly decides on your device whether the frame changed, whether to keep it on the call timeline,
+          where your pointer rested, and whether the sentence you just spoke needs zero, one, or three pictures.
+          Silence and small talk send zero images.
+        </p>
+        <div class="chart">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="media/how-it-works.en.dark.svg" />
+            <img alt="One sentence goes through the device kernel and leaves three ways" src="media/how-it-works.en.light.svg" />
+          </picture>
+        </div>
+      </section>
+
+      <section class="results" id="benchmark-v2">
+        <h2>Benchmark v2 &amp; non-cheating Pareto optimization</h2>
+        <p class="lead">
+          Built across five real community arenas (WebArena Shop &amp; GitLab, OSWorld Collabora spreadsheets,
+          MedAgentBench FHIR EHR, UICrit &amp; Rico design reviews), Benchmark v2 tests 20 hard multi-turn
+          scenarios (240 question instances): 4–5 screen historical pointing, Retina 2× dense tables, two
+          simultaneous shared windows (<code>carry: 2</code>), pixel-box localization, blind-state title-leak
+          traps, and mid-utterance pointer revisions.
+        </p>
+        <div class="stats">
+          <div class="stat">
+            <span class="num">88.6% → 94.0%</span>
+            <span class="cap">Lean pass@1 on Benchmark v2 (+5.3 pt; <strong>94.5%</strong> end-to-end on shipped WASM + JS plugin)</span>
+          </div>
+          <div class="stat">
+            <span class="num">88.2% → 94.2%</span>
+            <span class="cap">Prime pass@1 (+5.9 pt; Hard+Extreme <strong>65.1% → 85.4%</strong>; <strong>94.9%</strong> on shipped plugin)</span>
+          </div>
+          <div class="stat">
+            <span class="num">−29.8% $ · −40.7% tools</span>
+            <span class="cap">Prime USD cost ($18.82 → $13.22/1k) and tool round-trips cut simultaneously</span>
+          </div>
+          <div class="stat">
+            <span class="num">0.0% blind leaks</span>
+            <span class="cap">Stale-screen &amp; cached-subtitle leaks dropped from 14–18% to 0/84 (and 0/84 on shipped Lean)</span>
+          </div>
+        </div>
+        <div class="chart">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="media/v2-pareto-shift.en.dark.svg" />
+            <img alt="Benchmark v2 before-vs-after Pareto shift across 4 models" src="media/v2-pareto-shift.en.light.svg" />
+          </picture>
+        </div>
+        <div class="chart">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="media/v2-climb-rounds.en.dark.svg" />
+            <img alt="Scientific hillclimb trajectory r00 to r04 including rejected r03 and sealed holdout and fresh verification" src="media/v2-climb-rounds.en.light.svg" />
+          </picture>
+        </div>
+        <table class="summary">
+          <thead>
+            <tr>
+              <th>Evaluation slice (4-model panel at <code>high</code>)</th>
+              <th>Lean (<code>r00 → r04</code>)</th>
+              <th>Prime (<code>r00 → r04</code>)</th>
+              <th>Shipped production plugin (<code>kernel.wasm + server/*.js</code>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Benchmark v2 full suite</strong> (20 scenes, 960 evals/way)</td>
+              <td>88.6% → <strong>94.0%</strong> (+5.3 pt)</td>
+              <td>88.2% → <strong>94.2%</strong> (+5.9 pt, −29.8% $)</td>
+              <td>Lean <strong>94.5%</strong> (261 archived-ring pulls) · Prime <strong>94.9%</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Benchmark v2 Hard + Extreme</strong> (192 evals/way)</td>
+              <td>62.0% → <strong>80.7%</strong> (+18.8 pt)</td>
+              <td>65.1% → <strong>85.4%</strong> (+20.3 pt)</td>
+              <td>Lean <strong>78.6%</strong> · Prime <strong>83.9%</strong> (<code>sol</code> 93.8%, <code>opus-5.5</code> 91.7%)</td>
+            </tr>
+            <tr>
+              <td><strong>Sealed v2 Holdout</strong> (use 1/5, 192 evals/way)</td>
+              <td>94.3% → <strong>96.9%</strong> (+2.6 pt)</td>
+              <td>94.8% → <strong>96.9%</strong> (+2.1 pt, −29.6% $)</td>
+              <td>Lean <strong>96.9%</strong> · Prime <strong>96.9%</strong></td>
+            </tr>
+            <tr>
+              <td><strong>One-shot Sealed v2 Fresh</strong> (use 1/1, incl. <code>extreme</code>, 192 evals/way)</td>
+              <td>79.2% → <strong>87.5%</strong> (+8.3 pt)</td>
+              <td>80.2% → <strong>87.5%</strong> (+7.3 pt, −26.5% $)</td>
+              <td>Lean <strong>88.5%</strong> · Prime <strong>90.1%</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Untouched v1 Holdout</strong> (20 scenes, 1,320 evals/way)</td>
+              <td>92.3% → <strong>94.9%</strong> (+2.6 pt)</td>
+              <td>95.4% → <strong>96.1%</strong> (TOST equal, −8.5% $)</td>
+              <td><code>A11</code> blind leaks 0/300</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="results" id="benchmark-v1">
+        <h2>11-model × 24-effort matrix on Benchmark v1 (80 scenes, 470 questions)</h2>
+        <p class="lead">
+          Every question asked across 11 backend models from $0.16 to $29.4 per 1,000 questions, reported as
+          <strong>pass@1</strong>. Lean and Full are statistically equivalent on every model; Prime pulls ahead on
+          hard lookback scenes without costing more on most models because carrying two earlier screens saves tool
+          round-trips.
+        </p>
+        <div class="chart">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="media/accuracy-by-model.en.dark.svg" />
+            <img alt="pass@1 of Lean, Full, and Prime across all 11 backend models" src="media/accuracy-by-model.en.light.svg" />
+          </picture>
+        </div>
+        <div class="chart">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="media/hard-by-model.en.dark.svg" />
+            <img alt="Hard scenes pass@1 across all 11 backend models" src="media/hard-by-model.en.light.svg" />
+          </picture>
+        </div>
+        <div class="grid2">
+          <div class="chart">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="media/accuracy-by-tier.en.dark.svg" />
+              <img alt="pass@1 by difficulty tier" src="media/accuracy-by-tier.en.light.svg" />
+            </picture>
+          </div>
+          <div class="chart">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="media/cost-vs-accuracy.en.dark.svg" />
+              <img alt="Cost versus pass@1 across presets" src="media/cost-vs-accuracy.en.light.svg" />
+            </picture>
+          </div>
+        </div>
+        <div class="chart">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="media/effort-by-model.en.dark.svg" />
+            <img alt="pass@1 by reasoning effort under Lean" src="media/effort-by-model.en.light.svg" />
+          </picture>
+        </div>
+        <div class="chart">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="media/cost-by-model.en.dark.svg" />
+            <img alt="Cost-accuracy Pareto frontier across all models and efforts" src="media/cost-by-model.en.light.svg" />
+          </picture>
+        </div>
+        <div class="chart">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="media/cost-per-1k.en.dark.svg" />
+            <img alt="Cost per 1,000 questions comparing Lean and Prime across all 24 model-and-effort runs" src="media/cost-per-1k.en.light.svg" />
+          </picture>
+        </div>
+      </section>
+
       <footer>
-        The window being shared is not in the picture: the recording is of the client's own window, and the
-        shared one shows as a thumbnail in the tab at the right. The scores in the design-review window are
-        from UICrit (CC BY 4.0); its thumbnail is a semantic annotation from Rico.
+        The window being shared is not in the picture of the six recordings: each recording captures the desktop
+        client's own window, and the shared one shows as a thumbnail in the side tab at the right. Benchmark
+        arenas stand on WebArena, OSWorld, MedAgentBench, UICrit (CC BY 4.0) and Rico; full raw readings and the
+        pre-registered hillclimb ledger live in
+        <a href="https://github.com/nemori-ai/omne-live-screen-share-plugin/tree/main/docs/report"><code>docs/report/</code></a>.
       </footer>
     </main>
   </body>

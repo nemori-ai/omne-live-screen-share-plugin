@@ -1,0 +1,34 @@
+{
+  "ways": {
+    "blind": {
+      "join-remark-and-rank": false,
+      "dual-window-marks": false,
+      "marks-gap-to-excellent": false,
+      "ceo-vs-cfo-marks-diff": false
+    },
+    "words": {
+      "join-remark-and-rank": true,
+      "dual-window-marks": true,
+      "marks-gap-to-excellent": true,
+      "ceo-vs-cfo-marks-diff": true
+    },
+    "lean": {
+      "join-remark-and-rank": true,
+      "dual-window-marks": true,
+      "marks-gap-to-excellent": true,
+      "ceo-vs-cfo-marks-diff": true
+    },
+    "full": {
+      "join-remark-and-rank": true,
+      "dual-window-marks": true,
+      "marks-gap-to-excellent": true,
+      "ceo-vs-cfo-marks-diff": true
+    },
+    "every": {
+      "join-remark-and-rank": false,
+      "dual-window-marks": false,
+      "marks-gap-to-excellent": false,
+      "ceo-vs-cfo-marks-diff": false
+    }
+  }
+}

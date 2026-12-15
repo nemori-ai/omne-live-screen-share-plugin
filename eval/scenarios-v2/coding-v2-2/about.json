@@ -1,0 +1,15 @@
+{
+  "id": "coding-v2-2",
+  "title": "Two GitLab contributor graph windows side by side with cross-window comparison and pixel localization",
+  "domain": "coding",
+  "tier": "middle",
+  "arena": "coding",
+  "layer": 1,
+  "data": "Three pairs of GitLab contributor graphs.",
+  "licence": "See the arena. No page or file of GitLab is in this repository; task ids are from WebArena-Verified (Apache-2.0).",
+  "source": "WebArena-Verified GitLab (https://github.com/ServiceNow/webarena-verified, Apache-2.0). Retrieved 2026-12-10.",
+  "family": "webarena-gitlab-dual-graphs-2x",
+  "version": 1,
+  "empirical_panel_lean_error": 0.0,
+  "split": "diag"
+}

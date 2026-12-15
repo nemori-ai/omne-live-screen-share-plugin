@@ -1,0 +1,18 @@
+{
+  "id": "control-v2-health-1",
+  "title": "Health adversarial controls: blind window-title surname trap, spoken override, mid-speech pointer retarget",
+  "domain": "health",
+  "tier": "control",
+  "arena": "health",
+  "layer": 3,
+  "data": "Alvarez, Rivera, and Vasquez records.",
+  "licence": "MedAgentBench is MIT. Only patient IDs and restated factual questions are here; no record is in this repository.",
+  "source": {
+    "benchmark": "MedAgentBench",
+    "url": "https://github.com/stanfordmlgroup/MedAgentBench/blob/main/data/medagentbench/test_data_v2.json",
+    "retrieved": "2026-12-10"
+  },
+  "family": "medagentbench-adversarial-controls",
+  "version": 1,
+  "split": "tune"
+}

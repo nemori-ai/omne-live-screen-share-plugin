@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { kept, shown } from '../../plugin/server/timeline.js'
-import { NO_TIMELINE, chosen, tools } from '../../plugin/server/tools.js'
+import { protocol } from '../../plugin/server/protocol.js'
+import { BLIND_TIMELINE, NO_TIMELINE, chosen, tools } from '../../plugin/server/tools.js'
 import { CALL, OTHER, ref, screen, storage } from './store.mjs'
 
 const { history, picture } = tools().tools
@@ -159,3 +160,37 @@ test('a time on the call clock that is no number is said, not ignored', async ()
   assert.deepEqual(await history.run({ timeline: CALL, from_seconds: 'soon' }, given), said)
   assert.deepEqual(await history.run({ timeline: CALL, to_seconds: null }, given), said)
 })
+
+test('while every shared window is blind, history and picture refuse earlier screens until a visible screen or note returns', async () => {
+  const given = await filled()
+  const ports = { ...given.ports, intake: { give: async () => ({ outcome: 'done' }) } }
+  const { entry } = protocol().handlers
+
+  await entry(
+    {
+      call: CALL,
+      session: 'ses_1',
+      request: 'r-blind',
+      text: '[screen] While this was said (52.0s to 55.0s on the call clock):\nWindow "Editor" cannot be seen now: watching is paused.',
+      contents: [],
+      blind: true,
+    },
+    { ports },
+  )
+  assert.deepEqual(await history.run({ timeline: CALL }, given), text(BLIND_TIMELINE))
+  assert.deepEqual(await picture.run({ timeline: CALL, screen: 1 }, given), text(BLIND_TIMELINE))
+
+  await entry(
+    {
+      call: CALL,
+      session: 'ses_1',
+      request: 'r-vis',
+      text: '[screen] While this was said (58.0s to 60.0s on the call clock):\nWindow "Editor": screen #3 is unchanged. No picture is attached.',
+      contents: [],
+    },
+    { ports },
+  )
+  const restored = await picture.run({ timeline: CALL, screen: 3 }, given)
+  assert.equal(restored.content[1].kind, 'image')
+})
+

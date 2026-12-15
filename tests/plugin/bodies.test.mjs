@@ -19,14 +19,16 @@ for (const [name, body] of Object.entries(SENT)) {
   })
 
   test(`the ${name} body sends no field the ${name} operation does not know`, () => {
-    const sent = body({ ...anything, wake: true })
+    const sent = body({ ...anything, wake: true, blind: true })
     assert.deepEqual(Object.keys(sent).filter(key => !Object.hasOwn(fieldsOf(name), key)), [])
   })
 }
 
-test('wake is sent only when it is true', () => {
-  assert.equal(Object.hasOwn(entryBody({ wake: false }), 'wake'), false)
+test('wake and blind are sent only when they are true', () => {
+  assert.equal(Object.hasOwn(entryBody({ wake: false, blind: false }), 'wake'), false)
+  assert.equal(Object.hasOwn(entryBody({ wake: false, blind: false }), 'blind'), false)
   assert.equal(entryBody({ wake: true }).wake, true)
+  assert.equal(entryBody({ blind: true }).blind, true)
 })
 
 test('every operation of the contract has a body the page builds, so none is sent by hand', () => {

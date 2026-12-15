@@ -1,0 +1,66 @@
+{
+  "questions": [
+    {
+      "id": "r1-pointed-commits-plus-r2-commits",
+      "ask": "把我最开始在第一个仓库首页指的那个提交数（Commits），加上我现在开的最后一个仓库的提交数，一共是多少？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "flow-a": "372",
+        "flow-b": "70",
+        "flow-c": "705"
+      }
+    },
+    {
+      "id": "second-screen-package-version",
+      "ask": "On the second page I opened (the package.json file, two pages before this one), what version string was listed?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "flow-a": "1.0.0",
+        "flow-b": "0.2.0",
+        "flow-c": "0.1.3"
+      }
+    },
+    {
+      "id": "third-screen-issue-number-and-status",
+      "ask": "刚才中间看过的那个 Issue 页面，它的编号和状态（Open 或 Closed）分别是什么？用逗号隔开。",
+      "language": "zh",
+      "judge": {
+        "kind": "set"
+      },
+      "needs_picture": true,
+      "screen": 3,
+      "answer": {
+        "flow-a": "8, Open",
+        "flow-b": "719, Closed",
+        "flow-c": "1517, Closed"
+      }
+    },
+    {
+      "id": "first-repo-pointed-commits-alone",
+      "ask": "Going back to the very first screen of this call, what number did I point at?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "flow-a": "235",
+        "flow-b": "48",
+        "flow-c": "152"
+      }
+    }
+  ]
+}

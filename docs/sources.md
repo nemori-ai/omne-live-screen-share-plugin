@@ -11,6 +11,7 @@
 | M03 | Dwork 等 2015；Blum 与 Hardt 2015：可复用留出 | [Science 349:636](https://doi.org/10.1126/science.aaa9375) | 2026-12-10（经 M01 转引） | 留出只在好过一个台阶时才更新最好成绩；看一次记一次预算 | 切片与留出 |
 | M04 | Rodriguez 等 2021：项目反应理论估难度与区分度 | [ACL 2021](https://aclanthology.org/2021.acl-long.346/) | 2026-12-10（经 M01 转引） | 难度由一组模型测出来；全错的条目先查标注 | 难度由测验定 |
 | M05 | Dynabench | [NAACL 2021](https://aclanthology.org/2021.naacl-main.324/) | 2026-12-10（经 M01 转引） | 数据集跟着系统变难；饱和的套件转回归 | 被解决性、长期维护 |
+| M06 | OpenAI Skydive | [Meet Skydive](https://openai.com/index/meet-skydive/) 与 [Using Skydive on your Mac](https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac)（网页，2026-12-14 发布） | 2026-12-15 | 连续整屏视频加音频流虽把反应时延压低 17–26 倍，但静默监听也计费（$100/月套餐全额仅够每周 5 小时），反证设备端先过滤的成本优势；可借鉴四点：句中口头改口对齐、可手动关掉的多步视觉标注（圈/注记）、说话期间预备上下文消掉工具往返停顿、盲态与物理输入优先的严格边界 | 第二代高难场景（句中改口、双窗与像素指回）、内核时空指针与微索引优化 |
 
 转引的几条在我们自己用到它们的那一轮之前要读原文，读过把日期改成那一天。
 

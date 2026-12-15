@@ -19,7 +19,8 @@ You are on a voice call with your agent. You pick a window. You go on talking an
 - [See it: six real calls](#see-it-six-real-calls)
 - [How it works](#how-it-works)
 - [How well it works](#how-well-it-works)
-- [Lean and Full](#lean-and-full)
+- [Benchmark v2 and non-cheating optimization](#benchmark-v2-and-non-cheating-optimization)
+- [Lean, Full and Prime](#lean-full-and-prime)
 - [When to turn it on](#when-to-turn-it-on)
 - [Install](#install)
 - [Build and check](#build-and-check)
@@ -154,6 +155,47 @@ How to read the effort and cost charts:
 
 Every model and effort on every question, and the failures sorted: [the report](docs/report/README.md). Why the presets are set as they are, comparison by comparison: [docs/report/presets.md](docs/report/presets.md). The raw readings: [docs/report/readings.md](docs/report/readings.md). How the benchmark is built: [docs/benchmark.md](docs/benchmark.md).
 
+## Benchmark v2 and non-cheating optimization
+
+Once frontier models approached 95–97% pass@1 on the original 80-scene suite, we built **Benchmark v2** (`eval/scenarios-v2/`, 20 multi-turn scenes / 240 question instances across the same five real community arenas) to expose the hardest failure modes in live voice calls: 4–5 screen long-horizon lookbacks with historical pointing, Retina `2x` dense tables (`2560×1600`), two simultaneous shared windows (`carry: 2`), pixel-box coordinate localization (`Judge::Box`), blind-state cached page-title traps (`A11`), and intra-utterance pointer revisions.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/v2-pareto-shift.en.dark.svg">
+  <img alt="Benchmark v2 before-vs-after Pareto shift for Lean and Prime across 4 cross-family models" src="docs/media/v2-pareto-shift.en.light.svg">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/v2-climb-rounds.en.dark.svg">
+  <img alt="Hillclimb trajectory across rounds r00 to r04 including rejected round r03 and sealed holdout and fresh verification" src="docs/media/v2-climb-rounds.en.light.svg">
+</picture>
+
+Under a strict scientific protocol (scenario-family splits into `diag / tune / holdout / fresh`, pre-registered hypotheses, TOST equivalence + per-model guardrails, zero domain or question-wording features, and keeping rejected rounds in [`docs/report/v2-climb-ledger.json`](docs/report/v2-climb-ledger.json)), four device-side and protocol mechanisms shifted the Pareto frontier upward and to the left (`r00` → `r04`):
+
+1. **Spatiotemporal pointer-to-shot binding.** Ongoing pointer rests split at screen transitions (`Dwells::cut_at`), archiving pre-rendered ring overlays (`Prime`) and exact pixel coordinates (`Lean`) on superseded screens so historical pointing no longer loses its ring.
+2. **Zero blind-state side channels (`A11 → 0.0%`).** Cached page subtitles after `" · "` are stripped from window titles while paused or closed, and timeline lookback is gated when all streams are blind (`12–15/84` leaks → **`0/84 = 0.0%`**).
+3. **Hollow crosshair reticle & Retina-gated `close_up`.** Close-up crops draw a 20px-clear hollow crosshair around the exact target pixel instead of an occluding circle, and attach only when the native capture exceeds `long_edge` (`>1280 px`), sharpening `2x` Retina tables while dropping redundant 1:1 crops on standard windows.
+4. **Timeline micro-index & backfilling `Smart Prime`.** Entries list unattached timeline screen numbers and timestamps so the working agent fetches a specific earlier screen in one `picture` call without a `history` round-trip, while `Prime` filters out screens already present in the preceding `carry: 2` entry before backfilling two genuinely unshown earlier screens.
+
+| Evaluation slice (4-model panel at `high`: DeepSeek V4.1, Haiku 5.5, GPT-6.2 Sol, Opus 5.5) | Lean (`r00` → `r04`) | Prime (`r00` → `r04`) | Prime cost & tool calls (`r00` → `r04`) |
+| --- | --- | --- | --- |
+| **Benchmark v2 full suite** (20 scenes, 960 evals/way) | **88.6% → 94.0%** (+5.3 pt, 95% CI [+2.8, +8.0]) | **88.2% → 94.2%** (+5.9 pt, 95% CI [+3.3, +8.9]) | **$18.82 → $13.22 / 1k (−29.8%)**, tools **0.54 → 0.32 (−40.7%)** |
+| **Benchmark v2 Hard + Extreme** (192 evals/way) | **62.0% → 80.7%** (+18.8 pt) | **65.1% → 85.4%** (+20.3 pt) | **$29.08 → $20.20 / 1k (−30.5%)** |
+| **Sealed v2 Holdout** (use 1/5, 192 evals/way) | **94.3% → 96.9%** (+2.6 pt) | **94.8% → 96.9%** (+2.1 pt) | **$16.88 → $11.88 / 1k (−29.6%)**, KB/q **−29.5%** |
+| **One-shot Sealed v2 Fresh** (use 1/1, incl. `extreme`, 192 evals/way) | **79.2% → 87.5%** (+8.3 pt, 95% CI [+2.1, +16.1]) | **80.2% → 87.5%** (+7.3 pt, 90% CI [+0.5, +14.6]) | **$23.25 → $17.08 / 1k (−26.5%)**, tools **−31.9%** |
+| **Untouched v1 Holdout** (20 scenes, 1,320 evals/way) | **92.3% → 94.9%** (+2.6 pt, 95% CI [+1.0, +4.5]) | **95.4% → 96.1%** (+0.7 pt, TOST equal) | **$4.95 → $4.53 / 1k (−8.5%)**, `A11` **0/300** |
+
+By comparison with continuous full-desktop video streaming (such as OpenAI's macOS **Skydive** preview launched in December 2026, logged as `M06` in [`docs/sources.md`](docs/sources.md), which streams full-screen video and audio continuously and can exhaust a weekly Pro quota in ~5 hours even during silence), device-first delta gating and window-scoped capture bind cost strictly to spoken turns ($0 during silence or small talk) while reaching **97.5%–98.3% pass@1** on `claude-opus-5.5` across Benchmark v2.
+
+**End-to-end verification on the shipped production source (`plugin/`).** To verify that the shipped JavaScript/WebAssembly package matches or exceeds the Rust evaluator without divergence, we also re-ran all 20 Benchmark v2 scenarios × 4 models × 2 presets (**1,920 live model evaluations**) directly through `plugin/client/kernel.wasm`, `plugin/client/{bodies,handing}.js`, `plugin/server/{protocol,source,timeline,tools}.js`, and `plugin/skills/shared-window/SKILL.md` (`scripts/production-eval.mjs`), plus a live `omne` deployment integration check (`omne asset create plugin:screen-share --dir plugin` → `In use: yes` → real session agent calling `sharedwindow__picture(..., pointer: true)`):
+
+| Model (`high` effort, shipped `plugin/` pipeline) | Lean `pass@1` | Prime `pass@1` | Hard + Extreme (Lean / Prime) | Lean tools/q (`Entry.views` ring pulls) | Prime tools/q | Blind leaks (`A11`, Lean / Prime) |
+| --- | --- | --- | --- | --- | --- | --- |
+| `deepseek-v4.1-flash` | **92.5%** | **89.6%** | 70.8% / 70.8% | 0.76 (79 pulls) | 0.42 | **0/21** / 0 content leaks (2 format) |
+| `claude-haiku-5.5` | **92.1%** | **95.0%** | 68.8% / 79.2% | 0.57 (37 pulls) | 0.05 | **0/21** / **0/21** |
+| `gpt-6.2-sol` | **96.7%** | **97.1%** | 89.6% / **93.8%** | 0.53 (84 pulls) | 0.27 | **0/21** / **0/21** |
+| `claude-opus-5.5` | **96.7%** | **97.9%** | 85.4% / **91.7%** | 0.60 (61 pulls) | 0.10 | **0/21** / **0/21** |
+| **4-model pooled (960 evals/preset)** | **94.5%** (`fresh` **88.5%**) | **94.9%** (`fresh` **90.1%**) | **78.6%** / **83.9%** | **0.62** (261 pulls) | **0.21** | **0/84** (0 content leaks) |
+
 ## Lean, Full and Prime
 
 The plugin has one switch, **画面给多少**, a choice of three.
@@ -209,7 +251,8 @@ cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --workspace --locked
 node scripts/diff-builds.mjs            # native and WebAssembly answer the same bytes
 node --test tests/plugin/*.test.mjs     # the plugin's page and server side
-cargo run --locked -p screen-eval -- scenarios eval/scenarios   # the benchmark's inventory holds
+cargo run --locked -p screen-eval -- scenarios eval/scenarios      # Benchmark v1 inventory holds
+cargo run --locked -p screen-eval -- scenarios eval/scenarios-v2   # Benchmark v2 inventory holds
 ```
 
 Running the benchmark itself needs the community environments and a model key; see [docs/benchmark.md](docs/benchmark.md).
@@ -222,7 +265,7 @@ Running the benchmark itself needs the community environments and a model key; s
 | `crates/kernel` | The device kernel. Decides what to keep and what a sentence gets |
 | `crates/kernel-wasm` | The same kernel compiled to WebAssembly |
 | `crates/eval` | `screen-eval`: records, replays, asks, scores, sweeps and writes the report |
-| `eval/` | The 80 scenes and how to start their environments. No images or data files are here |
+| `eval/` | Benchmark v1 (`scenarios/`, 80 scenes) and Benchmark v2 (`scenarios-v2/`, 20 hard multi-turn scenes) and how to start their environments. No images or data files are here |
 | `journeys/` | Measures for real calls: alignment and usage |
 | `tests/plugin/` | Tests of the page and the server side |
 | `docs/` | Design, benchmark, report, method paper, recordings |

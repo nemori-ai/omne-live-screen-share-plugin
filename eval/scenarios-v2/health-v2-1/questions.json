@@ -1,0 +1,66 @@
+{
+  "questions": [
+    {
+      "id": "p1-pointed-plus-p4-pointed",
+      "ask": "把我最开始在第一位病人表里指的那个化验数值，加上我现在在第四位病人表里指的这个化验数值，总和是多少？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.05
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "ward-a": "18",
+        "ward-b": "3.96",
+        "ward-c": "109.2"
+      }
+    },
+    {
+      "id": "p2-pointed-code",
+      "ask": "On the second patient record I opened (two patients before this one), what was the test code of the row I pointed at?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "ward-a": "BUN",
+        "ward-b": "EOS",
+        "ward-c": "QRSAXIS"
+      }
+    },
+    {
+      "id": "p3-mrn",
+      "ask": "刚才翻过的第三位病人的病历号（ID）是什么？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 3,
+      "answer": {
+        "ward-a": "S6200102",
+        "ward-b": "S3241217",
+        "ward-c": "S1635224"
+      }
+    },
+    {
+      "id": "p1-born-year",
+      "ask": "What birth year (4 digits) was listed on the very first patient record of this call?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "ward-a": "1940",
+        "ward-b": "1989",
+        "ward-c": "2000"
+      }
+    }
+  ]
+}

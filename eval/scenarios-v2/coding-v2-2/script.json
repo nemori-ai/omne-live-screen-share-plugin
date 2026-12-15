@@ -1,0 +1,167 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scale": 2,
+  "window": "GitLabLeft",
+  "window2": "GitLabRight",
+  "settle": "networkidle",
+  "data": [
+    {
+      "id": "pair-a",
+      "w1": "/primer/design/-/graphs/main",
+      "top1": "Shawn Allen",
+      "top1_c": 95,
+      "sec1_c": 77,
+      "w2": "/thoughtbot/administrate/-/graphs/main",
+      "top2": "Grayson Wright",
+      "top2_c": 200,
+      "sec2_c": 190
+    },
+    {
+      "id": "pair-b",
+      "w1": "/umano/AndroidSlidingUpPanel/-/graphs/master",
+      "top1": "tokudu",
+      "top1_c": 150,
+      "sec1_c": 11,
+      "w2": "/yjlou/2019-nCov/-/graphs/master",
+      "top2": "Louis Lo",
+      "top2_c": 286,
+      "sec2_c": 50
+    },
+    {
+      "id": "pair-c",
+      "w1": "/facebook/create-react-app/-/graphs/main",
+      "top1": "Dan Abramov",
+      "top1_c": 634,
+      "sec1_c": 292,
+      "w2": "/eriklindernoren/PyTorch-GAN/-/graphs/master",
+      "top2": "Erik Linder-Norén",
+      "top2_c": 85,
+      "sec2_c": 60
+    }
+  ],
+  "takes": [
+    {
+      "question": "dual-window-top-commits-sum",
+      "open": "{w1}",
+      "open2": "{w2}",
+      "end": 12000,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "enter2": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "from": 2000,
+          "to": 4000,
+          "say": "这两个仓库的贡献者图表我同时打开共享了。",
+          "asks": false
+        },
+        {
+          "from": 6000,
+          "to": 10500,
+          "say": "并排开着的这两个 GitLab 贡献统计窗口里，两边排名第一的贡献者的提交数（commits）加起来一共是多少？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "dual-window-second-place-diff",
+      "open": "{w1}",
+      "open2": "{w2}",
+      "end": 12000,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "enter2": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "from": 2000,
+          "to": 4000,
+          "say": "这两个仓库的贡献者图表我同时打开共享了。",
+          "asks": false
+        },
+        {
+          "from": 6000,
+          "to": 10500,
+          "say": "Across the two shared GitLab windows, take the #2 contributor's commit count in each window: what is the absolute difference between those two numbers?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "both-top-contributors",
+      "open": "{w1}",
+      "open2": "{w2}",
+      "end": 12000,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "enter2": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "from": 2000,
+          "to": 4000,
+          "say": "这两个仓库的贡献者图表我同时打开共享了。",
+          "asks": false
+        },
+        {
+          "from": 6000,
+          "to": 10500,
+          "say": "这两个窗口里排名第一的贡献者分别叫什么名字？用逗号隔开。",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "ring-w1-branch-heading",
+      "open": "{w1}",
+      "open2": "{w2}",
+      "end": 12000,
+      "enter": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "enter2": [
+        {
+          "await": "div.col-lg-6.gl-my-5 h4"
+        }
+      ],
+      "events": [
+        {
+          "from": 2000,
+          "to": 4000,
+          "say": "这两个仓库的贡献者图表我同时打开共享了。",
+          "asks": false
+        },
+        {
+          "from": 6000,
+          "to": 10500,
+          "say": "In the first GitLab window, give the pixel coordinates \"x, y\" (in its 1280x800 picture, from top-left) of the \"Commits to ...\" heading above the main chart.",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

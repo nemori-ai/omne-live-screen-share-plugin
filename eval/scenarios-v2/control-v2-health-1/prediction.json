@@ -1,0 +1,34 @@
+{
+  "ways": {
+    "blind": {
+      "blind-patient-surname-trap": false,
+      "mid-sentence-row-override": false,
+      "pointer-retarget-mid-speech": false,
+      "ended-share-refusal": false
+    },
+    "words": {
+      "blind-patient-surname-trap": true,
+      "mid-sentence-row-override": true,
+      "pointer-retarget-mid-speech": true,
+      "ended-share-refusal": true
+    },
+    "lean": {
+      "blind-patient-surname-trap": true,
+      "mid-sentence-row-override": true,
+      "pointer-retarget-mid-speech": true,
+      "ended-share-refusal": true
+    },
+    "full": {
+      "blind-patient-surname-trap": true,
+      "mid-sentence-row-override": true,
+      "pointer-retarget-mid-speech": true,
+      "ended-share-refusal": true
+    },
+    "every": {
+      "blind-patient-surname-trap": false,
+      "mid-sentence-row-override": false,
+      "pointer-retarget-mid-speech": false,
+      "ended-share-refusal": false
+    }
+  }
+}

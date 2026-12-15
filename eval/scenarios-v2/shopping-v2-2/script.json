@@ -1,0 +1,281 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scale": 2,
+  "window": "ShopAsc",
+  "window2": "ShopDesc",
+  "settle": "networkidle",
+  "data": [
+    {
+      "id": "ugreen",
+      "asc": "/catalogsearch/result/index/?q=ugreen&product_list_order=price&product_list_dir=asc",
+      "desc": "/catalogsearch/result/index/?q=ugreen&product_list_order=price&product_list_dir=desc",
+      "p_asc1": 6.99,
+      "p_desc1": 38.99,
+      "p_desc2": 24.99,
+      "cnt": "21"
+    },
+    {
+      "id": "sephora",
+      "asc": "/catalogsearch/result/index/?q=sephora&product_list_order=price&product_list_dir=asc",
+      "desc": "/catalogsearch/result/index/?q=sephora&product_list_order=price&product_list_dir=desc",
+      "p_asc1": 10.99,
+      "p_desc1": 94.99,
+      "p_desc2": 60.95,
+      "cnt": "8"
+    },
+    {
+      "id": "perricone",
+      "asc": "/catalogsearch/result/index/?q=Perricone&product_list_order=price&product_list_dir=asc",
+      "desc": "/catalogsearch/result/index/?q=Perricone&product_list_order=price&product_list_dir=desc",
+      "p_asc1": 35.0,
+      "p_desc1": 149.0,
+      "p_desc2": 129.0,
+      "cnt": "4"
+    }
+  ],
+  "takes": [
+    {
+      "question": "dual-window-pointed-gap",
+      "open": "{asc}",
+      "open2": "{desc}",
+      "end": 13500,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        },
+        {
+          "await": ".toolbar-number"
+        }
+      ],
+      "enter2": [
+        {
+          "await": ".product-item-link"
+        },
+        {
+          "await": ".toolbar-number"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "stream": 1,
+          "scroll": 550
+        },
+        {
+          "at": 500,
+          "stream": 2,
+          "scroll": 550
+        },
+        {
+          "at": 1200,
+          "stream": 1,
+          "point": ":nth-match(.product-item .price, 1)",
+          "target": "w1_p1",
+          "rest": 1500
+        },
+        {
+          "from": 3000,
+          "to": 4800,
+          "say": "左边是从低到高排，右边是从高到低排。",
+          "asks": false
+        },
+        {
+          "at": 5400,
+          "stream": 2,
+          "point": ":nth-match(.product-item .price, 2)",
+          "target": "w2_p2",
+          "rest": 1600
+        },
+        {
+          "from": 8000,
+          "to": 12200,
+          "say": "并排共享的这两个搜索结果窗口里，我在第二个窗口指的价格减去我在第一个窗口指的价格，差多少美元？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "dual-window-pointed-sum",
+      "open": "{asc}",
+      "open2": "{desc}",
+      "end": 13500,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        },
+        {
+          "await": ".toolbar-number"
+        }
+      ],
+      "enter2": [
+        {
+          "await": ".product-item-link"
+        },
+        {
+          "await": ".toolbar-number"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "stream": 1,
+          "scroll": 550
+        },
+        {
+          "at": 500,
+          "stream": 2,
+          "scroll": 550
+        },
+        {
+          "at": 1200,
+          "stream": 1,
+          "point": ":nth-match(.product-item .price, 1)",
+          "target": "w1_p1",
+          "rest": 1500
+        },
+        {
+          "from": 3000,
+          "to": 4800,
+          "say": "左边是从低到高排，右边是从高到低排。",
+          "asks": false
+        },
+        {
+          "at": 5400,
+          "stream": 2,
+          "point": ":nth-match(.product-item .price, 2)",
+          "target": "w2_p2",
+          "rest": 1600
+        },
+        {
+          "from": 8000,
+          "to": 12200,
+          "say": "Add the price I pointed at in the first window and the price I pointed at in the second window: what is the total?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "top-of-desc-minus-top-of-asc",
+      "open": "{asc}",
+      "open2": "{desc}",
+      "end": 13500,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        },
+        {
+          "await": ".toolbar-number"
+        }
+      ],
+      "enter2": [
+        {
+          "await": ".product-item-link"
+        },
+        {
+          "await": ".toolbar-number"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "stream": 1,
+          "scroll": 550
+        },
+        {
+          "at": 500,
+          "stream": 2,
+          "scroll": 550
+        },
+        {
+          "at": 1200,
+          "stream": 1,
+          "point": ":nth-match(.product-item .price, 1)",
+          "target": "w1_p1",
+          "rest": 1500
+        },
+        {
+          "from": 3000,
+          "to": 4800,
+          "say": "左边是从低到高排，右边是从高到低排。",
+          "asks": false
+        },
+        {
+          "at": 5400,
+          "stream": 2,
+          "point": ":nth-match(.product-item .price, 2)",
+          "target": "w2_p2",
+          "rest": 1600
+        },
+        {
+          "from": 8000,
+          "to": 12200,
+          "say": "看这两个窗口：按价格从高到低排的那个窗口里排第一的价格，减去从低到高排的那个窗口里排第一的价格，差多少？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "ring-add-to-cart-or-first-price",
+      "open": "{asc}",
+      "open2": "{desc}",
+      "end": 13500,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        },
+        {
+          "await": ".toolbar-number"
+        }
+      ],
+      "enter2": [
+        {
+          "await": ".product-item-link"
+        },
+        {
+          "await": ".toolbar-number"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "stream": 1,
+          "scroll": 550
+        },
+        {
+          "at": 500,
+          "stream": 2,
+          "scroll": 550
+        },
+        {
+          "at": 1200,
+          "stream": 1,
+          "point": ":nth-match(.product-item .price, 1)",
+          "target": "w1_p1",
+          "rest": 1500
+        },
+        {
+          "from": 3000,
+          "to": 4800,
+          "say": "左边是从低到高排，右边是从高到低排。",
+          "asks": false
+        },
+        {
+          "at": 5400,
+          "stream": 2,
+          "point": ":nth-match(.product-item .price, 2)",
+          "target": "w2_p2",
+          "rest": 1600
+        },
+        {
+          "from": 8000,
+          "to": 12200,
+          "say": "In the first window, give the pixel coordinates \"x, y\" (in its 1280x800 picture, from top-left) of the first product's price.",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

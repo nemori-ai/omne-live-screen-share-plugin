@@ -1,6 +1,9 @@
 //! The kernel: events of the device in, what to keep and what to show for each sentence out.
 
-use std::{collections::BTreeMap, fmt};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    fmt,
+};
 
 use crate::{
     align::{self, Shot},
@@ -12,8 +15,9 @@ use crate::{
     merge::{self, Merged},
     params::Params,
     pick::{self, Blind, Class, Drift, Keep, Moved, PickEvent, PickState},
+    scale,
     units::{Ms, ShotId, Span, StreamId, WatchId},
-    words::{self, Part},
+    words::{self, Part, TimelineHint, UnpicturedPointer},
 };
 
 /// Something the device saw or heard.
@@ -185,8 +189,11 @@ pub struct Entry {
     pub level: Level,
     /// The words.
     pub text: String,
-    /// The pictures, in the order the words number them.
+    /// The pictures attached directly to this entry, in the order the words number them.
     pub pictures: Vec<Picture>,
+    /// Newly archived marked views of superseded screens not attached in [`Self::pictures`], to store on the
+    /// timeline once so `sharedwindow__picture(..., pointer: true)` can serve them without upfront prompt tokens.
+    pub views: Vec<Picture>,
 }
 
 /// What the kernel answers.
@@ -217,6 +224,27 @@ pub enum Effect {
     },
 }
 
+const MAX_ARCHIVED_SHOTS: usize = 24;
+const MAX_UNPICTURED_POINTER_SHOTS: usize = 8;
+const MAX_TIMELINE_HINTS: usize = 12;
+
+fn scaled_size(width: u32, height: u32, long_edge: u32) -> (u32, u32) {
+    let long = long_edge.max(1);
+    if width.max(height) <= long {
+        (width, height)
+    } else {
+        scale::fitted(width, height, long)
+    }
+}
+
+#[derive(Debug, Clone)]
+struct ArchivedRings {
+    rings: Vec<Dwell>,
+    marked: Vec<u8>,
+    size: (u32, u32),
+    pixels: Vec<(u32, u32)>,
+}
+
 #[derive(Debug)]
 struct Stream {
     label: String,
@@ -229,11 +257,19 @@ struct Stream {
     /// The screens kept, oldest first, and the pixels of the newest.
     kept: Vec<Shot>,
     kept_frame: Option<Image>,
+    /// Scaled picture dimensions `(width, height)` of each kept screen.
+    shot_sizes: BTreeMap<ShotId, (u32, u32)>,
+    /// Pointer rests and pre-rendered marked pictures of superseded kept screens, bounded in count.
+    archived: BTreeMap<ShotId, ArchivedRings>,
+    /// Superseded screens whose archived marked view has already been emitted to the timeline.
+    sent_views: BTreeSet<ShotId>,
     /// The frame in hand differs from the newest kept screen.
     newer: bool,
     dwells: Dwells,
     /// The newest kept screen a picture of which went with an entry.
     shown: Option<ShotId>,
+    /// Screens attached as pictures in the immediately preceding entry (already in `carry: 2` hand-over).
+    prev_entry_shots: Vec<ShotId>,
     blind: Option<Blind>,
 }
 
@@ -247,9 +283,13 @@ impl Stream {
             seen_since: Ms(0),
             kept: Vec::new(),
             kept_frame: None,
+            shot_sizes: BTreeMap::new(),
+            archived: BTreeMap::new(),
+            sent_views: BTreeSet::new(),
             newer: false,
             dwells: Dwells::new(params.resting),
             shown: None,
+            prev_entry_shots: Vec::new(),
             blind: None,
         }
     }
@@ -263,6 +303,51 @@ impl Stream {
             PickState::Blind { why } => Some(words::blind_as(Some(why))),
             PickState::Empty => Some(words::blind_as(None)),
             _ => None,
+        }
+    }
+
+    /// Archives any completed pointer rests on the screen being superseded at `since`, bounded in count.
+    fn archive_superseded(&mut self, since: Ms, params: &Params) {
+        let (Some(&prev_shot), Some(prev_frame)) = (self.kept.last(), self.kept_frame.as_ref())
+        else {
+            return;
+        };
+        let end = since.minus(1).max(prev_shot.since);
+        let prev_all: Vec<Dwell> = self
+            .dwells
+            .within(Span::new(prev_shot.since, end))
+            .into_iter()
+            .filter(|dwell| dwell.span.from < since)
+            .map(|mut dwell| {
+                dwell.span.from = dwell.span.from.max(prev_shot.since);
+                dwell.span.to = dwell.span.to.min(since);
+                dwell
+            })
+            .filter(|dwell| dwell.span.to.since(dwell.span.from) >= params.resting.min_ms)
+            .collect();
+        let prev_rings = prev_all[prev_all.len().saturating_sub(MAX_RINGS)..].to_vec();
+        if prev_rings.is_empty() {
+            return;
+        }
+        let places: Vec<_> = prev_rings.iter().map(|ring| ring.place).collect();
+        if let Ok(made) =
+            compose::marked_with_pixels(prev_frame, &places, params.long_edge, params.encoding)
+        {
+            self.archived.insert(
+                prev_shot.id,
+                ArchivedRings {
+                    rings: prev_rings,
+                    marked: made.bytes,
+                    size: made.size,
+                    pixels: made.pixels,
+                },
+            );
+            if self.archived.len() > MAX_ARCHIVED_SHOTS
+                && let Some(&oldest) = self.archived.keys().next()
+            {
+                self.archived.remove(&oldest);
+                self.sent_views.remove(&oldest);
+            }
         }
     }
 }
@@ -448,6 +533,9 @@ impl Kernel {
         let class = change
             .as_ref()
             .map_or(Class::Big, |change| class_of(change.per_mille(), &params));
+        if change.is_some() && matches!(class, Class::Small | Class::Big) {
+            held.dwells.cut_at(at);
+        }
         if change.as_ref().is_none_or(|change| !change.is_none()) {
             held.since = at;
             held.seen_since = at;
@@ -492,6 +580,10 @@ impl Kernel {
         } else {
             held.since
         };
+        if why != Keep::Refreshed {
+            held.archive_superseded(since, &params);
+        }
+        let frame = held.frame.as_ref()?;
         let shot = Shot {
             id: ShotId(self.next_shot),
             since,
@@ -499,6 +591,10 @@ impl Kernel {
             why,
         };
         self.next_shot += 1;
+        held.shot_sizes.insert(
+            shot.id,
+            scaled_size(frame.width(), frame.height(), params.long_edge),
+        );
         held.kept.push(shot);
         held.kept_frame = Some(frame.clone());
         Some(Effect::Keep(Kept {
@@ -547,16 +643,25 @@ impl Kernel {
         }
         let mut parts = Vec::new();
         let mut pictures = Vec::new();
+        let mut views = Vec::new();
         for ((id, each), own) in found.into_iter().zip(levels) {
-            let part = each.into_part(&self.streams[&id], own, budget);
+            let part = each.into_part(&self.streams[&id], own, budget, self.params.long_edge);
             if part.pictured > 0 {
                 self.pictures(id, &part, &mut pictures);
+            } else {
+                self.streams
+                    .get_mut(&id)
+                    .expect("an open stream is held")
+                    .prev_entry_shots
+                    .clear();
             }
-            self.streams
-                .get_mut(&id)
-                .expect("an open stream is held")
-                .dwells
-                .forget_before(window.from);
+            self.archived_views(id, &part, &mut views);
+            let held = self.streams.get_mut(&id).expect("an open stream is held");
+            let keep_from = held
+                .kept
+                .last()
+                .map_or(window.from, |shot| shot.since.min(window.from));
+            held.dwells.forget_before(keep_from);
             parts.push(part);
         }
         let text = words::entry_text(&parts, sentence);
@@ -566,8 +671,32 @@ impl Kernel {
             level,
             text,
             pictures,
+            views,
         }));
         effects
+    }
+
+    /// Emits archived marked views for unpictured earlier screens at most once per call, so timeline tools can
+    /// serve them on demand without attaching extra upfront images to the entry itself.
+    fn archived_views(&mut self, stream: StreamId, part: &Part, out: &mut Vec<Picture>) {
+        let held = self
+            .streams
+            .get_mut(&stream)
+            .expect("an open stream is held");
+        for item in &part.unpictured_pointers {
+            if held.sent_views.contains(&item.shot) {
+                continue;
+            }
+            if let Some(arch) = held.archived.get(&item.shot) {
+                held.sent_views.insert(item.shot);
+                out.push(Picture {
+                    stream,
+                    shot: item.shot,
+                    kind: PictureKind::Marked,
+                    bytes: Some(arch.marked.clone()),
+                });
+            }
+        }
     }
 
     /// Adds the pictures of one part, in the order its words number them, and notes its newest screen as shown.
@@ -578,15 +707,22 @@ impl Kernel {
             .get_mut(&stream)
             .expect("an open stream is held");
         let from = part.shots.len() - part.pictured;
+        held.prev_entry_shots = part.shots[from..].iter().map(|shot| shot.id).collect();
         let places: Vec<_> = part.rings.iter().map(|ring| ring.place).collect();
         for shot in &part.shots[from..] {
             let newest = part.shots.last().is_some_and(|last| last.id == shot.id);
-            let marked = (newest && part.marked)
-                .then_some(held.kept_frame.as_ref())
-                .flatten()
-                .and_then(|frame| {
+            let marked = if newest && part.marked {
+                held.kept_frame.as_ref().and_then(|frame| {
                     compose::marked(frame, &places, params.long_edge, params.encoding).ok()
-                });
+                })
+            } else if !newest {
+                held.archived.get(&shot.id).map(|arch| {
+                    held.sent_views.insert(shot.id);
+                    arch.marked.clone()
+                })
+            } else {
+                None
+            };
             let kind = if marked.is_some() {
                 PictureKind::Marked
             } else {
@@ -601,7 +737,7 @@ impl Kernel {
             held.shown = held.shown.max(Some(shot.id));
         }
         if let (true, Some(frame), Some(last), Some(shot)) = (
-            part.marked && part.pictured > 0,
+            part.has_close_up && part.pictured > 0,
             held.kept_frame.as_ref(),
             places.last(),
             part.shots.last(),
@@ -615,6 +751,62 @@ impl Kernel {
             });
         }
     }
+}
+
+fn hints_of(
+    held: &Stream,
+    newest_id: Option<ShotId>,
+    pictured_slice: &[Shot],
+) -> (Vec<UnpicturedPointer>, Vec<TimelineHint>) {
+    let unpictured: Vec<_> = held
+        .archived
+        .iter()
+        .filter(|(id, _)| {
+            newest_id.is_none_or(|newest| **id < newest)
+                && !pictured_slice.iter().any(|shot| shot.id == **id)
+        })
+        .collect();
+    let pointers = unpictured[unpictured
+        .len()
+        .saturating_sub(MAX_UNPICTURED_POINTER_SHOTS)..]
+        .iter()
+        .map(|(id, arch)| UnpicturedPointer {
+            shot: **id,
+            size: arch.size,
+            rests: arch
+                .rings
+                .iter()
+                .zip(&arch.pixels)
+                .map(|(ring, &px)| (ring.span, px))
+                .collect(),
+        })
+        .collect();
+    let unattached: Vec<(usize, &Shot)> = held
+        .kept
+        .iter()
+        .enumerate()
+        .filter(|(_, shot)| {
+            newest_id.is_none_or(|newest| shot.id < newest)
+                && !pictured_slice.iter().any(|shown| shown.id == shot.id)
+        })
+        .collect();
+    let hints = unattached[unattached.len().saturating_sub(MAX_TIMELINE_HINTS)..]
+        .iter()
+        .map(|(idx, shot)| {
+            let until = held
+                .kept
+                .get(idx + 1)
+                .map_or(shot.kept_at, |next| next.since);
+            TimelineHint {
+                shot: shot.id,
+                why: shot.why,
+                since: shot.since,
+                until,
+                had_pointer: held.archived.contains_key(&shot.id),
+            }
+        })
+        .collect();
+    (pointers, hints)
 }
 
 /// What a sentence finds of one stream.
@@ -633,12 +825,30 @@ impl Found {
     fn of(held: &Stream, window: Span, earlier: usize) -> Self {
         let unseen = held.unseen();
         let shots = align::shots_in(&held.kept, window);
-        let before = align::shots_before(&held.kept, &shots, earlier);
+        let before = if let Some(first) = shots.first() {
+            let at = held
+                .kept
+                .iter()
+                .position(|shot| shot.id == first.id)
+                .unwrap_or(0);
+            let candidates: Vec<Shot> = held.kept[..at]
+                .iter()
+                .copied()
+                .filter(|shot| !held.prev_entry_shots.contains(&shot.id))
+                .collect();
+            candidates[candidates.len().saturating_sub(earlier)..].to_vec()
+        } else {
+            Vec::new()
+        };
         let newest_since = shots.last().map_or(window.from, |shot| shot.since);
         let rested = held.dwells.within(window);
         let on_newest: Vec<Dwell> = rested
             .into_iter()
             .filter(|dwell| dwell.span.to >= newest_since)
+            .map(|mut dwell| {
+                dwell.span.from = dwell.span.from.max(newest_since);
+                dwell
+            })
             .collect();
         let rings = on_newest[on_newest.len().saturating_sub(MAX_RINGS)..].to_vec();
         let unshown = |shot: &&Shot| held.shown.is_none_or(|shown| shot.id > shown);
@@ -672,21 +882,60 @@ impl Found {
         }
     }
 
-    fn into_part(self, held: &Stream, level: Level, budget: usize) -> Part {
+    fn into_part(self, held: &Stream, level: Level, budget: usize, long_edge: u32) -> Part {
+        let needs_close_up = !self.rings.is_empty()
+            && held
+                .kept_frame
+                .as_ref()
+                .is_some_and(|frame| frame.width().max(frame.height()) > long_edge);
         let pictured = if level == Level::Pictures && self.unseen.is_none() {
-            let marked = usize::from(!self.rings.is_empty());
-            self.shots.len().min(budget.saturating_sub(marked).max(1))
+            let extra = usize::from(needs_close_up);
+            self.shots.len().min(budget.saturating_sub(extra).max(1))
         } else {
             0
         };
+        let from = self.shots.len() - pictured;
+        let newest_id = self.shots.last().map(|shot| shot.id);
+        let pictured_slice = &self.shots[from..];
+        let mut earlier_rings = Vec::new();
+        for shot in pictured_slice {
+            if Some(shot.id) != newest_id
+                && let Some(arch) = held.archived.get(&shot.id)
+            {
+                earlier_rings.push((shot.id, arch.rings.clone()));
+            }
+        }
+        let (unpictured_pointers, timeline_hints) = if self.unseen.is_none() {
+            hints_of(held, newest_id, pictured_slice)
+        } else {
+            (Vec::new(), Vec::new())
+        };
+        let picture_sizes: Vec<(ShotId, (u32, u32))> = pictured_slice
+            .iter()
+            .filter_map(|shot| held.shot_sizes.get(&shot.id).map(|&sz| (shot.id, sz)))
+            .collect();
+        let shot_until: Vec<Option<Ms>> = self
+            .shots
+            .iter()
+            .map(|shot| {
+                let idx = held.kept.iter().position(|k| k.id == shot.id)?;
+                held.kept.get(idx + 1).map(|next| next.since)
+            })
+            .collect();
         Part {
             label: held.label.clone(),
             unseen: self.unseen,
             marked: pictured > 0 && !self.rings.is_empty() && held.kept_frame.is_some(),
+            has_close_up: pictured > 0 && needs_close_up,
             pictured,
             earlier: self.earlier,
             shots: self.shots,
+            shot_until,
             rings: self.rings,
+            earlier_rings,
+            unpictured_pointers,
+            timeline_hints,
+            picture_sizes,
             changed: self.changed,
         }
     }

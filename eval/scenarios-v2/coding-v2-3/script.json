@@ -1,0 +1,266 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scale": 2,
+  "window": "Browser",
+  "settle": "networkidle",
+  "data": [
+    {
+      "id": "chain-1",
+      "commits_url": "/a11yproject/a11yproject.com/-/commits/main?offset=6",
+      "sha": "a323cbb6",
+      "day_tot": 3,
+      "graphs": "/vinta/awesome-python/-/graphs/master",
+      "top_c": 414,
+      "branch": "master",
+      "profile": "/vinta",
+      "loc": "Taipei, Taiwan"
+    },
+    {
+      "id": "chain-2",
+      "commits_url": "/a11yproject/a11yproject.com/-/commits/main?offset=5",
+      "sha": "081f0af1",
+      "day_tot": 1,
+      "graphs": "/dehenne/awesome-visibility/-/graphs/master",
+      "top_c": 51,
+      "branch": "master",
+      "profile": "/dehenne",
+      "loc": "Germany"
+    },
+    {
+      "id": "chain-3",
+      "commits_url": "/byteblaze/a11y-webring.club/-/commits/main?offset=26",
+      "sha": "83b787cf",
+      "day_tot": 13,
+      "graphs": "/amwhalen/archive-my-tweets/-/graphs/php52",
+      "top_c": 14,
+      "branch": "php52",
+      "profile": "/amwhalen",
+      "loc": "Massachusetts"
+    }
+  ],
+  "takes": [
+    {
+      "question": "first-pointed-sha",
+      "open": "{commits_url}",
+      "end": 19500,
+      "enter": [
+        {
+          "await": "li.commit"
+        },
+        {
+          "click": ".gl-alert .gl-dismiss-btn, li.commit-header"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "point": ":nth-match(li.commit .commit-sha-group .label-monospace, 1)",
+          "target": "first_sha",
+          "rest": 1600
+        },
+        {
+          "from": 2600,
+          "to": 4400,
+          "say": "先看这条提交的短哈希和当天的提交条数。",
+          "asks": false
+        },
+        {
+          "at": 5000,
+          "open": "{graphs}"
+        },
+        {
+          "at": 5000,
+          "await": "div.col-lg-6.gl-my-5 h4"
+        },
+        {
+          "from": 7500,
+          "to": 9200,
+          "say": "再看这个分支的榜首贡献者，接着点进他的主页。",
+          "asks": false
+        },
+        {
+          "at": 9800,
+          "open": "{profile}"
+        },
+        {
+          "at": 9800,
+          "await": ".user-info h1"
+        },
+        {
+          "from": 13500,
+          "to": 18000,
+          "say": "回到最开始第一个提交列表页面，我鼠标指过的那条 commit 的 8 位短哈希（SHA）是什么？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "middle-graph-commits-plus-first-day",
+      "open": "{commits_url}",
+      "end": 19500,
+      "enter": [
+        {
+          "await": "li.commit"
+        },
+        {
+          "click": ".gl-alert .gl-dismiss-btn, li.commit-header"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "point": ":nth-match(li.commit .commit-sha-group .label-monospace, 1)",
+          "target": "first_sha",
+          "rest": 1600
+        },
+        {
+          "from": 2600,
+          "to": 4400,
+          "say": "先看这条提交的短哈希和当天的提交条数。",
+          "asks": false
+        },
+        {
+          "at": 5000,
+          "open": "{graphs}"
+        },
+        {
+          "at": 5000,
+          "await": "div.col-lg-6.gl-my-5 h4"
+        },
+        {
+          "from": 7500,
+          "to": 9200,
+          "say": "再看这个分支的榜首贡献者，接着点进他的主页。",
+          "asks": false
+        },
+        {
+          "at": 9800,
+          "open": "{profile}"
+        },
+        {
+          "at": 9800,
+          "await": ".user-info h1"
+        },
+        {
+          "from": 13500,
+          "to": 18000,
+          "say": "Add the number of commits shown under the first day header on the first page and the top contributor's commits on the second (graph) page: what is the sum?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "middle-graph-branch-and-now-loc",
+      "open": "{commits_url}",
+      "end": 19500,
+      "enter": [
+        {
+          "await": "li.commit"
+        },
+        {
+          "click": ".gl-alert .gl-dismiss-btn, li.commit-header"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "point": ":nth-match(li.commit .commit-sha-group .label-monospace, 1)",
+          "target": "first_sha",
+          "rest": 1600
+        },
+        {
+          "from": 2600,
+          "to": 4400,
+          "say": "先看这条提交的短哈希和当天的提交条数。",
+          "asks": false
+        },
+        {
+          "at": 5000,
+          "open": "{graphs}"
+        },
+        {
+          "at": 5000,
+          "await": "div.col-lg-6.gl-my-5 h4"
+        },
+        {
+          "from": 7500,
+          "to": 9200,
+          "say": "再看这个分支的榜首贡献者，接着点进他的主页。",
+          "asks": false
+        },
+        {
+          "at": 9800,
+          "open": "{profile}"
+        },
+        {
+          "at": 9800,
+          "await": ".user-info h1"
+        },
+        {
+          "from": 13500,
+          "to": 18000,
+          "say": "把中间第二页图表统计的分支名，和现在第三页个人资料上的所在地（location），用逗号隔开告诉我。",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "ring-profile-heading",
+      "open": "{commits_url}",
+      "end": 19500,
+      "enter": [
+        {
+          "await": "li.commit"
+        },
+        {
+          "click": ".gl-alert .gl-dismiss-btn, li.commit-header"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "point": ":nth-match(li.commit .commit-sha-group .label-monospace, 1)",
+          "target": "first_sha",
+          "rest": 1600
+        },
+        {
+          "from": 2600,
+          "to": 4400,
+          "say": "先看这条提交的短哈希和当天的提交条数。",
+          "asks": false
+        },
+        {
+          "at": 5000,
+          "open": "{graphs}"
+        },
+        {
+          "at": 5000,
+          "await": "div.col-lg-6.gl-my-5 h4"
+        },
+        {
+          "from": 7500,
+          "to": 9200,
+          "say": "再看这个分支的榜首贡献者，接着点进他的主页。",
+          "asks": false
+        },
+        {
+          "at": 9800,
+          "open": "{profile}"
+        },
+        {
+          "at": 9800,
+          "await": ".user-info h1"
+        },
+        {
+          "from": 13500,
+          "to": 18000,
+          "say": "On this current profile page, give the pixel coordinates \"x, y\" (in its 1280x800 picture, from top-left) of the user's full-name heading.",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

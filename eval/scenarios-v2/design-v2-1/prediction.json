@@ -1,0 +1,34 @@
+{
+  "ways": {
+    "blind": {
+      "first-pointed-plus-now": false,
+      "second-screen-pointed-score": false,
+      "max-icons-across-five": false,
+      "third-screen-task": false
+    },
+    "words": {
+      "first-pointed-plus-now": true,
+      "second-screen-pointed-score": true,
+      "max-icons-across-five": true,
+      "third-screen-task": true
+    },
+    "lean": {
+      "first-pointed-plus-now": true,
+      "second-screen-pointed-score": true,
+      "max-icons-across-five": true,
+      "third-screen-task": true
+    },
+    "full": {
+      "first-pointed-plus-now": true,
+      "second-screen-pointed-score": true,
+      "max-icons-across-five": true,
+      "third-screen-task": true
+    },
+    "every": {
+      "first-pointed-plus-now": false,
+      "second-screen-pointed-score": false,
+      "max-icons-across-five": false,
+      "third-screen-task": false
+    }
+  }
+}

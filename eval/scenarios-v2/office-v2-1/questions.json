@@ -1,0 +1,66 @@
+{
+  "questions": [
+    {
+      "id": "first-of-four-filename",
+      "ask": "我这一通连续开了四个表格，最开始第一个打开的文件名叫什么（含 .xlsx）？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "chain-a": "SalesRep.xlsx",
+        "chain-b": "IncomeStatement2.xlsx",
+        "chain-c": "WeeklySales.xlsx"
+      }
+    },
+    {
+      "id": "first-plus-fourth-metric",
+      "ask": "把第一个表格里 {item1} 的数值，加上我现在开的第四个表格里 {item4} 的数值，和是多少？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.5
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "chain-a": "5627",
+        "chain-b": "83146",
+        "chain-c": "179728"
+      }
+    },
+    {
+      "id": "second-of-four-col-c-header",
+      "ask": "In the second workbook of the four I opened (two files before this one), what was the header in column C (the third column of the main table)?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "chain-a": "Sales Return",
+        "chain-b": "COGS",
+        "chain-c": "Q2"
+      }
+    },
+    {
+      "id": "first-metric-alone",
+      "ask": "Going all the way back to the very first spreadsheet I opened in this call, what was the number for {item1}?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.5
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "chain-a": "767",
+        "chain-b": "82394",
+        "chain-c": "101728"
+      }
+    }
+  ]
+}

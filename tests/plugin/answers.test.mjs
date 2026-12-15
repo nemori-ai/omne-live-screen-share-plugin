@@ -43,6 +43,7 @@ test('entry answers what it declares, taken or not', async () => {
   const said = { call: CALL, session: 's', request: 'r-1', text: 'one', contents: [REF] }
   assert.deepEqual(await asked('entry', said), [])
   assert.deepEqual(await asked('entry', { ...said, request: 'r-2', wake: true }), [])
+  assert.deepEqual(await asked('entry', { ...said, request: 'r-3', contents: [], blind: true }), [])
 })
 
 test('watching answers what it declares with nothing waiting, and with everything the agent can ask for', async () => {

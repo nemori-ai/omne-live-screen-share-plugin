@@ -1,0 +1,34 @@
+{
+  "ways": {
+    "blind": {
+      "page1-pointed-plus-page3-pointed": false,
+      "page1-pointed-alone": false,
+      "page2-pointed-price": false,
+      "page1-cheapest-after-scroll": false
+    },
+    "words": {
+      "page1-pointed-plus-page3-pointed": true,
+      "page1-pointed-alone": true,
+      "page2-pointed-price": true,
+      "page1-cheapest-after-scroll": true
+    },
+    "lean": {
+      "page1-pointed-plus-page3-pointed": true,
+      "page1-pointed-alone": true,
+      "page2-pointed-price": true,
+      "page1-cheapest-after-scroll": true
+    },
+    "full": {
+      "page1-pointed-plus-page3-pointed": true,
+      "page1-pointed-alone": true,
+      "page2-pointed-price": true,
+      "page1-cheapest-after-scroll": true
+    },
+    "every": {
+      "page1-pointed-plus-page3-pointed": false,
+      "page1-pointed-alone": false,
+      "page2-pointed-price": false,
+      "page1-cheapest-after-scroll": false
+    }
+  }
+}

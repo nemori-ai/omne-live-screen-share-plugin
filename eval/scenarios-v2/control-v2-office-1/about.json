@@ -1,0 +1,14 @@
+{
+  "id": "control-v2-office-1",
+  "title": "Office adversarial controls: mid-session pause refusal, Unicode formula normalization, spoken revision",
+  "domain": "office",
+  "tier": "control",
+  "arena": "office",
+  "layer": 2,
+  "data": "SalesRep, IncomeStatement2, and WeeklySales.",
+  "licence": "The files are fetched from OSWorld's file cache at run time (Apache-2.0); none is held here.",
+  "source": "OSWorld LibreOffice Calc task files from https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache (Apache-2.0), pinned by sha256 in eval/arenas/office/arena.json. Retrieved 2026-12-10.",
+  "family": "osworld-calc-adversarial-controls",
+  "version": 1,
+  "split": "holdout"
+}

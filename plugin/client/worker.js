@@ -27,6 +27,8 @@ self.onmessage = async message => {
       if (effect.picture instanceof Uint8Array) bytes.push(effect.picture.buffer)
       for (const one of effect.pictures ?? [])
         if (one.picture instanceof Uint8Array) bytes.push(one.picture.buffer)
+      for (const one of effect.views ?? [])
+        if (one.picture instanceof Uint8Array) bytes.push(one.picture.buffer)
     }
     self.postMessage({ id, effects }, bytes)
   } catch (failure) {

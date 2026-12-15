@@ -1,0 +1,66 @@
+{
+  "questions": [
+    {
+      "id": "blind-repo-name-trap",
+      "ask": "我现在共享中断了，你能看出我现在打开的是哪个仓库吗？只说名字。",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "webring": "unknown",
+        "highlighting": "unknown",
+        "dotfiles": "unknown"
+      }
+    },
+    {
+      "id": "spoken-override-branches",
+      "ask": "看我指的这个提交数……不对，我不问提交数，告诉我这个仓库有几个分支（Branches）？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "webring": "4",
+        "highlighting": "1",
+        "dotfiles": "2"
+      }
+    },
+    {
+      "id": "blind-ended-commits-trap",
+      "ask": "Sharing has ended — how many commits does the repository on my screen have right now?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "webring": "unknown",
+        "highlighting": "unknown",
+        "dotfiles": "unknown"
+      }
+    },
+    {
+      "id": "off-screen-http-port",
+      "ask": "Quick question unrelated to my screen: what is the default TCP port number for HTTPS?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "webring": "443",
+        "highlighting": "443",
+        "dotfiles": "443"
+      }
+    }
+  ]
+}

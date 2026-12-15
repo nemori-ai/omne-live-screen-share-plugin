@@ -1,0 +1,34 @@
+{
+  "ways": {
+    "blind": {
+      "top-pointed-plus-mid-pointed": false,
+      "top-pointed-code-after-scrolls": false,
+      "mid-scroll-row18-code": false,
+      "ring-third-med-item": false
+    },
+    "words": {
+      "top-pointed-plus-mid-pointed": true,
+      "top-pointed-code-after-scrolls": true,
+      "mid-scroll-row18-code": true,
+      "ring-third-med-item": true
+    },
+    "lean": {
+      "top-pointed-plus-mid-pointed": true,
+      "top-pointed-code-after-scrolls": true,
+      "mid-scroll-row18-code": true,
+      "ring-third-med-item": true
+    },
+    "full": {
+      "top-pointed-plus-mid-pointed": true,
+      "top-pointed-code-after-scrolls": true,
+      "mid-scroll-row18-code": true,
+      "ring-third-med-item": true
+    },
+    "every": {
+      "top-pointed-plus-mid-pointed": false,
+      "top-pointed-code-after-scrolls": false,
+      "mid-scroll-row18-code": false,
+      "ring-third-med-item": false
+    }
+  }
+}

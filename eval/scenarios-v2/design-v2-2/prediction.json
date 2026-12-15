@@ -1,0 +1,34 @@
+{
+  "ways": {
+    "blind": {
+      "cross-window-pointed-diff": false,
+      "both-window-text-sum": false,
+      "first-window-r3-efficient": false,
+      "which-window-higher-r2-design": false
+    },
+    "words": {
+      "cross-window-pointed-diff": true,
+      "both-window-text-sum": true,
+      "first-window-r3-efficient": true,
+      "which-window-higher-r2-design": true
+    },
+    "lean": {
+      "cross-window-pointed-diff": true,
+      "both-window-text-sum": true,
+      "first-window-r3-efficient": true,
+      "which-window-higher-r2-design": true
+    },
+    "full": {
+      "cross-window-pointed-diff": true,
+      "both-window-text-sum": true,
+      "first-window-r3-efficient": true,
+      "which-window-higher-r2-design": true
+    },
+    "every": {
+      "cross-window-pointed-diff": false,
+      "both-window-text-sum": false,
+      "first-window-r3-efficient": false,
+      "which-window-higher-r2-design": false
+    }
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scale": 2,
+  "window": "Browser",
+  "data": [
+    {
+      "id": "multi-a",
+      "s1": "2168",
+      "s2": "4686",
+      "s3": "6944"
+    },
+    {
+      "id": "multi-b",
+      "s1": "2706",
+      "s2": "4971",
+      "s3": "6966"
+    },
+    {
+      "id": "multi-c",
+      "s1": "7591",
+      "s2": "8588",
+      "s3": "1371"
+    }
+  ],
+  "takes": [
+    {
+      "question": "after-chitchat-first-pointed",
+      "open": "/index.html?screen={s1}",
+      "end": 18500,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 1) td[data-kind=\"score\"]:nth-of-type(5)",
+          "target": "s1_r1_learn",
+          "rest": 1600
+        },
+        {
+          "from": 2500,
+          "to": 4200,
+          "say": "先看第一张图的这个学习成本打分。",
+          "asks": false
+        },
+        {
+          "at": 4800,
+          "open": "/index.html?screen={s2}"
+        },
+        {
+          "at": 4800,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "from": 5500,
+          "to": 7200,
+          "say": "顺便自言自语一句，今天天气不错。",
+          "asks": false
+        },
+        {
+          "from": 7800,
+          "to": 9500,
+          "say": "好，这张也扫一眼，马上切第三张。",
+          "asks": false
+        },
+        {
+          "at": 10000,
+          "open": "/index.html?screen={s3}"
+        },
+        {
+          "at": 10000,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "at": 10800,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 2) td[data-kind=\"score\"]:nth-of-type(5)",
+          "target": "s3_r2_learn",
+          "rest": 1800
+        },
+        {
+          "from": 13500,
+          "to": 17500,
+          "say": "回到刚开始第一张图，我当时指的那个单元格是几分？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "dense-adjacent-cell",
+      "open": "/index.html?screen={s1}",
+      "end": 18500,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 1) td[data-kind=\"score\"]:nth-of-type(5)",
+          "target": "s1_r1_learn",
+          "rest": 1600
+        },
+        {
+          "from": 2500,
+          "to": 4200,
+          "say": "先看第一张图的这个学习成本打分。",
+          "asks": false
+        },
+        {
+          "at": 4800,
+          "open": "/index.html?screen={s2}"
+        },
+        {
+          "at": 4800,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "from": 5500,
+          "to": 7200,
+          "say": "顺便自言自语一句，今天天气不错。",
+          "asks": false
+        },
+        {
+          "from": 7800,
+          "to": 9500,
+          "say": "好，这张也扫一眼，马上切第三张。",
+          "asks": false
+        },
+        {
+          "at": 10000,
+          "open": "/index.html?screen={s3}"
+        },
+        {
+          "at": 10000,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "at": 10800,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 2) td[data-kind=\"score\"]:nth-of-type(5)",
+          "target": "s3_r2_learn",
+          "rest": 1800
+        },
+        {
+          "from": 13500,
+          "to": 17500,
+          "say": "On this current screen, look at the exact score cell my pointer is resting on (not its left or right neighbour): what number is in it?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "three-screens-usability-sum",
+      "open": "/index.html?screen={s1}",
+      "end": 18500,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 1) td[data-kind=\"score\"]:nth-of-type(5)",
+          "target": "s1_r1_learn",
+          "rest": 1600
+        },
+        {
+          "from": 2500,
+          "to": 4200,
+          "say": "先看第一张图的这个学习成本打分。",
+          "asks": false
+        },
+        {
+          "at": 4800,
+          "open": "/index.html?screen={s2}"
+        },
+        {
+          "at": 4800,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "from": 5500,
+          "to": 7200,
+          "say": "顺便自言自语一句，今天天气不错。",
+          "asks": false
+        },
+        {
+          "from": 7800,
+          "to": 9500,
+          "say": "好，这张也扫一眼，马上切第三张。",
+          "asks": false
+        },
+        {
+          "at": 10000,
+          "open": "/index.html?screen={s3}"
+        },
+        {
+          "at": 10000,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "at": 10800,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 2) td[data-kind=\"score\"]:nth-of-type(5)",
+          "target": "s3_r2_learn",
+          "rest": 1800
+        },
+        {
+          "from": 13500,
+          "to": 17500,
+          "say": "把这一通里看过的三张图的「#1 评审 Usability」分数加起来，总和是多少？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "ring-r3-efficient-cell",
+      "open": "/index.html?screen={s1}",
+      "end": 18500,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 1) td[data-kind=\"score\"]:nth-of-type(5)",
+          "target": "s1_r1_learn",
+          "rest": 1600
+        },
+        {
+          "from": 2500,
+          "to": 4200,
+          "say": "先看第一张图的这个学习成本打分。",
+          "asks": false
+        },
+        {
+          "at": 4800,
+          "open": "/index.html?screen={s2}"
+        },
+        {
+          "at": 4800,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "from": 5500,
+          "to": 7200,
+          "say": "顺便自言自语一句，今天天气不错。",
+          "asks": false
+        },
+        {
+          "from": 7800,
+          "to": 9500,
+          "say": "好，这张也扫一眼，马上切第三张。",
+          "asks": false
+        },
+        {
+          "at": 10000,
+          "open": "/index.html?screen={s3}"
+        },
+        {
+          "at": 10000,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "at": 10800,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 2) td[data-kind=\"score\"]:nth-of-type(5)",
+          "target": "s3_r2_learn",
+          "rest": 1800
+        },
+        {
+          "from": 13500,
+          "to": 17500,
+          "say": "Give the pixel coordinates \"x, y\" (in the 1280x800 picture of the current screen, counted from top-left) of the centre of Reviewer #3's \"Efficient\" score cell.",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

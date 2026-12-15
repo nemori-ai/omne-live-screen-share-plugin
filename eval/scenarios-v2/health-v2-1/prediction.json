@@ -1,0 +1,34 @@
+{
+  "ways": {
+    "blind": {
+      "p1-pointed-plus-p4-pointed": false,
+      "p2-pointed-code": false,
+      "p3-mrn": false,
+      "p1-born-year": false
+    },
+    "words": {
+      "p1-pointed-plus-p4-pointed": true,
+      "p2-pointed-code": true,
+      "p3-mrn": true,
+      "p1-born-year": true
+    },
+    "lean": {
+      "p1-pointed-plus-p4-pointed": true,
+      "p2-pointed-code": true,
+      "p3-mrn": true,
+      "p1-born-year": true
+    },
+    "full": {
+      "p1-pointed-plus-p4-pointed": true,
+      "p2-pointed-code": true,
+      "p3-mrn": true,
+      "p1-born-year": true
+    },
+    "every": {
+      "p1-pointed-plus-p4-pointed": false,
+      "p2-pointed-code": false,
+      "p3-mrn": false,
+      "p1-born-year": false
+    }
+  }
+}

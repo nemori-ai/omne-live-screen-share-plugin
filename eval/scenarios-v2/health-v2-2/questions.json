@@ -1,0 +1,66 @@
+{
+  "questions": [
+    {
+      "id": "cross-window-ag-gap",
+      "ask": "并排共享的这两个病人窗口里，两人 AG 那一行的结果相差多少（取绝对值）？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.05
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "pair-1": "5",
+        "pair-2": "3",
+        "pair-3": "2"
+      }
+    },
+    {
+      "id": "cross-window-pointed-sum",
+      "ask": "Add the lab value I pointed at in the first window and the lab value I pointed at in the second window: what is their sum?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.05
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "pair-1": "119.1",
+        "pair-2": "10.7",
+        "pair-3": "109.2"
+      }
+    },
+    {
+      "id": "older-patient-mrn",
+      "ask": "这两个窗口里的病人，出生年份更早（年纪更大）的那一位，他的病历号（ID）是什么？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "pair-1": "S3032536",
+        "pair-2": "S2154941",
+        "pair-3": "S6541353"
+      }
+    },
+    {
+      "id": "left-window-med2-after-right-scroll",
+      "ask": "In the first window (scrolled down to Medications), what is the first word of the 2nd medication on the list?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "pair-1": "AMLODIPINE",
+        "pair-2": "ACETAMINOPHEN",
+        "pair-3": "AMIODARONE"
+      }
+    }
+  ]
+}

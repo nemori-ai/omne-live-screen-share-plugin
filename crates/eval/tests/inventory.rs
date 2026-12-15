@@ -286,6 +286,29 @@ fn words_filled_from_a_field_every_piece_carries_is_no_fault() {
 }
 
 #[test]
+fn benchmark_v2_accepts_extreme_tier_and_four_question_controls_and_catches_missing_scenes() {
+    let mut listed = Vec::new();
+    for domain in DOMAINS {
+        for (number, tier) in [(1, "middle"), (2, "hard"), (3, "extreme")] {
+            listed.push(whole(&format!("{domain}-v2-{number}"), domain, tier));
+        }
+        let mut control = whole(&format!("control-v2-{domain}-1"), domain, "control");
+        control.questions.questions = ["a", "b", "c", "d"]
+            .into_iter()
+            .map(|each| question(each, Needs::Nothing))
+            .collect();
+        listed.push(control);
+    }
+    assert_eq!(inventory::faults_v2(&listed), Vec::new());
+
+    listed.pop();
+    assert_eq!(
+        inventory::faults_v2(&listed)[0].clause,
+        "there are five controls beside them"
+    );
+}
+
+#[test]
 fn a_way_or_a_question_left_out_of_the_prediction_is_a_fault() {
     let mut listed = benchmark();
     listed[0].prediction.ways.remove("every");

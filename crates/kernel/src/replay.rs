@@ -191,12 +191,13 @@ impl fmt::Display for Written<'_> {
                 Effect::Entry(entry) => {
                     writeln!(
                         f,
-                        "entry from={} to={} row={:?} level={:?} pictures={}",
+                        "entry from={} to={} row={:?} level={:?} pictures={} views={}",
                         entry.sentence.from.0,
                         entry.sentence.to.0,
                         entry.row,
                         entry.level,
-                        entry.pictures.len()
+                        entry.pictures.len(),
+                        entry.views.len()
                     )?;
                     for picture in &entry.pictures {
                         let bytes = picture.bytes.as_deref();
@@ -206,6 +207,18 @@ impl fmt::Display for Written<'_> {
                             picture.stream.0,
                             picture.shot.0,
                             kind(picture.kind),
+                            bytes.map_or(0, <[u8]>::len),
+                            bytes.map_or(0, fnv1a64)
+                        )?;
+                    }
+                    for view in &entry.views {
+                        let bytes = view.bytes.as_deref();
+                        writeln!(
+                            f,
+                            "  view stream={} shot={} {} bytes={} fnv={:016x}",
+                            view.stream.0,
+                            view.shot.0,
+                            kind(view.kind),
                             bytes.map_or(0, <[u8]>::len),
                             bytes.map_or(0, fnv1a64)
                         )?;

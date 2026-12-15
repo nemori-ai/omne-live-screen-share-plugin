@@ -1,0 +1,34 @@
+{
+  "ways": {
+    "blind": {
+      "r1-pointed-commits-plus-r2-commits": false,
+      "second-screen-package-version": false,
+      "third-screen-issue-number-and-status": false,
+      "first-repo-pointed-commits-alone": false
+    },
+    "words": {
+      "r1-pointed-commits-plus-r2-commits": true,
+      "second-screen-package-version": true,
+      "third-screen-issue-number-and-status": true,
+      "first-repo-pointed-commits-alone": true
+    },
+    "lean": {
+      "r1-pointed-commits-plus-r2-commits": true,
+      "second-screen-package-version": true,
+      "third-screen-issue-number-and-status": true,
+      "first-repo-pointed-commits-alone": true
+    },
+    "full": {
+      "r1-pointed-commits-plus-r2-commits": true,
+      "second-screen-package-version": true,
+      "third-screen-issue-number-and-status": true,
+      "first-repo-pointed-commits-alone": true
+    },
+    "every": {
+      "r1-pointed-commits-plus-r2-commits": false,
+      "second-screen-package-version": false,
+      "third-screen-issue-number-and-status": false,
+      "first-repo-pointed-commits-alone": false
+    }
+  }
+}

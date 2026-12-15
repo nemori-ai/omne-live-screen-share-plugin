@@ -1,0 +1,14 @@
+{
+  "id": "control-v2-shopping-1",
+  "title": "Shopping adversarial controls: blind window title trap, spoken override, NH3 subscript, mid-sentence pointer move",
+  "domain": "shopping",
+  "tier": "control",
+  "arena": "shopping",
+  "layer": 1,
+  "data": "Three One Stop Market product pages.",
+  "licence": "See the arena. No page, picture or text of the shop is in this repository. Task ids and paraphrases are from WebArena-Verified (Apache-2.0).",
+  "source": "WebArena-Verified (https://github.com/ServiceNow/webarena-verified, Apache-2.0). Retrieved 2026-12-10.",
+  "family": "webarena-shop-adversarial-controls",
+  "version": 1,
+  "split": "fresh"
+}

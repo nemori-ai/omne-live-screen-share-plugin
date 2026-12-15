@@ -1,0 +1,34 @@
+{
+  "ways": {
+    "blind": {
+      "cross-window-ag-gap": false,
+      "cross-window-pointed-sum": false,
+      "older-patient-mrn": false,
+      "left-window-med2-after-right-scroll": false
+    },
+    "words": {
+      "cross-window-ag-gap": true,
+      "cross-window-pointed-sum": true,
+      "older-patient-mrn": true,
+      "left-window-med2-after-right-scroll": true
+    },
+    "lean": {
+      "cross-window-ag-gap": true,
+      "cross-window-pointed-sum": true,
+      "older-patient-mrn": true,
+      "left-window-med2-after-right-scroll": true
+    },
+    "full": {
+      "cross-window-ag-gap": true,
+      "cross-window-pointed-sum": true,
+      "older-patient-mrn": true,
+      "left-window-med2-after-right-scroll": true
+    },
+    "every": {
+      "cross-window-ag-gap": false,
+      "cross-window-pointed-sum": false,
+      "older-patient-mrn": false,
+      "left-window-med2-after-right-scroll": false
+    }
+  }
+}

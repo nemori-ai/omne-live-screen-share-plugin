@@ -1,0 +1,34 @@
+{
+  "ways": {
+    "blind": {
+      "first-pointed-sha": false,
+      "middle-graph-commits-plus-first-day": false,
+      "middle-graph-branch-and-now-loc": false,
+      "ring-profile-heading": false
+    },
+    "words": {
+      "first-pointed-sha": true,
+      "middle-graph-commits-plus-first-day": true,
+      "middle-graph-branch-and-now-loc": true,
+      "ring-profile-heading": true
+    },
+    "lean": {
+      "first-pointed-sha": true,
+      "middle-graph-commits-plus-first-day": true,
+      "middle-graph-branch-and-now-loc": true,
+      "ring-profile-heading": true
+    },
+    "full": {
+      "first-pointed-sha": true,
+      "middle-graph-commits-plus-first-day": true,
+      "middle-graph-branch-and-now-loc": true,
+      "ring-profile-heading": true
+    },
+    "every": {
+      "first-pointed-sha": false,
+      "middle-graph-commits-plus-first-day": false,
+      "middle-graph-branch-and-now-loc": false,
+      "ring-profile-heading": false
+    }
+  }
+}

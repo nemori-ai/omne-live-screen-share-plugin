@@ -562,7 +562,17 @@ pub fn report_all(
         "--- | ".repeat(listed.len()),
     );
     let mut slices: Vec<(String, Only)> = vec![("全部".to_owned(), Box::new(all))];
-    for tier in ["easy", "middle", "hard", "control"] {
+    let mut tiers = vec!["easy", "middle", "hard"];
+    if found
+        .each
+        .values()
+        .flatten()
+        .any(|one| one.tier == "extreme")
+    {
+        tiers.push("extreme");
+    }
+    tiers.push("control");
+    for tier in tiers {
         slices.push((
             format!("档 {tier}"),
             Box::new(move |one: &One| one.tier == tier),

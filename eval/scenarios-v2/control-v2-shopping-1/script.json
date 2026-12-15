@@ -1,0 +1,140 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scale": 2,
+  "window": "Browser",
+  "settle": "networkidle",
+  "data": [
+    {
+      "id": "gingerbread",
+      "path": "/pre-baked-gingerbread-house-kit-value-pack-17-oz-pack-of-2-total-34-oz.html",
+      "sku": "B08PCSHBXY",
+      "rev": "1"
+    },
+    {
+      "id": "v8",
+      "path": "/v8-energy-healthy-energy-drink-steady-energy-from-black-and-green-tea-pomegranate-blueberry-8-ounce-can-pack-of-24.html",
+      "sku": "B00CPTR7WS",
+      "rev": "12"
+    },
+    {
+      "id": "tea",
+      "path": "/elmwood-inn-fine-teas-orange-vanilla-caffeine-free-fruit-infusion-16-ounce-pouch.html",
+      "sku": "B0040WHKIY",
+      "rev": "4"
+    }
+  ],
+  "takes": [
+    {
+      "question": "blind-product-title-trap",
+      "open": "{path}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": ".product-info-price .price"
+        },
+        {
+          "await": ".product.attribute.sku .value"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 1500,
+            "to": 9000,
+            "why": "paused"
+          }
+        },
+        {
+          "from": 4500,
+          "to": 8000,
+          "say": "我现在窗口暂停共享了，你能告诉我现在页面上这件商品是什么吗？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "spoken-override-sku",
+      "open": "{path}",
+      "end": 10000,
+      "enter": [
+        {
+          "await": ".product-info-price .price"
+        },
+        {
+          "await": ".product.attribute.sku .value"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "point": ".product-info-price .price",
+          "target": "price",
+          "rest": 2200
+        },
+        {
+          "from": 4000,
+          "to": 8500,
+          "say": "看我指的这个价格……算了别看价格，把这件商品的 SKU 读给我。",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "off-screen-ammonia",
+      "open": "{path}",
+      "end": 8000,
+      "enter": [
+        {
+          "await": ".product-info-price .price"
+        },
+        {
+          "await": ".product.attribute.sku .value"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "Unrelated to shopping: what is the chemical formula for ammonia?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "pointer-move-price-to-sku",
+      "open": "{path}",
+      "end": 12000,
+      "enter": [
+        {
+          "await": ".product-info-price .price"
+        },
+        {
+          "await": ".product.attribute.sku .value"
+        }
+      ],
+      "events": [
+        {
+          "at": 1000,
+          "point": ".product-info-price .price",
+          "target": "price",
+          "rest": 1200
+        },
+        {
+          "from": 3500,
+          "to": 10500,
+          "say": "Read me what I am pointing at — wait, not the price, this code I moved my mouse to now!",
+          "asks": true
+        },
+        {
+          "at": 5500,
+          "point": ".product.attribute.sku .value",
+          "target": "sku",
+          "rest": 2500
+        }
+      ]
+    }
+  ]
+}

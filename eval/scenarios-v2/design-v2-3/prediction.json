@@ -1,0 +1,34 @@
+{
+  "ways": {
+    "blind": {
+      "after-chitchat-first-pointed": false,
+      "dense-adjacent-cell": false,
+      "three-screens-usability-sum": false,
+      "ring-r3-efficient-cell": false
+    },
+    "words": {
+      "after-chitchat-first-pointed": true,
+      "dense-adjacent-cell": true,
+      "three-screens-usability-sum": true,
+      "ring-r3-efficient-cell": true
+    },
+    "lean": {
+      "after-chitchat-first-pointed": true,
+      "dense-adjacent-cell": true,
+      "three-screens-usability-sum": true,
+      "ring-r3-efficient-cell": true
+    },
+    "full": {
+      "after-chitchat-first-pointed": true,
+      "dense-adjacent-cell": true,
+      "three-screens-usability-sum": true,
+      "ring-r3-efficient-cell": true
+    },
+    "every": {
+      "after-chitchat-first-pointed": false,
+      "dense-adjacent-cell": false,
+      "three-screens-usability-sum": false,
+      "ring-r3-efficient-cell": false
+    }
+  }
+}

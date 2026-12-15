@@ -263,6 +263,13 @@ export function panel({ React, ui, ports, shell }) {
                 await reached('waited', waitedBody({ call: now.number, id: effect.watch }))
               }
               if (effect.kind === 'entry') {
+                for (const view of effect.views ?? []) {
+                  if (view.picture === null) continue
+                  const ref = await uploaded(media, tenant, view.picture, 'image/jpeg')
+                  const answer = await reached('show', showBody({ call: now.number, ...view, ref }))
+                  if (answer?.outcome !== 'succeeded' || answer.body.kept !== true)
+                    failed(`第 ${view.screen} 屏的带圈图没能记下来`)
+                }
                 const contents = []
                 for (const one of effect.pictures ?? []) {
                   const ref =
@@ -282,7 +289,12 @@ export function panel({ React, ui, ports, shell }) {
                 if (missing > 0) failed(`这一句有 ${missing} 张图没带上：没传成`)
                 const after = await handedOver(
                   now.handing,
-                  { request: `${now.number}-${String(effect.to)}`, text: effect.text, contents },
+                  {
+                    request: `${now.number}-${String(effect.to)}`,
+                    text: effect.text,
+                    contents,
+                    ...(effect.blind === true ? { blind: true } : {}),
+                  },
                   give(now),
                 )
                 now.handing = after.state

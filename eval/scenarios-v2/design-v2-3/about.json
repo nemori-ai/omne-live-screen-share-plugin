@@ -1,0 +1,15 @@
+{
+  "id": "design-v2-3",
+  "title": "Multi-turn session with intervening chitchat, dense 2x table pointing, and pixel localization",
+  "domain": "design",
+  "tier": "middle",
+  "arena": "design",
+  "layer": 3,
+  "data": "Three 3-screen multi-turn design sessions at 2x Retina.",
+  "licence": "See the arena. UICrit is CC BY 4.0; the Rico screens are for research use; neither is held here.",
+  "source": "UICrit (https://github.com/google-research-datasets/uicrit, uicrit_public.csv, CC BY 4.0) and Rico semantic annotations (http://interactionmining.org/rico). Retrieved 2026-12-10.",
+  "family": "uicrit-multiturn-dense-2x",
+  "version": 1,
+  "empirical_panel_lean_error": 0.0833,
+  "split": "holdout"
+}

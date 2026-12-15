@@ -5,7 +5,8 @@ use std::collections::BTreeMap;
 use screen_kernel::{
     dwell::Sample,
     image::Image,
-    kernel::{Effect, Event, Kernel, Watching},
+    kernel::{Effect, Event, Kernel, Picture, Watching},
+    ladder::Row,
     params::Params,
     pick::Blind,
     selftest,
@@ -191,6 +192,34 @@ fn set(on: &js_sys::Object, name: &str, value: &JsValue) {
     let _ = js_sys::Reflect::set(on, &JsValue::from_str(name), value);
 }
 
+fn pictures_js(items: &[Picture]) -> js_sys::Array {
+    let list = js_sys::Array::new();
+    for picture in items {
+        let one = js_sys::Object::new();
+        set(
+            &one,
+            "stream",
+            &JsValue::from_f64(f64::from(picture.stream.0)),
+        );
+        set(
+            &one,
+            "screen",
+            &JsValue::from_f64(f64::from(picture.shot.0)),
+        );
+        set(&one, "shows", &JsValue::from_str(shows(picture.kind)));
+        match &picture.bytes {
+            Some(bytes) => set(
+                &one,
+                "picture",
+                &js_sys::Uint8Array::from(&bytes[..]).into(),
+            ),
+            None => set(&one, "picture", &JsValue::NULL),
+        }
+        list.push(&one);
+    }
+    list
+}
+
 /// One effect as a plain object the page can read without knowing this crate.
 fn told(effect: &Effect) -> JsValue {
     let out = js_sys::Object::new();
@@ -226,32 +255,14 @@ fn told(effect: &Effect) -> JsValue {
             );
             set(&out, "to", &JsValue::from_f64(number(entry.sentence.to.0)));
             set(&out, "level", &JsValue::from_str(level(entry.level)));
+            set(
+                &out,
+                "blind",
+                &JsValue::from_bool(entry.row == Row::AllBlind),
+            );
             set(&out, "text", &JsValue::from_str(&entry.text));
-            let pictures = js_sys::Array::new();
-            for picture in &entry.pictures {
-                let one = js_sys::Object::new();
-                set(
-                    &one,
-                    "stream",
-                    &JsValue::from_f64(f64::from(picture.stream.0)),
-                );
-                set(
-                    &one,
-                    "screen",
-                    &JsValue::from_f64(f64::from(picture.shot.0)),
-                );
-                set(&one, "shows", &JsValue::from_str(shows(picture.kind)));
-                match &picture.bytes {
-                    Some(bytes) => set(
-                        &one,
-                        "picture",
-                        &js_sys::Uint8Array::from(&bytes[..]).into(),
-                    ),
-                    None => set(&one, "picture", &JsValue::NULL),
-                }
-                pictures.push(&one);
-            }
-            set(&out, "pictures", &pictures);
+            set(&out, "pictures", &pictures_js(&entry.pictures));
+            set(&out, "views", &pictures_js(&entry.views));
         }
         Effect::WatchHit {
             id,

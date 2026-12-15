@@ -1,0 +1,297 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scale": 2,
+  "window": "Browser",
+  "data": [
+    {
+      "id": "ward-a",
+      "p1": "S6426560",
+      "p2": "S1023381",
+      "p3": "S6200102",
+      "p4": "S6534835"
+    },
+    {
+      "id": "ward-b",
+      "p1": "S1986380",
+      "p2": "S6484983",
+      "p3": "S3241217",
+      "p4": "S6550627"
+    },
+    {
+      "id": "ward-c",
+      "p1": "S1374652",
+      "p2": "S6268253",
+      "p3": "S1635224",
+      "p4": "S6541353"
+    }
+  ],
+  "takes": [
+    {
+      "question": "p1-pointed-plus-p4-pointed",
+      "open": "/index.html?patient={p1}",
+      "end": 21000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "point": ":nth-match([data-table=\"results\"] tbody tr, 2) td[data-kind=\"value\"]",
+          "target": "p1_row2",
+          "rest": 1600
+        },
+        {
+          "at": 3000,
+          "open": "/index.html?patient={p2}"
+        },
+        {
+          "at": 3000,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "at": 3600,
+          "point": ":nth-match([data-table=\"results\"] tbody tr, 3) td[data-kind=\"value\"]",
+          "target": "p2_row3",
+          "rest": 1500
+        },
+        {
+          "from": 5500,
+          "to": 7500,
+          "say": "前两位看完了，接着看第三和第四位。",
+          "asks": false
+        },
+        {
+          "at": 8200,
+          "open": "/index.html?patient={p3}"
+        },
+        {
+          "at": 8200,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "at": 11500,
+          "open": "/index.html?patient={p4}"
+        },
+        {
+          "at": 11500,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "at": 12300,
+          "point": ":nth-match([data-table=\"results\"] tbody tr, 3) td[data-kind=\"value\"]",
+          "target": "p4_row3",
+          "rest": 1800
+        },
+        {
+          "from": 15500,
+          "to": 19800,
+          "say": "把我最开始在第一位病人表里指的那个化验数值，加上我现在在第四位病人表里指的这个化验数值，总和是多少？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "p2-pointed-code",
+      "open": "/index.html?patient={p1}",
+      "end": 21000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "point": ":nth-match([data-table=\"results\"] tbody tr, 2) td[data-kind=\"value\"]",
+          "target": "p1_row2",
+          "rest": 1600
+        },
+        {
+          "at": 3000,
+          "open": "/index.html?patient={p2}"
+        },
+        {
+          "at": 3000,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "at": 3600,
+          "point": ":nth-match([data-table=\"results\"] tbody tr, 3) td[data-kind=\"value\"]",
+          "target": "p2_row3",
+          "rest": 1500
+        },
+        {
+          "from": 5500,
+          "to": 7500,
+          "say": "前两位看完了，接着看第三和第四位。",
+          "asks": false
+        },
+        {
+          "at": 8200,
+          "open": "/index.html?patient={p3}"
+        },
+        {
+          "at": 8200,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "at": 11500,
+          "open": "/index.html?patient={p4}"
+        },
+        {
+          "at": 11500,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "at": 12300,
+          "point": ":nth-match([data-table=\"results\"] tbody tr, 3) td[data-kind=\"value\"]",
+          "target": "p4_row3",
+          "rest": 1800
+        },
+        {
+          "from": 15500,
+          "to": 19800,
+          "say": "On the second patient record I opened (two patients before this one), what was the test code of the row I pointed at?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "p3-mrn",
+      "open": "/index.html?patient={p1}",
+      "end": 21000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "point": ":nth-match([data-table=\"results\"] tbody tr, 2) td[data-kind=\"value\"]",
+          "target": "p1_row2",
+          "rest": 1600
+        },
+        {
+          "at": 3000,
+          "open": "/index.html?patient={p2}"
+        },
+        {
+          "at": 3000,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "at": 3600,
+          "point": ":nth-match([data-table=\"results\"] tbody tr, 3) td[data-kind=\"value\"]",
+          "target": "p2_row3",
+          "rest": 1500
+        },
+        {
+          "from": 5500,
+          "to": 7500,
+          "say": "前两位看完了，接着看第三和第四位。",
+          "asks": false
+        },
+        {
+          "at": 8200,
+          "open": "/index.html?patient={p3}"
+        },
+        {
+          "at": 8200,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "at": 11500,
+          "open": "/index.html?patient={p4}"
+        },
+        {
+          "at": 11500,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "at": 12300,
+          "point": ":nth-match([data-table=\"results\"] tbody tr, 3) td[data-kind=\"value\"]",
+          "target": "p4_row3",
+          "rest": 1800
+        },
+        {
+          "from": 15500,
+          "to": 19800,
+          "say": "刚才翻过的第三位病人的病历号（ID）是什么？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "p1-born-year",
+      "open": "/index.html?patient={p1}",
+      "end": 21000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "point": ":nth-match([data-table=\"results\"] tbody tr, 2) td[data-kind=\"value\"]",
+          "target": "p1_row2",
+          "rest": 1600
+        },
+        {
+          "at": 3000,
+          "open": "/index.html?patient={p2}"
+        },
+        {
+          "at": 3000,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "at": 3600,
+          "point": ":nth-match([data-table=\"results\"] tbody tr, 3) td[data-kind=\"value\"]",
+          "target": "p2_row3",
+          "rest": 1500
+        },
+        {
+          "from": 5500,
+          "to": 7500,
+          "say": "前两位看完了，接着看第三和第四位。",
+          "asks": false
+        },
+        {
+          "at": 8200,
+          "open": "/index.html?patient={p3}"
+        },
+        {
+          "at": 8200,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "at": 11500,
+          "open": "/index.html?patient={p4}"
+        },
+        {
+          "at": 11500,
+          "await": "body[data-ready=\"true\"]"
+        },
+        {
+          "at": 12300,
+          "point": ":nth-match([data-table=\"results\"] tbody tr, 3) td[data-kind=\"value\"]",
+          "target": "p4_row3",
+          "rest": 1800
+        },
+        {
+          "from": 15500,
+          "to": 19800,
+          "say": "What birth year (4 digits) was listed on the very first patient record of this call?",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

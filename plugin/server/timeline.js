@@ -29,7 +29,29 @@ export async function kept(storage, { call, screen, stream, since, keptAt, line,
   const size = pixels(width) && pixels(height) ? { width, height } : {}
   const value = { screen, stream, since, keptAt, line, ref, ...size }
   done(await storage.put({ key: keyOf(call, screen), value }), 'keep a screen')
+  await setBlind(storage, { call, blind: false })
   return { kept: true }
+}
+
+const blindKey = call => `calls/${call}/blind`
+
+/** Records whether every watched window of this call is currently blind (paused or closed). */
+export async function setBlind(storage, { call, blind }) {
+  if (!validCall(call)) return
+  if (blind === true) {
+    done(await storage.put({ key: blindKey(call), value: true }), 'record blind state')
+    return
+  }
+  if (await isBlind(storage, call)) {
+    done(await storage.put({ key: blindKey(call), value: false }), 'record blind state')
+  }
+}
+
+/** Whether every watched window of this call is currently blind, so earlier screens must not be served as current. */
+export async function isBlind(storage, call) {
+  if (!validCall(call)) return false
+  const answer = done(await storage.get({ key: blindKey(call) }), 'read blind state')
+  return answer.found === true && answer.value === true
 }
 
 const pixels = value => Number.isSafeInteger(value) && value >= 1

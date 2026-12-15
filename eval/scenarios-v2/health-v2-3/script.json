@@ -1,0 +1,240 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scale": 2,
+  "window": "Browser",
+  "data": [
+    {
+      "id": "doyle",
+      "patient": "S3241217"
+    },
+    {
+      "id": "castro",
+      "patient": "S6550627"
+    },
+    {
+      "id": "carroll",
+      "patient": "S1374652"
+    }
+  ],
+  "takes": [
+    {
+      "question": "top-pointed-plus-mid-pointed",
+      "open": "/index.html?patient={patient}&rows=40",
+      "end": 20000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "point": ":nth-match([data-table=\"results\"] tbody tr, 3) td[data-kind=\"value\"]",
+          "target": "row3",
+          "rest": 1600
+        },
+        {
+          "from": 2500,
+          "to": 4200,
+          "say": "先指一下上面第三行这个指标。",
+          "asks": false
+        },
+        {
+          "at": 4800,
+          "scroll": 620
+        },
+        {
+          "at": 5600,
+          "point": ":nth-match([data-table=\"results\"] tbody tr, 18) td[data-kind=\"value\"]",
+          "target": "row18",
+          "rest": 1600
+        },
+        {
+          "from": 7600,
+          "to": 9400,
+          "say": "再看中段这一行，然后我继续往下滚到底看用药。",
+          "asks": false
+        },
+        {
+          "at": 10000,
+          "scroll": 1150
+        },
+        {
+          "at": 12500,
+          "scroll": 1650
+        },
+        {
+          "from": 14500,
+          "to": 18800,
+          "say": "把我在表格最顶部指的那个化验值，和滚到中间时指的第二个化验值，两个数加起来是多少？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "top-pointed-code-after-scrolls",
+      "open": "/index.html?patient={patient}&rows=40",
+      "end": 20000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "point": ":nth-match([data-table=\"results\"] tbody tr, 3) td[data-kind=\"value\"]",
+          "target": "row3",
+          "rest": 1600
+        },
+        {
+          "from": 2500,
+          "to": 4200,
+          "say": "先指一下上面第三行这个指标。",
+          "asks": false
+        },
+        {
+          "at": 4800,
+          "scroll": 620
+        },
+        {
+          "at": 5600,
+          "point": ":nth-match([data-table=\"results\"] tbody tr, 18) td[data-kind=\"value\"]",
+          "target": "row18",
+          "rest": 1600
+        },
+        {
+          "from": 7600,
+          "to": 9400,
+          "say": "再看中段这一行，然后我继续往下滚到底看用药。",
+          "asks": false
+        },
+        {
+          "at": 10000,
+          "scroll": 1150
+        },
+        {
+          "at": 12500,
+          "scroll": 1650
+        },
+        {
+          "from": 14500,
+          "to": 18800,
+          "say": "Before I scrolled down through the medications and procedures, what was the test code of the very first row I pointed at near the top?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "mid-scroll-row18-code",
+      "open": "/index.html?patient={patient}&rows=40",
+      "end": 20000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "point": ":nth-match([data-table=\"results\"] tbody tr, 3) td[data-kind=\"value\"]",
+          "target": "row3",
+          "rest": 1600
+        },
+        {
+          "from": 2500,
+          "to": 4200,
+          "say": "先指一下上面第三行这个指标。",
+          "asks": false
+        },
+        {
+          "at": 4800,
+          "scroll": 620
+        },
+        {
+          "at": 5600,
+          "point": ":nth-match([data-table=\"results\"] tbody tr, 18) td[data-kind=\"value\"]",
+          "target": "row18",
+          "rest": 1600
+        },
+        {
+          "from": 7600,
+          "to": 9400,
+          "say": "再看中段这一行，然后我继续往下滚到底看用药。",
+          "asks": false
+        },
+        {
+          "at": 10000,
+          "scroll": 1150
+        },
+        {
+          "at": 12500,
+          "scroll": 1650
+        },
+        {
+          "from": 14500,
+          "to": 18800,
+          "say": "刚才滚到表格中段时，我指的那个第二处化验的代号（第一列）是什么？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "ring-third-med-item",
+      "open": "/index.html?patient={patient}&rows=40",
+      "end": 20000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "point": ":nth-match([data-table=\"results\"] tbody tr, 3) td[data-kind=\"value\"]",
+          "target": "row3",
+          "rest": 1600
+        },
+        {
+          "from": 2500,
+          "to": 4200,
+          "say": "先指一下上面第三行这个指标。",
+          "asks": false
+        },
+        {
+          "at": 4800,
+          "scroll": 620
+        },
+        {
+          "at": 5600,
+          "point": ":nth-match([data-table=\"results\"] tbody tr, 18) td[data-kind=\"value\"]",
+          "target": "row18",
+          "rest": 1600
+        },
+        {
+          "from": 7600,
+          "to": 9400,
+          "say": "再看中段这一行，然后我继续往下滚到底看用药。",
+          "asks": false
+        },
+        {
+          "at": 10000,
+          "scroll": 1150
+        },
+        {
+          "at": 12500,
+          "scroll": 1650
+        },
+        {
+          "from": 14500,
+          "to": 18800,
+          "say": "Give the pixel coordinates \"x, y\" (in the 1280x800 picture of the current screen, from top-left) of the 3rd item in the Medications list.",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

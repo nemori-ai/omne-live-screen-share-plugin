@@ -1,0 +1,34 @@
+{
+  "ways": {
+    "blind": {
+      "first-of-four-filename": false,
+      "first-plus-fourth-metric": false,
+      "second-of-four-col-c-header": false,
+      "first-metric-alone": false
+    },
+    "words": {
+      "first-of-four-filename": true,
+      "first-plus-fourth-metric": true,
+      "second-of-four-col-c-header": true,
+      "first-metric-alone": true
+    },
+    "lean": {
+      "first-of-four-filename": true,
+      "first-plus-fourth-metric": true,
+      "second-of-four-col-c-header": true,
+      "first-metric-alone": true
+    },
+    "full": {
+      "first-of-four-filename": true,
+      "first-plus-fourth-metric": true,
+      "second-of-four-col-c-header": true,
+      "first-metric-alone": true
+    },
+    "every": {
+      "first-of-four-filename": false,
+      "first-plus-fourth-metric": false,
+      "second-of-four-col-c-header": false,
+      "first-metric-alone": false
+    }
+  }
+}

@@ -1,0 +1,311 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scale": 2,
+  "window": "CalcLeft",
+  "window2": "CalcRight",
+  "settle": "load",
+  "freeze": false,
+  "data": [
+    {
+      "id": "benedict",
+      "who": "Benedict",
+      "marks": "42",
+      "remark": "Pass",
+      "rank": "Manager",
+      "z": ""
+    },
+    {
+      "id": "blake",
+      "who": "Blake",
+      "marks": "94",
+      "remark": "Excellent",
+      "rank": "CEO",
+      "z": "0000"
+    },
+    {
+      "id": "arnold",
+      "who": "Arnold",
+      "marks": "6",
+      "remark": "Fail",
+      "rank": "CFO",
+      "z": "00000000"
+    }
+  ],
+  "takes": [
+    {
+      "question": "join-remark-and-rank",
+      "title": "Calc — Grades",
+      "title2": "Calc — Roles",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{z}4&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "open2": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{z}8&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 11000,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        }
+      ],
+      "enter2": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        }
+      ],
+      "events": [
+        {
+          "from": 2000,
+          "to": 4000,
+          "say": "我把成绩表和职位表两个窗口并排共享给你了。",
+          "asks": false
+        },
+        {
+          "from": 6000,
+          "to": 10000,
+          "say": "同时看这两个表格窗口：按第一个窗口的评分档位标准算 {who} 的分数对应哪一档 Remarks，再加上他在第二个窗口里的 Rank 职位，把这两个英文词用逗号隔开告诉我。",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "dual-window-marks",
+      "title": "Calc — Grades",
+      "title2": "Calc — Roles",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{z}4&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "open2": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{z}8&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 11000,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        }
+      ],
+      "enter2": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        }
+      ],
+      "events": [
+        {
+          "from": 2000,
+          "to": 4000,
+          "say": "我把成绩表和职位表两个窗口并排共享给你了。",
+          "asks": false
+        },
+        {
+          "from": 6000,
+          "to": 10000,
+          "say": "In the two Calc windows I am sharing, find the person whose Rank is \"{rank}\" in the second window, and tell me their Marks in the first window.",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "marks-gap-to-excellent",
+      "title": "Calc — Grades",
+      "title2": "Calc — Roles",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{z}4&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "open2": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{z}8&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 11000,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        }
+      ],
+      "enter2": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        }
+      ],
+      "events": [
+        {
+          "from": 2000,
+          "to": 4000,
+          "say": "我把成绩表和职位表两个窗口并排共享给你了。",
+          "asks": false
+        },
+        {
+          "from": 6000,
+          "to": 10000,
+          "say": "看第一个窗口：{who} 现在的分数离 Excellent 那一档的最低分数线还差多少分（如果已经达到或超过就答 0）？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "ceo-vs-cfo-marks-diff",
+      "title": "Calc — Grades",
+      "title2": "Calc — Roles",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{z}4&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "open2": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{z}8&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 11000,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        }
+      ],
+      "enter2": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        }
+      ],
+      "events": [
+        {
+          "from": 2000,
+          "to": 4000,
+          "say": "我把成绩表和职位表两个窗口并排共享给你了。",
+          "asks": false
+        },
+        {
+          "from": 6000,
+          "to": 10000,
+          "say": "Using both shared windows together: what is the difference in Marks between the CEO and the CFO (CEO minus CFO)?",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

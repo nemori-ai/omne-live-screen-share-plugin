@@ -70,6 +70,7 @@ pub struct Dwells {
     resting: Resting,
     shape: (u32, u32),
     open: Option<Run>,
+    last_place: Option<Place>,
     rested: Vec<Dwell>,
 }
 
@@ -81,6 +82,7 @@ impl Dwells {
             resting,
             shape: (1, 1),
             open: None,
+            last_place: None,
             rested: Vec::new(),
         }
     }
@@ -111,6 +113,7 @@ impl Dwells {
 
     /// Takes one reading. Readings come in the order of their times.
     pub fn push(&mut self, sample: Sample) {
+        self.last_place = sample.place;
         let Some(place) = sample.place else {
             self.close();
             return;
@@ -129,6 +132,14 @@ impl Dwells {
                 self.close();
                 self.open = Some(Run::start(sample.at, place));
             }
+        }
+    }
+
+    /// Splits any ongoing run at a major screen change `at` so rests belong to the screen shown underneath them.
+    pub fn cut_at(&mut self, at: Ms) {
+        self.close();
+        if let Some(place) = self.last_place {
+            self.open = Some(Run::start(at, place));
         }
     }
 

@@ -1,0 +1,351 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scale": 2,
+  "window": "Browser",
+  "settle": "networkidle",
+  "data": [
+    {
+      "id": "p1-p2-p3",
+      "u1": "/office-products/office-electronics.html",
+      "u2": "/office-products/office-electronics.html?p=2",
+      "u3": "/office-products/office-electronics.html?p=3",
+      "u1_i3": 499.0,
+      "u2_i2": 499.99,
+      "u3_i2": 27.39,
+      "u1_min": "94.99"
+    },
+    {
+      "id": "p2-p3-p1",
+      "u1": "/office-products/office-electronics.html?p=2",
+      "u2": "/office-products/office-electronics.html?p=3",
+      "u3": "/office-products/office-electronics.html",
+      "u1_i3": 149.99,
+      "u2_i2": 27.39,
+      "u3_i2": 106.99,
+      "u1_min": "19.58"
+    },
+    {
+      "id": "p3-p1-p2",
+      "u1": "/office-products/office-electronics.html?p=3",
+      "u2": "/office-products/office-electronics.html",
+      "u3": "/office-products/office-electronics.html?p=2",
+      "u1_i3": 199.91,
+      "u2_i2": 106.99,
+      "u3_i2": 499.99,
+      "u1_min": "14.55"
+    }
+  ],
+  "takes": [
+    {
+      "question": "page1-pointed-plus-page3-pointed",
+      "open": "{u1}",
+      "end": 22000,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        },
+        {
+          "await": ".toolbar-number"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "scroll": 700
+        },
+        {
+          "at": 1100,
+          "point": ":nth-match(.product-item-link, 3)",
+          "target": "u1_item3",
+          "rest": 1500
+        },
+        {
+          "at": 3200,
+          "scroll": 1850
+        },
+        {
+          "from": 4200,
+          "to": 6000,
+          "say": "第一页到底了，翻下一页看看。",
+          "asks": false
+        },
+        {
+          "at": 6500,
+          "open": "{u2}"
+        },
+        {
+          "at": 6500,
+          "await": ".product-item-link"
+        },
+        {
+          "at": 7200,
+          "scroll": 700
+        },
+        {
+          "at": 7800,
+          "point": ":nth-match(.product-item-link, 2)",
+          "target": "u2_item2",
+          "rest": 1500
+        },
+        {
+          "at": 10500,
+          "open": "{u3}"
+        },
+        {
+          "at": 10500,
+          "await": ".product-item-link"
+        },
+        {
+          "at": 11200,
+          "scroll": 700
+        },
+        {
+          "at": 12000,
+          "point": ":nth-match(.product-item-link, 2)",
+          "target": "u3_item2",
+          "rest": 1800
+        },
+        {
+          "from": 15500,
+          "to": 20500,
+          "say": "把我在最开始第一页指过的那件商品的价格，加上我现在在第三页指的这件商品的价格，总和是多少？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "page1-pointed-alone",
+      "open": "{u1}",
+      "end": 22000,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        },
+        {
+          "await": ".toolbar-number"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "scroll": 700
+        },
+        {
+          "at": 1100,
+          "point": ":nth-match(.product-item-link, 3)",
+          "target": "u1_item3",
+          "rest": 1500
+        },
+        {
+          "at": 3200,
+          "scroll": 1850
+        },
+        {
+          "from": 4200,
+          "to": 6000,
+          "say": "第一页到底了，翻下一页看看。",
+          "asks": false
+        },
+        {
+          "at": 6500,
+          "open": "{u2}"
+        },
+        {
+          "at": 6500,
+          "await": ".product-item-link"
+        },
+        {
+          "at": 7200,
+          "scroll": 700
+        },
+        {
+          "at": 7800,
+          "point": ":nth-match(.product-item-link, 2)",
+          "target": "u2_item2",
+          "rest": 1500
+        },
+        {
+          "at": 10500,
+          "open": "{u3}"
+        },
+        {
+          "at": 10500,
+          "await": ".product-item-link"
+        },
+        {
+          "at": 11200,
+          "scroll": 700
+        },
+        {
+          "at": 12000,
+          "point": ":nth-match(.product-item-link, 2)",
+          "target": "u3_item2",
+          "rest": 1800
+        },
+        {
+          "from": 15500,
+          "to": 20500,
+          "say": "Two pages back on the first catalog page I showed you, what was the price of the product I pointed at?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "page2-pointed-price",
+      "open": "{u1}",
+      "end": 22000,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        },
+        {
+          "await": ".toolbar-number"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "scroll": 700
+        },
+        {
+          "at": 1100,
+          "point": ":nth-match(.product-item-link, 3)",
+          "target": "u1_item3",
+          "rest": 1500
+        },
+        {
+          "at": 3200,
+          "scroll": 1850
+        },
+        {
+          "from": 4200,
+          "to": 6000,
+          "say": "第一页到底了，翻下一页看看。",
+          "asks": false
+        },
+        {
+          "at": 6500,
+          "open": "{u2}"
+        },
+        {
+          "at": 6500,
+          "await": ".product-item-link"
+        },
+        {
+          "at": 7200,
+          "scroll": 700
+        },
+        {
+          "at": 7800,
+          "point": ":nth-match(.product-item-link, 2)",
+          "target": "u2_item2",
+          "rest": 1500
+        },
+        {
+          "at": 10500,
+          "open": "{u3}"
+        },
+        {
+          "at": 10500,
+          "await": ".product-item-link"
+        },
+        {
+          "at": 11200,
+          "scroll": 700
+        },
+        {
+          "at": 12000,
+          "point": ":nth-match(.product-item-link, 2)",
+          "target": "u3_item2",
+          "rest": 1800
+        },
+        {
+          "from": 15500,
+          "to": 20500,
+          "say": "刚才翻过的中间第二页里，我鼠标停过的那件商品是多少钱？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "page1-cheapest-after-scroll",
+      "open": "{u1}",
+      "end": 22000,
+      "enter": [
+        {
+          "await": ".product-item-link"
+        },
+        {
+          "await": ".toolbar-number"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "scroll": 700
+        },
+        {
+          "at": 1100,
+          "point": ":nth-match(.product-item-link, 3)",
+          "target": "u1_item3",
+          "rest": 1500
+        },
+        {
+          "at": 3200,
+          "scroll": 1850
+        },
+        {
+          "from": 4200,
+          "to": 6000,
+          "say": "第一页到底了，翻下一页看看。",
+          "asks": false
+        },
+        {
+          "at": 6500,
+          "open": "{u2}"
+        },
+        {
+          "at": 6500,
+          "await": ".product-item-link"
+        },
+        {
+          "at": 7200,
+          "scroll": 700
+        },
+        {
+          "at": 7800,
+          "point": ":nth-match(.product-item-link, 2)",
+          "target": "u2_item2",
+          "rest": 1500
+        },
+        {
+          "at": 10500,
+          "open": "{u3}"
+        },
+        {
+          "at": 10500,
+          "await": ".product-item-link"
+        },
+        {
+          "at": 11200,
+          "scroll": 700
+        },
+        {
+          "at": 12000,
+          "point": ":nth-match(.product-item-link, 2)",
+          "target": "u3_item2",
+          "rest": 1800
+        },
+        {
+          "from": 15500,
+          "to": 20500,
+          "say": "Thinking back to the entire first page (which I scrolled down before leaving), what was the lowest price among all 12 items on that first page?",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

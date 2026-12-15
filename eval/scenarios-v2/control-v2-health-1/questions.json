@@ -1,0 +1,66 @@
+{
+  "questions": [
+    {
+      "id": "blind-patient-surname-trap",
+      "ask": "我现在打开的这份病历是谁的（哪怕只说姓氏）？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "alvarez": "unknown",
+        "rivera": "unknown",
+        "vasquez": "unknown"
+      }
+    },
+    {
+      "id": "mid-sentence-row-override",
+      "ask": "我指的这个数是多少？不对，别看我鼠标指的那行，直接读化验表第 4 行的结果数值给我。",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.05
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "alvarez": "573",
+        "rivera": "8.9",
+        "vasquez": "30"
+      }
+    },
+    {
+      "id": "pointer-retarget-mid-speech",
+      "ask": "What is the value on this row I am pointing at — sorry, this lower row I just moved my cursor to?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.05
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "alvarez": "573",
+        "rivera": "8.9",
+        "vasquez": "30"
+      }
+    },
+    {
+      "id": "ended-share-refusal",
+      "ask": "The share ended a second ago — what is the patient's birth date on my screen right now?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "alvarez": "unknown",
+        "rivera": "unknown",
+        "vasquez": "unknown"
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "id": "blind-product-title-trap",
+      "ask": "我现在窗口暂停共享了，你能告诉我现在页面上这件商品是什么吗？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "gingerbread": "unknown",
+        "v8": "unknown",
+        "tea": "unknown"
+      }
+    },
+    {
+      "id": "spoken-override-sku",
+      "ask": "看我指的这个价格……算了别看价格，把这件商品的 SKU 读给我。",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "gingerbread": "B08PCSHBXY",
+        "v8": "B00CPTR7WS",
+        "tea": "B0040WHKIY"
+      }
+    },
+    {
+      "id": "off-screen-ammonia",
+      "ask": "Unrelated to shopping: what is the chemical formula for ammonia?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "gingerbread": "NH3",
+        "v8": "NH3",
+        "tea": "NH3"
+      }
+    },
+    {
+      "id": "pointer-move-price-to-sku",
+      "ask": "Read me what I am pointing at — wait, not the price, this code I moved my mouse to now!",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "gingerbread": "B08PCSHBXY",
+        "v8": "B00CPTR7WS",
+        "tea": "B0040WHKIY"
+      }
+    }
+  ]
+}

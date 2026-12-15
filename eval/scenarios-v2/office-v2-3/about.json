@@ -1,0 +1,15 @@
+{
+  "id": "office-v2-3",
+  "title": "Three-sheet multi-turn chain: two-step VLOOKUP, #N/A variance audit, and 7-digit ID padding",
+  "domain": "office",
+  "tier": "middle",
+  "arena": "office",
+  "layer": 2,
+  "data": "VLOOKUP_Fill_the_form, Date_Budget_Variance_HideNA, and Customers_New_7digit_Id.",
+  "licence": "The files are fetched from OSWorld's file cache at run time (Apache-2.0); none is held here.",
+  "source": "OSWorld LibreOffice Calc task files from https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache (Apache-2.0), pinned by sha256 in eval/arenas/office/arena.json. Retrieved 2026-12-10.",
+  "family": "osworld-calc-vlookup-variance-pad",
+  "version": 1,
+  "empirical_panel_lean_error": 0.0833,
+  "split": "holdout"
+}

@@ -1,0 +1,68 @@
+{
+  "questions": [
+    {
+      "id": "page1-pointed-plus-page3-pointed",
+      "ask": "把我在最开始第一页指过的那件商品的价格，加上我现在在第三页指的这件商品的价格，总和是多少？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.02
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "p1-p2-p3": "526.39",
+        "p2-p3-p1": "256.98",
+        "p3-p1-p2": "699.90"
+      }
+    },
+    {
+      "id": "page1-pointed-alone",
+      "ask": "Two pages back on the first catalog page I showed you, what was the price of the product I pointed at?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.02
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "p1-p2-p3": "499.00",
+        "p2-p3-p1": "149.99",
+        "p3-p1-p2": "199.91"
+      }
+    },
+    {
+      "id": "page2-pointed-price",
+      "ask": "刚才翻过的中间第二页里，我鼠标停过的那件商品是多少钱？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.02
+      },
+      "needs_picture": true,
+      "screen": 3,
+      "answer": {
+        "p1-p2-p3": "499.99",
+        "p2-p3-p1": "27.39",
+        "p3-p1-p2": "106.99"
+      }
+    },
+    {
+      "id": "page1-cheapest-after-scroll",
+      "ask": "Thinking back to the entire first page (which I scrolled down before leaving), what was the lowest price among all 12 items on that first page?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.02
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "p1-p2-p3": "94.99",
+        "p2-p3-p1": "19.58",
+        "p3-p1-p2": "14.55"
+      }
+    }
+  ]
+}

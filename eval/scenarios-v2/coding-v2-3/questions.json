@@ -1,0 +1,69 @@
+{
+  "questions": [
+    {
+      "id": "first-pointed-sha",
+      "ask": "回到最开始第一个提交列表页面，我鼠标指过的那条 commit 的 8 位短哈希（SHA）是什么？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "chain-1": "a323cbb6",
+        "chain-2": "081f0af1",
+        "chain-3": "83b787cf"
+      }
+    },
+    {
+      "id": "middle-graph-commits-plus-first-day",
+      "ask": "Add the number of commits shown under the first day header on the first page and the top contributor's commits on the second (graph) page: what is the sum?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "chain-1": "417",
+        "chain-2": "52",
+        "chain-3": "27"
+      }
+    },
+    {
+      "id": "middle-graph-branch-and-now-loc",
+      "ask": "把中间第二页图表统计的分支名，和现在第三页个人资料上的所在地（location），用逗号隔开告诉我。",
+      "language": "zh",
+      "judge": {
+        "kind": "set"
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "chain-1": "master, Taipei, Taiwan",
+        "chain-2": "master, Germany",
+        "chain-3": "php52, Massachusetts"
+      }
+    },
+    {
+      "id": "ring-profile-heading",
+      "ask": "On this current profile page, give the pixel coordinates \"x, y\" (in its 1280x800 picture, from top-left) of the user's full-name heading.",
+      "language": "en",
+      "judge": {
+        "kind": "box",
+        "tolerance": 6.0
+      },
+      "needs_picture": true,
+      "screen": 3,
+      "check_box": {
+        "selector": ".user-info h1"
+      },
+      "answer": {
+        "chain-1": "16,188,1248,28",
+        "chain-2": "16,188,1248,28",
+        "chain-3": "16,188,1248,28"
+      }
+    }
+  ]
+}

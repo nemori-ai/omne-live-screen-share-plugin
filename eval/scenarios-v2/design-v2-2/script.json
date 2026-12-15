@@ -1,0 +1,204 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scale": 2,
+  "window": "Browser",
+  "window2": "ReviewDeck",
+  "data": [
+    {
+      "id": "pair-a",
+      "left": "15",
+      "right": "1138"
+    },
+    {
+      "id": "pair-b",
+      "left": "640",
+      "right": "5206"
+    },
+    {
+      "id": "pair-c",
+      "left": "4486",
+      "right": "7388"
+    }
+  ],
+  "takes": [
+    {
+      "question": "cross-window-pointed-diff",
+      "open": "/index.html?screen={left}",
+      "open2": "/index.html?screen={right}",
+      "end": 13000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "enter2": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "stream": 1,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 2) td[data-kind=\"score\"]:nth-of-type(3)",
+          "target": "w1_cell",
+          "rest": 1600
+        },
+        {
+          "from": 2800,
+          "to": 4600,
+          "say": "这是第一个窗口的评分，再看第二个窗口。",
+          "asks": false
+        },
+        {
+          "at": 5200,
+          "stream": 2,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 3) td[data-kind=\"score\"]:nth-of-type(5)",
+          "target": "w2_cell",
+          "rest": 1800
+        },
+        {
+          "from": 8000,
+          "to": 12000,
+          "say": "我在第一个窗口指的分数，减去我在第二个窗口指的分数，差是多少（带正负号）？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "both-window-text-sum",
+      "open": "/index.html?screen={left}",
+      "open2": "/index.html?screen={right}",
+      "end": 13000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "enter2": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "stream": 1,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 2) td[data-kind=\"score\"]:nth-of-type(3)",
+          "target": "w1_cell",
+          "rest": 1600
+        },
+        {
+          "from": 2800,
+          "to": 4600,
+          "say": "这是第一个窗口的评分，再看第二个窗口。",
+          "asks": false
+        },
+        {
+          "at": 5200,
+          "stream": 2,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 3) td[data-kind=\"score\"]:nth-of-type(5)",
+          "target": "w2_cell",
+          "rest": 1800
+        },
+        {
+          "from": 8000,
+          "to": 12000,
+          "say": "Across the two shared Design review windows open right now, how many \"Text\" parts do they list in total?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "first-window-r3-efficient",
+      "open": "/index.html?screen={left}",
+      "open2": "/index.html?screen={right}",
+      "end": 13000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "enter2": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "stream": 1,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 2) td[data-kind=\"score\"]:nth-of-type(3)",
+          "target": "w1_cell",
+          "rest": 1600
+        },
+        {
+          "from": 2800,
+          "to": 4600,
+          "say": "这是第一个窗口的评分，再看第二个窗口。",
+          "asks": false
+        },
+        {
+          "at": 5200,
+          "stream": 2,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 3) td[data-kind=\"score\"]:nth-of-type(5)",
+          "target": "w2_cell",
+          "rest": 1800
+        },
+        {
+          "from": 8000,
+          "to": 12000,
+          "say": "刚刚第二个窗口动过了，但我想问第一个窗口里评审 #3 给的 Efficient 是几分？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "which-window-higher-r2-design",
+      "open": "/index.html?screen={left}",
+      "open2": "/index.html?screen={right}",
+      "end": 13000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "enter2": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "stream": 1,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 2) td[data-kind=\"score\"]:nth-of-type(3)",
+          "target": "w1_cell",
+          "rest": 1600
+        },
+        {
+          "from": 2800,
+          "to": 4600,
+          "say": "这是第一个窗口的评分，再看第二个窗口。",
+          "asks": false
+        },
+        {
+          "at": 5200,
+          "stream": 2,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 3) td[data-kind=\"score\"]:nth-of-type(5)",
+          "target": "w2_cell",
+          "rest": 1800
+        },
+        {
+          "from": 8000,
+          "to": 12000,
+          "say": "Between the two shared windows, which screen number got the higher \"Design\" score from Reviewer #2? Answer the screen ID number.",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

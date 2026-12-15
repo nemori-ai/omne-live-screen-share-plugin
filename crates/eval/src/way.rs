@@ -349,9 +349,11 @@ pub fn shown_carrying(
         out.before.push((text, pictures));
     }
     out.text.clone_from(&entry.text);
-    if !keep_pictures {
+    if !keep_pictures || entry.row == screen_kernel::ladder::Row::AllBlind {
         out.timeline.clear();
-        return Ok(out);
+        if !keep_pictures {
+            return Ok(out);
+        }
     }
     out.pictures = pictures_of(entry, &out.timeline)?;
     Ok(out)

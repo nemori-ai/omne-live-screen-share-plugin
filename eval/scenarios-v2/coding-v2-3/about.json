@@ -1,0 +1,15 @@
+{
+  "id": "coding-v2-3",
+  "title": "Three-page GitLab chain: commit SHA pointer, branch contributor chart, and author profile",
+  "domain": "coding",
+  "tier": "middle",
+  "arena": "coding",
+  "layer": 1,
+  "data": "Three 3-page GitLab commit/graph/profile chains at 2x Retina.",
+  "licence": "See the arena. No page or file of GitLab is in this repository; task ids are from WebArena-Verified (Apache-2.0).",
+  "source": "WebArena-Verified GitLab (https://github.com/ServiceNow/webarena-verified, Apache-2.0). Retrieved 2026-12-10.",
+  "family": "webarena-gitlab-sha-graph-profile-2x",
+  "version": 1,
+  "empirical_panel_lean_error": 0.0625,
+  "split": "holdout"
+}

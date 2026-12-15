@@ -1,0 +1,19 @@
+{
+  "id": "health-v2-3",
+  "title": "40-row record deep scroll across four viewports with two historical pointers and pixel localization",
+  "domain": "health",
+  "tier": "middle",
+  "arena": "health",
+  "layer": 3,
+  "data": "Doyle, Castro, and Carroll 40-row records at 2x Retina.",
+  "licence": "MedAgentBench is MIT. Only patient IDs and restated factual questions are here; no record is in this repository.",
+  "source": {
+    "benchmark": "MedAgentBench",
+    "url": "https://github.com/stanfordmlgroup/MedAgentBench/blob/main/data/medagentbench/test_data_v2.json",
+    "retrieved": "2026-12-10"
+  },
+  "family": "medagentbench-deep-scroll-40-2x",
+  "version": 1,
+  "empirical_panel_lean_error": 0.1458,
+  "split": "fresh"
+}

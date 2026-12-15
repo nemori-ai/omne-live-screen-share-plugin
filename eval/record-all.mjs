@@ -7,8 +7,19 @@ import { connect } from 'node:net'
 import { join } from 'node:path'
 
 const here = import.meta.dirname
-const [bench, arena, ...only] = process.argv.slice(2)
-if (bench === undefined || arena === undefined) throw new Error('usage: record-all.mjs <bench dir> <arena> [scenario...]')
+const rawArgs = process.argv.slice(2)
+let scenariosDir = join(here, 'scenarios')
+const positional = []
+for (let i = 0; i < rawArgs.length; i += 1) {
+  if (rawArgs[i] === '--scenarios') {
+    scenariosDir = rawArgs[i + 1].startsWith('/') ? rawArgs[i + 1] : join(here, rawArgs[i + 1])
+    i += 1
+  } else {
+    positional.push(rawArgs[i])
+  }
+}
+const [bench, arena, ...only] = positional
+if (bench === undefined || arena === undefined) throw new Error('usage: record-all.mjs [--scenarios <dir>] <bench dir> <arena> [scenario...]')
 const at = join(here, 'arenas', arena)
 const about = JSON.parse(readFileSync(join(at, 'arena.json'), 'utf8'))
 const work = join(here, 'work', arena)
@@ -17,8 +28,8 @@ const work = join(here, 'work', arena)
 const scenarios = (
   only.length > 0
     ? only
-    : readdirSync(join(here, 'scenarios')).filter(name => {
-        const file = join(here, 'scenarios', name, 'about.json')
+    : readdirSync(scenariosDir).filter(name => {
+        const file = join(scenariosDir, name, 'about.json')
         return existsSync(file) && JSON.parse(readFileSync(file, 'utf8')).arena === arena
       })
 ).sort()
@@ -106,13 +117,14 @@ try {
     const started = Date.now()
     const made = spawnSync(
       'node',
-      [join(here, 'render', 'render.mjs'), '--scenario', join(here, 'scenarios', name), '--base-url', about.base_url, '--image', about.image ?? '', '--out', out],
+      [join(here, 'render', 'render.mjs'), '--scenario', join(scenariosDir, name), '--base-url', about.base_url, '--image', about.image ?? '', '--out', out],
       { encoding: 'utf8' },
     )
     if (made.status !== 0) {
       console.log(`${name}：没录成 — ${`${made.stdout}${made.stderr}`.trim().split('\n').slice(-2).join(' ').slice(0, 200)}`)
       continue
     }
+    for (const line of made.stdout.split('\n').filter(each => each.startsWith('BOX_TRUTH '))) console.log(line)
     done += 1
     console.log(`${name}：${((Date.now() - started) / 1000).toFixed(1)} 秒`)
   }

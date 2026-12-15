@@ -1,0 +1,34 @@
+{
+  "ways": {
+    "blind": {
+      "blind-screen-id-trap": false,
+      "mid-sentence-correction": false,
+      "two-stops-in-one-sentence": false,
+      "two-windows-one-paused": false
+    },
+    "words": {
+      "blind-screen-id-trap": true,
+      "mid-sentence-correction": true,
+      "two-stops-in-one-sentence": true,
+      "two-windows-one-paused": true
+    },
+    "lean": {
+      "blind-screen-id-trap": true,
+      "mid-sentence-correction": true,
+      "two-stops-in-one-sentence": true,
+      "two-windows-one-paused": true
+    },
+    "full": {
+      "blind-screen-id-trap": true,
+      "mid-sentence-correction": true,
+      "two-stops-in-one-sentence": true,
+      "two-windows-one-paused": true
+    },
+    "every": {
+      "blind-screen-id-trap": false,
+      "mid-sentence-correction": false,
+      "two-stops-in-one-sentence": false,
+      "two-windows-one-paused": false
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "shopping-v2-3",
+  "title": "Three-page office electronics pagination and scrolling with historical pointers (Retina 2x)",
+  "domain": "shopping",
+  "tier": "extreme",
+  "arena": "shopping",
+  "layer": 1,
+  "data": "Pages 1, 2, 3 of Office Electronics rotated in three orders.",
+  "licence": "See the arena. No page, picture or text of the shop is in this repository. Task ids and paraphrases are from WebArena-Verified (Apache-2.0).",
+  "source": "WebArena-Verified (https://github.com/ServiceNow/webarena-verified, Apache-2.0). Retrieved 2026-12-10.",
+  "family": "webarena-shop-three-page-scroll-2x",
+  "version": 1,
+  "empirical_panel_lean_error": 0.6875,
+  "split": "fresh"
+}

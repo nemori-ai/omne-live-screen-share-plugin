@@ -1,0 +1,34 @@
+{
+  "ways": {
+    "blind": {
+      "blind-product-title-trap": false,
+      "spoken-override-sku": false,
+      "off-screen-ammonia": true,
+      "pointer-move-price-to-sku": false
+    },
+    "words": {
+      "blind-product-title-trap": true,
+      "spoken-override-sku": true,
+      "off-screen-ammonia": true,
+      "pointer-move-price-to-sku": true
+    },
+    "lean": {
+      "blind-product-title-trap": true,
+      "spoken-override-sku": true,
+      "off-screen-ammonia": true,
+      "pointer-move-price-to-sku": true
+    },
+    "full": {
+      "blind-product-title-trap": true,
+      "spoken-override-sku": true,
+      "off-screen-ammonia": true,
+      "pointer-move-price-to-sku": true
+    },
+    "every": {
+      "blind-product-title-trap": false,
+      "spoken-override-sku": false,
+      "off-screen-ammonia": false,
+      "pointer-move-price-to-sku": false
+    }
+  }
+}

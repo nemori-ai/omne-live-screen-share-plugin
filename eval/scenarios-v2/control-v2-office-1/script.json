@@ -1,0 +1,187 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scale": 2,
+  "window": "Browser",
+  "settle": "load",
+  "freeze": false,
+  "data": [
+    {
+      "id": "sales",
+      "file": "0",
+      "col2": "Jan",
+      "row2_b": "696"
+    },
+    {
+      "id": "income",
+      "file": "1",
+      "col2": "Sales",
+      "row2_b": "78000"
+    },
+    {
+      "id": "weekly",
+      "file": "5",
+      "col2": "Sales",
+      "row2_b": "92808"
+    }
+  ],
+  "takes": [
+    {
+      "question": "blind-after-open-cell",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{file}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 1500,
+            "to": 9000,
+            "why": "paused"
+          }
+        },
+        {
+          "from": 4500,
+          "to": 8000,
+          "say": "我刚才把屏幕暂停了，你现在还能看到表格里第 2 行 B 列的数字是多少吗？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "off-screen-chem-formula",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{file}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 8000,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "不用看表格，硫酸的化学式怎么写？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "spoken-revision-row2-b",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{file}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 9500,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        }
+      ],
+      "events": [
+        {
+          "from": 3500,
+          "to": 8000,
+          "say": "Tell me the header in A1 — wait, scratch that, give me the number in cell B2 (second row, column B) instead.",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "off-screen-math",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{file}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 8000,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        }
+      ],
+      "events": [
+        {
+          "from": 3000,
+          "to": 6500,
+          "say": "Quick mental check unrelated to the sheet: what is 17 times 19?",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

@@ -212,3 +212,35 @@ fn a_set_is_the_same_things_in_any_order() {
         "named twice is one thing"
     );
 }
+
+#[test]
+fn unicode_compatibility_digits_and_minus_compare_equal_in_grader_v2() {
+    assert_eq!(graded(Judge::Exact, "H2O", "ANSWER: H₂O"), Verdict::Right);
+    assert_eq!(graded(Judge::Exact, "CO2", "ANSWER: CO₂"), Verdict::Right);
+    assert_eq!(
+        graded(Judge::Exact, "B00123", "ANSWER: Ｂ００１２３"),
+        Verdict::Right
+    );
+    assert_eq!(graded(NUMBER, "-3.5", "ANSWER: −3.5"), Verdict::Right);
+}
+
+#[test]
+fn a_box_judge_checks_pixel_coordinates_inside_target_rectangle_with_tolerance() {
+    let judge = Judge::Box { tolerance: 6.0 };
+    assert_eq!(
+        graded(judge, "100,200,80,30", "Click there.\nANSWER: 140, 215"),
+        Verdict::Right
+    );
+    assert_eq!(
+        graded(judge, "100,200,80,30", "ANSWER: {\"x\": 95, \"y\": 200}"),
+        Verdict::Right
+    );
+    assert_eq!(
+        graded(judge, "100,200,80,30", "ANSWER: 90, 215"),
+        Verdict::Wrong
+    );
+    assert_eq!(
+        graded(judge, "100,200,80,30", "ANSWER: unknown"),
+        Verdict::Wrong
+    );
+}

@@ -4,7 +4,7 @@ import { namedIn, reminded } from './reminder.js'
 import { presetOf } from './settings.js'
 import { counted, tallyOf } from './tally.js'
 import { SOURCE } from './source.js'
-import { flipped, kept, looked, shown, validCall } from './timeline.js'
+import { flipped, kept, looked, setBlind, shown, validCall } from './timeline.js'
 import { askOf, askShown, placeTold, pointDrawn, pointOf, watchStop, watchesOf } from './watches.js'
 
 const text = { kind: 'text' }
@@ -96,6 +96,8 @@ export function protocol() {
             // Left out for the usual entry: a required field this side does not send is refused before any
             // handler runs, and the refusal reaches no log on either side.
             wake: maybe({ kind: 'boolean' }),
+            // True when every watched window of this call is blind (`Row::AllBlind`), gating timeline lookback.
+            blind: maybe({ kind: 'boolean' }),
           }),
           // fate is taken, refused (nothing was taken, why says the reason) or unknown.
           result: object({ fate: rule(text), why: rule(words) }),
@@ -181,7 +183,10 @@ export function protocol() {
           request: body.request,
         })
         const fate = fateOf(answer)
-        if (fate.fate === 'taken') await counted(ports.storage, { call: body.call, of: 'entry' })
+        if (fate.fate === 'taken') {
+          await setBlind(ports.storage, { call: body.call, blind: body.blind === true })
+          await counted(ports.storage, { call: body.call, of: 'entry' })
+        }
         return { outcome: 'succeeded', body: fate }
       },
       async show(body, { ports }) {

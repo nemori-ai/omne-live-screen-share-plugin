@@ -1,0 +1,34 @@
+{
+  "ways": {
+    "blind": {
+      "first-pointed-plus-fourth-pointed": false,
+      "first-product-sku": false,
+      "second-product-pointed-sku": false,
+      "four-products-reviews-sum": false
+    },
+    "words": {
+      "first-pointed-plus-fourth-pointed": true,
+      "first-product-sku": true,
+      "second-product-pointed-sku": true,
+      "four-products-reviews-sum": true
+    },
+    "lean": {
+      "first-pointed-plus-fourth-pointed": true,
+      "first-product-sku": true,
+      "second-product-pointed-sku": true,
+      "four-products-reviews-sum": true
+    },
+    "full": {
+      "first-pointed-plus-fourth-pointed": true,
+      "first-product-sku": true,
+      "second-product-pointed-sku": true,
+      "four-products-reviews-sum": true
+    },
+    "every": {
+      "first-pointed-plus-fourth-pointed": false,
+      "first-product-sku": false,
+      "second-product-pointed-sku": false,
+      "four-products-reviews-sum": false
+    }
+  }
+}

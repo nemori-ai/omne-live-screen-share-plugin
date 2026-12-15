@@ -32,6 +32,13 @@ pub fn whole(image: &Image, long_edge: u32, encoding: Encoding) -> Result<Vec<u8
     encode::encode(&scale::fit_long_edge(image, long_edge), encoding)
 }
 
+/// A marked picture together with its scaled dimensions and the pixel centre of each drawn ring.
+pub(crate) struct MarkedPicture {
+    pub(crate) bytes: Vec<u8>,
+    pub(crate) size: (u32, u32),
+    pub(crate) pixels: Vec<(u32, u32)>,
+}
+
 /// The whole window scaled, with a ring and its number at each place the pointer rested, oldest first.
 ///
 /// At most [`MAX_RINGS`] places are marked: the newest ones.
@@ -45,11 +52,28 @@ pub fn marked(
     long_edge: u32,
     encoding: Encoding,
 ) -> Result<Vec<u8>, EncodeError> {
+    marked_with_pixels(image, places, long_edge, encoding).map(|made| made.bytes)
+}
+
+/// Like [`marked`], also returning the scaled picture's `(width, height)` and the pixel `(x, y)` of each marked ring.
+///
+/// # Errors
+///
+/// When the encoder refuses the frame.
+pub(crate) fn marked_with_pixels(
+    image: &Image,
+    places: &[Place],
+    long_edge: u32,
+    encoding: Encoding,
+) -> Result<MarkedPicture, EncodeError> {
     let mut picture = scale::fit_long_edge(image, long_edge);
+    let size = (picture.width(), picture.height());
     let radius = (picture.width().max(picture.height()) / 45).max(12);
     let newest = &places[places.len().saturating_sub(MAX_RINGS)..];
+    let mut pixels = Vec::with_capacity(newest.len());
     for (number, place) in (1_u8..).zip(newest) {
         let centre = pixel_of(&picture, *place);
+        pixels.push((centre.x, centre.y));
         draw::ring(&mut picture, centre, radius);
         let badge = Pixel {
             x: (centre.x + radius + radius / 3).min(picture.width().saturating_sub(1)),
@@ -57,7 +81,11 @@ pub fn marked(
         };
         draw::badge(&mut picture, badge, radius / 2, number);
     }
-    encode::encode(&picture, encoding)
+    Ok(MarkedPicture {
+        bytes: encode::encode(&picture, encoding)?,
+        size,
+        pixels,
+    })
 }
 
 /// A square of the frame around a place, at the frame's own size: what is small in the whole window is read here.
@@ -88,5 +116,13 @@ pub fn close_up(
         let row = image.row(y);
         rgba.extend_from_slice(&row[index(left) * 4..index(left + width) * 4]);
     }
-    encode::encode(&Image::sized(width, height, rgba), encoding)
+    let mut crop = Image::sized(width, height, rgba);
+    draw::reticle(
+        &mut crop,
+        Pixel {
+            x: centre.x - left,
+            y: centre.y - top,
+        },
+    );
+    encode::encode(&crop, encoding)
 }

@@ -1,0 +1,301 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scale": 2,
+  "window": "Browser",
+  "settle": "load",
+  "freeze": false,
+  "data": [
+    {
+      "id": "case-a",
+      "area": "Bedi Port",
+      "ho": "Jamnagar",
+      "officer": "G. H. Harris",
+      "cust": "Hurry Curry",
+      "oldid": "3604",
+      "z": ""
+    },
+    {
+      "id": "case-b",
+      "area": "Ghogha Circle",
+      "ho": "Bhavnagar",
+      "officer": "K. L. Lathiya",
+      "cust": "Pho Shizzle",
+      "oldid": "6540",
+      "z": "0000"
+    },
+    {
+      "id": "case-c",
+      "area": "AlkaPuri",
+      "ho": "Vadodara",
+      "officer": "E. F. Frank",
+      "cust": "Life of Pie",
+      "oldid": "6603",
+      "z": "00000000"
+    }
+  ],
+  "takes": [
+    {
+      "question": "earlier-vlookup-officer",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{z}7&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 20000,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        }
+      ],
+      "events": [
+        {
+          "from": 2000,
+          "to": 3800,
+          "say": "第一张是地区和分部负责人的对照表。",
+          "asks": false
+        },
+        {
+          "at": 4500,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{z}10&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 5500,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "from": 7000,
+          "to": 8800,
+          "say": "第二张是预算和实际支出的差异表，里面有几行缺失。",
+          "asks": false
+        },
+        {
+          "at": 9500,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{z}3&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 10500,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "from": 14000,
+          "to": 18500,
+          "say": "回到第一张表：先查 {area} 归哪个 HeadOffice，再在同一张表左边查那个分部的 Officer Name 是谁？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "middle-sheet-negative-variance",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{z}7&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 20000,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        }
+      ],
+      "events": [
+        {
+          "from": 2000,
+          "to": 3800,
+          "say": "第一张是地区和分部负责人的对照表。",
+          "asks": false
+        },
+        {
+          "at": 4500,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{z}10&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 5500,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "from": 7000,
+          "to": 8800,
+          "say": "第二张是预算和实际支出的差异表，里面有几行缺失。",
+          "asks": false
+        },
+        {
+          "at": 9500,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{z}3&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 10500,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "from": 14000,
+          "to": 18500,
+          "say": "On the second spreadsheet I showed you (the Date / Budget / Actual / Difference sheet), one visible row had a negative Difference: what was that negative number?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "middle-sheet-na-count-top10",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{z}7&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 20000,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        }
+      ],
+      "events": [
+        {
+          "from": 2000,
+          "to": 3800,
+          "say": "第一张是地区和分部负责人的对照表。",
+          "asks": false
+        },
+        {
+          "at": 4500,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{z}10&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 5500,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "from": 7000,
+          "to": 8800,
+          "say": "第二张是预算和实际支出的差异表，里面有几行缺失。",
+          "asks": false
+        },
+        {
+          "at": 9500,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{z}3&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 10500,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "from": 14000,
+          "to": 18500,
+          "say": "刚才中间第二张表里，从第 2 行到第 11 行（头 10 条数据记录）里一共有几行显示的是 #N/A？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "current-padded-7digit-id",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{z}7&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 20000,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        }
+      ],
+      "events": [
+        {
+          "from": 2000,
+          "to": 3800,
+          "say": "第一张是地区和分部负责人的对照表。",
+          "asks": false
+        },
+        {
+          "at": 4500,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{z}10&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 5500,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "from": 7000,
+          "to": 8800,
+          "say": "第二张是预算和实际支出的差异表，里面有几行缺失。",
+          "asks": false
+        },
+        {
+          "at": 9500,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{z}3&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 10500,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "from": 14000,
+          "to": 18500,
+          "say": "On the customer sheet open right now, if you pad \"{cust}\"'s Old ID with leading zeros to 7 digits as the column header asks, what 7-digit string do you get?",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

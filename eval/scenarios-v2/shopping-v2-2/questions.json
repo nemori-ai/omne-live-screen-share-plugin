@@ -1,0 +1,72 @@
+{
+  "questions": [
+    {
+      "id": "dual-window-pointed-gap",
+      "ask": "并排共享的这两个搜索结果窗口里，我在第二个窗口指的价格减去我在第一个窗口指的价格，差多少美元？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.02
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "ugreen": "18.00",
+        "sephora": "49.96",
+        "perricone": "94.00"
+      }
+    },
+    {
+      "id": "dual-window-pointed-sum",
+      "ask": "Add the price I pointed at in the first window and the price I pointed at in the second window: what is the total?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.02
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "ugreen": "31.98",
+        "sephora": "71.94",
+        "perricone": "164.00"
+      }
+    },
+    {
+      "id": "top-of-desc-minus-top-of-asc",
+      "ask": "看这两个窗口：按价格从高到低排的那个窗口里排第一的价格，减去从低到高排的那个窗口里排第一的价格，差多少？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.02
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "ugreen": "32.00",
+        "sephora": "84.00",
+        "perricone": "114.00"
+      }
+    },
+    {
+      "id": "ring-add-to-cart-or-first-price",
+      "ask": "In the first window, give the pixel coordinates \"x, y\" (in its 1280x800 picture, from top-left) of the first product's price.",
+      "language": "en",
+      "judge": {
+        "kind": "box",
+        "tolerance": 6.0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "check_box": {
+        "stream": 1,
+        "selector": ":nth-match(.product-item .price, 1)"
+      },
+      "answer": {
+        "ugreen": "251,327,36,19",
+        "sephora": "251,327,44,19",
+        "perricone": "251,357,44,19"
+      }
+    }
+  ]
+}

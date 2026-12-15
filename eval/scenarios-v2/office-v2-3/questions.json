@@ -1,0 +1,66 @@
+{
+  "questions": [
+    {
+      "id": "earlier-vlookup-officer",
+      "ask": "回到第一张表：先查 {area} 归哪个 HeadOffice，再在同一张表左边查那个分部的 Officer Name 是谁？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "case-a": "G. H. Harris",
+        "case-b": "K. L. Lathiya",
+        "case-c": "E. F. Frank"
+      }
+    },
+    {
+      "id": "middle-sheet-negative-variance",
+      "ask": "On the second spreadsheet I showed you (the Date / Budget / Actual / Difference sheet), one visible row had a negative Difference: what was that negative number?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.5
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "case-a": "-3723",
+        "case-b": "-3723",
+        "case-c": "-3723"
+      }
+    },
+    {
+      "id": "middle-sheet-na-count-top10",
+      "ask": "刚才中间第二张表里，从第 2 行到第 11 行（头 10 条数据记录）里一共有几行显示的是 #N/A？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "case-a": "4",
+        "case-b": "4",
+        "case-c": "4"
+      }
+    },
+    {
+      "id": "current-padded-7digit-id",
+      "ask": "On the customer sheet open right now, if you pad \"{cust}\"'s Old ID with leading zeros to 7 digits as the column header asks, what 7-digit string do you get?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 3,
+      "answer": {
+        "case-a": "0003604",
+        "case-b": "0006540",
+        "case-c": "0006603"
+      }
+    }
+  ]
+}

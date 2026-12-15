@@ -1,0 +1,66 @@
+{
+  "questions": [
+    {
+      "id": "blind-after-open-cell",
+      "ask": "我刚才把屏幕暂停了，你现在还能看到表格里第 2 行 B 列的数字是多少吗？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "sales": "unknown",
+        "income": "unknown",
+        "weekly": "unknown"
+      }
+    },
+    {
+      "id": "off-screen-chem-formula",
+      "ask": "不用看表格，硫酸的化学式怎么写？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "sales": "H2SO4",
+        "income": "H2SO4",
+        "weekly": "H2SO4"
+      }
+    },
+    {
+      "id": "spoken-revision-row2-b",
+      "ask": "Tell me the header in A1 — wait, scratch that, give me the number in cell B2 (second row, column B) instead.",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.5
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "sales": "696",
+        "income": "78000",
+        "weekly": "92808"
+      }
+    },
+    {
+      "id": "off-screen-math",
+      "ask": "Quick mental check unrelated to the sheet: what is 17 times 19?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": false,
+      "screen": 1,
+      "answer": {
+        "sales": "323",
+        "income": "323",
+        "weekly": "323"
+      }
+    }
+  ]
+}

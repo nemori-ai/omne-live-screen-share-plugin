@@ -1,0 +1,363 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scale": 2,
+  "window": "Browser",
+  "settle": "load",
+  "freeze": false,
+  "data": [
+    {
+      "id": "chain-a",
+      "f1": "0",
+      "f2": "1",
+      "f3": "5",
+      "f4": "6",
+      "rep": "Nova Bolduc",
+      "rep_jan": 767,
+      "year": "2018",
+      "yr_sales": 86241,
+      "week": "Week 7",
+      "wk_sales": 120530,
+      "prod": "Sajji",
+      "prod_q1": 4860,
+      "first_name": "SalesRep.xlsx",
+      "second_col3": "Sales Return",
+      "item1": "Nova Bolduc 的 Jan",
+      "item4": "Sajji 的 Q1"
+    },
+    {
+      "id": "chain-b",
+      "f1": "1",
+      "f2": "5",
+      "f3": "6",
+      "f4": "0",
+      "rep": "Kandice Hussey",
+      "rep_jan": 752,
+      "year": "2020",
+      "yr_sales": 82394,
+      "week": "Week 2",
+      "wk_sales": 103740,
+      "prod": "Khewra Salt",
+      "prod_q1": 4142,
+      "first_name": "IncomeStatement2.xlsx",
+      "second_col3": "COGS",
+      "item1": "2020 年的 Sales",
+      "item4": "Kandice Hussey 的 Jan"
+    },
+    {
+      "id": "chain-c",
+      "f1": "5",
+      "f2": "6",
+      "f3": "0",
+      "f4": "1",
+      "rep": "Stevie Fisk",
+      "rep_jan": 710,
+      "year": "2015",
+      "yr_sales": 78000,
+      "week": "Week 9",
+      "wk_sales": 101728,
+      "prod": "Biryani",
+      "prod_q1": 3339,
+      "first_name": "WeeklySales.xlsx",
+      "second_col3": "Q2",
+      "item1": "Week 9 的 Sales",
+      "item4": "2015 年的 Sales"
+    }
+  ],
+  "takes": [
+    {
+      "question": "first-of-four-filename",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{f1}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 22500,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        }
+      ],
+      "events": [
+        {
+          "from": 2000,
+          "to": 3800,
+          "say": "这是第一份表，你先留个印象。",
+          "asks": false
+        },
+        {
+          "at": 4500,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{f2}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 5500,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "at": 9500,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{f3}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 10500,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "from": 11500,
+          "to": 13200,
+          "say": "已经到第三份了，再切最后一份。",
+          "asks": false
+        },
+        {
+          "at": 14000,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{f4}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 15000,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "from": 17500,
+          "to": 21500,
+          "say": "我这一通连续开了四个表格，最开始第一个打开的文件名叫什么（含 .xlsx）？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "first-plus-fourth-metric",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{f1}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 22500,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        }
+      ],
+      "events": [
+        {
+          "from": 2000,
+          "to": 3800,
+          "say": "这是第一份表，你先留个印象。",
+          "asks": false
+        },
+        {
+          "at": 4500,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{f2}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 5500,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "at": 9500,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{f3}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 10500,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "from": 11500,
+          "to": 13200,
+          "say": "已经到第三份了，再切最后一份。",
+          "asks": false
+        },
+        {
+          "at": 14000,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{f4}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 15000,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "from": 17500,
+          "to": 21500,
+          "say": "把第一个表格里 {item1} 的数值，加上我现在开的第四个表格里 {item4} 的数值，和是多少？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "second-of-four-col-c-header",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{f1}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 22500,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        }
+      ],
+      "events": [
+        {
+          "from": 2000,
+          "to": 3800,
+          "say": "这是第一份表，你先留个印象。",
+          "asks": false
+        },
+        {
+          "at": 4500,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{f2}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 5500,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "at": 9500,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{f3}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 10500,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "from": 11500,
+          "to": 13200,
+          "say": "已经到第三份了，再切最后一份。",
+          "asks": false
+        },
+        {
+          "at": 14000,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{f4}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 15000,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "from": 17500,
+          "to": 21500,
+          "say": "In the second workbook of the four I opened (two files before this one), what was the header in column C (the third column of the main table)?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "first-metric-alone",
+      "title": "LibreOffice Calc",
+      "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{f1}&NotWOPIButIframe=false&permission=readonly&lang=en-US",
+      "end": 22500,
+      "enter": [
+        {
+          "await": "canvas"
+        },
+        {
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "await": "#StatusDocPos"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-1-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-2-button"
+        },
+        {
+          "click": ".iframe-welcome-modal >> internal:control=enter-frame >> #slide-3-button"
+        },
+        {
+          "gone": ".iframe-welcome-modal"
+        }
+      ],
+      "events": [
+        {
+          "from": 2000,
+          "to": 3800,
+          "say": "这是第一份表，你先留个印象。",
+          "asks": false
+        },
+        {
+          "at": 4500,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{f2}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 5500,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "at": 9500,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{f3}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 10500,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "from": 11500,
+          "to": 13200,
+          "say": "已经到第三份了，再切最后一份。",
+          "asks": false
+        },
+        {
+          "at": 14000,
+          "open": "/browser/dist/cool.html?WOPISrc=http%3A%2F%2F192.168.5.2%3A9981%2Fwopi%2Ffiles%2F{f4}&NotWOPIButIframe=false&permission=readonly&lang=en-US"
+        },
+        {
+          "at": 15000,
+          "await": ".spreadsheet-tab"
+        },
+        {
+          "from": 17500,
+          "to": 21500,
+          "say": "Going all the way back to the very first spreadsheet I opened in this call, what was the number for {item1}?",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

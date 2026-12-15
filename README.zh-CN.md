@@ -19,7 +19,8 @@
 - [看一看：六通真实电话](#看一看六通真实电话)
 - [它怎样工作](#它怎样工作)
 - [它做得怎样](#它做得怎样)
-- [省与准](#省与准)
+- [第二代高难基准与无作弊帕累托优化](#第二代高难基准与无作弊帕累托优化)
+- [省、准、精](#省准精)
 - [何时该开](#何时该开)
 - [安装](#安装)
 - [构建与检查](#构建与检查)
@@ -154,6 +155,47 @@
 
 每个型号与推理档位、每道题与错题的归类：[技术报告](docs/report/README.md)。三档为什么这样定、每一组配对比较：[档位的定法](docs/report/presets.md)。原始读数：[readings.md](docs/report/readings.md)。基准怎样建的：[docs/benchmark.md](docs/benchmark.md)。
 
+## 第二代高难基准与无作弊帕累托优化
+
+当旗舰模型在第一代 80 场景基准上逼近 95%–97% pass@1 后，我们在同一批五个真实社区环境上建设了 **Benchmark v2**（`eval/scenarios-v2/`，20 个多轮场景、240 道题目实例），专门覆盖真实语音通话里最棘手的六类情形：跨 4–5 屏长跨度回看与历史指代、Retina `2x`（`2560×1600`）密集小字表格、双共享窗口并排交叉比对（`carry: 2`）、像素框坐标定位（`Judge::Box`）、盲态旧网页标题侧信道陷阱（`A11`），以及一句话内的指代改口。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/v2-pareto-shift.zh.dark.svg">
+  <img alt="Benchmark v2 上内核与插件优化前后在四个跨家族型号上的帕累托位移（省与精）" src="docs/media/v2-pareto-shift.zh.light.svg">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/v2-climb-rounds.zh.dark.svg">
+  <img alt="r00 到 r04 的无作弊爬山轨迹（含被拒轮次 r03）与密封留出集、一次性新鲜集检验" src="docs/media/v2-climb-rounds.zh.light.svg">
+</picture>
+
+在严格的科研诚实协议下（按场景家族切分 `diag / tune / holdout / fresh`、跑前预登记假设、TOST 等价检验加逐型号护栏、内核与提示词零领域/题面特征，被拒轮次完整保留在 [`docs/report/v2-climb-ledger.json`](docs/report/v2-climb-ledger.json)），四项设备端与协议级根治把各型号的帕累托前沿整体向左上推进（`r00` → `r04`）：
+
+1. **指针与屏幕的时空解耦绑定。** 画面发生显著切换时切开跨屏停留（`Dwells::cut_at`），为被顶替的旧屏归档当时的带圈图（供「精」）与精确像素坐标（供「省」），根治「回看更早一屏时历史圈丢失」。
+2. **盲态侧信道清零（`A11 → 0.0%`）。** 暂停或窗口关闭期间剥除缓存标题 `" · "` 之后的页面副标题，并在全盲态下封锁时间线回看，盲态硬答从 `12–15/84` 降至 **`0/84 = 0.0%`**。
+3. **中空十字准星与原生缩放比门控 `close_up`。** 近看裁切改画中心留空 20 像素的十字准星（不遮挡密集单元格文字），且仅在原图长边大于 `long_edge`（`>1280 px`，如 Retina `2x`）时附带，既看清 `2x` 小字又省掉普通窗口上 1:1 的重复附图。
+4. **未截断时间线微索引与回填去重的 `Smart Prime`。** 条目列出未附带的时间线屏号与起止时刻，让后台一步 `picture` 直取目标旧屏（免去先调 `history` 的一次往返停顿）；同时「精」在回填前两屏前先剔除 `carry: 2` 上一条已带过的重复屏。
+
+| 评测切面（4 型号 `high` 档：DeepSeek V4.1、Haiku 5.5、GPT-6.2 Sol、Opus 5.5） | 省（`r00` → `r04`） | 精（`r00` → `r04`） | 精档花费与工具调用（`r00` → `r04`） |
+| --- | --- | --- | --- |
+| **Benchmark v2 全集**（20 场景，每档 960 次评测） | **88.6% → 94.0%**（+5.3 pt，95% CI [+2.8, +8.0]） | **88.2% → 94.2%**（+5.9 pt，95% CI [+3.3, +8.9]） | **$18.82 → $13.22 / 千题（−29.8%）**，工具 **0.54 → 0.32（−40.7%）** |
+| **Benchmark v2 难 + 极难档**（每档 192 次评测） | **62.0% → 80.7%**（+18.8 pt） | **65.1% → 85.4%**（+20.3 pt） | **$29.08 → $20.20 / 千题（−30.5%）** |
+| **密封 v2 留出集**（第 1/5 次使用，192 次评测） | **94.3% → 96.9%**（+2.6 pt） | **94.8% → 96.9%**（+2.1 pt） | **$16.88 → $11.88 / 千题（−29.6%）**，图字节 **−29.5%** |
+| **一次性密封 v2 新鲜集**（第 1/1 次开封，含 `extreme`，192 次评测） | **79.2% → 87.5%**（+8.3 pt，95% CI [+2.1, +16.1]） | **80.2% → 87.5%**（+7.3 pt，90% CI [+0.5, +14.6]） | **$23.25 → $17.08 / 千题（−26.5%）**，工具 **−31.9%** |
+| **未触碰 v1 留出集**（20 场景，1,320 次评测） | **92.3% → 94.9%**（+2.6 pt，95% CI [+1.0, +4.5]） | **95.4% → 96.1%**（+0.7 pt，TOST 等价） | **$4.95 → $4.53 / 千题（−8.5%）**，`A11` **0/300** |
+
+与持续向云端推全桌面视频流的路线（如 OpenAI 2026 年 12 月在 macOS 发布的 **Skydive** 预览，见 [`docs/sources.md`](docs/sources.md) `M06`：沉默不说话时仍持续烧完整桌面视频与音频 token，约 5 小时耗尽 Pro 周额度）相比，「设备端先判差分 + 窗口级授权」让花费严格只随开口轮次增长（沉默与闲聊零图像开销），同时在 Benchmark v2 上使 `claude-opus-5.5` 达到 **97.5%–98.3% pass@1**（且精档花费反而下降 **36.4%**）。
+
+**真实生产插件源码（`plugin/`）全链路实测验证。** 为确保真正发行的 WebAssembly 与服务端 JS 插件包与 Rust 回放器零偏差，我们把全部 20 个 Benchmark v2 场景 × 4 个型号 × 省/精两档（共 **1,920 次真实模型调用**）直接灌过生产源码 `plugin/client/kernel.wasm`、`plugin/client/{bodies,handing}.js`、`plugin/server/{protocol,source,timeline,tools}.js` 与 `plugin/skills/shared-window/SKILL.md`（`scripts/production-eval.mjs`），并在真实 `omne` 服务端部署上执行 `omne asset create plugin:screen-share --dir plugin`（`In use: yes`）驱动真实会话 agent 调 `sharedwindow__picture(..., pointer: true)` 取回历史指针圈通过验收：
+
+| 型号（`high` 档，真实生产 `plugin/` 全链路） | 省 `pass@1` | 精 `pass@1` | 难+极难（省 / 精） | 省每题工具（取回 `Entry.views` 历史圈次数） | 精每题工具 | 盲态泄漏（省 / 精） |
+| --- | --- | --- | --- | --- | --- | --- |
+| `deepseek-v4.1-flash` | **92.5%** | **89.6%** | 70.8% / 70.8% | 0.76（79 次取圈） | 0.42 | **0/21** / 0 内容泄漏（2 例漏写标签） |
+| `claude-haiku-5.5` | **92.1%** | **95.0%** | 68.8% / 79.2% | 0.57（37 次取圈） | 0.05 | **0/21** / **0/21** |
+| `gpt-6.2-sol` | **96.7%** | **97.1%** | 89.6% / **93.8%** | 0.53（84 次取圈） | 0.27 | **0/21** / **0/21** |
+| `claude-opus-5.5` | **96.7%** | **97.9%** | 85.4% / **91.7%** | 0.60（61 次取圈） | 0.10 | **0/21** / **0/21** |
+| **4 型号合算（每档 960 次评测）** | **94.5%**（`fresh` **88.5%**） | **94.9%**（`fresh` **90.1%**） | **78.6%** / **83.9%** | **0.62**（261 次取圈） | **0.21** | **0/84**（零旧屏内容泄漏） |
+
 ## 省、准、精
 
 这份 Plugin 只有一个开关，**画面给多少**，三档。
@@ -209,7 +251,8 @@ cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --workspace --locked
 node scripts/diff-builds.mjs            # 本机构建与 WebAssembly 构建的产出逐字节相同
 node --test tests/plugin/*.test.mjs     # Plugin 的页面一侧与服务端一侧
-cargo run --locked -p screen-eval -- scenarios eval/scenarios   # 基准的清单成立
+cargo run --locked -p screen-eval -- scenarios eval/scenarios      # 第一代基准清单成立
+cargo run --locked -p screen-eval -- scenarios eval/scenarios-v2   # 第二代高难基准清单成立
 ```
 
 跑基准本身要那几个社区环境与一把模型的密钥，见[基准的设计](docs/benchmark.md)。
@@ -222,7 +265,7 @@ cargo run --locked -p screen-eval -- scenarios eval/scenarios   # 基准的清�
 | `crates/kernel` | 设备内核。定留什么、一句话带什么 |
 | `crates/kernel-wasm` | 同一个内核编成 WebAssembly |
 | `crates/eval` | `screen-eval`：录制、回放、提问、判分、扫参数、出报告 |
-| `eval/` | 80 个场景与各个环境的起法。镜像与数据文件不在这里 |
+| `eval/` | 第一代基准（`scenarios/`，80 个场景）与第二代高难基准（`scenarios-v2/`，20 个多轮场景）及各环境起法。镜像与数据文件不在这里 |
 | `journeys/` | 真通话的量具：对齐与用量 |
 | `tests/plugin/` | 页面一侧与服务端一侧的用例 |
 | `docs/` | 规格、基准、技术报告、方法论文、录屏 |

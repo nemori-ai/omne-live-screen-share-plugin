@@ -1,0 +1,34 @@
+{
+  "ways": {
+    "blind": {
+      "dual-window-pointed-gap": false,
+      "dual-window-pointed-sum": false,
+      "top-of-desc-minus-top-of-asc": false,
+      "ring-add-to-cart-or-first-price": false
+    },
+    "words": {
+      "dual-window-pointed-gap": true,
+      "dual-window-pointed-sum": true,
+      "top-of-desc-minus-top-of-asc": true,
+      "ring-add-to-cart-or-first-price": true
+    },
+    "lean": {
+      "dual-window-pointed-gap": true,
+      "dual-window-pointed-sum": true,
+      "top-of-desc-minus-top-of-asc": true,
+      "ring-add-to-cart-or-first-price": true
+    },
+    "full": {
+      "dual-window-pointed-gap": true,
+      "dual-window-pointed-sum": true,
+      "top-of-desc-minus-top-of-asc": true,
+      "ring-add-to-cart-or-first-price": true
+    },
+    "every": {
+      "dual-window-pointed-gap": false,
+      "dual-window-pointed-sum": false,
+      "top-of-desc-minus-top-of-asc": false,
+      "ring-add-to-cart-or-first-price": false
+    }
+  }
+}

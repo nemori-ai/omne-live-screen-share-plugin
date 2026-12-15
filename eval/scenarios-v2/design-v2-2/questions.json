@@ -1,0 +1,68 @@
+{
+  "questions": [
+    {
+      "id": "cross-window-pointed-diff",
+      "ask": "我在第一个窗口指的分数，减去我在第二个窗口指的分数，差是多少（带正负号）？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "pair-a": "3",
+        "pair-b": "3",
+        "pair-c": "2"
+      }
+    },
+    {
+      "id": "both-window-text-sum",
+      "ask": "Across the two shared Design review windows open right now, how many \"Text\" parts do they list in total?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "pair-a": "23",
+        "pair-b": "39",
+        "pair-c": "22"
+      }
+    },
+    {
+      "id": "first-window-r3-efficient",
+      "ask": "刚刚第二个窗口动过了，但我想问第一个窗口里评审 #3 给的 Efficient 是几分？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "pair-a": "4",
+        "pair-b": "2",
+        "pair-c": "3"
+      }
+    },
+    {
+      "id": "which-window-higher-r2-design",
+      "ask": "Between the two shared windows, which screen number got the higher \"Design\" score from Reviewer #2? Answer the screen ID number.",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "pair-a": "1138",
+        "pair-b": "5206",
+        "pair-c": "7388"
+      }
+    }
+  ]
+}

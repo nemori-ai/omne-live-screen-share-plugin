@@ -1,0 +1,66 @@
+{
+  "questions": [
+    {
+      "id": "first-pointed-plus-fourth-pointed",
+      "ask": "把我最开始在第一件商品页上指的那个价格，加上我现在在第四件商品页上指的这个价格，合计是多少美元？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.02
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "cart-a": "39.35",
+        "cart-b": "34.46",
+        "cart-c": "33.83"
+      }
+    },
+    {
+      "id": "first-product-sku",
+      "ask": "Going back four pages to the very first product I opened in this call, what was its SKU?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "cart-a": "B08PCSHBXY",
+        "cart-b": "B00CPTR7WS",
+        "cart-c": "B0040WHKIY"
+      }
+    },
+    {
+      "id": "second-product-pointed-sku",
+      "ask": "在刚才看过的第二件商品页上，我鼠标指过的那个 SKU 编号是什么？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "cart-a": "B00CPTR7WS",
+        "cart-b": "B0040WHKIY",
+        "cart-c": "B08PCSHBXY"
+      }
+    },
+    {
+      "id": "four-products-reviews-sum",
+      "ask": "Across all four product pages I visited in this call, how many customer reviews do they have in total?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "cart-a": "29",
+        "cart-b": "20",
+        "cart-c": "19"
+      }
+    }
+  ]
+}

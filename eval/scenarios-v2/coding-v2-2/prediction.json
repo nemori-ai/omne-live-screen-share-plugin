@@ -1,0 +1,34 @@
+{
+  "ways": {
+    "blind": {
+      "dual-window-top-commits-sum": false,
+      "dual-window-second-place-diff": false,
+      "both-top-contributors": false,
+      "ring-w1-branch-heading": false
+    },
+    "words": {
+      "dual-window-top-commits-sum": true,
+      "dual-window-second-place-diff": true,
+      "both-top-contributors": true,
+      "ring-w1-branch-heading": true
+    },
+    "lean": {
+      "dual-window-top-commits-sum": true,
+      "dual-window-second-place-diff": true,
+      "both-top-contributors": true,
+      "ring-w1-branch-heading": true
+    },
+    "full": {
+      "dual-window-top-commits-sum": true,
+      "dual-window-second-place-diff": true,
+      "both-top-contributors": true,
+      "ring-w1-branch-heading": true
+    },
+    "every": {
+      "dual-window-top-commits-sum": false,
+      "dual-window-second-place-diff": false,
+      "both-top-contributors": false,
+      "ring-w1-branch-heading": false
+    }
+  }
+}

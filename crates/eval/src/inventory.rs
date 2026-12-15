@@ -13,8 +13,14 @@ use crate::scenario::{About, Prediction, Questions, Script, read};
 pub const DOMAINS: [&str; 5] = ["shopping", "health", "office", "coding", "design"];
 /// The three tiers a benchmark scenario is at.
 pub const TIERS: [&str; 3] = ["easy", "middle", "hard"];
+/// The four tiers a Benchmark v2 scenario may sit at after empirical IRT calibration.
+pub const TIERS_V2: [&str; 4] = ["easy", "middle", "hard", "extreme"];
 /// How many scenarios the benchmark holds of each domain and tier.
 pub const EACH: usize = 3;
+/// How many scenarios Benchmark v2 holds per domain, and how many controls sit beside them.
+pub const EACH_DOMAIN_V2: usize = 3;
+/// How many controls Benchmark v2 holds (one per domain).
+pub const CONTROLS_V2: usize = 5;
 /// The numbers the benchmark takes of each domain and tier; the rest are spares.
 pub const TAKEN: [&str; EACH] = ["1", "2", "3"];
 /// How many questions a benchmark scenario asks.
@@ -146,12 +152,21 @@ fn counts(listed: &[Listed], faults: &mut Vec<Fault>) {
 }
 
 /// What this scenario asks, over which pieces of data, and whether a take plays each question.
-fn asking(one: &Listed, faults: &mut Vec<Fault>) {
+fn asking_with(
+    one: &Listed,
+    control_questions: usize,
+    clause: &'static str,
+    faults: &mut Vec<Fault>,
+) {
     let id = &one.about.id;
-    let wanted = if one.control() { 10 } else { QUESTIONS };
+    let wanted = if one.control() {
+        control_questions
+    } else {
+        QUESTIONS
+    };
     if one.questions.questions.len() != wanted {
         faults.push(fault(
-            "a scenario asks four questions, a control ten",
+            clause,
             id,
             format!("{}", one.questions.questions.len()),
         ));
@@ -194,6 +209,15 @@ fn asking(one: &Listed, faults: &mut Vec<Fault>) {
             ));
         }
     }
+}
+
+fn asking(one: &Listed, faults: &mut Vec<Fault>) {
+    asking_with(
+        one,
+        10,
+        "a scenario asks four questions, a control ten",
+        faults,
+    );
 }
 
 /// Every name a take's words are filled from, and whether every piece of data carries it.
@@ -439,6 +463,116 @@ pub fn listed(dir: &Path) -> Result<Vec<Listed>, String> {
         .collect()
 }
 
+/// Everything Benchmark v2 is asked to hold, over the scenarios given.
+#[must_use]
+pub fn faults_v2(listed: &[Listed]) -> Vec<Fault> {
+    let mut faults = Vec::new();
+    let taken = listed.iter().filter(|one| one.taken()).count();
+    let want = DOMAINS.len() * EACH_DOMAIN_V2;
+    if taken != want {
+        faults.push(fault(
+            "benchmark v2 holds fifteen scenarios",
+            WHOLE,
+            format!("{taken}"),
+        ));
+    }
+    let controls = listed.iter().filter(|one| one.control()).count();
+    if controls != CONTROLS_V2 {
+        faults.push(fault(
+            "there are five controls beside them",
+            WHOLE,
+            format!("{controls}"),
+        ));
+    }
+    for domain in DOMAINS {
+        let of_domain = TIERS_V2
+            .iter()
+            .map(|tier| counted(listed, domain, tier))
+            .sum::<usize>();
+        if of_domain != EACH_DOMAIN_V2 {
+            faults.push(fault(
+                "each domain gives three in benchmark v2",
+                domain,
+                format!("{of_domain}"),
+            ));
+        }
+    }
+    for one in listed.iter().filter(|one| !one.control()) {
+        if !DOMAINS.contains(&one.about.domain.as_str()) {
+            faults.push(fault(
+                "every scenario is of one of the five domains",
+                &one.about.domain,
+                "no domain of the benchmark".to_owned(),
+            ));
+        }
+        if !TIERS_V2.contains(&one.about.tier.as_str()) {
+            faults.push(fault(
+                "every scenario sits at an empirical benchmark v2 tier",
+                &one.about.id,
+                one.about.tier.clone(),
+            ));
+        }
+    }
+    freezing(listed, &mut faults);
+    for one in listed {
+        asking_with(
+            one,
+            QUESTIONS,
+            "every benchmark v2 scenario and control asks four questions",
+            &mut faults,
+        );
+        filling(one, &mut faults);
+        sourcing(one, &mut faults);
+        predicting(one, &mut faults);
+    }
+    faults.sort();
+    faults
+}
+
+/// What a Benchmark v2 list holds, including empirical `extreme` scenarios.
+#[must_use]
+pub fn table_v2(listed: &[Listed]) -> String {
+    let mut said = String::from(
+        "| domain | easy | middle | hard | extreme | layers | controls |\n|---|---|---|---|---|---|---|\n",
+    );
+    for domain in DOMAINS {
+        let layers: BTreeSet<u32> = listed
+            .iter()
+            .filter(|one| one.taken() && one.about.domain == domain)
+            .map(|one| one.about.layer)
+            .collect();
+        let controls = listed
+            .iter()
+            .filter(|one| one.control() && one.about.domain == domain)
+            .count();
+        let of = |tier: &str| counted(listed, domain, tier);
+        let layers = layers
+            .iter()
+            .map(u32::to_string)
+            .collect::<Vec<_>>()
+            .join(", ");
+        let _ = writeln!(
+            said,
+            "| {domain} | {} | {} | {} | {} | {layers} | {controls} |",
+            of("easy"),
+            of("middle"),
+            of("hard"),
+            of("extreme"),
+        );
+    }
+    let questions: usize = listed
+        .iter()
+        .map(|one| one.questions.questions.len() * DATA)
+        .sum();
+    let controls = listed.iter().filter(|one| one.control()).count();
+    let _ = writeln!(
+        said,
+        "\n{} scenarios taken, {controls} controls, {questions} asked questions in all",
+        listed.iter().filter(|one| one.taken()).count(),
+    );
+    said
+}
+
 /// The list of a directory, checked.
 ///
 /// # Errors
@@ -447,8 +581,12 @@ pub fn listed(dir: &Path) -> Result<Vec<Listed>, String> {
 /// table and every fault.
 pub fn checked(dir: &Path) -> Result<String, String> {
     let listed = listed(dir)?;
-    let table = table(&listed);
-    let faults = faults(&listed);
+    let is_v2 = !listed.is_empty() && listed.iter().all(|one| one.about.id.contains("-v2-"));
+    let (table, faults) = if is_v2 {
+        (table_v2(&listed), faults_v2(&listed))
+    } else {
+        (table(&listed), faults(&listed))
+    };
     if faults.is_empty() {
         return Ok(format!(
             "{table}\nnothing missing: every clause of C17 holds\n"

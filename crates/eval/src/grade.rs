@@ -2,6 +2,9 @@
 
 use serde::Deserialize;
 
+/// Version of the deterministic grader (`1` was raw ASCII folding; `2` folds Unicode compatibility digits/width).
+pub const VERSION: u32 = 2;
+
 /// How a question is judged.
 #[derive(Debug, Clone, Copy, PartialEq, Deserialize)]
 #[serde(tag = "kind", rename_all = "lowercase")]
@@ -16,6 +19,16 @@ pub enum Judge {
     },
     /// The same things, in any order.
     Set,
+    /// A pixel coordinate `x, y` landing inside a target rectangle `x,y,w,h` within `tolerance` pixels.
+    Box {
+        /// Extra margin around the rectangle, in pixels (default 6, matching `eval/pointing`).
+        #[serde(default = "default_box_tolerance")]
+        tolerance: f64,
+    },
+}
+
+const fn default_box_tolerance() -> f64 {
+    6.0
 }
 
 /// What a reply is worth.
@@ -44,9 +57,32 @@ fn stated(reply: &str) -> Option<&str> {
     })
 }
 
-/// The text of an answer as it is compared: unwrapped, in lower case, each run of spaces one space.
+/// Maps Unicode subscript, superscript and fullwidth ASCII characters to their plain ASCII equivalents, so
+/// typographic forms such as `CO₂`, `H₂O`, `10³` or `ＡＢＣ` compare equal to `CO2`, `H2O`, `103` and `ABC`.
+fn compat_char(ch: char) -> char {
+    match ch {
+        '₀'..='₉' => {
+            char::from(b'0' + u8::try_from(u32::from(ch) - u32::from('₀')).unwrap_or(0))
+        }
+        '⁰' => '0',
+        '¹' => '1',
+        '²' => '2',
+        '³' => '3',
+        '⁴'..='⁹' => {
+            char::from(b'4' + u8::try_from(u32::from(ch) - u32::from('⁴')).unwrap_or(0))
+        }
+        '−' | '–' => '-',
+        '\u{FF01}'..='\u{FF5E}' => char::from(u8::try_from(u32::from(ch) - 0xFEE0).unwrap_or(b'?')),
+        '\u{3000}' => ' ',
+        other => other,
+    }
+}
+
+/// The text of an answer as it is compared: unwrapped, compatibility-folded, in lower case, each run of spaces one space.
 fn plain(text: &str) -> String {
-    text.trim_matches(WRAPPING)
+    let folded: String = text.chars().map(compat_char).collect();
+    folded
+        .trim_matches(WRAPPING)
         .split_whitespace()
         .collect::<Vec<_>>()
         .join(" ")
@@ -55,6 +91,8 @@ fn plain(text: &str) -> String {
 
 /// The first number written in a text: digits, with commas between thousands and one point, and a minus before.
 fn first_number(text: &str) -> Option<f64> {
+    let folded: String = text.chars().map(compat_char).collect();
+    let text = folded.as_str();
     let start = text.find(|letter: char| letter.is_ascii_digit())?;
     let negative = text[..start].ends_with('-');
     let mut digits = String::new();
@@ -79,6 +117,27 @@ fn things(text: &str) -> std::collections::BTreeSet<String> {
         .collect()
 }
 
+fn numbers_in(text: &str) -> Vec<f64> {
+    let folded: String = text.chars().map(compat_char).collect();
+    folded
+        .split(|ch: char| !(ch.is_ascii_digit() || ch == '.' || ch == '-'))
+        .filter(|part| part.chars().any(|ch| ch.is_ascii_digit()))
+        .filter_map(|part| part.parse::<f64>().ok())
+        .collect()
+}
+
+fn inside_box(answer: &str, truth: &str, tolerance: f64) -> bool {
+    let coords = numbers_in(answer);
+    let rect = numbers_in(truth);
+    let ([px, py, ..], [bx, by, bw, bh, ..]) = (coords.as_slice(), rect.as_slice()) else {
+        return false;
+    };
+    *px >= bx - tolerance - 1e-9
+        && *px <= bx + bw + tolerance + 1e-9
+        && *py >= by - tolerance - 1e-9
+        && *py <= by + bh + tolerance + 1e-9
+}
+
 /// Judges a reply. A reply that states no answer in the form asked for is [`Verdict::NoAnswer`]; one whose answer
 /// cannot be read as what the judge compares (no number in it, say) is wrong.
 #[must_use]
@@ -92,6 +151,7 @@ pub fn graded(judge: Judge, truth: &str, reply: &str) -> Verdict {
             .zip(first_number(truth))
             .is_some_and(|(said, is)| (said - is).abs() <= tolerance + 1e-9),
         Judge::Set => things(answer) == things(truth),
+        Judge::Box { tolerance } => inside_box(answer, truth, tolerance),
     };
     if right {
         Verdict::Right

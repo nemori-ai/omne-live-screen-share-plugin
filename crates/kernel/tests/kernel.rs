@@ -225,7 +225,7 @@ fn a_sentence_about_a_screen_not_shown_yet_carries_its_picture_by_reference() {
     assert_eq!(
         said.text,
         "[screen] While this was said (1.2s to 2.7s on the call clock):\n\
-         Window \"Shop · Headphones\":\n  picture 1: screen #1 (first screen), shown since 1.2s before\n"
+         Window \"Shop · Headphones\":\n  picture 1: screen #1 (first screen), 320×200 px, shown since 1.2s before\n"
     );
 }
 
@@ -297,7 +297,8 @@ fn a_caret_that_blinks_during_chat_brings_no_picture_and_the_kept_screen_is_made
 }
 
 #[test]
-fn where_the_pointer_rested_is_ringed_on_the_newest_screen_and_shown_close_up() {
+fn where_the_pointer_rested_is_ringed_and_gets_a_close_up_only_when_the_frame_was_downscaled() {
+    // 1x native frame (320 <= 1280): Marked is already 1:1 native resolution, so no redundant CloseUp is emitted.
     let mut kernel = Kernel::new(Params::LEAN);
     open(&mut kernel, A, "Shop");
     hold(&mut kernel, A, 0, 9000, &screen(40));
@@ -309,18 +310,41 @@ fn where_the_pointer_rested_is_ringed_on_the_newest_screen_and_shown_close_up() 
     let effects = say(&mut kernel, 5200, 7000);
     let said = entry(&effects);
     assert_eq!((said.row, said.level), (Row::Rested, Level::Pictures));
+    assert_eq!(kinds(said), [(1, PictureKind::Marked, true)]);
     assert_eq!(
-        kinds(said),
+        said.text,
+        "[screen] While this was said (5.2s to 7.0s on the call clock):\n\
+         Window \"Shop\":\n  picture 1: screen #1 (first screen), 320×200 px, shown since 5.2s before, rings drawn on it\n  \
+         the pointer rested at ring 1 from 0.2s before to +0.6s\n"
+    );
+
+    // Downscaled frame (320 > long_edge 160): high-frequency detail was lost, so CloseUp with reticle is emitted.
+    let mut retina = Kernel::new(Params {
+        long_edge: 160,
+        ..Params::LEAN
+    });
+    open(&mut retina, A, "Shop");
+    hold(&mut retina, A, 0, 9000, &screen(40));
+    say(&mut retina, 500, 1500);
+    for at in (5000..=5800).step_by(100) {
+        point(&mut retina, A, at, Some((2500, 7500)));
+    }
+    point(&mut retina, A, 5900, None);
+    let hi_effects = say(&mut retina, 5200, 7000);
+    let hi_said = entry(&hi_effects);
+    assert_eq!(
+        kinds(hi_said),
         [
             (1, PictureKind::Marked, true),
             (1, PictureKind::CloseUp, true)
         ]
     );
-    assert_eq!(
-        said.text,
-        "[screen] While this was said (5.2s to 7.0s on the call clock):\n\
-         Window \"Shop\":\n  picture 1: screen #1 (first screen), shown since 5.2s before, rings drawn on it\n  \
-         picture 2: close-up of screen #1 around ring 1\n  the pointer rested at ring 1 from 0.2s before to +0.6s\n"
+    assert!(
+        hi_said
+            .text
+            .contains("picture 2: close-up of screen #1 around ring 1"),
+        "{}",
+        hi_said.text
     );
     let whole = kept(&frame(&mut Kernel::new(Params::LEAN), A, 0, &screen(40))).len();
     assert_eq!(whole, 0, "a stream that was never opened keeps nothing");
@@ -365,8 +389,9 @@ fn a_screen_that_changed_while_the_sentence_was_said_goes_with_the_screen_before
         ]
     );
     assert!(
-        said.text
-            .contains("picture 2: screen #2 (part of the screen changed), shown since +0.3s"),
+        said.text.contains(
+            "picture 2: screen #2 (part of the screen changed), 320×200 px, shown since +0.3s"
+        ),
         "{}",
         said.text
     );
@@ -454,7 +479,7 @@ fn a_window_that_cannot_be_seen_is_said_so_with_the_reason_and_no_old_picture_go
             said.text,
             format!(
                 "[screen] While this was said (2.0s to 3.0s on the call clock):\n\
-                 Window \"Shop\" cannot be seen now: {words}. Do not answer from what it showed before.\n"
+                 Window \"Shop\" cannot be seen now: {words}. Do not answer from what it showed before or fetch old screens from the timeline as if they were shown now.\n"
             )
         );
     }
@@ -542,18 +567,14 @@ fn two_windows_share_the_pictures_of_an_entry_and_each_is_named() {
             .iter()
             .map(|p| (p.stream, p.shot.0, p.kind))
             .collect::<Vec<_>>(),
-        [
-            (A, 1, PictureKind::Whole),
-            (B, 2, PictureKind::Marked),
-            (B, 2, PictureKind::CloseUp)
-        ]
+        [(A, 1, PictureKind::Whole), (B, 2, PictureKind::Marked)]
     );
     assert_eq!(
         said.text,
         "[screen] While this was said (0.9s to 2.5s on the call clock):\n2 windows are watched.\n\
-         Window \"Shop A\":\n  picture 1: screen #1 (first screen), shown since 0.9s before\n\
-         Window \"Shop B\":\n  picture 2: screen #2 (first screen), shown since 0.8s before, rings drawn on it\n  \
-         picture 3: close-up of screen #2 around ring 1\n  the pointer rested at ring 1 from +0.1s to +0.7s\n"
+         Window \"Shop A\":\n  picture 1: screen #1 (first screen), 320×200 px, shown since 0.9s before\n\
+         Window \"Shop B\":\n  picture 2: screen #2 (first screen), 320×200 px, shown since 0.8s before, rings drawn on it\n  \
+         the pointer rested at ring 1 from +0.1s to +0.7s\n"
     );
 }
 
@@ -585,7 +606,7 @@ fn beside_a_window_with_a_new_screen_one_already_shown_gets_words_when_lean_and_
                 said.text,
                 "[screen] While this was said (6.0s to 8.0s on the call clock):\n2 windows are watched.\n\
                  Window \"Shop A\": screen #1 is unchanged. No picture is attached.\n\
-                 Window \"Shop B\":\n  picture 1: screen #2 (first screen), shown since 1.0s before\n"
+                 Window \"Shop B\":\n  picture 1: screen #2 (first screen), 320×200 px, shown since 1.0s before\n"
             );
         }
     }
@@ -612,9 +633,80 @@ fn one_window_blind_beside_one_seen_is_named_as_unseen_in_the_same_entry() {
         "no picture of the window that cannot be seen"
     );
     assert!(
-        said.text.ends_with("Window \"Shop B\" cannot be seen now: watching has ended. Do not answer from what it showed before.\n"),
+        said.text.ends_with("Window \"Shop B\" cannot be seen now: watching has ended. Do not answer from what it showed before or fetch old screens from the timeline as if they were shown now.\n"),
         "{}",
         said.text
+    );
+}
+
+#[test]
+fn a_blind_window_strips_its_cached_page_subtitle_so_stale_titles_do_not_leak() {
+    let mut kernel = Kernel::new(Params::LEAN);
+    open(&mut kernel, A, "Browser · My health record — Alvarez");
+    hold(&mut kernel, A, 0, 1000, &screen(40));
+    kernel.push(Event::Blind {
+        stream: A,
+        at: Ms(1500),
+        why: Blind::Paused,
+    });
+    let effects = say(&mut kernel, 2000, 3000);
+    let said = entry(&effects);
+    assert!(
+        !said.text.contains("Alvarez"),
+        "stale subtitle leaked while blind: {}",
+        said.text
+    );
+    assert!(
+        said.text
+            .contains("Window \"Browser\" cannot be seen now: watching is paused."),
+        "{}",
+        said.text
+    );
+}
+
+#[test]
+fn pointer_rests_on_superseded_screens_are_preserved_as_rings_on_prime_and_pixels_on_lean() {
+    let run_with = |params: Params| {
+        let mut kernel = Kernel::new(params);
+        open(&mut kernel, A, "Browser · Record");
+        hold(&mut kernel, A, 0, 2000, &screen(30));
+        for at in (500..=1500).step_by(100) {
+            point(&mut kernel, A, at, Some((2500, 5000)));
+        }
+        // Screen #2 appears at 2500 while pointer stays, then moves to a new spot on screen #2.
+        hold(&mut kernel, A, 2500, 5500, &screen(180));
+        for at in (3500..=5000).step_by(100) {
+            point(&mut kernel, A, at, Some((7500, 2500)));
+        }
+        say(&mut kernel, 4000, 5500)
+    };
+
+    let prime_effects = run_with(Params::PRIME);
+    let prime_entry = entry(&prime_effects);
+    assert_eq!(
+        kinds(prime_entry),
+        [
+            (1, PictureKind::Marked, true),
+            (2, PictureKind::Marked, true),
+        ],
+        "earlier screen #1 carries its own marked ring in Prime"
+    );
+    assert!(
+        prime_entry
+            .text
+            .contains("on screen #1, the pointer rested at ring 1"),
+        "{}",
+        prime_entry.text
+    );
+
+    let lean_effects = run_with(Params::LEAN);
+    let lean_entry = entry(&lean_effects);
+    assert!(
+        lean_entry
+            .text
+            .contains("earlier pointer on screen #1 (320×200): pixel (79, 99)"),
+        "{}",
+        lean_entry.text
     );
 }
 

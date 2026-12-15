@@ -1,0 +1,14 @@
+{
+  "id": "control-v2-design-1",
+  "title": "Adversarial controls: blind title trap, spoken override of pointer, mid-sentence pointer move, partial blind multi-window",
+  "domain": "design",
+  "tier": "control",
+  "arena": "design",
+  "layer": 3,
+  "data": "Three pairs of Rico/UICrit screens.",
+  "licence": "See the arena. UICrit is CC BY 4.0; the Rico screens are for research use; neither is held here.",
+  "source": "UICrit (https://github.com/google-research-datasets/uicrit, uicrit_public.csv, CC BY 4.0) and Rico semantic annotations (http://interactionmining.org/rico). Retrieved 2026-12-10.",
+  "family": "uicrit-adversarial-controls",
+  "version": 1,
+  "split": "tune"
+}

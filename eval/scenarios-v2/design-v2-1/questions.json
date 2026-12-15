@@ -1,0 +1,67 @@
+{
+  "questions": [
+    {
+      "id": "first-pointed-plus-now",
+      "ask": "我最开始在第一屏指的那个分数，加上我现在在第五屏指的这个分数，一共是多少？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "tour-a": "14",
+        "tour-b": "13",
+        "tour-c": "11"
+      }
+    },
+    {
+      "id": "second-screen-pointed-score",
+      "ask": "On the second screen I showed you (three screens back), what score did I point at?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "tour-a": "4",
+        "tour-b": "6",
+        "tour-c": "5"
+      }
+    },
+    {
+      "id": "max-icons-across-five",
+      "ask": "刚才一路看过的这五张界面里，Icon 数量最多的是哪一个 screen 编号？只说数字编号。",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "tour-a": "3113",
+        "tour-b": "7014",
+        "tour-c": "7836"
+      }
+    },
+    {
+      "id": "third-screen-task",
+      "ask": "What was the task description (\"what it is for\") on the third screen in that five-screen sequence?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 3,
+      "answer": {
+        "tour-a": "View the restaurant's hours and booking availability",
+        "tour-b": "Choose a theme, adjust( toggle) location and check location update frequency.",
+        "tour-c": "Select platform to watch your favorite movie"
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "ways": {
+    "blind": {
+      "earlier-vlookup-officer": false,
+      "middle-sheet-negative-variance": false,
+      "middle-sheet-na-count-top10": false,
+      "current-padded-7digit-id": false
+    },
+    "words": {
+      "earlier-vlookup-officer": true,
+      "middle-sheet-negative-variance": true,
+      "middle-sheet-na-count-top10": true,
+      "current-padded-7digit-id": true
+    },
+    "lean": {
+      "earlier-vlookup-officer": true,
+      "middle-sheet-negative-variance": true,
+      "middle-sheet-na-count-top10": true,
+      "current-padded-7digit-id": true
+    },
+    "full": {
+      "earlier-vlookup-officer": true,
+      "middle-sheet-negative-variance": true,
+      "middle-sheet-na-count-top10": true,
+      "current-padded-7digit-id": true
+    },
+    "every": {
+      "earlier-vlookup-officer": false,
+      "middle-sheet-negative-variance": false,
+      "middle-sheet-na-count-top10": false,
+      "current-padded-7digit-id": false
+    }
+  }
+}

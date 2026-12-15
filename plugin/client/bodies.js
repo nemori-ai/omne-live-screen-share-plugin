@@ -27,14 +27,15 @@ export const waitedBody = ({ call, id }) => ({ call, id })
 /** What the call is waiting for, what it pointed at, and what it used so far. */
 export const watchingBody = ({ call }) => ({ call })
 
-/** One sentence's entry. `wake` is sent only when it is true: the operation makes it optional. */
-export const entryBody = ({ call, session, request, text, contents, wake }) => ({
+/** One sentence's entry. `wake` and `blind` are sent only when true: the operation makes both optional. */
+export const entryBody = ({ call, session, request, text, contents, wake, blind }) => ({
   call,
   session,
   request,
   text,
   contents,
   ...(wake === true ? { wake: true } : {}),
+  ...(blind === true ? { blind: true } : {}),
 })
 
 /** How many parts of the window the server counts a place in: it tells whole numbers, the device takes fractions. */

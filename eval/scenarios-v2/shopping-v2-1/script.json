@@ -1,0 +1,340 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scale": 2,
+  "window": "Browser",
+  "settle": "networkidle",
+  "data": [
+    {
+      "id": "cart-a",
+      "p1": "/pre-baked-gingerbread-house-kit-value-pack-17-oz-pack-of-2-total-34-oz.html",
+      "pr1": 19.99,
+      "sku1": "B08PCSHBXY",
+      "rev1": 1,
+      "p2": "/v8-energy-healthy-energy-drink-steady-energy-from-black-and-green-tea-pomegranate-blueberry-8-ounce-can-pack-of-24.html",
+      "pr2": 14.47,
+      "sku2": "B00CPTR7WS",
+      "rev2": 12,
+      "p3": "/ostent-16gb-memory-card-stick-storage-for-sony-ps-vita-psv1000-2000-pch-z081-z161-z321-z641.html",
+      "rev3": 12,
+      "p4": "/elmwood-inn-fine-teas-orange-vanilla-caffeine-free-fruit-infusion-16-ounce-pouch.html",
+      "pr4": 19.36,
+      "sku4": "B0040WHKIY",
+      "rev4": 4
+    },
+    {
+      "id": "cart-b",
+      "p1": "/v8-energy-healthy-energy-drink-steady-energy-from-black-and-green-tea-pomegranate-blueberry-8-ounce-can-pack-of-24.html",
+      "pr1": 14.47,
+      "sku1": "B00CPTR7WS",
+      "rev1": 12,
+      "p2": "/elmwood-inn-fine-teas-orange-vanilla-caffeine-free-fruit-infusion-16-ounce-pouch.html",
+      "pr2": 19.36,
+      "sku2": "B0040WHKIY",
+      "rev2": 4,
+      "p3": "/mineralogie-all-natural-lip-gloss-ruby-rose.html",
+      "rev3": 3,
+      "p4": "/pre-baked-gingerbread-house-kit-value-pack-17-oz-pack-of-2-total-34-oz.html",
+      "pr4": 19.99,
+      "sku4": "B08PCSHBXY",
+      "rev4": 1
+    },
+    {
+      "id": "cart-c",
+      "p1": "/elmwood-inn-fine-teas-orange-vanilla-caffeine-free-fruit-infusion-16-ounce-pouch.html",
+      "pr1": 19.36,
+      "sku1": "B0040WHKIY",
+      "rev1": 4,
+      "p2": "/pre-baked-gingerbread-house-kit-value-pack-17-oz-pack-of-2-total-34-oz.html",
+      "pr2": 19.99,
+      "sku2": "B08PCSHBXY",
+      "rev2": 1,
+      "p3": "/photosmart-plus-b209-clr-inkjetfb-p-s-c-usb-wrls-1.html",
+      "rev3": 2,
+      "p4": "/v8-energy-healthy-energy-drink-steady-energy-from-black-and-green-tea-pomegranate-blueberry-8-ounce-can-pack-of-24.html",
+      "pr4": 14.47,
+      "sku4": "B00CPTR7WS",
+      "rev4": 12
+    }
+  ],
+  "takes": [
+    {
+      "question": "first-pointed-plus-fourth-pointed",
+      "open": "{p1}",
+      "end": 22000,
+      "enter": [
+        {
+          "await": ".product-info-price .price"
+        },
+        {
+          "await": ".product.attribute.sku .value"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "point": ".product-info-price .price",
+          "target": "p1_price",
+          "rest": 1600
+        },
+        {
+          "at": 3200,
+          "open": "{p2}"
+        },
+        {
+          "at": 3200,
+          "await": ".product.attribute.sku .value"
+        },
+        {
+          "at": 4000,
+          "point": ".product.attribute.sku .value",
+          "target": "p2_sku",
+          "rest": 1600
+        },
+        {
+          "from": 6000,
+          "to": 7800,
+          "say": "前两件看过了，再看后面两件对比一下。",
+          "asks": false
+        },
+        {
+          "at": 8500,
+          "open": "{p3}"
+        },
+        {
+          "at": 8500,
+          "await": ".product-info-price .price"
+        },
+        {
+          "at": 12500,
+          "open": "{p4}"
+        },
+        {
+          "at": 12500,
+          "await": ".product-info-price .price"
+        },
+        {
+          "at": 13500,
+          "point": ".product-info-price .price",
+          "target": "p4_price",
+          "rest": 1800
+        },
+        {
+          "from": 16500,
+          "to": 20800,
+          "say": "把我最开始在第一件商品页上指的那个价格，加上我现在在第四件商品页上指的这个价格，合计是多少美元？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "first-product-sku",
+      "open": "{p1}",
+      "end": 22000,
+      "enter": [
+        {
+          "await": ".product-info-price .price"
+        },
+        {
+          "await": ".product.attribute.sku .value"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "point": ".product-info-price .price",
+          "target": "p1_price",
+          "rest": 1600
+        },
+        {
+          "at": 3200,
+          "open": "{p2}"
+        },
+        {
+          "at": 3200,
+          "await": ".product.attribute.sku .value"
+        },
+        {
+          "at": 4000,
+          "point": ".product.attribute.sku .value",
+          "target": "p2_sku",
+          "rest": 1600
+        },
+        {
+          "from": 6000,
+          "to": 7800,
+          "say": "前两件看过了，再看后面两件对比一下。",
+          "asks": false
+        },
+        {
+          "at": 8500,
+          "open": "{p3}"
+        },
+        {
+          "at": 8500,
+          "await": ".product-info-price .price"
+        },
+        {
+          "at": 12500,
+          "open": "{p4}"
+        },
+        {
+          "at": 12500,
+          "await": ".product-info-price .price"
+        },
+        {
+          "at": 13500,
+          "point": ".product-info-price .price",
+          "target": "p4_price",
+          "rest": 1800
+        },
+        {
+          "from": 16500,
+          "to": 20800,
+          "say": "Going back four pages to the very first product I opened in this call, what was its SKU?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "second-product-pointed-sku",
+      "open": "{p1}",
+      "end": 22000,
+      "enter": [
+        {
+          "await": ".product-info-price .price"
+        },
+        {
+          "await": ".product.attribute.sku .value"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "point": ".product-info-price .price",
+          "target": "p1_price",
+          "rest": 1600
+        },
+        {
+          "at": 3200,
+          "open": "{p2}"
+        },
+        {
+          "at": 3200,
+          "await": ".product.attribute.sku .value"
+        },
+        {
+          "at": 4000,
+          "point": ".product.attribute.sku .value",
+          "target": "p2_sku",
+          "rest": 1600
+        },
+        {
+          "from": 6000,
+          "to": 7800,
+          "say": "前两件看过了，再看后面两件对比一下。",
+          "asks": false
+        },
+        {
+          "at": 8500,
+          "open": "{p3}"
+        },
+        {
+          "at": 8500,
+          "await": ".product-info-price .price"
+        },
+        {
+          "at": 12500,
+          "open": "{p4}"
+        },
+        {
+          "at": 12500,
+          "await": ".product-info-price .price"
+        },
+        {
+          "at": 13500,
+          "point": ".product-info-price .price",
+          "target": "p4_price",
+          "rest": 1800
+        },
+        {
+          "from": 16500,
+          "to": 20800,
+          "say": "在刚才看过的第二件商品页上，我鼠标指过的那个 SKU 编号是什么？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "four-products-reviews-sum",
+      "open": "{p1}",
+      "end": 22000,
+      "enter": [
+        {
+          "await": ".product-info-price .price"
+        },
+        {
+          "await": ".product.attribute.sku .value"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "point": ".product-info-price .price",
+          "target": "p1_price",
+          "rest": 1600
+        },
+        {
+          "at": 3200,
+          "open": "{p2}"
+        },
+        {
+          "at": 3200,
+          "await": ".product.attribute.sku .value"
+        },
+        {
+          "at": 4000,
+          "point": ".product.attribute.sku .value",
+          "target": "p2_sku",
+          "rest": 1600
+        },
+        {
+          "from": 6000,
+          "to": 7800,
+          "say": "前两件看过了，再看后面两件对比一下。",
+          "asks": false
+        },
+        {
+          "at": 8500,
+          "open": "{p3}"
+        },
+        {
+          "at": 8500,
+          "await": ".product-info-price .price"
+        },
+        {
+          "at": 12500,
+          "open": "{p4}"
+        },
+        {
+          "at": 12500,
+          "await": ".product-info-price .price"
+        },
+        {
+          "at": 13500,
+          "point": ".product-info-price .price",
+          "target": "p4_price",
+          "rest": 1800
+        },
+        {
+          "from": 16500,
+          "to": 20800,
+          "say": "Across all four product pages I visited in this call, how many customer reviews do they have in total?",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

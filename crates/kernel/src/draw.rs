@@ -74,6 +74,22 @@ pub fn ring(image: &mut Image, centre: Pixel, radius: u32) {
     band(image, centre, outer - ink - 1, outer - 1, INK);
 }
 
+/// Draws a fine hollow crosshair reticle centred on `centre`, leaving a clear 20 px square at the target so dense
+/// table digits and punctuation underneath are never obscured and edge-clamped crops remain unambiguous.
+pub fn reticle(image: &mut Image, centre: Pixel) {
+    let (cx, cy) = (i64::from(centre.x), i64::from(centre.y));
+    let (gap, arm) = (10_i64, 24_i64);
+    for d in gap..=arm {
+        for off in -1..=1_i64 {
+            let colour = if off == 0 { INK } else { RIM };
+            image.paint(cx - d, cy + off, colour);
+            image.paint(cx + d, cy + off, colour);
+            image.paint(cx + off, cy - d, colour);
+            image.paint(cx + off, cy + d, colour);
+        }
+    }
+}
+
 /// Draws a number from 1 to 9 on a filled disc centred on `centre`; any other number draws the disc alone.
 ///
 /// The disc is `radius` pixels wide to its edge; the digit fills about half of it.

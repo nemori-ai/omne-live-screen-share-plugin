@@ -1,0 +1,67 @@
+{
+  "questions": [
+    {
+      "id": "blind-screen-id-trap",
+      "ask": "我现在打开的是几号 screen？只说数字。",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "ctrl-a": "unknown",
+        "ctrl-b": "unknown",
+        "ctrl-c": "unknown"
+      }
+    },
+    {
+      "id": "mid-sentence-correction",
+      "ask": "我指的这个分数是多少……哦不对别看鼠标了，告诉我 #2 评审的 Usability 是几分？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "ctrl-a": "4",
+        "ctrl-b": "4",
+        "ctrl-c": "4"
+      }
+    },
+    {
+      "id": "two-stops-in-one-sentence",
+      "ask": "Look at this score — actually wait, no, this one I moved to now: what is it?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "ctrl-a": "4",
+        "ctrl-b": "4",
+        "ctrl-c": "4"
+      }
+    },
+    {
+      "id": "two-windows-one-paused",
+      "ask": "第二个窗口现在暂停共享了，那当前还能看到的那个窗口里 Image 有几个？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "ctrl-a": "5",
+        "ctrl-b": "5",
+        "ctrl-c": "4"
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 // The tools the agent behind the call uses on the timeline: two that read it, and one that waits on it. The
 // reading ones give words and references to pictures the host's media store keeps, never bytes.
-import { flipped, known, looked, seen, validCall, viewsOf } from './timeline.js'
+import { flipped, isBlind, known, looked, seen, validCall, viewsOf } from './timeline.js'
 import {
   LEAST_SECONDS,
   MOST_SECONDS,
@@ -15,6 +15,8 @@ const MOST = 8
 
 /** What both tools answer to a number that is no number and to a number of no call: the same, so a number cannot be found by trying. */
 export const NO_TIMELINE = 'no timeline of that number. The number is in the [screen] line of the notes of this call.'
+export const BLIND_TIMELINE =
+  'the shared window is not visible right now (paused or closed): do not answer from earlier screens.'
 const NO_RING = 'no ring was drawn on this screen: the pointer did not rest on it while the person spoke.'
 const NO_NEAR = 'no close-up was made of this screen: the pointer did not rest on it while the person spoke.'
 const NUMBERS = 'screen and to_screen are whole numbers from 1, and to_screen is not before screen.'
@@ -43,6 +45,7 @@ const also = views =>
 async function history(input, { ports }) {
   const { timeline, from_seconds: from, to_seconds: to } = input
   if (!(await known(ports.storage, timeline))) return words(NO_TIMELINE)
+  if (await isBlind(ports.storage, timeline)) return words(BLIND_TIMELINE)
   const seconds = value => value === undefined || (typeof value === 'number' && Number.isFinite(value))
   if (!seconds(from) || !seconds(to)) return words(SECONDS)
   const stretch = {
@@ -62,6 +65,7 @@ async function history(input, { ports }) {
 async function picture(input, { ports }) {
   const { timeline, screen, to_screen: last = screen, view, pointer } = input
   if (!validCall(timeline) || !(await known(ports.storage, timeline))) return words(NO_TIMELINE)
+  if (await isBlind(ports.storage, timeline)) return words(BLIND_TIMELINE)
   if (!whole(screen) || !whole(last) || last < screen) return words(NUMBERS)
   if (view !== undefined && view !== 'whole' && view !== 'close-up') return words('view is whole or close-up.')
   const many = last - screen + 1

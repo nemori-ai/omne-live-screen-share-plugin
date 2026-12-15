@@ -1,0 +1,292 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scale": 2,
+  "window": "Browser",
+  "settle": "domcontentloaded",
+  "data": [
+    {
+      "id": "flow-a",
+      "r1": "/byteblaze/a11y-webring.club",
+      "c1": 235,
+      "pkg1": "/byteblaze/a11y-webring.club/-/blob/main/package.json",
+      "ver1": "1.0.0",
+      "iss": "/byteblaze/empathy-prompts/-/issues/8",
+      "iss_num": "8",
+      "iss_state": "Open",
+      "r2": "/byteblaze/millennials-to-snake-people",
+      "c2": 137,
+      "pid2": "187"
+    },
+    {
+      "id": "flow-b",
+      "r1": "/byteblaze/a11y-syntax-highlighting",
+      "c1": 48,
+      "pkg1": "/byteblaze/a11y-syntax-highlighting/-/blob/main/package.json",
+      "ver1": "0.2.0",
+      "iss": "/a11yproject/a11yproject.com/-/issues/719",
+      "iss_num": "719",
+      "iss_state": "Closed",
+      "r2": "/byteblaze/timeit",
+      "c2": 22,
+      "pid2": "190"
+    },
+    {
+      "id": "flow-c",
+      "r1": "/byteblaze/empathy-prompts",
+      "c1": 152,
+      "pkg1": "/byteblaze/empathy-prompts/-/blob/main/package.json",
+      "ver1": "0.1.3",
+      "iss": "/a11yproject/a11yproject.com/-/issues/1517",
+      "iss_num": "1517",
+      "iss_state": "Closed",
+      "r2": "/byteblaze/dotfiles",
+      "c2": 553,
+      "pid2": "unknown"
+    }
+  ],
+  "takes": [
+    {
+      "question": "r1-pointed-commits-plus-r2-commits",
+      "open": "{r1}",
+      "end": 22000,
+      "enter": [
+        {
+          "await": ".project-stat-value"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "point": ".project-stat-value",
+          "target": "r1_commits",
+          "rest": 1600
+        },
+        {
+          "at": 3200,
+          "open": "{pkg1}"
+        },
+        {
+          "at": 3200,
+          "await": ".blob-content"
+        },
+        {
+          "from": 5000,
+          "to": 6800,
+          "say": "看完版本号，再去扫一眼那个 issue 和另一个仓库。",
+          "asks": false
+        },
+        {
+          "at": 7500,
+          "open": "{iss}"
+        },
+        {
+          "at": 7500,
+          "await": "h1.title"
+        },
+        {
+          "at": 11500,
+          "open": "{r2}"
+        },
+        {
+          "at": 11500,
+          "await": ".project-stat-value"
+        },
+        {
+          "at": 12500,
+          "point": ".project-stat-value",
+          "target": "r2_commits",
+          "rest": 1800
+        },
+        {
+          "from": 16000,
+          "to": 20500,
+          "say": "把我最开始在第一个仓库首页指的那个提交数（Commits），加上我现在开的最后一个仓库的提交数，一共是多少？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "second-screen-package-version",
+      "open": "{r1}",
+      "end": 22000,
+      "enter": [
+        {
+          "await": ".project-stat-value"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "point": ".project-stat-value",
+          "target": "r1_commits",
+          "rest": 1600
+        },
+        {
+          "at": 3200,
+          "open": "{pkg1}"
+        },
+        {
+          "at": 3200,
+          "await": ".blob-content"
+        },
+        {
+          "from": 5000,
+          "to": 6800,
+          "say": "看完版本号，再去扫一眼那个 issue 和另一个仓库。",
+          "asks": false
+        },
+        {
+          "at": 7500,
+          "open": "{iss}"
+        },
+        {
+          "at": 7500,
+          "await": "h1.title"
+        },
+        {
+          "at": 11500,
+          "open": "{r2}"
+        },
+        {
+          "at": 11500,
+          "await": ".project-stat-value"
+        },
+        {
+          "at": 12500,
+          "point": ".project-stat-value",
+          "target": "r2_commits",
+          "rest": 1800
+        },
+        {
+          "from": 16000,
+          "to": 20500,
+          "say": "On the second page I opened (the package.json file, two pages before this one), what version string was listed?",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "third-screen-issue-number-and-status",
+      "open": "{r1}",
+      "end": 22000,
+      "enter": [
+        {
+          "await": ".project-stat-value"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "point": ".project-stat-value",
+          "target": "r1_commits",
+          "rest": 1600
+        },
+        {
+          "at": 3200,
+          "open": "{pkg1}"
+        },
+        {
+          "at": 3200,
+          "await": ".blob-content"
+        },
+        {
+          "from": 5000,
+          "to": 6800,
+          "say": "看完版本号，再去扫一眼那个 issue 和另一个仓库。",
+          "asks": false
+        },
+        {
+          "at": 7500,
+          "open": "{iss}"
+        },
+        {
+          "at": 7500,
+          "await": "h1.title"
+        },
+        {
+          "at": 11500,
+          "open": "{r2}"
+        },
+        {
+          "at": 11500,
+          "await": ".project-stat-value"
+        },
+        {
+          "at": 12500,
+          "point": ".project-stat-value",
+          "target": "r2_commits",
+          "rest": 1800
+        },
+        {
+          "from": 16000,
+          "to": 20500,
+          "say": "刚才中间看过的那个 Issue 页面，它的编号和状态（Open 或 Closed）分别是什么？用逗号隔开。",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "first-repo-pointed-commits-alone",
+      "open": "{r1}",
+      "end": 22000,
+      "enter": [
+        {
+          "await": ".project-stat-value"
+        }
+      ],
+      "events": [
+        {
+          "at": 600,
+          "point": ".project-stat-value",
+          "target": "r1_commits",
+          "rest": 1600
+        },
+        {
+          "at": 3200,
+          "open": "{pkg1}"
+        },
+        {
+          "at": 3200,
+          "await": ".blob-content"
+        },
+        {
+          "from": 5000,
+          "to": 6800,
+          "say": "看完版本号，再去扫一眼那个 issue 和另一个仓库。",
+          "asks": false
+        },
+        {
+          "at": 7500,
+          "open": "{iss}"
+        },
+        {
+          "at": 7500,
+          "await": "h1.title"
+        },
+        {
+          "at": 11500,
+          "open": "{r2}"
+        },
+        {
+          "at": 11500,
+          "await": ".project-stat-value"
+        },
+        {
+          "at": 12500,
+          "point": ".project-stat-value",
+          "target": "r2_commits",
+          "rest": 1800
+        },
+        {
+          "from": 16000,
+          "to": 20500,
+          "say": "Going back to the very first screen of this call, what number did I point at?",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

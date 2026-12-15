@@ -1,0 +1,71 @@
+{
+  "questions": [
+    {
+      "id": "dual-window-top-commits-sum",
+      "ask": "并排开着的这两个 GitLab 贡献统计窗口里，两边排名第一的贡献者的提交数（commits）加起来一共是多少？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "pair-a": "295",
+        "pair-b": "436",
+        "pair-c": "719"
+      }
+    },
+    {
+      "id": "dual-window-second-place-diff",
+      "ask": "Across the two shared GitLab windows, take the #2 contributor's commit count in each window: what is the absolute difference between those two numbers?",
+      "language": "en",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "pair-a": "113",
+        "pair-b": "39",
+        "pair-c": "232"
+      }
+    },
+    {
+      "id": "both-top-contributors",
+      "ask": "这两个窗口里排名第一的贡献者分别叫什么名字？用逗号隔开。",
+      "language": "zh",
+      "judge": {
+        "kind": "set"
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "pair-a": "Shawn Allen, Grayson Wright",
+        "pair-b": "tokudu, Louis Lo",
+        "pair-c": "Dan Abramov, Erik Linder-Norén"
+      }
+    },
+    {
+      "id": "ring-w1-branch-heading",
+      "ask": "In the first GitLab window, give the pixel coordinates \"x, y\" (in its 1280x800 picture, from top-left) of the \"Commits to ...\" heading above the main chart.",
+      "language": "en",
+      "judge": {
+        "kind": "box",
+        "tolerance": 6.0
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "check_box": {
+        "stream": 1,
+        "selector": ":nth-match(.contributors-charts h4, 1)"
+      },
+      "answer": {
+        "pair-a": "272,180,992,25",
+        "pair-b": "272,180,992,25",
+        "pair-c": "272,180,992,25"
+      }
+    }
+  ]
+}

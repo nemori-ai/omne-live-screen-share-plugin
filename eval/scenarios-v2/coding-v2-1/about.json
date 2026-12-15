@@ -1,0 +1,15 @@
+{
+  "id": "coding-v2-1",
+  "title": "Four-page GitLab tour across repo stats, package.json, issue, and second repo (Retina 2x)",
+  "domain": "coding",
+  "tier": "hard",
+  "arena": "coding",
+  "layer": 1,
+  "data": "Three 4-page GitLab sequences.",
+  "licence": "See the arena. No page or file of GitLab is in this repository; task ids are from WebArena-Verified (Apache-2.0).",
+  "source": "WebArena-Verified GitLab (https://github.com/ServiceNow/webarena-verified, Apache-2.0). Retrieved 2026-12-10.",
+  "family": "webarena-gitlab-four-page-tour-2x",
+  "version": 1,
+  "empirical_panel_lean_error": 0.3125,
+  "split": "tune"
+}

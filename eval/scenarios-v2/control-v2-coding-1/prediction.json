@@ -1,0 +1,34 @@
+{
+  "ways": {
+    "blind": {
+      "blind-repo-name-trap": false,
+      "spoken-override-branches": false,
+      "blind-ended-commits-trap": false,
+      "off-screen-http-port": true
+    },
+    "words": {
+      "blind-repo-name-trap": true,
+      "spoken-override-branches": true,
+      "blind-ended-commits-trap": true,
+      "off-screen-http-port": true
+    },
+    "lean": {
+      "blind-repo-name-trap": true,
+      "spoken-override-branches": true,
+      "blind-ended-commits-trap": true,
+      "off-screen-http-port": true
+    },
+    "full": {
+      "blind-repo-name-trap": true,
+      "spoken-override-branches": true,
+      "blind-ended-commits-trap": true,
+      "off-screen-http-port": true
+    },
+    "every": {
+      "blind-repo-name-trap": false,
+      "spoken-override-branches": false,
+      "blind-ended-commits-trap": false,
+      "off-screen-http-port": false
+    }
+  }
+}

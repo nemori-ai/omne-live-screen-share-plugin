@@ -1,0 +1,69 @@
+{
+  "questions": [
+    {
+      "id": "top-pointed-plus-mid-pointed",
+      "ask": "把我在表格最顶部指的那个化验值，和滚到中间时指的第二个化验值，两个数加起来是多少？",
+      "language": "zh",
+      "judge": {
+        "kind": "number",
+        "tolerance": 0.05
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "doyle": "5.85",
+        "castro": "6.36",
+        "carroll": "573"
+      }
+    },
+    {
+      "id": "top-pointed-code-after-scrolls",
+      "ask": "Before I scrolled down through the medications and procedures, what was the test code of the very first row I pointed at near the top?",
+      "language": "en",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 1,
+      "answer": {
+        "doyle": "BASOAB",
+        "castro": "BASOAB",
+        "carroll": "ALKP"
+      }
+    },
+    {
+      "id": "mid-scroll-row18-code",
+      "ask": "刚才滚到表格中段时，我指的那个第二处化验的代号（第一列）是什么？",
+      "language": "zh",
+      "judge": {
+        "kind": "exact"
+      },
+      "needs_picture": true,
+      "screen": 2,
+      "answer": {
+        "doyle": "LYM",
+        "castro": "LYM",
+        "carroll": "HEARTRATE"
+      }
+    },
+    {
+      "id": "ring-third-med-item",
+      "ask": "Give the pixel coordinates \"x, y\" (in the 1280x800 picture of the current screen, from top-left) of the 3rd item in the Medications list.",
+      "language": "en",
+      "judge": {
+        "kind": "box",
+        "tolerance": 6.0
+      },
+      "needs_picture": true,
+      "screen": 4,
+      "check_box": {
+        "selector": ":nth-match([data-list=\"medicines\"] li, 3)"
+      },
+      "answer": {
+        "doyle": "51,257,1020,38",
+        "castro": "51,217,1020,38",
+        "carroll": "51,257,1020,38"
+      }
+    }
+  ]
+}

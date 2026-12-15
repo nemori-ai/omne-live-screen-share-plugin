@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const report = readFileSync(join(here, '../report/readings.md'), 'utf8')
+const v2Path = join(here, '../report/v2-climb-ledger.json')
+const v2Ledger = existsSync(v2Path) ? JSON.parse(readFileSync(v2Path, 'utf8')) : undefined
 
 /** The rows of the table under a heading of a report: each a list of cells. */
 function table(heading, text = report) {
@@ -85,6 +87,16 @@ const WORDS = {
     costTableX: 'US dollars per 1,000 questions (log scale)',
     costTableCols: ['Lean / Prime ($/1k)', 'pass@1 (Lean / Prime)'],
     costTableNote: 'kernel 0.1.0 · sorted by Lean cost · Prime carries two earlier screens and often saves tool calls',
+    v2ParetoTitle: 'Benchmark v2 (240 hard multi-turn / Retina / 2-window questions): before vs after optimization',
+    v2ParetoNote: 'r00 baseline → r04 adopted · 4-model panel at high effort · blind leaks 14–18% → 0.0%',
+    v2Before: 'r00 (before)',
+    v2After: 'r04 (adopted)',
+    v2ClimbTitle: 'Scientific hillclimb trajectory and sealed holdout / fresh verification',
+    v2ClimbLeft: 'Diag + Tune trajectory (576 evals / round)',
+    v2ClimbRight: 'Before (r00) vs After (r04), Prime preset',
+    v2ClimbRejected: 'r03 rejected (haiku guardrail)',
+    v2ClimbSlices: ['v2 All\n(960)', 'v2 Hard+Ext\n(192)', 'v2 Holdout\n(192, 1/5)', 'v2 Fresh\n(192, 1/1)', 'v1 Holdout\n(1,320)'],
+    v2ClimbNote: 'pre-registered TOST + per-model guardrails · Prime cost −29.8%, tools −40.7%',
   },
   zh: {
     blind: '不看',
@@ -114,6 +126,16 @@ const WORDS = {
     costTableX: '每 1000 道题的花费（美元，对数刻度）',
     costTableCols: ['省 / 精（$/千题）', 'pass@1（省 / 精）'],
     costTableNote: '内核 0.1.0 · 按「省」花费从低到高排 · 「精」多带前两屏常省下工具调用',
+    v2ParetoTitle: 'Benchmark v2（240 道高难多轮 / Retina / 双窗考题）：内核与插件优化前后帕累托位移',
+    v2ParetoNote: 'r00 基线 → r04 采纳 · 4 型号 high 档 · 盲态泄漏 A11 从 14%–18% 降至 0.0%',
+    v2Before: 'r00（优化前）',
+    v2After: 'r04（采纳版）',
+    v2ClimbTitle: '无作弊爬山轨迹（含被拒轮次 r03）与密封留出集 / 一次性新鲜集检验',
+    v2ClimbLeft: '诊断 + 调优集轨迹（每轮 576 次评测）',
+    v2ClimbRight: '优化前（r00）vs 采纳版（r04），精这一档',
+    v2ClimbRejected: 'r03 拒收（haiku 逐型号护栏触发）',
+    v2ClimbSlices: ['v2 全集\n(960)', 'v2 难+极难\n(192)', 'v2 留出集\n(192, 1/5)', 'v2 新鲜集\n(192, 1/1)', 'v1 留出集\n(1,320)'],
+    v2ClimbNote: '预登记 TOST + 逐型号护栏 · 精档花费 −29.8%、工具调用 −40.7%',
   },
 }
 const FONT =
@@ -544,6 +566,248 @@ function costPer1k(theme, lang) {
   writeFileSync(join(here, `cost-per-1k.${lang}.${theme}.svg`), out)
 }
 
+/** Benchmark v2 before-vs-after Pareto shift: faceted small multiples for Lean and Prime so each series keeps its own hue. */
+function v2Pareto(theme, lang) {
+  if (!v2Ledger?.final_verifications?.full_v2_20scenes_960evals_per_way) return
+  const t = THEME[theme]
+  const w = WORDS[lang]
+  const byModel = v2Ledger.final_verifications.full_v2_20scenes_960evals_per_way.by_model
+  const order = [
+    ['claude-haiku-5.5@high', 'haiku-5.5'],
+    ['deepseek-v4.1-flash@high', 'deepseek-v4.1'],
+    ['gpt-6.2-sol@high', 'gpt-6.2-sol'],
+    ['claude-opus-5.5@high', 'opus-5.5'],
+  ]
+  const [W, H, left, gapW, right, top, bottom] = [940, 410, 52, 58, 24, 92, 54]
+  const panelW = (W - left - gapW - right) / 2
+  const plotH = H - top - bottom
+  const [lo, hi] = [Math.log10(0.8), Math.log10(85)]
+  const [yMin, yMax] = [76, 100]
+  const y = v => top + plotH - ((v - yMin) / (yMax - yMin)) * plotH
+
+  let out = head(W, H, t)
+  out += `<defs>`
+  for (const key of ['lean', 'prime'])
+    out += `<marker id="arr-${key}" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0.8L7.2,4L0,7.2Z" fill="${t[key]}"/></marker>`
+  out += `</defs>`
+  out += `<text x="16" y="22" font-size="15" font-weight="600">${w.v2ParetoTitle}</text>`
+  // Legend: hollow circle r00 -> filled circle r04
+  out += `<circle cx="22" cy="46" r="5.5" fill="${t.surface}" stroke="${t.soft}" stroke-width="2"/><text x="34" y="50" fill="${t.soft}">${w.v2Before}</text>`
+  const leg2 = 52 + wide(w.v2Before)
+  out += `<circle cx="${leg2 + 6}" cy="46" r="6" fill="${t.lean}" stroke="${t.surface}" stroke-width="1.8"/><text x="${leg2 + 18}" y="50" fill="${t.soft}">${w.v2After}</text>`
+  out += `<text x="${W - right}" y="50" text-anchor="end" font-size="11" fill="${t.soft}">${w.v2ParetoNote}</text>`
+
+  const panels = [
+    { key: 'lean', title: w.lean, pooled: v2Ledger.final_verifications.full_v2_20scenes_960evals_per_way.lean_pooled },
+    { key: 'prime', title: w.prime, pooled: v2Ledger.final_verifications.full_v2_20scenes_960evals_per_way.prime_pooled },
+  ]
+  panels.forEach((panel, p) => {
+    const x0 = left + p * (panelW + gapW)
+    const x = v => x0 + ((Math.log10(v) - lo) / (hi - lo)) * panelW
+    const p0 = (panel.pooled.r00 * 100).toFixed(1)
+    const p4 = (panel.pooled.r04 * 100).toFixed(1)
+    const c0 = panel.pooled.usd_per_1k_r04_vs_r00[1].toFixed(1)
+    const c4 = panel.pooled.usd_per_1k_r04_vs_r00[0].toFixed(1)
+    out += `<text x="${x0}" y="${top - 14}" font-weight="600">${panel.title}</text>`
+    out += `<text x="${x0 + panelW}" y="${top - 14}" text-anchor="end" font-size="11" fill="${t.soft}" style="font-variant-numeric:tabular-nums">${p0}% → ${p4}% · $${c0} → $${c4}/1k</text>`
+
+    for (const tick of [76, 80, 84, 88, 92, 96, 100]) {
+      out += `<line x1="${x0}" x2="${x0 + panelW}" y1="${y(tick)}" y2="${y(tick)}" stroke="${t.line}"/>`
+      if (p === 0 || tick % 8 === 4 || tick === 100 || tick === 76)
+        out += `<text x="${x0 - 8}" y="${y(tick) + 4}" text-anchor="end" fill="${t.soft}" style="font-variant-numeric:tabular-nums">${tick}%</text>`
+    }
+    for (const tick of [1, 3, 10, 30, 70]) {
+      out += `<line x1="${x(tick)}" x2="${x(tick)}" y1="${top}" y2="${top + plotH}" stroke="${t.line}" stroke-opacity="0.45"/>`
+      out += `<text x="${x(tick)}" y="${H - bottom + 18}" text-anchor="middle" fill="${t.soft}" style="font-variant-numeric:tabular-nums">$${tick}</text>`
+    }
+
+    const pts = order.map(([id, label]) => {
+      const m = byModel[id][panel.key]
+      return {
+        label,
+        x0: x(m.usd_r00),
+        y0: y(m.r00 * 100),
+        x4: x(m.usd_r04),
+        y4: y(m.r04 * 100),
+        r00: (m.r00 * 100).toFixed(1),
+        r04: (m.r04 * 100).toFixed(1),
+        u0: m.usd_r00,
+        u4: m.usd_r04,
+      }
+    })
+
+    // Non-dominated frontiers before (dashed grey) and after (solid series hue)
+    const frontierOf = (items, kx, ky, kv, ku) => {
+      const res = []
+      let best = -1
+      for (const it of [...items].sort((a, b) => a[ku] - b[ku] || Number(b[kv]) - Number(a[kv]))) {
+        if (Number(it[kv]) > best) {
+          res.push(`${it[kx]},${it[ky]}`)
+          best = Number(it[kv])
+        }
+      }
+      return res
+    }
+    const f0 = frontierOf(pts, 'x0', 'y0', 'r00', 'u0')
+    const f4 = frontierOf(pts, 'x4', 'y4', 'r04', 'u4')
+    if (f0.length > 1)
+      out += `<polyline points="${f0.join(' ')}" fill="none" stroke="${t.soft}" stroke-width="1.4" stroke-dasharray="3 3" stroke-opacity="0.7"/>`
+    if (f4.length > 1)
+      out += `<polyline points="${f4.join(' ')}" fill="none" stroke="${t[panel.key]}" stroke-width="1.8" stroke-dasharray="5 3" stroke-opacity="0.85"/>`
+
+    for (const pt of pts) {
+      const dx = pt.x4 - pt.x0
+      const dy = pt.y4 - pt.y0
+      const dist = Math.hypot(dx, dy)
+      if (dist > 10) {
+        const ux = dx / dist
+        const uy = dy / dist
+        out += `<line x1="${pt.x0 + ux * 7}" y1="${pt.y0 + uy * 7}" x2="${pt.x4 - ux * 8.5}" y2="${pt.y4 - uy * 8.5}" stroke="${t[panel.key]}" stroke-width="1.8" marker-end="url(#arr-${panel.key})"/>`
+      }
+      out += `<circle cx="${pt.x0}" cy="${pt.y0}" r="5.5" fill="${t.surface}" stroke="${t.soft}" stroke-width="2"><title>${pt.label} · r00 · ${pt.r00}% · $${pt.u0.toFixed(2)}/1k</title></circle>`
+      out += `<circle cx="${pt.x4}" cy="${pt.y4}" r="6" fill="${t[panel.key]}" stroke="${t.surface}" stroke-width="2"><title>${pt.label} · r04 · ${pt.r04}% · $${pt.u4.toFixed(2)}/1k</title></circle>`
+    }
+
+    // Collision-free direct labels anchored on r04 marks
+    const allMarks = pts.flatMap(pt => [
+      { x: pt.x0, y: pt.y0 },
+      { x: pt.x4, y: pt.y4 },
+    ])
+    const placed = []
+    const offsets = [
+      [10, -11, 'start'],
+      [10, 4, 'start'],
+      [10, 16, 'start'],
+      [-10, -10, 'end'],
+      [-10, 4, 'end'],
+      [0, -13, 'middle'],
+      [0, 20, 'middle'],
+    ]
+    for (const pt of pts) {
+      const diff = (Number(pt.r04) - Number(pt.r00)).toFixed(1)
+      const sign = Number(diff) > 0 ? `+${diff}` : diff
+      const txt = `${pt.label} (${sign}pt)`
+      let chosen
+      for (const [ox, oy, anchor] of offsets) {
+        const lx = pt.x4 + ox
+        const ly = pt.y4 + oy
+        const tw = wide(txt) + 4
+        const x1 = anchor === 'start' ? lx : anchor === 'end' ? lx - tw : lx - tw / 2
+        const box = { x1, x2: x1 + tw, y1: ly - 11, y2: ly + 3 }
+        if (box.x1 < x0 + 2 || box.x2 > x0 + panelW - 2 || box.y1 < top + 2 || box.y2 > top + plotH - 2) continue
+        const hitM = allMarks.some(m => m.x >= box.x1 - 7 && m.x <= box.x2 + 7 && m.y >= box.y1 - 7 && m.y <= box.y2 + 7)
+        const hitB = placed.some(b => !(box.x2 + 3 < b.x1 || box.x1 - 3 > b.x2 || box.y2 + 2 < b.y1 || box.y1 - 2 > b.y2))
+        if (!hitM && !hitB) {
+          chosen = { lx, ly, anchor, box }
+          break
+        }
+      }
+      if (!chosen) {
+        const anchor = pt.x4 > x0 + panelW * 0.62 ? 'end' : 'start'
+        const lx = pt.x4 + (anchor === 'end' ? -10 : 10)
+        const ly = Math.max(top + 14, pt.y4 - 10)
+        const tw = wide(txt) + 4
+        const x1 = anchor === 'start' ? lx : lx - tw
+        chosen = { lx, ly, anchor, box: { x1, x2: x1 + tw, y1: ly - 11, y2: ly + 3 } }
+      }
+      placed.push(chosen.box)
+      out += `<text x="${chosen.lx}" y="${chosen.ly}" text-anchor="${chosen.anchor}" font-size="11" fill="${t.ink}">${txt}</text>`
+    }
+  })
+
+  out += `<text x="${left + panelW + gapW / 2}" y="${H - 12}" text-anchor="middle" fill="${t.soft}">${w.costTableX}</text>`
+  out += '</svg>'
+  writeFileSync(join(here, `v2-pareto-shift.${lang}.${theme}.svg`), out)
+}
+
+/** Hillclimb trajectory across r00..r04 (including rejected r03) and sealed holdout / fresh verification. */
+function v2Climb(theme, lang) {
+  if (!v2Ledger?.final_verifications) return
+  const t = THEME[theme]
+  const w = WORDS[lang]
+  const fv = v2Ledger.final_verifications
+  const [W, H, left, gapW, right, top, bottom] = [940, 390, 48, 64, 20, 92, 58]
+  const leftW = 370
+  const rightX = left + leftW + gapW
+  const rightW = W - rightX - right
+  const plotH = H - top - bottom
+
+  let out = head(W, H, t)
+  out += `<text x="16" y="22" font-size="15" font-weight="600">${w.v2ClimbTitle}</text>`
+  // Legend: Lean circle, Prime diamond, r00 grey bar, r04 Prime bar, rejected x
+  let at = 16
+  out += `<circle cx="${at + 6}" cy="46" r="5.5" fill="${t.lean}"/><text x="${at + 17}" y="50" fill="${t.soft}">${w.lean}</text>`
+  at += 30 + wide(w.lean)
+  out += `<polygon points="${at + 6},39.5 ${at + 12.5},46 ${at + 6},52.5 ${at - 0.5},46" fill="${t.prime}"/><text x="${at + 18}" y="50" fill="${t.soft}">${w.prime}</text>`
+  at += 32 + wide(w.prime)
+  out += `<text x="${at + 5}" y="51" font-size="13" font-weight="700" fill="${t.every}">×</text><text x="${at + 17}" y="50" fill="${t.soft}">${w.v2ClimbRejected}</text>`
+  out += `<text x="${W - right}" y="50" text-anchor="end" font-size="11" fill="${t.soft}">${w.v2ClimbNote}</text>`
+
+  // Left panel: rounds r00, r01, r02, r03 (rejected), r04 on diag+tune (85%..98%)
+  const [yLo, yHi] = [86, 98]
+  const yL = v => top + plotH - ((v - yLo) / (yHi - yLo)) * plotH
+  const rounds = ['r00', 'r01', 'r02', 'r03', 'r04']
+  const leanR = [89.9, 92.5, 94.4, 93.8, 95.1]
+  const primeR = [88.7, 92.2, 95.5, 95.0, 95.5]
+  const xL = i => left + 20 + (i / (rounds.length - 1)) * (leftW - 40)
+
+  out += `<text x="${left}" y="${top - 14}" font-weight="600">${w.v2ClimbLeft}</text>`
+  for (const tick of [86, 89, 92, 95, 98]) {
+    out += `<line x1="${left}" x2="${left + leftW}" y1="${yL(tick)}" y2="${yL(tick)}" stroke="${t.line}"/>`
+    out += `<text x="${left - 8}" y="${yL(tick) + 4}" text-anchor="end" fill="${t.soft}" style="font-variant-numeric:tabular-nums">${tick}%</text>`
+  }
+  rounds.forEach((r, i) => {
+    out += `<text x="${xL(i)}" y="${H - bottom + 20}" text-anchor="middle" fill="${r === 'r03' ? t.every : t.soft}" font-weight="${r === 'r04' ? '600' : '400'}">${r}</text>`
+  })
+  // Adopted trajectory skips r03 (connects r00 -> r01 -> r02 -> r04)
+  const adoptedIdx = [0, 1, 2, 4]
+  out += `<polyline points="${adoptedIdx.map(i => `${xL(i)},${yL(leanR[i])}`).join(' ')}" fill="none" stroke="${t.lean}" stroke-width="2"/>`
+  out += `<polyline points="${adoptedIdx.map(i => `${xL(i)},${yL(primeR[i])}`).join(' ')}" fill="none" stroke="${t.prime}" stroke-width="2" stroke-dasharray="5 3"/>`
+  // Dotted branch to rejected r03
+  out += `<line x1="${xL(2)}" y1="${yL(leanR[2])}" x2="${xL(3)}" y2="${yL(leanR[3])}" stroke="${t.every}" stroke-width="1.4" stroke-dasharray="2 3"/>`
+  for (const i of adoptedIdx) {
+    out += `<circle cx="${xL(i)}" cy="${yL(leanR[i])}" r="5.5" fill="${t.lean}" stroke="${t.surface}" stroke-width="1.8"><title>${rounds[i]} · ${w.lean} · ${leanR[i]}%</title></circle>`
+    const px = xL(i)
+    const py = yL(primeR[i])
+    out += `<polygon points="${px},${py - 6.5} ${px + 6.5},${py} ${px},${py + 6.5} ${px - 6.5},${py}" fill="${t.prime}" stroke="${t.surface}" stroke-width="1.6"><title>${rounds[i]} · ${w.prime} · ${primeR[i]}%</title></polygon>`
+  }
+  // Rejected r03 markers
+  out += `<text x="${xL(3)}" y="${yL(leanR[3]) + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="${t.every}"><title>r03 rejected · Lean 93.8% (haiku −4.9pt)</title>×</text>`
+  out += `<text x="${xL(0) + 6}" y="${yL(primeR[0]) + 17}" font-size="11" fill="${t.soft}">88.7%</text>`
+  out += `<text x="${xL(4) - 6}" y="${yL(primeR[4]) - 11}" text-anchor="end" font-size="11" font-weight="600" fill="${t.ink}">95.5% (−31% $)</text>`
+
+  // Right panel: grouped bars (r00 grey vs r04 Prime) across all 5 evaluation slices
+  const slices = [
+    [fv.full_v2_20scenes_960evals_per_way.prime_pooled.r00 * 100, fv.full_v2_20scenes_960evals_per_way.prime_pooled.r04 * 100],
+    [fv.full_v2_20scenes_960evals_per_way.prime_hard_extreme_pooled.r00 * 100, fv.full_v2_20scenes_960evals_per_way.prime_hard_extreme_pooled.r04 * 100],
+    [fv.holdout_v2_4scenes.prime_pooled.r00 * 100, fv.holdout_v2_4scenes.prime_pooled.r04 * 100],
+    [fv.fresh_v2_4scenes_one_shot.prime_pooled.r00 * 100, fv.fresh_v2_4scenes_one_shot.prime_pooled.r04 * 100],
+    [fv.holdout_v1_20scenes.prime_pooled.r00 * 100, fv.holdout_v1_20scenes.prime_pooled.r04 * 100],
+  ]
+  const yR = v => top + plotH - ((v - 50) / 50) * plotH
+  out += `<text x="${rightX}" y="${top - 14}" font-weight="600">${w.v2ClimbRight}</text>`
+  for (const tick of [50, 60, 70, 80, 90, 100]) {
+    out += `<line x1="${rightX}" x2="${rightX + rightW}" y1="${yR(tick)}" y2="${yR(tick)}" stroke="${t.line}"/>`
+    out += `<text x="${rightX - 8}" y="${yR(tick) + 4}" text-anchor="end" fill="${t.soft}" style="font-variant-numeric:tabular-nums">${tick}%</text>`
+  }
+  const band = rightW / slices.length
+  const barW = 22
+  const gap = 3
+  slices.forEach(([b0, b4], g) => {
+    const x0 = rightX + g * band + (band - (2 * barW + gap)) / 2
+    out += column(x0, yR(b0), barW, Math.max(1, yR(50) - yR(b0)), t.blind)
+    out += `<text x="${x0 + barW / 2}" y="${yR(b0) - 5}" text-anchor="middle" font-size="10.5" fill="${t.soft}">${Math.round(b0)}</text>`
+    out += column(x0 + barW + gap, yR(b4), barW, Math.max(1, yR(50) - yR(b4)), t.prime)
+    out += `<text x="${x0 + barW + gap + barW / 2}" y="${yR(b4) - 5}" text-anchor="middle" font-size="10.5" font-weight="600">${Math.round(b4)}</text>`
+    const [l1, l2] = w.v2ClimbSlices[g].split('\n')
+    out += `<text x="${rightX + g * band + band / 2}" y="${H - bottom + 19}" text-anchor="middle" font-size="11.5" fill="${t.soft}">${l1}</text>`
+    if (l2) out += `<text x="${rightX + g * band + band / 2}" y="${H - bottom + 34}" text-anchor="middle" font-size="10.5" fill="${t.soft}">${l2}</text>`
+  })
+
+  out += '</svg>'
+  writeFileSync(join(here, `v2-climb-rounds.${lang}.${theme}.svg`), out)
+}
+
 // The layers table heads its columns with the ways' names in Chinese; a chart takes the ways it draws by name.
 const TITLES = { 不看: 'blind', 只给字: 'words', 省: 'lean', 准: 'full', 每句都带图: 'every', 精: 'prime' }
 const heads = table('三层：全部、按档、按领域')[0].map(title => TITLES[title])
@@ -578,6 +842,8 @@ for (const theme of ['light', 'dark'])
       spend(theme, lang)
       costPer1k(theme, lang)
     }
+    v2Pareto(theme, lang)
+    v2Climb(theme, lang)
     if (MODELS.length > 1)
       grouped(theme, lang, {
         title: w.modelTitle,

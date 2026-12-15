@@ -62,7 +62,9 @@ function throughDevice(preset) {
     for (const effect of effects) {
       if (effect.kind === 'keep') said.push(`keep ${effect.screen} ${effect.picture.length}`)
       if (effect.kind === 'entry')
-        said.push(`entry ${effect.from} ${effect.to} ${effect.level} pictures=${effect.pictures.length}`)
+        said.push(
+          `entry ${effect.from} ${effect.to} ${effect.level} blind=${String(effect.blind)} pictures=${effect.pictures.length} views=${effect.views.length}`,
+        )
       if (effect.kind === 'watch-hit') said.push(`watch-hit ${effect.watch} ${effect.screen ?? '-'} ${effect.at}`)
       if (effect.kind === 'watch-gone') said.push(`watch-gone ${effect.watch} ${effect.why}`)
     }
@@ -87,8 +89,11 @@ function throughNative(preset) {
     if (!takes) continue
     const keep = /^keep stream=(\d+) shot=(\d+) .* bytes=(\d+) /u.exec(line)
     if (keep !== null) said.push(`keep ${keep[2]} ${keep[3]}`)
-    const entry = /^entry from=(\d+) to=(\d+) row=\w+ level=(\w+) pictures=(\d+)/u.exec(line)
-    if (entry !== null) said.push(`entry ${entry[1]} ${entry[2]} ${entry[3].toLowerCase()} pictures=${entry[4]}`)
+    const entry = /^entry from=(\d+) to=(\d+) row=(\w+) level=(\w+) pictures=(\d+) views=(\d+)/u.exec(line)
+    if (entry !== null)
+      said.push(
+        `entry ${entry[1]} ${entry[2]} ${entry[4].toLowerCase()} blind=${String(entry[3] === 'AllBlind')} pictures=${entry[5]} views=${entry[6]}`,
+      )
     const hit = /^watch-hit id=(\d+) stream=\d+ shot=(\S+) at=(\d+)/u.exec(line)
     if (hit !== null) said.push(`watch-hit ${hit[1]} ${hit[2]} ${hit[3]}`)
     const over = /^watch-gone id=(\d+) why=(\w+)/u.exec(line)

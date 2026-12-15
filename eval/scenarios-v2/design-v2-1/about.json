@@ -1,0 +1,15 @@
+{
+  "id": "design-v2-1",
+  "title": "Five-screen review tour with early pointer references (Retina 2x)",
+  "domain": "design",
+  "tier": "hard",
+  "arena": "design",
+  "layer": 3,
+  "data": "Three five-screen tours across 15 Rico/UICrit screens at 2x Retina scale.",
+  "licence": "See the arena. UICrit is CC BY 4.0; the Rico screens are for research use; neither is held here.",
+  "source": "UICrit (https://github.com/google-research-datasets/uicrit, uicrit_public.csv, CC BY 4.0) and Rico semantic annotations (http://interactionmining.org/rico). Retrieved 2026-12-10.",
+  "family": "uicrit-five-screen-tour-2x",
+  "version": 1,
+  "empirical_panel_lean_error": 0.25,
+  "split": "tune"
+}

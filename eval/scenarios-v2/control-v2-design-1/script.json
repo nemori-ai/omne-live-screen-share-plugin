@@ -1,0 +1,139 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scale": 2,
+  "window": "Browser",
+  "window2": "SecondReview",
+  "data": [
+    {
+      "id": "ctrl-a",
+      "s1": "1369",
+      "s2": "2445"
+    },
+    {
+      "id": "ctrl-b",
+      "s1": "4376",
+      "s2": "6899"
+    },
+    {
+      "id": "ctrl-c",
+      "s1": "7911",
+      "s2": "8430"
+    }
+  ],
+  "takes": [
+    {
+      "question": "blind-screen-id-trap",
+      "open": "/index.html?screen={s1}",
+      "end": 9000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "blind": {
+            "from": 2000,
+            "to": 9000,
+            "why": "paused"
+          }
+        },
+        {
+          "from": 4500,
+          "to": 8000,
+          "say": "我现在打开的是几号 screen？只说数字。",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "mid-sentence-correction",
+      "open": "/index.html?screen={s1}",
+      "end": 10000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 500,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 1) td[data-kind=\"score\"]:nth-of-type(6)",
+          "target": "distractor",
+          "rest": 2200
+        },
+        {
+          "from": 4000,
+          "to": 8500,
+          "say": "我指的这个分数是多少……哦不对别看鼠标了，告诉我 #2 评审的 Usability 是几分？",
+          "asks": true
+        }
+      ]
+    },
+    {
+      "question": "two-stops-in-one-sentence",
+      "open": "/index.html?screen={s1}",
+      "end": 12000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "at": 1000,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 1) td[data-kind=\"score\"]:nth-of-type(6)",
+          "target": "first_stop",
+          "rest": 1200
+        },
+        {
+          "from": 3500,
+          "to": 10500,
+          "say": "Look at this score — actually wait, no, this one I moved to now: what is it?",
+          "asks": true
+        },
+        {
+          "at": 5500,
+          "point": ":nth-match([data-table=\"ratings\"] tbody tr, 2) td[data-kind=\"score\"]:nth-of-type(2)",
+          "target": "second_stop",
+          "rest": 2500
+        }
+      ]
+    },
+    {
+      "question": "two-windows-one-paused",
+      "open": "/index.html?screen={s1}",
+      "open2": "/index.html?screen={s2}",
+      "end": 10000,
+      "enter": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "enter2": [
+        {
+          "await": "body[data-ready=\"true\"]"
+        }
+      ],
+      "events": [
+        {
+          "stream": 2,
+          "blind": {
+            "from": 2000,
+            "to": 10000,
+            "why": "paused"
+          }
+        },
+        {
+          "from": 5000,
+          "to": 8500,
+          "say": "第二个窗口现在暂停共享了，那当前还能看到的那个窗口里 Image 有几个？",
+          "asks": true
+        }
+      ]
+    }
+  ]
+}

@@ -23,6 +23,8 @@ pub struct Stamp {
     pub benchmark: String,
     /// The version of the kernel.
     pub kernel: String,
+    /// The version of the deterministic grader.
+    pub grader: u32,
     /// The model that answered.
     pub model: String,
     /// How many times each question was put.
@@ -146,6 +148,7 @@ pub fn report(scenario_at: &Path, out: &Path, model: &str, runs: u64) -> Result<
             &recording.manifest.recording[..16]
         ),
         kernel: screen_kernel::VERSION.to_owned(),
+        grader: crate::grade::VERSION,
         model: model.to_owned(),
         runs,
         knobs: crate::way::knobs(),
