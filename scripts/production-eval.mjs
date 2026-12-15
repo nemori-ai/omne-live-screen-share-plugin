@@ -8,7 +8,7 @@
 // usage:
 //   node scripts/production-eval.mjs --scenarios eval/scenarios-v2 --recordings <bench-dir> --out <out-dir> \
 //     --model anthropic/claude-haiku-5.5 --effort high --presets lean,prime [--only coding-v2-2,control-v2-coding-1]
-import { spawn } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
@@ -17,7 +17,6 @@ import { fileURLToPath } from 'node:url'
 
 import { entryBody, keepBody, showBody } from '../plugin/client/bodies.js'
 import { NOTHING, handedOver } from '../plugin/client/handing.js'
-import initWasm, { Device } from '../plugin/client/kernel.js'
 import { protocol } from '../plugin/server/protocol.js'
 import { PREFIX } from '../plugin/server/reminder.js'
 import { source } from '../plugin/server/source.js'
@@ -25,6 +24,10 @@ import { tools } from '../plugin/server/tools.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = resolve(here, '..')
+if (!existsSync(join(root, 'plugin', 'client', 'kernel.js')) || !existsSync(join(root, 'plugin', 'client', 'kernel.wasm'))) {
+  execFileSync('node', [join(root, 'scripts', 'build-plugin.mjs')], { cwd: root, stdio: 'ignore' })
+}
+const { default: initWasm, Device } = await import('../plugin/client/kernel.js')
 await initWasm({ module_or_path: readFileSync(join(root, 'plugin', 'client', 'kernel.wasm')) })
 
 const SKILL_MD = readFileSync(join(root, 'plugin', 'skills', 'shared-window', 'SKILL.md'), 'utf8')

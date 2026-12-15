@@ -1,11 +1,11 @@
 // End-to-end production pipeline check: real compiled plugin/client/kernel.wasm -> client bodies -> server protocol -> server tools & SKILL.md.
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { entryBody, keepBody, showBody } from '../../plugin/client/bodies.js'
-import initWasm, { Device } from '../../plugin/client/kernel.js'
 import { protocol } from '../../plugin/server/protocol.js'
 import { BLIND_TIMELINE, tools } from '../../plugin/server/tools.js'
 import { pixels, png } from '../../scripts/lib/screens.mjs'
@@ -14,6 +14,10 @@ import { CALL, storage } from './store.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = join(here, '..', '..')
+if (!existsSync(join(root, 'plugin', 'client', 'kernel.js')) || !existsSync(join(root, 'plugin', 'client', 'kernel.wasm'))) {
+  execFileSync('node', [join(root, 'scripts', 'build-plugin.mjs')], { cwd: root, stdio: 'ignore' })
+}
+const { default: initWasm, Device } = await import('../../plugin/client/kernel.js')
 await initWasm({ module_or_path: readFileSync(join(root, 'plugin', 'client', 'kernel.wasm')) })
 
 function harness() {
